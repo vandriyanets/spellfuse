@@ -18,12 +18,12 @@ import {
   unitRef,
 } from '../../engine';
 import type { CardInst, GameState, TargetRef } from '../../engine/types';
+import { type Draft, fusionPartners, nextStep, reactionKeyOfDraft, type Step } from '../battle/drafts';
 import { CardView } from '../components/CardView';
 import { ElementIcon } from '../components/ElementIcon';
 import { HeroView } from '../components/HeroView';
 import { ManaBar } from '../components/ManaBar';
 import { UnitView } from '../components/UnitView';
-import { type Draft, fusionPartners, nextStep, reactionKeyOfDraft, type Step } from '../drafts';
 import { AI, db, HUMAN, useStore } from '../store';
 
 const hasTargets = (s: GameState, effects: Effect[], kind: SourceKind) => {

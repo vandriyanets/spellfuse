@@ -1,7 +1,7 @@
-import type { ContentDB } from '../content/db';
-import { findUnit } from '../engine';
-import type { GameEvent, GameState, PlayerId, TargetRef } from '../engine/types';
-import { tu } from '../i18n/core';
+import type { ContentDB } from '../../content/db';
+import { findUnit } from '../../engine';
+import type { GameEvent, GameState, PlayerId, TargetRef } from '../../engine/types';
+import { tu } from '../../i18n/core';
 
 const name = (db: ContentDB, id: string) => db.cards.get(id)?.name ?? id;
 

@@ -1,48 +1,17 @@
-import type { ContentDB } from '../content/db';
-import type { Effect } from '../content/schema';
+import type { ContentDB } from '../../../content/db';
+import type { Effect } from '../../../content/schema';
 import {
   attackTargets,
   findUnit,
-  fusionCost,
   pickCandidates,
   pickSpecOf,
   reactionFor,
   reactionKeyFor,
   type SourceKind,
-} from '../engine';
-import type { Action, GameState, PlayerId, TargetRef } from '../engine/types';
-
-/** An action the player is building step by step in the UI. `null` = skipped/none. */
-export type Draft =
-  | { kind: 'playUnit'; uid: number; slot?: number; target?: TargetRef | null }
-  | { kind: 'castSpell'; uid: number; overcharge: boolean; target?: TargetRef | null }
-  | {
-      kind: 'fuse';
-      a: number;
-      b?: number;
-      overA: boolean;
-      overB: boolean;
-      ta?: TargetRef | null;
-      tb?: TargetRef | null;
-      prism?: string;
-      tr?: TargetRef | null;
-      confirmed?: boolean;
-    }
-  | { kind: 'infuse'; uid: number; unit?: number; prism?: string; tr?: TargetRef | null }
-  | { kind: 'heroPower'; target?: TargetRef | null }
-  | { kind: 'attack'; attacker: number; target?: TargetRef | null };
-
-export type Step =
-  | { t: 'target'; field: string; prompt: string; candidates: TargetRef[]; optional: boolean }
-  | { t: 'secondSpell'; prompt: string; candidates: number[] }
-  | { t: 'unit'; prompt: string; candidates: number[] }
-  | { t: 'prism'; prompt: string }
-  | { t: 'confirm'; prompt: string };
-
-const card = (db: ContentDB, s: GameState, pid: PlayerId, uid: number) => {
-  const inst = s.players[pid].hand.find((c) => c.uid === uid);
-  return inst ? { inst, def: db.cards.get(inst.cardId)! } : null;
-};
+} from '../../../engine';
+import type { GameState, PlayerId, TargetRef } from '../../../engine/types';
+import { card, fusionPartners, reactionKeyOfDraft } from './queries';
+import type { Draft, Step } from './types';
 
 function targetStep(
   db: ContentDB,
@@ -60,34 +29,6 @@ function targetStep(
   const candidates = pickCandidates(db, s, pid, spec.target, { kind, filter: spec.filter });
   if (!candidates.length) return null;
   return { t: 'target', field, prompt, candidates, optional: kind === 'reaction' };
-}
-
-export function fusionPartners(db: ContentDB, s: GameState, pid: PlayerId, a: number): number[] {
-  const p = s.players[pid];
-  const A = card(db, s, pid, a);
-  if (!A) return [];
-  return p.hand
-    .filter((c) => {
-      if (c.uid === a) return false;
-      const d = db.cards.get(c.cardId);
-      return !!d && d.type === 'spell' && !d.noFuse && d.cost > 0 && fusionCost(db, p, A.inst, c) <= p.mana;
-    })
-    .map((c) => c.uid);
-}
-
-export function reactionKeyOfDraft(db: ContentDB, s: GameState, pid: PlayerId, d: Draft): string | null {
-  if (d.kind === 'fuse' && d.b !== undefined) {
-    const A = card(db, s, pid, d.a);
-    const B = card(db, s, pid, d.b);
-    return A && B ? reactionKeyFor(A.def.element, B.def.element) : null;
-  }
-  if (d.kind === 'infuse' && d.unit !== undefined) {
-    const u = findUnit(s, d.unit)?.unit;
-    const C = card(db, s, pid, d.uid);
-    if (u && C && !u.ascended && u.infusions.length === 1)
-      return reactionKeyFor(u.infusions[0]!, C.def.element);
-  }
-  return null;
 }
 
 /** The next choice the player must make, or null when the action is complete. */
@@ -178,34 +119,4 @@ export function nextStep(
         : null;
     }
   }
-}
-
-const opt = (r: TargetRef | null | undefined) => r ?? undefined;
-
-export function toAction(d: Draft): Action {
-  switch (d.kind) {
-    case 'playUnit':
-      return { type: 'playUnit', uid: d.uid, slot: d.slot, target: opt(d.target) };
-    case 'castSpell':
-      return { type: 'castSpell', uid: d.uid, overcharge: d.overcharge || undefined, target: opt(d.target) };
-    case 'fuse':
-      return {
-        type: 'fuse',
-        a: { uid: d.a, target: opt(d.ta), overcharge: d.overA || undefined },
-        b: { uid: d.b!, target: opt(d.tb), overcharge: d.overB || undefined },
-        reactionTarget: opt(d.tr),
-        prism: d.prism,
-      };
-    case 'infuse':
-      return { type: 'infuse', uid: d.uid, unit: d.unit!, reactionTarget: opt(d.tr), prism: d.prism };
-    case 'heroPower':
-      return { type: 'heroPower', target: opt(d.target) };
-    case 'attack':
-      return { type: 'attack', attacker: d.attacker, target: d.target! };
-  }
-}
-
-/** Fill a step's field on a draft (immutably). */
-export function assign(d: Draft, field: string, value: unknown): Draft {
-  return { ...d, [field]: value } as Draft;
 }
