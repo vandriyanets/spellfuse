@@ -29,6 +29,7 @@ pnpm dev            # → http://localhost:5173
 | `pnpm test`                                | Rule tests, content tests, AI fuzz (300+ games)                                                       |
 | `pnpm lint` / `pnpm typecheck`             | Biome lint + format check / TypeScript                                                                |
 | `pnpm cards:check`                         | Validate the card database, point budget, starter decks, image status                                 |
+| `pnpm cards:patch patch.json`              | Apply `{ "card-id": { "field": value } }` changes to the card files                                   |
 | `pnpm cards:prompts`                       | Write `content/PROMPTS.md` + `prompts.csv` for missing images (`--all` for every image)               |
 | `pnpm sim`                                 | AI-vs-AI balance report → `reports/` (`--mode decks\|arena\|ladder`, `--games N`, `--set rule=value`) |
 | `pnpm tsx scripts/build-decks.ts --tune`   | Rebuild the starter decks, choosing the most balanced build by simulation                             |
@@ -36,19 +37,35 @@ pnpm dev            # → http://localhost:5173
 
 ## Project layout
 
+Files are kept small (a test fails if any source file passes 160 lines), so each folder is split by responsibility.
+
 ```
-content/          the card database (JSON) + art style + generated prompts — see content/README.md
-public/art/       card / hero / token images go here
-docs/RULES.md     full rules
-docs/BALANCE.md   balance method, simulation results and what changed
-src/engine/       pure TypeScript rules engine (deterministic, seeded RNG, no DOM)
-src/content/      schema (zod), loader, rules-text generator, image prompts
-src/ai/           evaluation, Easy/Normal/Hard players, deck builder, draft AI, Web Worker
-src/balance/      point-budget scorer
-src/modes/        Arena run logic
-src/ui/           React screens, components, store (zustand), styles
-src/i18n/         English UI + rules text (translation-ready)
-scripts/          card checks, prompt export, simulator, deck tuner, browser smoke test
+content/cards/<element>/<id>.json   one JSON file per card; tokens in content/tokens/  (see content/README.md)
+content/*.json                      heroes, elements + Reactions, rules, starter decks, art style
+public/art/                         card / hero / token images go here
+docs/RULES.md, docs/BALANCE.md      rules, balance method and simulation results
+
+src/engine/         rules engine (pure TypeScript, deterministic, no DOM)
+  index.ts          public API: newGame, applyAction, viewFor, queries
+  actions/          one file per player action (playUnit, castSpell, fuse, infuse, attack, …)
+  effects.ts, targeting.ts, primitives.ts, unitOps.ts   effect resolution
+  resolution.ts, turn.ts, setup.ts, view.ts             cleanup + glyphs, turn structure, setup, hidden info
+  queries/          read-only helpers (refs, costs, targets) used by the AI and UI
+  types/            game state, actions, events
+src/content/        schema/ (zod), raw.ts (loads content/), db.ts, rules-text generator, image prompts
+src/ai/             index (chooseAction), greedy / beam players, evaluate, candidates/, deck builder, draft
+src/balance/        point budget: budget, effectValue, score
+src/sim/            AI-vs-AI runner, simulator (args, modes, stats, report), matchup win rates
+src/modes/          Arena run logic
+src/ui/
+  store/            zustand slices (navigation, settings, battle, draft, presentation, arena) + AI turn loop
+  battle/           battle screen components, controller hook, action "drafts", battle log
+  screens/          menu, quick, arena, library, settings, howto (one folder each)
+  components/       card/, unit/, hero/ and shared game visuals
+  kit/              Button, Panel, Chip, Segmented, Page, Overlay, Toast, layout helpers
+  styles/           global design tokens and element colors (component styles are *.module.css)
+src/i18n/           English UI + rules text (translation-ready)
+scripts/            cards-check, cards-prompts, patch-cards, sim, build-decks, smoke/ (browser test)
 ```
 
 ## Playing

@@ -5,7 +5,7 @@ Balance works at two levels:
 1. **Paper budget.** Every card is scored in points, and a test fails any card that is off-budget. This is fast and catches typos and obvious mistakes.
 2. **Simulation.** Thousands of AI-vs-AI games measure what actually wins. This is what the final numbers come from.
 
-## 1. Point budget (`src/balance/score.ts`)
+## 1. Point budget (`src/balance/`)
 
 1 mana ≈ 2 points.
 
@@ -47,7 +47,7 @@ Balance works at two levels:
 
 ## 2. Simulation (`pnpm sim`)
 
-`scripts/sim.ts` plays complete games with the real engine and AI (Normal vs Normal unless stated otherwise):
+`pnpm sim` (`scripts/sim.ts` over `src/sim/`) plays complete games with the real engine and AI (Normal vs Normal unless stated otherwise):
 
 | Mode            | What it plays                                | Use                                                |
 | --------------- | -------------------------------------------- | -------------------------------------------------- |
@@ -110,7 +110,7 @@ AI ladder: **Hard beats Normal ~61–65%**, **Normal beats Easy ~80%**.
 
 ```bash
 pnpm sim --mode arena --games 4000     # card + element balance
-# edit numbers in content/cards/*.json
+# edit numbers in content/cards/<element>/<id>.json (or pnpm cards:patch patch.json)
 pnpm cards:check                        # paper budget still OK?
 pnpm tsx scripts/build-decks.ts --tune  # re-balance the starter decks
 pnpm sim --games 400                    # starter deck round robin
