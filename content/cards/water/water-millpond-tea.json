@@ -1,0 +1,24 @@
+{
+  "id": "water-millpond-tea",
+  "name": "Millpond Tea",
+  "element": "water",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "heal",
+      "amount": 4,
+      "target": "friendly-hero"
+    },
+    {
+      "do": "draw",
+      "amount": 2
+    }
+  ],
+  "flavor": "Everything is better after tea.",
+  "art": {
+    "image": "art/cards/water-millpond-tea.png",
+    "prompt": "A cozy tea party on a wooden jetty over a millpond, a steaming teapot with blue swirling steam, cups and cakes on a checkered cloth"
+  }
+}

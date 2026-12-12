@@ -1,0 +1,22 @@
+{
+  "id": "arcane-recollection-glyph",
+  "name": "Recollection Glyph",
+  "element": "arcane",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 2,
+  "glyph": {
+    "when": "friendly-unit-faints"
+  },
+  "effects": [
+    {
+      "do": "addToHand",
+      "token": "trigger-card"
+    }
+  ],
+  "flavor": "Nobody is ever truly gone from the library's memory.",
+  "art": {
+    "image": "art/cards/arcane-recollection-glyph.png",
+    "prompt": "A glowing rune on the cover of an old leather photo album, translucent silhouettes of little creatures rising gently from its pages"
+  }
+}

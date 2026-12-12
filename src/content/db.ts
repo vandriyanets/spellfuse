@@ -1,15 +1,5 @@
 import { z } from 'zod';
-import artStyleRaw from '../../content/art-style.json';
-import airCards from '../../content/cards/air.json';
-import arcaneCards from '../../content/cards/arcane.json';
-import earthCards from '../../content/cards/earth.json';
-import fireCards from '../../content/cards/fire.json';
-import waterCards from '../../content/cards/water.json';
-import decksRaw from '../../content/decks.json';
-import elementsRaw from '../../content/elements.json';
-import heroesRaw from '../../content/heroes.json';
-import rulesRaw from '../../content/rules.json';
-import tokensRaw from '../../content/tokens.json';
+import { loadRawContent, type RawContent } from './raw';
 import {
   type ArtStyle,
   ArtStyleSchema,
@@ -38,15 +28,11 @@ export interface ContentDB {
   artStyle: ArtStyle;
 }
 
-export interface RawContent {
-  cardFiles: Record<string, unknown>;
-  tokens: unknown;
-  heroes: unknown;
-  elements: unknown;
-  rules: unknown;
-  decks: unknown;
-  artStyle: unknown;
-}
+export type { RawContent } from './raw';
+
+const ELEMENT_ORDER = ['fire', 'water', 'earth', 'air', 'arcane'];
+const fileName = (path: string) => path.replace(/^.*\//, '').replace(/\.json$/, '');
+const folderName = (path: string) => path.split('/').slice(-2, -1)[0];
 
 export class ContentError extends Error {}
 
@@ -66,15 +52,26 @@ export function buildDB(raw: RawContent, ruleOverrides: Partial<Rules> = {}): Co
     if (cards.has(c.id)) throw new ContentError(`Duplicate card id "${c.id}" in ${where}`);
     cards.set(c.id, c);
   };
-  for (const [file, data] of Object.entries(raw.cardFiles)) {
-    for (const c of parse(z.array(CardSchema), data, file)) {
-      if (c.token) throw new ContentError(`${c.id}: tokens belong in tokens.json`);
-      add(c, file);
-      pool.push(c);
-    }
+  for (const [file, data] of Object.entries(raw.cards)) {
+    const c = parse(CardSchema, data, file);
+    if (fileName(file) !== c.id) throw new ContentError(`${file}: file name must be the card id "${c.id}"`);
+    if (folderName(file) !== c.element)
+      throw new ContentError(`${file}: a ${c.element} card belongs in cards/${c.element}/`);
+    if (c.token) throw new ContentError(`${file}: tokens belong in content/tokens/`);
+    add(c, file);
+    pool.push(c);
   }
-  for (const t of parse(z.array(CardSchema), raw.tokens, 'tokens.json'))
-    add({ ...t, token: true }, 'tokens.json');
+  for (const [file, data] of Object.entries(raw.tokens)) {
+    const t = parse(CardSchema, data, file);
+    if (fileName(file) !== t.id) throw new ContentError(`${file}: file name must be the token id "${t.id}"`);
+    add({ ...t, token: true }, file);
+  }
+  pool.sort(
+    (a, b) =>
+      ELEMENT_ORDER.indexOf(a.element) - ELEMENT_ORDER.indexOf(b.element) ||
+      a.cost - b.cost ||
+      a.name.localeCompare(b.name),
+  );
   const heroList = parse(z.array(HeroSchema), raw.heroes, 'heroes.json');
   const heroes = new Map(heroList.map((h) => [h.id, h]));
   const elements = parse(ElementsSchema, raw.elements, 'elements.json');
@@ -84,21 +81,7 @@ export function buildDB(raw: RawContent, ruleOverrides: Partial<Rules> = {}): Co
   return { cards, pool, heroes, heroList, elements, rules, decks, artStyle };
 }
 
-export const rawContent: RawContent = {
-  cardFiles: {
-    'cards/fire.json': fireCards,
-    'cards/water.json': waterCards,
-    'cards/earth.json': earthCards,
-    'cards/air.json': airCards,
-    'cards/arcane.json': arcaneCards,
-  },
-  tokens: tokensRaw,
-  heroes: heroesRaw,
-  elements: elementsRaw,
-  rules: rulesRaw,
-  decks: decksRaw,
-  artStyle: artStyleRaw,
-};
+export const rawContent: RawContent = loadRawContent();
 
 let cached: ContentDB | null = null;
 /** The default content database built from /content. */

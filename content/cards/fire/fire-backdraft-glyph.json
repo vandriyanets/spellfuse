@@ -1,0 +1,23 @@
+{
+  "id": "fire-backdraft-glyph",
+  "name": "Backdraft Glyph",
+  "element": "fire",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 3,
+  "glyph": {
+    "when": "enemy-attacks"
+  },
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 5,
+      "target": "trigger-unit"
+    }
+  ],
+  "flavor": "Knock first.",
+  "art": {
+    "image": "art/cards/fire-backdraft-glyph.png",
+    "prompt": "A glowing rune carved into a sturdy wooden door, a gust of warm flame and sparks bursting outward from it in a cozy hallway"
+  }
+}

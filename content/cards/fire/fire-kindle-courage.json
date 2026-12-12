@@ -1,0 +1,26 @@
+{
+  "id": "fire-kindle-courage",
+  "name": "Kindle Courage",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 2,
+      "health": 1,
+      "target": "friendly-unit"
+    },
+    {
+      "do": "giveKeyword",
+      "keyword": "swift",
+      "target": "friendly-unit"
+    }
+  ],
+  "flavor": "A warm word and a warmer cup of cocoa.",
+  "art": {
+    "image": "art/cards/fire-kindle-courage.png",
+    "prompt": "A small mouse knight standing tall as a warm golden aura of firelight wraps around him, tiny sparks lifting his cape, determined smile"
+  }
+}

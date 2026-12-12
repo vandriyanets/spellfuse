@@ -1,0 +1,17 @@
+{
+  "id": "air-galewing-hawk",
+  "name": "Galewing Hawk",
+  "element": "air",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 4,
+  "attack": 4,
+  "health": 4,
+  "keywords": ["swift", "ranged"],
+  "effects": [],
+  "flavor": "She rides the first wind of every storm.",
+  "art": {
+    "image": "art/cards/air-galewing-hawk.png",
+    "prompt": "A proud hawk with silver-tipped wings riding a powerful gust high above cloud-wrapped hills, a small scarf snapping in the wind"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "air-old-whistlewind",
+  "name": "Old Whistlewind",
+  "element": "air",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 7,
+  "attack": 4,
+  "health": 6,
+  "keywords": ["swift", "ranged"],
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "bounce",
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "The oldest wind in the valley, and still the most mischievous.",
+  "art": {
+    "image": "art/cards/air-old-whistlewind.png",
+    "prompt": "An ancient wind spirit shaped like a long-bearded owl made of clouds and swirling breezes, playfully blowing a gust across the valley rooftops"
+  }
+}

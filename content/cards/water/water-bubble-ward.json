@@ -1,0 +1,26 @@
+{
+  "id": "water-bubble-ward",
+  "name": "Bubble Ward",
+  "element": "water",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "giveKeyword",
+      "keyword": "barrier",
+      "target": "friendly-unit"
+    },
+    {
+      "do": "buff",
+      "attack": 0,
+      "health": 2,
+      "target": "friendly-unit"
+    }
+  ],
+  "flavor": "Perfectly safe, until someone sneezes.",
+  "art": {
+    "image": "art/cards/water-bubble-ward.png",
+    "prompt": "A little vole curled up safely inside a giant shimmering iridescent soap bubble floating above a pond, rainbow reflections on its surface"
+  }
+}

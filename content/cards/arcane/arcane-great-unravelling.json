@@ -1,0 +1,24 @@
+{
+  "id": "arcane-great-unravelling",
+  "name": "Great Unravelling",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 6,
+  "effects": [
+    {
+      "do": "hush",
+      "target": "all-enemy-units"
+    },
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "all-enemy-units"
+    }
+  ],
+  "flavor": "Pull one loose thread, and the whole spell comes apart.",
+  "art": {
+    "image": "art/cards/arcane-great-unravelling.png",
+    "prompt": "Shimmering violet threads of magic unravelling and drifting away from a tangle of runes, a cat sorceress gently pulling a single glowing thread"
+  }
+}

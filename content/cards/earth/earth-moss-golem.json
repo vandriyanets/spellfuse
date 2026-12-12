@@ -1,0 +1,17 @@
+{
+  "id": "earth-moss-golem",
+  "name": "Moss Golem",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 4,
+  "attack": 4,
+  "health": 5,
+  "keywords": ["guardian"],
+  "effects": [],
+  "flavor": "Built from a garden wall that wanted to help.",
+  "art": {
+    "image": "art/cards/earth-moss-golem.png",
+    "prompt": "A friendly golem made of stacked mossy stones with flowers growing between them, glowing green eyes, gently cradling a bird's nest"
+  }
+}

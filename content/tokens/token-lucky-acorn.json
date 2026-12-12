@@ -1,0 +1,25 @@
+{
+  "id": "token-lucky-acorn",
+  "name": "Lucky Acorn",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 0,
+  "effects": [
+    {
+      "do": "gainMana",
+      "amount": 1
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "noFuse": true,
+  "token": true,
+  "flavor": "Given to whoever goes second, for luck. It seems to work.",
+  "art": {
+    "image": "art/tokens/token-lucky-acorn.png",
+    "prompt": "A single shiny golden acorn glowing softly on a mossy stump, tiny sparkles around it, warm morning light in a forest glade"
+  }
+}

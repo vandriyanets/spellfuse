@@ -1,0 +1,18 @@
+{
+  "id": "token-grove-treant",
+  "name": "Grove Treant",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 5,
+  "attack": 5,
+  "health": 5,
+  "keywords": ["guardian"],
+  "effects": [],
+  "token": true,
+  "flavor": "It woke up because someone asked nicely.",
+  "art": {
+    "image": "art/tokens/token-grove-treant.png",
+    "prompt": "A tall kindly tree spirit with a bark face, leafy crown full of birds' nests and flowering vines on its arms, stepping gently out of a sunlit grove"
+  }
+}

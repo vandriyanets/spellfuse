@@ -1,0 +1,18 @@
+{
+  "id": "arcane-moonshell-snail",
+  "name": "Moonshell Snail",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 0,
+  "health": 3,
+  "keywords": ["guardian"],
+  "attunement": 1,
+  "effects": [],
+  "flavor": "Slow, steady, and humming with starlight.",
+  "art": {
+    "image": "art/cards/arcane-moonshell-snail.png",
+    "prompt": "A gentle snail whose spiral shell glows with tiny stars and a crescent moon, sliding along a mossy windowsill at night"
+  }
+}

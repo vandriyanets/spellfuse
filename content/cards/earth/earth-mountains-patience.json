@@ -1,0 +1,24 @@
+{
+  "id": "earth-mountains-patience",
+  "name": "Mountain's Patience",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "armor",
+      "amount": 4,
+      "target": "friendly-hero"
+    },
+    {
+      "do": "draw",
+      "amount": 2
+    }
+  ],
+  "flavor": "Mountains don't hurry, and they are never late.",
+  "art": {
+    "image": "art/cards/earth-mountains-patience.png",
+    "prompt": "A badger sitting peacefully meditating on a mountain ledge, a calm aura of stone and moss forming a protective mantle around him, sunrise behind"
+  }
+}

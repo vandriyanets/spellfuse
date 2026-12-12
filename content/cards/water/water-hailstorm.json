@@ -1,0 +1,24 @@
+{
+  "id": "water-hailstorm",
+  "name": "Hailstorm",
+  "element": "water",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 5,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "all-enemy-units"
+    },
+    {
+      "do": "freeze",
+      "target": "all-enemy-units"
+    }
+  ],
+  "flavor": "Bring the washing in.",
+  "art": {
+    "image": "art/cards/water-hailstorm.png",
+    "prompt": "Sparkling hailstones and swirling snow falling over a woodland clearing, glowing blue magic in the clouds, a little hedgehog hiding under a mushroom"
+  }
+}

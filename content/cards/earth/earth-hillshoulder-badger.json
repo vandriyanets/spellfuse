@@ -1,0 +1,20 @@
+{
+  "id": "earth-hillshoulder-badger",
+  "name": "Hillshoulder Badger",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 6,
+  "attack": 5,
+  "health": 5,
+  "keywords": ["guardian"],
+  "effects": [],
+  "flavor": "Some say the hill is just him, napping.",
+  "art": {
+    "image": "art/cards/earth-hillshoulder-badger.png",
+    "prompt": "An enormous gentle badger guardian with grass and wildflowers growing on his shoulders, standing protectively in front of a hillside village"
+  },
+  "balance": {
+    "note": "Large Guardians outperform their paper value (they absorb whole turns of attacks); trimmed after simulations."
+  }
+}

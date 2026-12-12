@@ -1,0 +1,26 @@
+{
+  "id": "air-wispherd-hare",
+  "name": "Wispherd Hare",
+  "element": "air",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "summon",
+      "token": "token-wisp",
+      "count": 2
+    }
+  ],
+  "flavor": "Counting wisps is harder than counting sheep.",
+  "art": {
+    "image": "art/cards/air-wispherd-hare.png",
+    "prompt": "A gentle hare shepherd with a crook staff guiding a small flock of glowing wind wisps across a hilltop pasture at sunset"
+  },
+  "balance": {
+    "note": "Air's go-wide plan folds to area damage; simulations needed above-curve Wisp makers."
+  }
+}

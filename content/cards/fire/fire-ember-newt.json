@@ -1,0 +1,23 @@
+{
+  "id": "fire-ember-newt",
+  "name": "Ember Newt",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 2,
+  "health": 1,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "damage",
+      "amount": 1,
+      "target": "enemy-hero"
+    }
+  ],
+  "flavor": "Small, warm, and very proud of it.",
+  "art": {
+    "image": "art/cards/fire-ember-newt.png",
+    "prompt": "A tiny orange newt with glowing ember spots along its back, sitting on a warm flat stone beside a crackling campfire, sparks drifting upward around it"
+  }
+}

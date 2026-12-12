@@ -1,0 +1,22 @@
+{
+  "id": "arcane-hushcloak-cat",
+  "name": "Hushcloak Cat",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "hush",
+      "target": "any-unit"
+    }
+  ],
+  "flavor": "Her cloak swallows every sound, and most magic too.",
+  "art": {
+    "image": "art/cards/arcane-hushcloak-cat.png",
+    "prompt": "A sleek grey cat in a deep violet hooded cloak stepping silently through moonlit shadows, faint runes fading as she passes"
+  }
+}

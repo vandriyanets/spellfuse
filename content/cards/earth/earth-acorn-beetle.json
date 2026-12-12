@@ -1,0 +1,17 @@
+{
+  "id": "earth-acorn-beetle",
+  "name": "Acorn Beetle",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "keywords": ["barrier"],
+  "effects": [],
+  "flavor": "Wears an acorn cap. Takes it very seriously.",
+  "art": {
+    "image": "art/cards/earth-acorn-beetle.png",
+    "prompt": "A shiny little beetle wearing an acorn cap as a helmet, holding a leaf shield, with a soft green protective glow around it"
+  }
+}

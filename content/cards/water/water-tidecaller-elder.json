@@ -1,0 +1,22 @@
+{
+  "id": "water-tidecaller-elder",
+  "name": "Tidecaller Elder",
+  "element": "water",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 5,
+  "attack": 4,
+  "health": 5,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "freeze",
+      "target": "random-enemy-unit"
+    }
+  ],
+  "flavor": "When she raises her staff, the river holds its breath.",
+  "art": {
+    "image": "art/cards/water-tidecaller-elder.png",
+    "prompt": "An ancient otter elder with a long white beard raising a coral staff, a spiral of teal water and frost swirling around her above a misty lake"
+  }
+}

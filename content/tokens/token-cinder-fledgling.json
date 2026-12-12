@@ -1,0 +1,17 @@
+{
+  "id": "token-cinder-fledgling",
+  "name": "Cinder Fledgling",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "effects": [],
+  "token": true,
+  "flavor": "Every ending leaves a little warmth behind.",
+  "art": {
+    "image": "art/tokens/token-cinder-fledgling.png",
+    "prompt": "A fluffy baby phoenix chick with soft ember-orange down and tiny flickering flame feathers, peeping happily from a nest of warm glowing coals"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "earth-mossling-sprout",
+  "name": "Mossling Sprout",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 2,
+  "keywords": ["guardian"],
+  "effects": [],
+  "flavor": "Small, green, and absolutely not moving.",
+  "art": {
+    "image": "art/cards/earth-mossling-sprout.png",
+    "prompt": "A tiny round moss creature with a single sprout leaf on its head, standing firmly on a pebble with its stubby arms crossed, forest floor"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fire-cinder-hedgehog",
+  "name": "Cinder Hedgehog",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "farewell",
+      "do": "damage",
+      "amount": 1,
+      "target": "random-enemy-unit"
+    }
+  ],
+  "flavor": "Curl up, warm up, pop!",
+  "art": {
+    "image": "art/cards/fire-cinder-hedgehog.png",
+    "prompt": "A round little hedgehog whose spine tips glow like warm embers, wearing a leather apron, smiling beside a small forge in a burrow workshop"
+  }
+}

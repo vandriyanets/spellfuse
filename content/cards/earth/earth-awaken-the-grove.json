@@ -1,0 +1,28 @@
+{
+  "id": "earth-awaken-the-grove",
+  "name": "Awaken the Grove",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 7,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-grove-treant",
+      "count": 1
+    },
+    {
+      "do": "armor",
+      "amount": 2,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "The old trees were only waiting to be asked.",
+  "art": {
+    "image": "art/cards/earth-awaken-the-grove.png",
+    "prompt": "An ancient grove of oak trees stirring awake at dawn, one tall tree spirit stepping forward with a kindly bark face, golden motes of light in the air"
+  },
+  "balance": {
+    "note": "Late-game finisher: at the paper budget it won 70% of games in arena simulations, so it sits below curve on purpose."
+  }
+}

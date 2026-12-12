@@ -1,0 +1,22 @@
+{
+  "id": "arcane-wandering-tinker",
+  "name": "Wandering Tinker",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "addToHand",
+      "token": "token-spark"
+    }
+  ],
+  "flavor": "Mends pots, sharpens knives, sells sparks.",
+  "art": {
+    "image": "art/cards/arcane-wandering-tinker.png",
+    "prompt": "A traveling mouse tinker with a huge backpack full of pots, gears and glowing jars, offering a tiny violet spark to the viewer on a country road"
+  }
+}

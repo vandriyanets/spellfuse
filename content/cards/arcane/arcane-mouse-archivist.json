@@ -1,0 +1,17 @@
+{
+  "id": "arcane-mouse-archivist",
+  "name": "Mouse Archivist",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 2,
+  "health": 4,
+  "attunement": 1,
+  "effects": [],
+  "flavor": "Knows exactly where every spell was shelved.",
+  "art": {
+    "image": "art/cards/arcane-mouse-archivist.png",
+    "prompt": "An old mouse archivist on a rolling ladder in a towering library, sorting glowing scrolls into cubbyholes, a candle on his hat"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "water-puddle-frog",
+  "name": "Puddle Frog",
+  "element": "water",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "heal",
+      "amount": 2,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "Every puddle is a pond if you're small enough.",
+  "art": {
+    "image": "art/cards/water-puddle-frog.png",
+    "prompt": "A tiny green frog wearing a yellow raincoat splashing happily in a rain puddle on a cobblestone lane, raindrops sparkling"
+  }
+}

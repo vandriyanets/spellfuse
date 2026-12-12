@@ -1,0 +1,20 @@
+{
+  "id": "fire-cinder-flick",
+  "name": "Cinder Flick",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "any-character"
+    }
+  ],
+  "flavor": "Mind the curtains.",
+  "art": {
+    "image": "art/cards/fire-cinder-flick.png",
+    "prompt": "A fox paw flicking a bright glowing cinder through the air, leaving a looping trail of tiny golden sparks, cozy cottage hearth softly blurred behind"
+  }
+}

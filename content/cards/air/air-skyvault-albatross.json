@@ -1,0 +1,17 @@
+{
+  "id": "air-skyvault-albatross",
+  "name": "Skyvault Albatross",
+  "element": "air",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 6,
+  "attack": 5,
+  "health": 5,
+  "keywords": ["swift", "ranged"],
+  "effects": [],
+  "flavor": "Has flown around the world twice, and brought souvenirs.",
+  "art": {
+    "image": "art/cards/air-skyvault-albatross.png",
+    "prompt": "A huge white albatross with enormous wings soaring above sea cliffs, a tiny mouse passenger with a map riding on its back"
+  }
+}

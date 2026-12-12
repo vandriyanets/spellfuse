@@ -1,0 +1,27 @@
+{
+  "id": "earth-quicksand-glyph",
+  "name": "Quicksand Glyph",
+  "element": "earth",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 2,
+  "glyph": {
+    "when": "enemy-attacks"
+  },
+  "effects": [
+    {
+      "do": "freeze",
+      "target": "trigger-unit"
+    },
+    {
+      "do": "damage",
+      "amount": 1,
+      "target": "trigger-unit"
+    }
+  ],
+  "flavor": "Slow down. Stay a while.",
+  "art": {
+    "image": "art/cards/earth-quicksand-glyph.png",
+    "prompt": "A glowing earthen rune swirling in a patch of soft golden sand in a woodland clearing, sand gently spiraling around it"
+  }
+}

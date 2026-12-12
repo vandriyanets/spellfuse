@@ -1,0 +1,24 @@
+{
+  "id": "arcane-spellbound-tabby",
+  "name": "Spellbound Tabby",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "buff",
+      "attack": 1,
+      "health": 0,
+      "target": "self"
+    }
+  ],
+  "flavor": "Chases every spell like a ball of yarn.",
+  "art": {
+    "image": "art/cards/arcane-spellbound-tabby.png",
+    "prompt": "A playful striped tabby kitten pouncing at floating glowing violet runes in a cluttered wizard's study"
+  }
+}

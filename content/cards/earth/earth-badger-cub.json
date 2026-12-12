@@ -1,0 +1,24 @@
+{
+  "id": "earth-badger-cub",
+  "name": "Badger Cub",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "dawn",
+      "do": "buff",
+      "attack": 0,
+      "health": 1,
+      "target": "self"
+    }
+  ],
+  "flavor": "Grows a little bigger every morning, and a little hungrier.",
+  "art": {
+    "image": "art/cards/earth-badger-cub.png",
+    "prompt": "A sleepy fluffy badger cub stretching and yawning in the morning sun outside a burrow, wearing an oversized knitted sweater"
+  }
+}

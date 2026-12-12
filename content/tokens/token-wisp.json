@@ -1,0 +1,17 @@
+{
+  "id": "token-wisp",
+  "name": "Wisp",
+  "element": "air",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 2,
+  "effects": [],
+  "token": true,
+  "flavor": "Mostly breeze, partly giggle.",
+  "art": {
+    "image": "art/tokens/token-wisp.png",
+    "prompt": "A small round glowing wind wisp with tiny curling tail and happy dot eyes, floating among dandelion seeds in a sunny meadow"
+  }
+}

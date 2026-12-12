@@ -1,0 +1,22 @@
+{
+  "id": "water-kingfisher-lookout",
+  "name": "Kingfisher Lookout",
+  "element": "water",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "freeze",
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "Nothing moves on the river without her noticing.",
+  "art": {
+    "image": "art/cards/water-kingfisher-lookout.png",
+    "prompt": "A bright blue and orange kingfisher perched on a reed above a misty river, wearing a tiny spyglass on a ribbon, frost crystals forming on the reed"
+  }
+}

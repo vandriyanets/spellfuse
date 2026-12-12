@@ -1,0 +1,20 @@
+{
+  "id": "fire-sunburst-kettle",
+  "name": "Sunburst Kettle",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 7,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "all-enemy-units"
+    }
+  ],
+  "flavor": "Tea is ready.",
+  "art": {
+    "image": "art/cards/fire-sunburst-kettle.png",
+    "prompt": "An enormous enchanted copper kettle on a hilltop releasing a brilliant burst of sunlight-colored steam that spreads in rings across the valley"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "token-stoneling",
+  "name": "Stoneling",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "keywords": ["guardian"],
+  "effects": [],
+  "token": true,
+  "flavor": "Small pebble, big heart.",
+  "art": {
+    "image": "art/tokens/token-stoneling.png",
+    "prompt": "A small round pebble creature with mossy patches and stubby little arms holding a tiny acorn-cap shield, standing bravely on a garden path"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "earth-harvest-feast",
+  "name": "Harvest Feast",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 1,
+      "health": 1,
+      "target": "all-friendly-units"
+    },
+    {
+      "do": "armor",
+      "amount": 2,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "Seconds for everyone.",
+  "art": {
+    "image": "art/cards/earth-harvest-feast.png",
+    "prompt": "A long wooden table under an oak tree laden with pies, pumpkins, berries and bread, woodland folk raising cups in a warm autumn glow"
+  }
+}

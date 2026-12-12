@@ -1,0 +1,27 @@
+{
+  "id": "water-frozen-pond-glyph",
+  "name": "Frozen Pond Glyph",
+  "element": "water",
+  "type": "glyph",
+  "rarity": "common",
+  "cost": 2,
+  "glyph": {
+    "when": "enemy-attacks"
+  },
+  "effects": [
+    {
+      "do": "freeze",
+      "target": "trigger-unit"
+    },
+    {
+      "do": "heal",
+      "amount": 2,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "Slippery when crossed.",
+  "art": {
+    "image": "art/cards/water-frozen-pond-glyph.png",
+    "prompt": "A glowing pale blue rune etched in the ice of a small frozen pond, frost patterns spreading from it, snowy reeds around"
+  }
+}

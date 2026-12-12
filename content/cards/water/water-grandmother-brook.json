@@ -1,0 +1,25 @@
+{
+  "id": "water-grandmother-brook",
+  "name": "Grandmother Brook",
+  "element": "water",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 8,
+  "attack": 5,
+  "health": 7,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "freeze",
+      "target": "all-enemy-units"
+    }
+  ],
+  "flavor": "The river is old, and she is the river.",
+  "art": {
+    "image": "art/cards/water-grandmother-brook.png",
+    "prompt": "A colossal gentle river spirit shaped like an old turtle made of flowing water and moss, rising from a waterfall pool, small animals riding on her shell"
+  },
+  "balance": {
+    "note": "Freezing the whole enemy board is a huge tempo swing; simulations rated it far above its paper value, so the body is small."
+  }
+}

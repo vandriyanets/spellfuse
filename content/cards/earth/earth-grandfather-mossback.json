@@ -1,0 +1,25 @@
+{
+  "id": "earth-grandfather-mossback",
+  "name": "Grandfather Mossback",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 8,
+  "attack": 5,
+  "health": 7,
+  "keywords": ["guardian"],
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "buff",
+      "attack": 1,
+      "health": 1,
+      "target": "all-other-friendly-units"
+    }
+  ],
+  "flavor": "When the walking hill stands up, the whole valley stands a little taller.",
+  "art": {
+    "image": "art/cards/earth-grandfather-mossback.png",
+    "prompt": "A colossal ancient tortoise-like hill creature covered in forest, streams and tiny cottages, small woodland folk cheering on his back at sunset"
+  }
+}

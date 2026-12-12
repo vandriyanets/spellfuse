@@ -1,0 +1,30 @@
+{
+  "id": "air-windchime-glyph",
+  "name": "Windchime Glyph",
+  "element": "air",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 2,
+  "glyph": {
+    "when": "enemy-spell"
+  },
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-wisp",
+      "count": 2
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Every spell rings the chimes.",
+  "art": {
+    "image": "art/cards/air-windchime-glyph.png",
+    "prompt": "A glowing rune engraved on a set of wooden wind chimes hanging from a porch, two little wisps spinning out from the ringing chimes"
+  },
+  "balance": {
+    "note": "Air's go-wide plan folds to area damage; simulations needed above-curve Wisp makers."
+  }
+}

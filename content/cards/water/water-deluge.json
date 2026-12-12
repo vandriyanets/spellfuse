@@ -1,0 +1,20 @@
+{
+  "id": "water-deluge",
+  "name": "Deluge",
+  "element": "water",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 8,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 4,
+      "target": "all-units"
+    }
+  ],
+  "flavor": "Afterwards, the whole valley smells of rain and fresh starts.",
+  "art": {
+    "image": "art/cards/water-deluge.png",
+    "prompt": "A torrential magical downpour over a woodland valley, rivers of rain flowing between the trees, woodland folk sheltering under huge leaves"
+  }
+}

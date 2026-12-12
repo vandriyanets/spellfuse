@@ -1,0 +1,23 @@
+{
+  "id": "water-frog-chorus",
+  "name": "Frog Chorus",
+  "element": "water",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 5,
+  "attack": 4,
+  "health": 5,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "freeze",
+      "target": "random-enemy-unit",
+      "count": 2
+    }
+  ],
+  "flavor": "Their evening song can freeze you in your tracks. Mostly with embarrassment.",
+  "art": {
+    "image": "art/cards/water-frog-chorus.png",
+    "prompt": "A choir of frogs in tiny bow ties singing on a log at twilight, their song visible as glowing frosty notes drifting over the pond"
+  }
+}

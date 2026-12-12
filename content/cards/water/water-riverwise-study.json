@@ -1,0 +1,19 @@
+{
+  "id": "water-riverwise-study",
+  "name": "Riverwise Study",
+  "element": "water",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "draw",
+      "amount": 2
+    }
+  ],
+  "flavor": "Some books are best read by the water.",
+  "art": {
+    "image": "art/cards/water-riverwise-study.png",
+    "prompt": "An open book on a riverside rock with glowing blue letters lifting off the pages like water droplets, a teacup and spectacles beside it"
+  }
+}

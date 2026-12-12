@@ -1,0 +1,23 @@
+{
+  "id": "fire-kiln-elder",
+  "name": "Kiln Elder",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 6,
+  "attack": 4,
+  "health": 5,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "damage",
+      "amount": 1,
+      "target": "all-enemy-characters"
+    }
+  ],
+  "flavor": "She fired the first teacup in Hollowmere and has never let anyone forget it.",
+  "art": {
+    "image": "art/cards/fire-kiln-elder.png",
+    "prompt": "An ancient wise fox potter with silver-tipped fur opening the door of a great brick kiln, a wave of warm golden heat and sparks rolling out"
+  }
+}

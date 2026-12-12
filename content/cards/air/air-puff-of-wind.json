@@ -1,0 +1,23 @@
+{
+  "id": "air-puff-of-wind",
+  "name": "Puff of Wind",
+  "element": "air",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "bounce",
+      "target": "enemy-unit",
+      "filter": {
+        "maxCost": 2
+      }
+    }
+  ],
+  "echo": true,
+  "flavor": "Off you pop.",
+  "art": {
+    "image": "art/cards/air-puff-of-wind.png",
+    "prompt": "A round-cheeked hare blowing a playful puff of swirling wind that sends a startled little beetle tumbling gently away on a leaf"
+  }
+}

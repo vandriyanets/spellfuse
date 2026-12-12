@@ -1,0 +1,17 @@
+{
+  "id": "fire-torchbearer-vixen",
+  "name": "Torchbearer Vixen",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 5,
+  "attack": 5,
+  "health": 3,
+  "keywords": ["swift"],
+  "effects": [],
+  "flavor": "Where she runs, the night steps aside.",
+  "art": {
+    "image": "art/cards/fire-torchbearer-vixen.png",
+    "prompt": "A fearless vixen sprinting through a dark forest with a bright torch held high, her cloak streaming behind her, fireflies scattering"
+  }
+}

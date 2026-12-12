@@ -1,0 +1,24 @@
+{
+  "id": "fire-kindling-sprite",
+  "name": "Kindling Sprite",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "buff",
+      "attack": 1,
+      "health": 0,
+      "target": "self"
+    }
+  ],
+  "flavor": "Every spell is another twig on its fire.",
+  "art": {
+    "image": "art/cards/fire-kindling-sprite.png",
+    "prompt": "A little flame spirit made of curled twigs with a dancing candle flame for hair and big friendly eyes, hopping happily on a neat pile of kindling"
+  }
+}

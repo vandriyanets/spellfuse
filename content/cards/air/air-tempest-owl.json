@@ -1,0 +1,23 @@
+{
+  "id": "air-tempest-owl",
+  "name": "Tempest Owl",
+  "element": "air",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 5,
+  "attack": 4,
+  "health": 5,
+  "keywords": ["ranged"],
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "bounce",
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "Her wings stir the weather for miles.",
+  "art": {
+    "image": "art/cards/air-tempest-owl.png",
+    "prompt": "A great grey owl with storm-cloud patterned feathers spreading her wings as swirling wind and soft lightning glow gather beneath them"
+  }
+}

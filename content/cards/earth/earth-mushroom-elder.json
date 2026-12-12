@@ -1,0 +1,17 @@
+{
+  "id": "earth-mushroom-elder",
+  "name": "Mushroom Elder",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 4,
+  "keywords": ["guardian"],
+  "effects": [],
+  "flavor": "He has seen a thousand rains and liked every one.",
+  "art": {
+    "image": "art/cards/earth-mushroom-elder.png",
+    "prompt": "An old wise mushroom-folk elder with a broad brown cap and a long mossy beard, leaning on a twisted root cane in a damp shady glade"
+  }
+}

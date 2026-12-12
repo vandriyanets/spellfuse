@@ -1,0 +1,17 @@
+{
+  "id": "water-reed-heron",
+  "name": "Reed Heron",
+  "element": "water",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 3,
+  "keywords": ["lifebond"],
+  "effects": [],
+  "flavor": "Patient as the river, and twice as kind.",
+  "art": {
+    "image": "art/cards/water-reed-heron.png",
+    "prompt": "A graceful grey heron in a flowing teal robe standing among tall reeds at dawn, a soft healing glow around its long beak"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "air-dandelion-sprite",
+  "name": "Dandelion Sprite",
+  "element": "air",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "summon",
+      "token": "token-wisp",
+      "count": 1
+    }
+  ],
+  "flavor": "Make a wish. She'll bring a friend.",
+  "art": {
+    "image": "art/cards/air-dandelion-sprite.png",
+    "prompt": "A tiny fairy sprite with a dandelion-puff hairdo riding a drifting dandelion seed, a small glowing wisp following her through a sunny meadow"
+  },
+  "balance": {
+    "note": "Two small bodies for 1 mana score high on paper but fold to any area damage."
+  }
+}

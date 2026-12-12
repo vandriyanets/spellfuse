@@ -1,0 +1,25 @@
+{
+  "id": "fire-scorch-trail",
+  "name": "Scorch Trail",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "enemy-hero"
+    }
+  ],
+  "flavor": "It always finds its way home.",
+  "art": {
+    "image": "art/cards/fire-scorch-trail.png",
+    "prompt": "A winding ribbon of bright friendly fire racing along a cobblestone path between toadstools, leaving glowing footprints behind"
+  }
+}

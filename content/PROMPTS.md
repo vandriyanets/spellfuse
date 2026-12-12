@@ -43,6 +43,14 @@ Cozy storybook fantasy illustration for a collectible card game, square 1:1 comp
 
 ## Fire cards (24)
 
+### Cinder Flick
+
+File: `public/art/cards/fire-cinder-flick.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A fox paw flicking a bright glowing cinder through the air, leaving a looping trail of tiny golden sparks, cozy cottage hearth softly blurred behind. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Ember Newt
 
 File: `public/art/cards/fire-ember-newt.png`
@@ -57,30 +65,6 @@ File: `public/art/cards/fire-kindling-sprite.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A little flame spirit made of curled twigs with a dancing candle flame for hair and big friendly eyes, hopping happily on a neat pile of kindling. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Cinder Flick
-
-File: `public/art/cards/fire-cinder-flick.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A fox paw flicking a bright glowing cinder through the air, leaving a looping trail of tiny golden sparks, cozy cottage hearth softly blurred behind. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Lanternfox Scout
-
-File: `public/art/cards/fire-lanternfox-scout.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A young red fox scout in a patched travelling cloak, holding up a glowing brass lantern while trotting down a mossy forest path at dusk. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Robin Firebrand
-
-File: `public/art/cards/fire-robin-firebrand.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A plump robin with a glowing ember-red breast wearing a tiny scarf, perched on a branch and tossing a small spark from its beak. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Cinder Hedgehog
@@ -107,6 +91,22 @@ File: `public/art/cards/fire-kindle-courage.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small mouse knight standing tall as a warm golden aura of firelight wraps around him, tiny sparks lifting his cape, determined smile. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
+### Lanternfox Scout
+
+File: `public/art/cards/fire-lanternfox-scout.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A young red fox scout in a patched travelling cloak, holding up a glowing brass lantern while trotting down a mossy forest path at dusk. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Robin Firebrand
+
+File: `public/art/cards/fire-robin-firebrand.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A plump robin with a glowing ember-red breast wearing a tiny scarf, perched on a branch and tossing a small spark from its beak. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Spark Snare
 
 File: `public/art/cards/fire-spark-snare.png`
@@ -115,28 +115,12 @@ File: `public/art/cards/fire-spark-snare.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing orange rune circle drawn in chalk on a doormat outside a round burrow door, little sparks waiting in its lines. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Kettle Salamander
+### Backdraft Glyph
 
-File: `public/art/cards/fire-kettle-salamander.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cheerful orange salamander peeking out of a dented copper kettle, its tail curling into a small flame, morning light in a cottage kitchen. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Foxfire Duelist
-
-File: `public/art/cards/fire-foxfire-duelist.png`
+File: `public/art/cards/fire-backdraft-glyph.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A dashing fox duelist in a feathered cap lunging forward with a slender rapier wreathed in pale blue-orange foxfire, autumn leaves swirling. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Scorch Trail
-
-File: `public/art/cards/fire-scorch-trail.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A winding ribbon of bright friendly fire racing along a cobblestone path between toadstools, leaving glowing footprints behind. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing rune carved into a sturdy wooden door, a gust of warm flame and sparks bursting outward from it in a cozy hallway. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Ember Bolt
@@ -147,12 +131,28 @@ File: `public/art/cards/fire-ember-bolt.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing ember arrow streaking through the twilight sky above a woodland village, trailing warm orange sparks like a comet. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Backdraft Glyph
+### Foxfire Duelist
 
-File: `public/art/cards/fire-backdraft-glyph.png`
+File: `public/art/cards/fire-foxfire-duelist.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing rune carved into a sturdy wooden door, a gust of warm flame and sparks bursting outward from it in a cozy hallway. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A dashing fox duelist in a feathered cap lunging forward with a slender rapier wreathed in pale blue-orange foxfire, autumn leaves swirling. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Kettle Salamander
+
+File: `public/art/cards/fire-kettle-salamander.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cheerful orange salamander peeking out of a dented copper kettle, its tail curling into a small flame, morning light in a cottage kitchen. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Scorch Trail
+
+File: `public/art/cards/fire-scorch-trail.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A winding ribbon of bright friendly fire racing along a cobblestone path between toadstools, leaving glowing footprints behind. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Blazetail Ranger
@@ -171,14 +171,6 @@ File: `public/art/cards/fire-ember-matron.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A large motherly salamander in a flowing shawl of embers, gently stirring a cauldron of glowing orange light while tiny salamanders watch. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Hearthguard Smith
-
-File: `public/art/cards/fire-hearthguard-smith.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A stout hedgehog blacksmith in a thick leather apron holding up a glowing horseshoe with tongs, standing protectively before her warm forge. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
 ### Fireworks Volley
 
 File: `public/art/cards/fire-fireworks-volley.png`
@@ -187,28 +179,12 @@ File: `public/art/cards/fire-fireworks-volley.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: Colorful festival fireworks bursting over a woodland village of round doors and paper lanterns, little animals watching in delight. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Torchbearer Vixen
+### Hearthguard Smith
 
-File: `public/art/cards/fire-torchbearer-vixen.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A fearless vixen sprinting through a dark forest with a bright torch held high, her cloak streaming behind her, fireflies scattering. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Great Bonfire
-
-File: `public/art/cards/fire-great-bonfire.png`
+File: `public/art/cards/fire-hearthguard-smith.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A towering festival bonfire in a forest clearing at night, spirals of golden sparks rising to the stars, silhouettes of dancing woodland folk around it. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Kiln Elder
-
-File: `public/art/cards/fire-kiln-elder.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An ancient wise fox potter with silver-tipped fur opening the door of a great brick kiln, a wave of warm golden heat and sparks rolling out. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A stout hedgehog blacksmith in a thick leather apron holding up a glowing horseshoe with tongs, standing protectively before her warm forge. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Ember Rain
@@ -219,12 +195,28 @@ File: `public/art/cards/fire-ember-rain.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: Gentle glowing embers falling like warm rain over a forest valley at dusk, a small fox holding a leaf umbrella looking up in wonder. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Sunburst Kettle
+### Great Bonfire
 
-File: `public/art/cards/fire-sunburst-kettle.png`
+File: `public/art/cards/fire-great-bonfire.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An enormous enchanted copper kettle on a hilltop releasing a brilliant burst of sunlight-colored steam that spreads in rings across the valley. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A towering festival bonfire in a forest clearing at night, spirals of golden sparks rising to the stars, silhouettes of dancing woodland folk around it. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Torchbearer Vixen
+
+File: `public/art/cards/fire-torchbearer-vixen.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A fearless vixen sprinting through a dark forest with a bright torch held high, her cloak streaming behind her, fireflies scattering. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Kiln Elder
+
+File: `public/art/cards/fire-kiln-elder.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An ancient wise fox potter with silver-tipped fur opening the door of a great brick kiln, a wave of warm golden heat and sparks rolling out. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Cinderwing, Hearth Phoenix
@@ -235,14 +227,22 @@ File: `public/art/cards/fire-cinderwing.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A majestic gentle phoenix with long flowing feathers of amber and gold flame, wings spread wide above a village chimney, warm light spilling over snowy rooftops. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-## Water cards (24)
+### Sunburst Kettle
 
-### Puddle Frog
-
-File: `public/art/cards/water-puddle-frog.png`
+File: `public/art/cards/fire-sunburst-kettle.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny green frog wearing a yellow raincoat splashing happily in a rain puddle on a cobblestone lane, raindrops sparkling. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An enormous enchanted copper kettle on a hilltop releasing a brilliant burst of sunlight-colored steam that spreads in rings across the valley. Color accents of ember orange, candle amber and lantern gold. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+## Water cards (24)
+
+### Frost Nip
+
+File: `public/art/cards/water-frost-nip.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A delicate swirl of glittering frost blowing from an otter's cupped paws, tiny snowflakes and ice crystals sparkling in the air. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Kingfisher Lookout
@@ -253,28 +253,12 @@ File: `public/art/cards/water-kingfisher-lookout.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A bright blue and orange kingfisher perched on a reed above a misty river, wearing a tiny spyglass on a ribbon, frost crystals forming on the reed. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Frost Nip
+### Puddle Frog
 
-File: `public/art/cards/water-frost-nip.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A delicate swirl of glittering frost blowing from an otter's cupped paws, tiny snowflakes and ice crystals sparkling in the air. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Otter Courier
-
-File: `public/art/cards/water-otter-courier.png`
+File: `public/art/cards/water-puddle-frog.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A young otter floating on its back down a gentle stream with a satchel of sealed letters on its belly, wearing a little postal cap. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Reed Heron
-
-File: `public/art/cards/water-reed-heron.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A graceful grey heron in a flowing teal robe standing among tall reeds at dawn, a soft healing glow around its long beak. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny green frog wearing a yellow raincoat splashing happily in a rain puddle on a cobblestone lane, raindrops sparkling. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Brook Blessing
@@ -293,20 +277,36 @@ File: `public/art/cards/water-bubble-ward.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A little vole curled up safely inside a giant shimmering iridescent soap bubble floating above a pond, rainbow reflections on its surface. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Undertow
-
-File: `public/art/cards/water-undertow.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle swirling current in a clear stream carrying a surprised beetle in a leaf boat back downstream, ripples glowing teal. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
 ### Frozen Pond Glyph
 
 File: `public/art/cards/water-frozen-pond-glyph.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing pale blue rune etched in the ice of a small frozen pond, frost patterns spreading from it, snowy reeds around. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Otter Courier
+
+File: `public/art/cards/water-otter-courier.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A young otter floating on its back down a gentle stream with a satchel of sealed letters on its belly, wearing a little postal cap. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Reed Heron
+
+File: `public/art/cards/water-reed-heron.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A graceful grey heron in a flowing teal robe standing among tall reeds at dawn, a soft healing glow around its long beak. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Undertow
+
+File: `public/art/cards/water-undertow.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle swirling current in a clear stream carrying a surprised beetle in a leaf boat back downstream, ripples glowing teal. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Brook Otter Sage
@@ -325,14 +325,6 @@ File: `public/art/cards/water-mistcaller-toad.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A plump wise toad in a hooded cloak puffing out a cool silvery mist that frosts the lily pads around it, moonlit marsh. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Shellback Crab
-
-File: `public/art/cards/water-shellback-crab.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sturdy river crab with a mossy shell and a tiny knitted hat standing guard at the end of a little wooden footbridge, claws raised politely. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
 ### Riverwise Study
 
 File: `public/art/cards/water-riverwise-study.png`
@@ -341,20 +333,12 @@ File: `public/art/cards/water-riverwise-study.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An open book on a riverside rock with glowing blue letters lifting off the pages like water droplets, a teacup and spectacles beside it. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Still Waters Glyph
+### Shellback Crab
 
-File: `public/art/cards/water-still-waters-glyph.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A perfectly still moonlit pond with a glowing circular rune reflected on its mirror surface, a single ripple frozen mid-spread. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Millpond Duchess
-
-File: `public/art/cards/water-millpond-duchess.png`
+File: `public/art/cards/water-shellback-crab.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An elegant duck duchess in a lace bonnet and pearl necklace gliding across a millpond, reading a letter, the waterwheel turning behind her. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sturdy river crab with a mossy shell and a tiny knitted hat standing guard at the end of a little wooden footbridge, claws raised politely. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Lilypad Warden
@@ -365,6 +349,14 @@ File: `public/art/cards/water-lilypad-warden.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A large frog warden in leafy armor holding a lily-pad shield and a reed spear, standing on a giant lily pad with a gentle smile. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
+### Millpond Duchess
+
+File: `public/art/cards/water-millpond-duchess.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An elegant duck duchess in a lace bonnet and pearl necklace gliding across a millpond, reading a letter, the waterwheel turning behind her. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Millpond Tea
 
 File: `public/art/cards/water-millpond-tea.png`
@@ -373,12 +365,12 @@ File: `public/art/cards/water-millpond-tea.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cozy tea party on a wooden jetty over a millpond, a steaming teapot with blue swirling steam, cups and cakes on a checkered cloth. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Tidecaller Elder
+### Still Waters Glyph
 
-File: `public/art/cards/water-tidecaller-elder.png`
+File: `public/art/cards/water-still-waters-glyph.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An ancient otter elder with a long white beard raising a coral staff, a spiral of teal water and frost swirling around her above a misty lake. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A perfectly still moonlit pond with a glowing circular rune reflected on its mirror surface, a single ripple frozen mid-spread. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Frog Chorus
@@ -395,6 +387,14 @@ File: `public/art/cards/water-hailstorm.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: Sparkling hailstones and swirling snow falling over a woodland clearing, glowing blue magic in the clouds, a little hedgehog hiding under a mushroom. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Tidecaller Elder
+
+File: `public/art/cards/water-tidecaller-elder.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An ancient otter elder with a long white beard raising a coral staff, a spiral of teal water and frost swirling around her above a misty lake. Color accents of soft teal, river blue and pearly mist. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Moonpool Matriarch
@@ -431,14 +431,6 @@ Cozy storybook fantasy illustration for a collectible card game, square 1:1 comp
 
 ## Earth cards (24)
 
-### Mossling Sprout
-
-File: `public/art/cards/earth-mossling-sprout.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny round moss creature with a single sprout leaf on its head, standing firmly on a pebble with its stubby arms crossed, forest floor. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
 ### Acorn Beetle
 
 File: `public/art/cards/earth-acorn-beetle.png`
@@ -455,20 +447,12 @@ File: `public/art/cards/earth-barkskin-balm.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small clay jar of glowing green salve with pine needles and bark, a badger paw scooping some out, herbs drying above a workbench. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Tunnel Mole
+### Mossling Sprout
 
-File: `public/art/cards/earth-tunnel-mole.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cheerful mole with a miner's lantern helmet popping out of a fresh tunnel in a garden, clumps of soil and roots around him. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Toadstool Guard
-
-File: `public/art/cards/earth-toadstool-guard.png`
+File: `public/art/cards/earth-mossling-sprout.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A little mushroom-folk guard with a red spotted toadstool cap, holding a twig spear, standing at attention beside a tiny gate in the woods. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny round moss creature with a single sprout leaf on its head, standing firmly on a pebble with its stubby arms crossed, forest floor. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Badger Cub
@@ -487,6 +471,14 @@ File: `public/art/cards/earth-pebble-shield.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: Dozens of smooth river pebbles floating together to form a round glowing shield in front of a small badger, soft green light. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
+### Quicksand Glyph
+
+File: `public/art/cards/earth-quicksand-glyph.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing earthen rune swirling in a patch of soft golden sand in a woodland clearing, sand gently spiraling around it. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Rootgrip
 
 File: `public/art/cards/earth-rootgrip.png`
@@ -501,6 +493,30 @@ File: `public/art/cards/earth-sprouting-ward.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing green rune drawn in the soil of a garden bed, a little seedling sprouting from its center in a beam of soft light. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Toadstool Guard
+
+File: `public/art/cards/earth-toadstool-guard.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A little mushroom-folk guard with a red spotted toadstool cap, holding a twig spear, standing at attention beside a tiny gate in the woods. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Tunnel Mole
+
+File: `public/art/cards/earth-tunnel-mole.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cheerful mole with a miner's lantern helmet popping out of a fresh tunnel in a garden, clumps of soil and roots around him. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Harvest Feast
+
+File: `public/art/cards/earth-harvest-feast.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A long wooden table under an oak tree laden with pies, pumpkins, berries and bread, woodland folk raising cups in a warm autumn glow. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Mushroom Elder
@@ -527,36 +543,12 @@ File: `public/art/cards/earth-tremor.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A grassy hillside rippling like a wave, pebbles and acorns bouncing into the air, a badger stamping his staff with a ring of green light. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Harvest Feast
+### Earthen Summons
 
-File: `public/art/cards/earth-harvest-feast.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A long wooden table under an oak tree laden with pies, pumpkins, berries and bread, woodland folk raising cups in a warm autumn glow. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Quicksand Glyph
-
-File: `public/art/cards/earth-quicksand-glyph.png`
+File: `public/art/cards/earth-earthen-summons.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing earthen rune swirling in a patch of soft golden sand in a woodland clearing, sand gently spiraling around it. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Stag Beetle Knight
-
-File: `public/art/cards/earth-stag-beetle-knight.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A noble stag beetle knight with polished bronze shell armor and a leafy banner, raising his great antlers proudly on a mossy stump. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Rootmantle Badger
-
-File: `public/art/cards/earth-rootmantle-badger.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A broad-shouldered badger in a mantle woven from living roots and ivy, planting a heavy oak staff as moss spreads at his feet. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: Two little pebble creatures with mossy patches rising out of a glowing green circle in the soil, blinking awake under a mushroom. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Moss Golem
@@ -567,12 +559,28 @@ File: `public/art/cards/earth-moss-golem.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A friendly golem made of stacked mossy stones with flowers growing between them, glowing green eyes, gently cradling a bird's nest. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Earthen Summons
+### Mountain's Patience
 
-File: `public/art/cards/earth-earthen-summons.png`
+File: `public/art/cards/earth-mountains-patience.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: Two little pebble creatures with mossy patches rising out of a glowing green circle in the soil, blinking awake under a mushroom. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A badger sitting peacefully meditating on a mountain ledge, a calm aura of stone and moss forming a protective mantle around him, sunrise behind. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Rootmantle Badger
+
+File: `public/art/cards/earth-rootmantle-badger.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A broad-shouldered badger in a mantle woven from living roots and ivy, planting a heavy oak staff as moss spreads at his feet. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Stag Beetle Knight
+
+File: `public/art/cards/earth-stag-beetle-knight.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A noble stag beetle knight with polished bronze shell armor and a leafy banner, raising his great antlers proudly on a mossy stump. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Elder Oak Tortoise
@@ -583,12 +591,12 @@ File: `public/art/cards/earth-elder-oak-tortoise.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An ancient giant tortoise with a small oak tree growing from his shell, golden evening light filtering through its leaves, fireflies around. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Mountain's Patience
+### Avalanche
 
-File: `public/art/cards/earth-mountains-patience.png`
+File: `public/art/cards/earth-avalanche.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A badger sitting peacefully meditating on a mountain ledge, a calm aura of stone and moss forming a protective mantle around him, sunrise behind. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tumbling cascade of rounded boulders, leaves and soil rolling down a hillside, a badger shielding his burrow door with a glowing green barrier. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Hillshoulder Badger
@@ -597,14 +605,6 @@ File: `public/art/cards/earth-hillshoulder-badger.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An enormous gentle badger guardian with grass and wildflowers growing on his shoulders, standing protectively in front of a hillside village. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Avalanche
-
-File: `public/art/cards/earth-avalanche.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tumbling cascade of rounded boulders, leaves and soil rolling down a hillside, a badger shielding his burrow door with a glowing green barrier. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Awaken the Grove
@@ -633,12 +633,28 @@ File: `public/art/cards/air-dandelion-sprite.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny fairy sprite with a dandelion-puff hairdo riding a drifting dandelion seed, a small glowing wisp following her through a sunny meadow. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Swallow Messenger
+### Feather Dart
 
-File: `public/art/cards/air-swallow-messenger.png`
+File: `public/art/cards/air-feather-dart.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sleek swallow with a tiny satchel and a rolled letter in its beak swooping low over a wheat field, wind streaks behind it. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A single glowing white feather spinning through the air like a dart, leaving a soft spiral of breeze and sparkles behind it. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Gust Glyph
+
+File: `public/art/cards/air-gust-glyph.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A swirling pale rune drawn in the air with wisps of wind, hovering above a meadow path, dandelion seeds caught in its spiral. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Homeward Breeze
+
+File: `public/art/cards/air-homeward-breeze.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle breeze carrying a sleepy little hedgehog home on a floating leaf toward a cozy round door with a warm light in the window. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Puff of Wind
@@ -649,20 +665,20 @@ File: `public/art/cards/air-puff-of-wind.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A round-cheeked hare blowing a playful puff of swirling wind that sends a startled little beetle tumbling gently away on a leaf. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Feather Dart
+### Swallow Messenger
 
-File: `public/art/cards/air-feather-dart.png`
+File: `public/art/cards/air-swallow-messenger.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A single glowing white feather spinning through the air like a dart, leaving a soft spiral of breeze and sparkles behind it. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sleek swallow with a tiny satchel and a rolled letter in its beak swooping low over a wheat field, wind streaks behind it. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Moth Lamplighter
+### Cyclone
 
-File: `public/art/cards/air-moth-lamplighter.png`
+File: `public/art/cards/air-cyclone.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A fuzzy moth lamplighter with a long pole lighting a paper lantern on a high branch at dusk, soft glowing dust trailing from its wings. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small swirling cyclone of pale blue wind, leaves and petals spinning over a meadow, a surprised field mouse holding its hat. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Dashing Meadow Hare
@@ -681,68 +697,20 @@ File: `public/art/cards/air-gust-squirrel.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A flying squirrel gliding between tall pines with its cape-like flaps spread wide, stirring a gust of swirling leaves below. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
+### Moth Lamplighter
+
+File: `public/art/cards/air-moth-lamplighter.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A fuzzy moth lamplighter with a long pole lighting a paper lantern on a high branch at dusk, soft glowing dust trailing from its wings. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Tailwind
 
 File: `public/art/cards/air-tailwind.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small archer mouse with a cloak billowing forward as a friendly ribbon of glowing wind curls around her bow, hilltop at golden hour. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Homeward Breeze
-
-File: `public/art/cards/air-homeward-breeze.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle breeze carrying a sleepy little hedgehog home on a floating leaf toward a cozy round door with a warm light in the window. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Cyclone
-
-File: `public/art/cards/air-cyclone.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small swirling cyclone of pale blue wind, leaves and petals spinning over a meadow, a surprised field mouse holding its hat. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Gust Glyph
-
-File: `public/art/cards/air-gust-glyph.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A swirling pale rune drawn in the air with wisps of wind, hovering above a meadow path, dandelion seeds caught in its spiral. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Barn Owl Sentinel
-
-File: `public/art/cards/air-barn-owl-sentinel.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A watchful barn owl in a small leather cap perched in the window of a hayloft at night, holding a tiny crossbow, moon behind. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Dragonfly Duelist
-
-File: `public/art/cards/air-dragonfly-duelist.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An iridescent dragonfly duelist with a needle-thin sword hovering over a pond, shimmering wings blurred with speed. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Chime Bat
-
-File: `public/art/cards/air-chime-bat.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cute fruit bat hanging upside down from a branch holding a set of tiny wind chimes, little glowing wisps dancing around the chimes. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Wisp Parade
-
-File: `public/art/cards/air-wisp-parade.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cheerful line of small glowing wind wisps parading through the air above a village festival, ribbons and paper streamers fluttering. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Windchime Glyph
@@ -753,20 +721,44 @@ File: `public/art/cards/air-windchime-glyph.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing rune engraved on a set of wooden wind chimes hanging from a porch, two little wisps spinning out from the ringing chimes. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
+### Barn Owl Sentinel
+
+File: `public/art/cards/air-barn-owl-sentinel.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A watchful barn owl in a small leather cap perched in the window of a hayloft at night, holding a tiny crossbow, moon behind. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Chime Bat
+
+File: `public/art/cards/air-chime-bat.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cute fruit bat hanging upside down from a branch holding a set of tiny wind chimes, little glowing wisps dancing around the chimes. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Dragonfly Duelist
+
+File: `public/art/cards/air-dragonfly-duelist.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An iridescent dragonfly duelist with a needle-thin sword hovering over a pond, shimmering wings blurred with speed. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Wisp Parade
+
+File: `public/art/cards/air-wisp-parade.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cheerful line of small glowing wind wisps parading through the air above a village festival, ribbons and paper streamers fluttering. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Galewing Hawk
 
 File: `public/art/cards/air-galewing-hawk.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A proud hawk with silver-tipped wings riding a powerful gust high above cloud-wrapped hills, a small scarf snapping in the wind. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Wispherd Hare
-
-File: `public/art/cards/air-wispherd-hare.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle hare shepherd with a crook staff guiding a small flock of glowing wind wisps across a hilltop pasture at sunset. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Squall
@@ -777,12 +769,12 @@ File: `public/art/cards/air-squall.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sudden playful squall sweeping across a village square, hats, leaves and laundry flying, woodland folk laughing and chasing them. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Tempest Owl
+### Wispherd Hare
 
-File: `public/art/cards/air-tempest-owl.png`
+File: `public/art/cards/air-wispherd-hare.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A great grey owl with storm-cloud patterned feathers spreading her wings as swirling wind and soft lightning glow gather beneath them. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle hare shepherd with a crook staff guiding a small flock of glowing wind wisps across a hilltop pasture at sunset. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Eye of the Storm
@@ -793,12 +785,12 @@ File: `public/art/cards/air-eye-of-the-storm.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A calm sunlit clearing at the center of a vast swirling ring of wind and leaves, a small hare windcaller standing serenely in the middle. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Skyvault Albatross
+### Tempest Owl
 
-File: `public/art/cards/air-skyvault-albatross.png`
+File: `public/art/cards/air-tempest-owl.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A huge white albatross with enormous wings soaring above sea cliffs, a tiny mouse passenger with a map riding on its back. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A great grey owl with storm-cloud patterned feathers spreading her wings as swirling wind and soft lightning glow gather beneath them. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Call the Galelings
@@ -807,6 +799,14 @@ File: `public/art/cards/air-call-the-galelings.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A hare whistling with two fingers on a windy hill as two swallow-shaped wind spirits swoop down from the clouds toward him. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Skyvault Albatross
+
+File: `public/art/cards/air-skyvault-albatross.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A huge white albatross with enormous wings soaring above sea cliffs, a tiny mouse passenger with a map riding on its back. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Old Whistlewind
@@ -818,6 +818,14 @@ Cozy storybook fantasy illustration for a collectible card game, square 1:1 comp
 ```
 
 ## Arcane cards (24)
+
+### Glimmer
+
+File: `public/art/cards/arcane-glimmer.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny twinkling star of violet light hovering over an open book in a dark cozy library, dust motes glittering around it. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
 
 ### Glowfly Apprentice
 
@@ -835,36 +843,12 @@ File: `public/art/cards/arcane-mouse-scribe.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small mouse scribe with ink-stained paws writing with a quill on a scroll, a little violet spark floating up from the inkwell. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Glimmer
-
-File: `public/art/cards/arcane-glimmer.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tiny twinkling star of violet light hovering over an open book in a dark cozy library, dust motes glittering around it. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
 ### Soft Hush
 
 File: `public/art/cards/arcane-soft-hush.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sleepy cat librarian holding a paw to her lips, a soft lavender glow settling like a blanket over a dozing creature. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Spellbound Tabby
-
-File: `public/art/cards/arcane-spellbound-tabby.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A playful striped tabby kitten pouncing at floating glowing violet runes in a cluttered wizard's study. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Moonshell Snail
-
-File: `public/art/cards/arcane-moonshell-snail.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle snail whose spiral shell glows with tiny stars and a crescent moon, sliding along a mossy windowsill at night. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Bookish Raccoon
@@ -875,12 +859,20 @@ File: `public/art/cards/arcane-bookish-raccoon.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A curious raccoon in round spectacles carrying a tall wobbly stack of old books with glowing bookmarks, in a candlelit library aisle. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Starlight Bolt
+### Hushing Glyph
 
-File: `public/art/cards/arcane-starlight-bolt.png`
+File: `public/art/cards/arcane-hushing-glyph.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A bright bolt of silvery starlight streaking down from a violet night sky over a sleeping forest, leaving a trail of tiny stars. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing lavender rune shaped like a finger over lips, floating above a library doorway with a little sign reading quiet in symbols. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Moonshell Snail
+
+File: `public/art/cards/arcane-moonshell-snail.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A gentle snail whose spiral shell glows with tiny stars and a crescent moon, sliding along a mossy windowsill at night. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Prism Shard
@@ -891,28 +883,36 @@ File: `public/art/cards/arcane-prism-shard.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small crystal prism held up by a mouse paw, splitting a beam of violet light into a fan of rainbow colors across a wooden desk. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
+### Recollection Glyph
+
+File: `public/art/cards/arcane-recollection-glyph.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing rune on the cover of an old leather photo album, translucent silhouettes of little creatures rising gently from its pages. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Spellbound Tabby
+
+File: `public/art/cards/arcane-spellbound-tabby.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A playful striped tabby kitten pouncing at floating glowing violet runes in a cluttered wizard's study. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Starlight Bolt
+
+File: `public/art/cards/arcane-starlight-bolt.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A bright bolt of silvery starlight streaking down from a violet night sky over a sleeping forest, leaving a trail of tiny stars. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
 ### Weaver's Thread
 
 File: `public/art/cards/arcane-weavers-thread.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A spider weaver at a tiny loom spinning glowing violet thread into a pattern of runes, moonlight through a round window. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Hushing Glyph
-
-File: `public/art/cards/arcane-hushing-glyph.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing lavender rune shaped like a finger over lips, floating above a library doorway with a little sign reading quiet in symbols. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Mouse Archivist
-
-File: `public/art/cards/arcane-mouse-archivist.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An old mouse archivist on a rolling ladder in a towering library, sorting glowing scrolls into cubbyholes, a candle on his hat. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Hushcloak Cat
@@ -923,12 +923,12 @@ File: `public/art/cards/arcane-hushcloak-cat.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sleek grey cat in a deep violet hooded cloak stepping silently through moonlit shadows, faint runes fading as she passes. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Wandering Tinker
+### Midnight Reading
 
-File: `public/art/cards/arcane-wandering-tinker.png`
+File: `public/art/cards/arcane-midnight-reading.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A traveling mouse tinker with a huge backpack full of pots, gears and glowing jars, offering a tiny violet spark to the viewer on a country road. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cozy armchair by a window at midnight with a cat curled up reading a glowing book, a mug of cocoa and a sleeping candle. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Moth Charm
@@ -939,28 +939,20 @@ File: `public/art/cards/arcane-moth-charm.png`
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A swirl of lavender sparkles transforming a surprised creature into a small fluffy glowing moth, a cat wizard waving a wand nearby. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Midnight Reading
+### Mouse Archivist
 
-File: `public/art/cards/arcane-midnight-reading.png`
+File: `public/art/cards/arcane-mouse-archivist.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A cozy armchair by a window at midnight with a cat curled up reading a glowing book, a mug of cocoa and a sleeping candle. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: An old mouse archivist on a rolling ladder in a towering library, sorting glowing scrolls into cubbyholes, a candle on his hat. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
-### Recollection Glyph
+### Wandering Tinker
 
-File: `public/art/cards/arcane-recollection-glyph.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A glowing rune on the cover of an old leather photo album, translucent silhouettes of little creatures rising gently from its pages. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Starlit Familiar
-
-File: `public/art/cards/arcane-starlit-familiar.png`
+File: `public/art/cards/arcane-wandering-tinker.png`
 
 ```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A mysterious black cat familiar with a coat full of twinkling stars and constellations, half-fading into the night sky on a rooftop. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A traveling mouse tinker with a huge backpack full of pots, gears and glowing jars, offering a tiny violet spark to the viewer on a country road. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Falling Star
@@ -969,6 +961,14 @@ File: `public/art/cards/arcane-falling-star.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A brilliant falling star with a long sparkling tail plunging toward a distant hill, woodland folk on a hill pointing up in amazement. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Starlit Familiar
+
+File: `public/art/cards/arcane-starlit-familiar.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A mysterious black cat familiar with a coat full of twinkling stars and constellations, half-fading into the night sky on a rooftop. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```
 
 ### Prism Moth
@@ -1013,54 +1013,6 @@ Cozy storybook fantasy illustration for a collectible card game, square 1:1 comp
 
 ## Tokens (9)
 
-### Spark
-
-File: `public/art/tokens/token-spark.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A single tiny glowing violet star cupped gently in two small mouse paws, soft sparkles floating upward in a dim cozy study. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Lucky Acorn
-
-File: `public/art/tokens/token-lucky-acorn.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A single shiny golden acorn glowing softly on a mossy stump, tiny sparkles around it, warm morning light in a forest glade. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Wisp
-
-File: `public/art/tokens/token-wisp.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small round glowing wind wisp with tiny curling tail and happy dot eyes, floating among dandelion seeds in a sunny meadow. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Mossback Stump
-
-File: `public/art/tokens/token-mossback-stump.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sleepy old tree stump covered in thick moss and tiny mushrooms, with a gentle face in the bark and a little fern sprouting on top, forest floor. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Stoneling
-
-File: `public/art/tokens/token-stoneling.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small round pebble creature with mossy patches and stubby little arms holding a tiny acorn-cap shield, standing bravely on a garden path. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
-### Grove Treant
-
-File: `public/art/tokens/token-grove-treant.png`
-
-```text
-Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tall kindly tree spirit with a bark face, leafy crown full of birds' nests and flowering vines on its arms, stepping gently out of a sunlit grove. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
-```
-
 ### Cinder Fledgling
 
 File: `public/art/tokens/token-cinder-fledgling.png`
@@ -1083,4 +1035,52 @@ File: `public/art/tokens/token-glowmoth.png`
 
 ```text
 Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small fuzzy moth with softly glowing lavender wings resting on a candle-lit windowsill at night, looking content. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Grove Treant
+
+File: `public/art/tokens/token-grove-treant.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A tall kindly tree spirit with a bark face, leafy crown full of birds' nests and flowering vines on its arms, stepping gently out of a sunlit grove. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Lucky Acorn
+
+File: `public/art/tokens/token-lucky-acorn.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A single shiny golden acorn glowing softly on a mossy stump, tiny sparkles around it, warm morning light in a forest glade. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Mossback Stump
+
+File: `public/art/tokens/token-mossback-stump.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A sleepy old tree stump covered in thick moss and tiny mushrooms, with a gentle face in the bark and a little fern sprouting on top, forest floor. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Spark
+
+File: `public/art/tokens/token-spark.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A single tiny glowing violet star cupped gently in two small mouse paws, soft sparkles floating upward in a dim cozy study. Color accents of lavender, twilight violet and starlight silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Stoneling
+
+File: `public/art/tokens/token-stoneling.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small round pebble creature with mossy patches and stubby little arms holding a tiny acorn-cap shield, standing bravely on a garden path. Color accents of moss green, warm umber and acorn brown. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
+```
+
+### Wisp
+
+File: `public/art/tokens/token-wisp.png`
+
+```text
+Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions. Subject: A small round glowing wind wisp with tiny curling tail and happy dot eyes, floating among dandelion seeds in a sunny meadow. Color accents of pale sky blue, cloud white and dandelion silver. Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.
 ```

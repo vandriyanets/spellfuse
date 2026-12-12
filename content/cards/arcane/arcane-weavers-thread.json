@@ -1,0 +1,23 @@
+{
+  "id": "arcane-weavers-thread",
+  "name": "Weaver's Thread",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "draw",
+      "amount": 1
+    },
+    {
+      "do": "costModify",
+      "amount": 2
+    }
+  ],
+  "flavor": "Every great spell starts with a single thread.",
+  "art": {
+    "image": "art/cards/arcane-weavers-thread.png",
+    "prompt": "A spider weaver at a tiny loom spinning glowing violet thread into a pattern of runes, moonlight through a round window"
+  }
+}

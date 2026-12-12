@@ -1,0 +1,20 @@
+{
+  "id": "water-tidal-wave",
+  "name": "Tidal Wave",
+  "element": "water",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 6,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "all-enemy-units"
+    }
+  ],
+  "flavor": "The pond overflows, and everyone gets a bath.",
+  "art": {
+    "image": "art/cards/water-tidal-wave.png",
+    "prompt": "A huge curling wave of glowing teal water sweeping across a meadow, carrying leaves and lily pads, sunlight shining through its crest"
+  }
+}

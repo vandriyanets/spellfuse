@@ -1,0 +1,22 @@
+{
+  "id": "water-millpond-duchess",
+  "name": "Millpond Duchess",
+  "element": "water",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "She knows everyone's secrets, and keeps most of them.",
+  "art": {
+    "image": "art/cards/water-millpond-duchess.png",
+    "prompt": "An elegant duck duchess in a lace bonnet and pearl necklace gliding across a millpond, reading a letter, the waterwheel turning behind her"
+  }
+}

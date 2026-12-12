@@ -1,0 +1,20 @@
+{
+  "id": "air-call-the-galelings",
+  "name": "Call the Galelings",
+  "element": "air",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 6,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-galeling",
+      "count": 2
+    }
+  ],
+  "flavor": "Whistle twice, and they come running on the wind.",
+  "art": {
+    "image": "art/cards/air-call-the-galelings.png",
+    "prompt": "A hare whistling with two fingers on a windy hill as two swallow-shaped wind spirits swoop down from the clouds toward him"
+  }
+}

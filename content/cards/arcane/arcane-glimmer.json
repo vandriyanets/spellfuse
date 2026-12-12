@@ -1,0 +1,19 @@
+{
+  "id": "arcane-glimmer",
+  "name": "Glimmer",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "A small idea, sparkling at the edge of your mind.",
+  "art": {
+    "image": "art/cards/arcane-glimmer.png",
+    "prompt": "A tiny twinkling star of violet light hovering over an open book in a dark cozy library, dust motes glittering around it"
+  }
+}

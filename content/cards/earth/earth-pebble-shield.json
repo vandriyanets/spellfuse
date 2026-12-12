@@ -1,0 +1,24 @@
+{
+  "id": "earth-pebble-shield",
+  "name": "Pebble Shield",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "armor",
+      "amount": 3,
+      "target": "friendly-hero"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Every pebble promises to do its part.",
+  "art": {
+    "image": "art/cards/earth-pebble-shield.png",
+    "prompt": "Dozens of smooth river pebbles floating together to form a round glowing shield in front of a small badger, soft green light"
+  }
+}

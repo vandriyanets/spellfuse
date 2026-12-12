@@ -1,0 +1,25 @@
+{
+  "id": "arcane-falling-star",
+  "name": "Falling Star",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 5,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "enemy-hero"
+    }
+  ],
+  "flavor": "Make a wish. Quickly.",
+  "art": {
+    "image": "art/cards/arcane-falling-star.png",
+    "prompt": "A brilliant falling star with a long sparkling tail plunging toward a distant hill, woodland folk on a hill pointing up in amazement"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "air-swallow-messenger",
+  "name": "Swallow Messenger",
+  "element": "air",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 2,
+  "health": 1,
+  "keywords": ["swift"],
+  "effects": [],
+  "flavor": "The post arrives before you've finished writing it.",
+  "art": {
+    "image": "art/cards/air-swallow-messenger.png",
+    "prompt": "A sleek swallow with a tiny satchel and a rolled letter in its beak swooping low over a wheat field, wind streaks behind it"
+  }
+}

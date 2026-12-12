@@ -1,0 +1,25 @@
+{
+  "id": "water-frost-nip",
+  "name": "Frost Nip",
+  "element": "water",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 1,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "freeze",
+      "target": "enemy-unit"
+    }
+  ],
+  "echo": true,
+  "flavor": "Just a little chill. Mind your nose.",
+  "art": {
+    "image": "art/cards/water-frost-nip.png",
+    "prompt": "A delicate swirl of glittering frost blowing from an otter's cupped paws, tiny snowflakes and ice crystals sparkling in the air"
+  }
+}

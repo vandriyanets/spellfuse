@@ -1,0 +1,25 @@
+{
+  "id": "fire-great-bonfire",
+  "name": "Great Bonfire",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 5,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 5,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "neighbours"
+    }
+  ],
+  "flavor": "Everyone is welcome to warm their paws. From a distance.",
+  "art": {
+    "image": "art/cards/fire-great-bonfire.png",
+    "prompt": "A towering festival bonfire in a forest clearing at night, spirals of golden sparks rising to the stars, silhouettes of dancing woodland folk around it"
+  }
+}

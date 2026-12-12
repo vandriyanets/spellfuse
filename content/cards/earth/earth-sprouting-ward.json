@@ -1,0 +1,23 @@
+{
+  "id": "earth-sprouting-ward",
+  "name": "Sprouting Ward",
+  "element": "earth",
+  "type": "glyph",
+  "rarity": "common",
+  "cost": 2,
+  "glyph": {
+    "when": "friendly-unit-faints"
+  },
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-mossback-stump",
+      "count": 1
+    }
+  ],
+  "flavor": "Where one falls, something new takes root.",
+  "art": {
+    "image": "art/cards/earth-sprouting-ward.png",
+    "prompt": "A glowing green rune drawn in the soil of a garden bed, a little seedling sprouting from its center in a beam of soft light"
+  }
+}

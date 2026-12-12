@@ -1,0 +1,23 @@
+{
+  "id": "air-homeward-breeze",
+  "name": "Homeward Breeze",
+  "element": "air",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "bounce",
+      "target": "friendly-unit"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Time to come home for supper.",
+  "art": {
+    "image": "art/cards/air-homeward-breeze.png",
+    "prompt": "A gentle breeze carrying a sleepy little hedgehog home on a floating leaf toward a cozy round door with a warm light in the window"
+  }
+}

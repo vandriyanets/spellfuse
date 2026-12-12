@@ -1,0 +1,30 @@
+{
+  "id": "fire-ember-bolt",
+  "name": "Ember Bolt",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "enemy-character"
+    }
+  ],
+  "overcharge": {
+    "lock": 1,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 5,
+        "target": "enemy-character"
+      }
+    ]
+  },
+  "flavor": "Aim high. Then aim slightly higher.",
+  "art": {
+    "image": "art/cards/fire-ember-bolt.png",
+    "prompt": "A glowing ember arrow streaking through the twilight sky above a woodland village, trailing warm orange sparks like a comet"
+  }
+}

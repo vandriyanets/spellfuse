@@ -1,0 +1,21 @@
+{
+  "id": "earth-barkskin-balm",
+  "name": "Barkskin Balm",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 1,
+      "health": 2,
+      "target": "friendly-unit"
+    }
+  ],
+  "flavor": "Rub in gently. Smells of pine.",
+  "art": {
+    "image": "art/cards/earth-barkskin-balm.png",
+    "prompt": "A small clay jar of glowing green salve with pine needles and bark, a badger paw scooping some out, herbs drying above a workbench"
+  }
+}

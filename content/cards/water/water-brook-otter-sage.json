@@ -1,0 +1,23 @@
+{
+  "id": "water-brook-otter-sage",
+  "name": "Brook Otter Sage",
+  "element": "water",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 2,
+  "health": 4,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "heal",
+      "amount": 1,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "Every spell is a song, and every song soothes.",
+  "art": {
+    "image": "art/cards/water-brook-otter-sage.png",
+    "prompt": "A calm otter sage sitting cross-legged on a smooth river stone playing a reed flute, glowing music notes drifting over the water like bubbles"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "token-glowmoth",
+  "name": "Glowmoth",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "effects": [],
+  "token": true,
+  "flavor": "It seems much happier this way.",
+  "art": {
+    "image": "art/tokens/token-glowmoth.png",
+    "prompt": "A small fuzzy moth with softly glowing lavender wings resting on a candle-lit windowsill at night, looking content"
+  }
+}

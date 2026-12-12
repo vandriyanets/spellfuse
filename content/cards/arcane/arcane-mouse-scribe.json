@@ -1,0 +1,22 @@
+{
+  "id": "arcane-mouse-scribe",
+  "name": "Mouse Scribe",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "effects": [
+    {
+      "on": "farewell",
+      "do": "addToHand",
+      "token": "token-spark"
+    }
+  ],
+  "flavor": "Leaves a little magic in every margin.",
+  "art": {
+    "image": "art/cards/arcane-mouse-scribe.png",
+    "prompt": "A small mouse scribe with ink-stained paws writing with a quill on a scroll, a little violet spark floating up from the inkwell"
+  }
+}

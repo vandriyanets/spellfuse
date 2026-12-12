@@ -1,0 +1,24 @@
+{
+  "id": "water-brook-blessing",
+  "name": "Brook Blessing",
+  "element": "water",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "heal",
+      "amount": 3,
+      "target": "any-character"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "A sip of springwater and a good night's sleep.",
+  "art": {
+    "image": "art/cards/water-brook-blessing.png",
+    "prompt": "Paws cupping clear glowing springwater from a mossy brook, gentle blue light rising like mist, forget-me-not flowers along the bank"
+  }
+}

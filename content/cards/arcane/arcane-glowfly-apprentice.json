@@ -1,0 +1,17 @@
+{
+  "id": "arcane-glowfly-apprentice",
+  "name": "Glowfly Apprentice",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "attunement": 1,
+  "effects": [],
+  "flavor": "Glows brighter whenever someone casts a spell nearby.",
+  "art": {
+    "image": "art/cards/arcane-glowfly-apprentice.png",
+    "prompt": "A tiny firefly apprentice in an oversized wizard hat, its abdomen glowing soft violet, reading a miniature spellbook by its own light"
+  }
+}

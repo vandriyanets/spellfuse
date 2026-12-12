@@ -1,0 +1,25 @@
+{
+  "id": "air-gust-squirrel",
+  "name": "Gust Squirrel",
+  "element": "air",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 2,
+  "attack": 3,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "bounce",
+      "target": "enemy-unit",
+      "filter": {
+        "maxCost": 2
+      }
+    }
+  ],
+  "flavor": "Glides in, tidies up, glides out.",
+  "art": {
+    "image": "art/cards/air-gust-squirrel.png",
+    "prompt": "A flying squirrel gliding between tall pines with its cape-like flaps spread wide, stirring a gust of swirling leaves below"
+  }
+}

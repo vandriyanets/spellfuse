@@ -1,0 +1,24 @@
+{
+  "id": "water-lilypad-warden",
+  "name": "Lilypad Warden",
+  "element": "water",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 3,
+  "health": 4,
+  "keywords": ["guardian"],
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "heal",
+      "amount": 3,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "No one swims past without being offered a towel.",
+  "art": {
+    "image": "art/cards/water-lilypad-warden.png",
+    "prompt": "A large frog warden in leafy armor holding a lily-pad shield and a reed spear, standing on a giant lily pad with a gentle smile"
+  }
+}

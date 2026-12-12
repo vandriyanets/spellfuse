@@ -1,0 +1,18 @@
+{
+  "id": "arcane-starlit-familiar",
+  "name": "Starlit Familiar",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 4,
+  "attack": 4,
+  "health": 4,
+  "keywords": ["elusive"],
+  "attunement": 1,
+  "effects": [],
+  "flavor": "Is she there? Is she not? She is purring, so probably.",
+  "art": {
+    "image": "art/cards/arcane-starlit-familiar.png",
+    "prompt": "A mysterious black cat familiar with a coat full of twinkling stars and constellations, half-fading into the night sky on a rooftop"
+  }
+}

@@ -9,7 +9,7 @@ import { deckProblems } from '../src/ai/deckbuilder';
 import { cardBalance } from '../src/balance/score';
 import { ContentError, getDB } from '../src/content/db';
 import { allArtEntries } from '../src/content/prompts';
-import { findImage } from './node-content';
+import { cardFiles, findImage } from './node-content';
 
 const fix = process.argv.includes('--fix');
 let errors = 0;
@@ -66,11 +66,7 @@ if (renamed.length) {
   console.log(`  ${renamed.length} images use a different extension than the JSON says:`);
   for (const [a, b] of renamed) console.log(`    ${a} → ${b}`);
   if (fix) {
-    for (const file of [
-      'content/heroes.json',
-      'content/tokens.json',
-      ...['fire', 'water', 'earth', 'air', 'arcane'].map((e) => `content/cards/${e}.json`),
-    ]) {
+    for (const file of ['content/heroes.json', ...cardFiles().values()]) {
       let text = readFileSync(file, 'utf8');
       for (const [a, b] of renamed) text = text.split(`"${a}"`).join(`"${b}"`);
       writeFileSync(file, text);

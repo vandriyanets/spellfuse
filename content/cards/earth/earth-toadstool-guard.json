@@ -1,0 +1,17 @@
+{
+  "id": "earth-toadstool-guard",
+  "name": "Toadstool Guard",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 3,
+  "keywords": ["guardian"],
+  "effects": [],
+  "flavor": "Halt! Who goes there? Oh, hello.",
+  "art": {
+    "image": "art/cards/earth-toadstool-guard.png",
+    "prompt": "A little mushroom-folk guard with a red spotted toadstool cap, holding a twig spear, standing at attention beside a tiny gate in the woods"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fire-kettle-salamander",
+  "name": "Kettle Salamander",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "dawn",
+      "do": "damage",
+      "amount": 1,
+      "target": "enemy-hero"
+    }
+  ],
+  "flavor": "Lives in the kettle. Pays rent in warmth.",
+  "art": {
+    "image": "art/cards/fire-kettle-salamander.png",
+    "prompt": "A cheerful orange salamander peeking out of a dented copper kettle, its tail curling into a small flame, morning light in a cottage kitchen"
+  }
+}

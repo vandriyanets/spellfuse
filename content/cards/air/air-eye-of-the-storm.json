@@ -1,0 +1,23 @@
+{
+  "id": "air-eye-of-the-storm",
+  "name": "Eye of the Storm",
+  "element": "air",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 5,
+  "effects": [
+    {
+      "do": "bounce",
+      "target": "all-enemy-units"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "In the middle, it's perfectly calm. Everywhere else, less so.",
+  "art": {
+    "image": "art/cards/air-eye-of-the-storm.png",
+    "prompt": "A calm sunlit clearing at the center of a vast swirling ring of wind and leaves, a small hare windcaller standing serenely in the middle"
+  }
+}

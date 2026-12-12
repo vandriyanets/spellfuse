@@ -1,0 +1,22 @@
+{
+  "id": "arcane-bookish-raccoon",
+  "name": "Bookish Raccoon",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 2,
+  "attack": 1,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Borrows books. Returns most of them.",
+  "art": {
+    "image": "art/cards/arcane-bookish-raccoon.png",
+    "prompt": "A curious raccoon in round spectacles carrying a tall wobbly stack of old books with glowing bookmarks, in a candlelit library aisle"
+  }
+}

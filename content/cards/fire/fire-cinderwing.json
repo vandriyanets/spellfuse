@@ -1,0 +1,23 @@
+{
+  "id": "fire-cinderwing",
+  "name": "Cinderwing, Hearth Phoenix",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 7,
+  "attack": 6,
+  "health": 5,
+  "effects": [
+    {
+      "on": "farewell",
+      "do": "summon",
+      "token": "token-cinder-fledgling",
+      "count": 1
+    }
+  ],
+  "flavor": "Every winter she settles into the village hearth, and every spring she rises again.",
+  "art": {
+    "image": "art/cards/fire-cinderwing.png",
+    "prompt": "A majestic gentle phoenix with long flowing feathers of amber and gold flame, wings spread wide above a village chimney, warm light spilling over snowy rooftops"
+  }
+}

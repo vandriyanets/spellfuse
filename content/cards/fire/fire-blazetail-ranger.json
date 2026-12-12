@@ -1,0 +1,23 @@
+{
+  "id": "fire-blazetail-ranger",
+  "name": "Blazetail Ranger",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "damage",
+      "amount": 2,
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "Her arrows are lit before they leave the bow.",
+  "art": {
+    "image": "art/cards/fire-blazetail-ranger.png",
+    "prompt": "A red squirrel ranger with a bushy tail tipped in soft flame, drawing a wooden bow with a glowing ember arrow, standing on a mossy log"
+  }
+}

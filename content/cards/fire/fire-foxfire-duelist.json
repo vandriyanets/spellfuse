@@ -1,0 +1,17 @@
+{
+  "id": "fire-foxfire-duelist",
+  "name": "Foxfire Duelist",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 3,
+  "health": 2,
+  "keywords": ["swift"],
+  "effects": [],
+  "flavor": "First to the fight, first to the feast.",
+  "art": {
+    "image": "art/cards/fire-foxfire-duelist.png",
+    "prompt": "A dashing fox duelist in a feathered cap lunging forward with a slender rapier wreathed in pale blue-orange foxfire, autumn leaves swirling"
+  }
+}

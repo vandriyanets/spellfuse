@@ -1,0 +1,20 @@
+{
+  "id": "arcane-moth-charm",
+  "name": "Moth Charm",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "transform",
+      "target": "enemy-unit",
+      "token": "token-glowmoth"
+    }
+  ],
+  "flavor": "Much better. Much fluffier.",
+  "art": {
+    "image": "art/cards/arcane-moth-charm.png",
+    "prompt": "A swirl of lavender sparkles transforming a surprised creature into a small fluffy glowing moth, a cat wizard waving a wand nearby"
+  }
+}

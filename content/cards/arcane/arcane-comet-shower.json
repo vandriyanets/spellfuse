@@ -1,0 +1,20 @@
+{
+  "id": "arcane-comet-shower",
+  "name": "Comet Shower",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 7,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "all-enemy-characters"
+    }
+  ],
+  "flavor": "Best viewed from the hilltop. Far from the hilltop.",
+  "art": {
+    "image": "art/cards/arcane-comet-shower.png",
+    "prompt": "A dazzling shower of small violet and silver comets streaking across the night sky over a quiet woodland valley, reflecting in a lake"
+  }
+}

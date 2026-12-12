@@ -1,0 +1,27 @@
+{
+  "id": "air-tailwind",
+  "name": "Tailwind",
+  "element": "air",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 2,
+      "health": 2,
+      "target": "friendly-unit"
+    },
+    {
+      "do": "giveKeyword",
+      "keyword": "ranged",
+      "target": "friendly-unit"
+    }
+  ],
+  "echo": true,
+  "flavor": "The wind is on your side today.",
+  "art": {
+    "image": "art/cards/air-tailwind.png",
+    "prompt": "A small archer mouse with a cloak billowing forward as a friendly ribbon of glowing wind curls around her bow, hilltop at golden hour"
+  }
+}

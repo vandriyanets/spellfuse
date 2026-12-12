@@ -1,0 +1,23 @@
+{
+  "id": "fire-robin-firebrand",
+  "name": "Robin Firebrand",
+  "element": "fire",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "damage",
+      "amount": 1,
+      "target": "enemy-character"
+    }
+  ],
+  "flavor": "Sings at dawn. Throws sparks at noon.",
+  "art": {
+    "image": "art/cards/fire-robin-firebrand.png",
+    "prompt": "A plump robin with a glowing ember-red breast wearing a tiny scarf, perched on a branch and tossing a small spark from its beak"
+  }
+}

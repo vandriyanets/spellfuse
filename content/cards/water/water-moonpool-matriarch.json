@@ -1,0 +1,22 @@
+{
+  "id": "water-moonpool-matriarch",
+  "name": "Moonpool Matriarch",
+  "element": "water",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 6,
+  "attack": 5,
+  "health": 5,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "bounce",
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "She sends visitors home with a gentle wave.",
+  "art": {
+    "image": "art/cards/water-moonpool-matriarch.png",
+    "prompt": "A serene otter matriarch rising from a moonlit pool wearing a crown of water lilies, a graceful wave of silver water curling from her paws"
+  }
+}

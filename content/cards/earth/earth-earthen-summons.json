@@ -1,0 +1,20 @@
+{
+  "id": "earth-earthen-summons",
+  "name": "Earthen Summons",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-stoneling",
+      "count": 2
+    }
+  ],
+  "flavor": "Two pebbles answered the call. Two very brave pebbles.",
+  "art": {
+    "image": "art/cards/earth-earthen-summons.png",
+    "prompt": "Two little pebble creatures with mossy patches rising out of a glowing green circle in the soil, blinking awake under a mushroom"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "air-wisp-parade",
+  "name": "Wisp Parade",
+  "element": "air",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-wisp",
+      "count": 2
+    }
+  ],
+  "echo": true,
+  "flavor": "Everyone loves a parade.",
+  "art": {
+    "image": "art/cards/air-wisp-parade.png",
+    "prompt": "A cheerful line of small glowing wind wisps parading through the air above a village festival, ribbons and paper streamers fluttering"
+  }
+}

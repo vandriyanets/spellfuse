@@ -1,0 +1,25 @@
+{
+  "id": "earth-avalanche",
+  "name": "Avalanche",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 6,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "all-units"
+    },
+    {
+      "do": "armor",
+      "amount": 2,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "The hill rearranges its furniture.",
+  "art": {
+    "image": "art/cards/earth-avalanche.png",
+    "prompt": "A tumbling cascade of rounded boulders, leaves and soil rolling down a hillside, a badger shielding his burrow door with a glowing green barrier"
+  }
+}

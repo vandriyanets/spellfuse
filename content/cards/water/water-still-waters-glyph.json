@@ -1,0 +1,21 @@
+{
+  "id": "water-still-waters-glyph",
+  "name": "Still Waters Glyph",
+  "element": "water",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 4,
+  "glyph": {
+    "when": "enemy-spell"
+  },
+  "effects": [
+    {
+      "do": "counter"
+    }
+  ],
+  "flavor": "Shh. Listen to the water.",
+  "art": {
+    "image": "art/cards/water-still-waters-glyph.png",
+    "prompt": "A perfectly still moonlit pond with a glowing circular rune reflected on its mirror surface, a single ripple frozen mid-spread"
+  }
+}

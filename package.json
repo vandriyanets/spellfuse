@@ -15,7 +15,8 @@
     "cards:check": "tsx scripts/cards-check.ts",
     "cards:prompts": "tsx scripts/cards-prompts.ts",
     "sim": "tsx scripts/sim.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "cards:patch": "tsx scripts/patch-cards.ts"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.1",

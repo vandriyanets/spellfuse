@@ -1,0 +1,30 @@
+{
+  "id": "fire-ember-rain",
+  "name": "Ember Rain",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 5,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "all-enemy-units"
+    }
+  ],
+  "overcharge": {
+    "lock": 2,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "all-enemy-units"
+      }
+    ]
+  },
+  "flavor": "Bring an umbrella. A fireproof one.",
+  "art": {
+    "image": "art/cards/fire-ember-rain.png",
+    "prompt": "Gentle glowing embers falling like warm rain over a forest valley at dusk, a small fox holding a leaf umbrella looking up in wonder"
+  }
+}

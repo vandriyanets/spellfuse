@@ -1,0 +1,24 @@
+{
+  "id": "fire-fireworks-volley",
+  "name": "Fireworks Volley",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 1,
+      "target": "all-enemy-characters"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "The midsummer festival gets a little out of paw.",
+  "art": {
+    "image": "art/cards/fire-fireworks-volley.png",
+    "prompt": "Colorful festival fireworks bursting over a woodland village of round doors and paper lanterns, little animals watching in delight"
+  }
+}

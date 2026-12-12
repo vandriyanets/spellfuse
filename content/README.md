@@ -1,12 +1,12 @@
 # Spellfuse card database
 
 Everything about the cards lives in this folder as plain JSON. The game reads it at startup and
-validates it, so a typo shows up as a clear error message instead of a broken game.
+validates it (including that each file is named after its card id and sits in its element's folder), so a typo shows up as a clear error message instead of a broken game.
 
 ```
 content/
-  cards/fire.json … arcane.json   120 collectible cards (24 per element)
-  tokens.json                      cards created by effects (Wisp, Spark, Lucky Acorn, …)
+  cards/<element>/<id>.json       120 collectible cards, one file each (24 per element)
+  tokens/<id>.json                 cards created by effects (Wisp, Spark, Lucky Acorn, …)
   heroes.json                      the 4 mages and their hero powers
   elements.json                    element colors, infusion traits, fusion Reactions
   rules.json                       game constants (health, mana, hand size, fusion discount, …)
@@ -78,6 +78,10 @@ For special wording, add `"textOverride": "…"`.
 - **`duration`**: for `buff` only. `permanent` (default), `turn`, or `until-your-next-turn`.
 - **`filter`**: `{ "maxCost": n }` or `{ "maxAttack": n }`.
 - **`if`**: `{ "spellsThisTurn": 1 }` means "if you've cast another spell this turn".
+
+## Changing many cards at once
+
+`pnpm cards:patch patch.json` applies `{ "card-id": { "field": value } }` to the card files (`null` removes a field).
 
 ## Checking your changes
 

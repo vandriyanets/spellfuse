@@ -3,10 +3,8 @@ import { applyAction, findUnit, newGame } from './engine';
 import { TEST_CARDS } from './testcards';
 import type { Action, CardInst, GameEvent, GameState, PlayerId, TargetRef, Unit } from './types';
 
-export const db = buildDB({
-  ...rawContent,
-  cardFiles: { ...rawContent.cardFiles, 'test-cards': TEST_CARDS },
-});
+const testFiles = Object.fromEntries(TEST_CARDS.map((c) => [`/content/cards/${c.element}/${c.id}.json`, c]));
+export const db = buildDB({ ...rawContent, cards: { ...rawContent.cards, ...testFiles } });
 
 export const filler = (n = 30, id = 'test-filler') => Array.from({ length: n }, () => id);
 

@@ -1,0 +1,18 @@
+{
+  "id": "arcane-old-snail-sage",
+  "name": "Old Snail Sage",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 6,
+  "attack": 3,
+  "health": 6,
+  "keywords": ["guardian"],
+  "attunement": 2,
+  "effects": [],
+  "flavor": "He has been walking to the library for forty years. He is nearly there.",
+  "art": {
+    "image": "art/cards/arcane-old-snail-sage.png",
+    "prompt": "An ancient snail sage with a long white beard and a shell carved with glowing runes and tiny bookshelves, wearing a starry nightcap"
+  }
+}

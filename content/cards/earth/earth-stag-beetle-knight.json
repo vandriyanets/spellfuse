@@ -1,0 +1,23 @@
+{
+  "id": "earth-stag-beetle-knight",
+  "name": "Stag Beetle Knight",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 4,
+  "attack": 4,
+  "health": 4,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "giveKeyword",
+      "keyword": "guardian",
+      "target": "friendly-unit"
+    }
+  ],
+  "flavor": "He teaches young beetles to stand their ground.",
+  "art": {
+    "image": "art/cards/earth-stag-beetle-knight.png",
+    "prompt": "A noble stag beetle knight with polished bronze shell armor and a leafy banner, raising his great antlers proudly on a mossy stump"
+  }
+}

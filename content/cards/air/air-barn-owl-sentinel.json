@@ -1,0 +1,17 @@
+{
+  "id": "air-barn-owl-sentinel",
+  "name": "Barn Owl Sentinel",
+  "element": "air",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 4,
+  "keywords": ["ranged"],
+  "effects": [],
+  "flavor": "Sees everything. Mentions very little.",
+  "art": {
+    "image": "art/cards/air-barn-owl-sentinel.png",
+    "prompt": "A watchful barn owl in a small leather cap perched in the window of a hayloft at night, holding a tiny crossbow, moon behind"
+  }
+}

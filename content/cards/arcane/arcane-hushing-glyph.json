@@ -1,0 +1,27 @@
+{
+  "id": "arcane-hushing-glyph",
+  "name": "Hushing Glyph",
+  "element": "arcane",
+  "type": "glyph",
+  "rarity": "common",
+  "cost": 2,
+  "glyph": {
+    "when": "enemy-unit-played"
+  },
+  "effects": [
+    {
+      "do": "hush",
+      "target": "trigger-unit"
+    },
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "trigger-unit"
+    }
+  ],
+  "flavor": "Library rules apply everywhere.",
+  "art": {
+    "image": "art/cards/arcane-hushing-glyph.png",
+    "prompt": "A glowing lavender rune shaped like a finger over lips, floating above a library doorway with a little sign reading quiet in symbols"
+  }
+}

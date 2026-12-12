@@ -1,0 +1,22 @@
+{
+  "id": "earth-rootgrip",
+  "name": "Rootgrip",
+  "element": "earth",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "destroy",
+      "target": "enemy-unit",
+      "filter": {
+        "maxAttack": 2
+      }
+    }
+  ],
+  "flavor": "The forest floor is very welcoming. Sometimes too welcoming.",
+  "art": {
+    "image": "art/cards/earth-rootgrip.png",
+    "prompt": "Gentle curling tree roots rising from the forest floor to wrap a surprised little creature in a cozy cocoon of roots and moss"
+  }
+}

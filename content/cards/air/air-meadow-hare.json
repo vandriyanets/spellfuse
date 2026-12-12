@@ -1,0 +1,17 @@
+{
+  "id": "air-meadow-hare",
+  "name": "Dashing Meadow Hare",
+  "element": "air",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 3,
+  "health": 2,
+  "keywords": ["swift"],
+  "effects": [],
+  "flavor": "Already there. Already back.",
+  "art": {
+    "image": "art/cards/air-meadow-hare.png",
+    "prompt": "A lean brown hare sprinting across a breezy wildflower meadow with a scarf streaming behind, motion lines of wind and petals"
+  }
+}

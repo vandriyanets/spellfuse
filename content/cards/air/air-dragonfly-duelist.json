@@ -1,0 +1,26 @@
+{
+  "id": "air-dragonfly-duelist",
+  "name": "Dragonfly Duelist",
+  "element": "air",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "keywords": ["swift"],
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "buff",
+      "attack": 1,
+      "health": 0,
+      "target": "self",
+      "duration": "turn"
+    }
+  ],
+  "flavor": "Darts in, bows politely, darts out.",
+  "art": {
+    "image": "art/cards/air-dragonfly-duelist.png",
+    "prompt": "An iridescent dragonfly duelist with a needle-thin sword hovering over a pond, shimmering wings blurred with speed"
+  }
+}

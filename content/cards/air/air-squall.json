@@ -1,0 +1,25 @@
+{
+  "id": "air-squall",
+  "name": "Squall",
+  "element": "air",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 1,
+      "target": "all-enemy-characters"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "echo": true,
+  "flavor": "Hold on to your hats.",
+  "art": {
+    "image": "art/cards/air-squall.png",
+    "prompt": "A sudden playful squall sweeping across a village square, hats, leaves and laundry flying, woodland folk laughing and chasing them"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "air-chime-bat",
+  "name": "Chime Bat",
+  "element": "air",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 2,
+  "health": 3,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "summon",
+      "token": "token-wisp",
+      "count": 1
+    }
+  ],
+  "flavor": "Ring the chime, and the wisps come dancing.",
+  "art": {
+    "image": "art/cards/air-chime-bat.png",
+    "prompt": "A cute fruit bat hanging upside down from a branch holding a set of tiny wind chimes, little glowing wisps dancing around the chimes"
+  },
+  "balance": {
+    "note": "Spellsong value is conditional; simulations show it underperforms its paper score."
+  }
+}

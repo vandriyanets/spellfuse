@@ -1,0 +1,22 @@
+{
+  "id": "arcane-prism-moth",
+  "name": "Prism Moth",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 5,
+  "attack": 3,
+  "health": 5,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "addToHand",
+      "token": "token-spark"
+    }
+  ],
+  "flavor": "Its wings scatter every spell into sparks.",
+  "art": {
+    "image": "art/cards/arcane-prism-moth.png",
+    "prompt": "A large luminous moth with crystal-like wings that split moonlight into rainbow sparks, resting on a glowing lantern in a garden"
+  }
+}

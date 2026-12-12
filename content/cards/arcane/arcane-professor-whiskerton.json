@@ -1,0 +1,23 @@
+{
+  "id": "arcane-professor-whiskerton",
+  "name": "Professor Whiskerton",
+  "element": "arcane",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 7,
+  "attack": 4,
+  "health": 5,
+  "attunement": 1,
+  "effects": [
+    {
+      "on": "spellsong",
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Grand Archivist of Hollowmere, and the only cat who has read every book twice.",
+  "art": {
+    "image": "art/cards/arcane-professor-whiskerton.png",
+    "prompt": "A distinguished old cat professor with long white whiskers, half-moon spectacles and a violet academic robe, surrounded by floating open books in a grand library"
+  }
+}

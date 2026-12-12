@@ -1,0 +1,21 @@
+{
+  "id": "air-feather-dart",
+  "name": "Feather Dart",
+  "element": "air",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "enemy-unit"
+    }
+  ],
+  "echo": true,
+  "flavor": "Light as a feather, and just as ticklish.",
+  "art": {
+    "image": "art/cards/air-feather-dart.png",
+    "prompt": "A single glowing white feather spinning through the air like a dart, leaving a soft spiral of breeze and sparkles behind it"
+  }
+}

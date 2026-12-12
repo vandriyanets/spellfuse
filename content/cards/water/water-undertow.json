@@ -1,0 +1,23 @@
+{
+  "id": "water-undertow",
+  "name": "Undertow",
+  "element": "water",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "bounce",
+      "target": "enemy-unit"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "The river decides who stays.",
+  "art": {
+    "image": "art/cards/water-undertow.png",
+    "prompt": "A gentle swirling current in a clear stream carrying a surprised beetle in a leaf boat back downstream, ripples glowing teal"
+  }
+}

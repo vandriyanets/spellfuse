@@ -1,0 +1,22 @@
+{
+  "id": "water-mistcaller-toad",
+  "name": "Mistcaller Toad",
+  "element": "water",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "freeze",
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "One croak, and the whole marsh goes still.",
+  "art": {
+    "image": "art/cards/water-mistcaller-toad.png",
+    "prompt": "A plump wise toad in a hooded cloak puffing out a cool silvery mist that frosts the lily pads around it, moonlit marsh"
+  }
+}

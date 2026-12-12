@@ -1,0 +1,23 @@
+{
+  "id": "earth-rootmantle-badger",
+  "name": "Rootmantle Badger",
+  "element": "earth",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 4,
+  "health": 5,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "armor",
+      "amount": 2,
+      "target": "friendly-hero"
+    }
+  ],
+  "flavor": "Wears the forest like a warm coat.",
+  "art": {
+    "image": "art/cards/earth-rootmantle-badger.png",
+    "prompt": "A broad-shouldered badger in a mantle woven from living roots and ivy, planting a heavy oak staff as moss spreads at his feet"
+  }
+}

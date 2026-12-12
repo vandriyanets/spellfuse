@@ -1,0 +1,20 @@
+{
+  "id": "arcane-starlight-bolt",
+  "name": "Starlight Bolt",
+  "element": "arcane",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "any-character"
+    }
+  ],
+  "flavor": "Wish upon it, and then duck.",
+  "art": {
+    "image": "art/cards/arcane-starlight-bolt.png",
+    "prompt": "A bright bolt of silvery starlight streaking down from a violet night sky over a sleeping forest, leaving a trail of tiny stars"
+  }
+}

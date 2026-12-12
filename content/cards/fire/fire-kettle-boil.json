@@ -1,0 +1,30 @@
+{
+  "id": "fire-kettle-boil",
+  "name": "Kettle Boil",
+  "element": "fire",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "enemy-unit"
+    }
+  ],
+  "overcharge": {
+    "lock": 2,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 5,
+        "target": "enemy-unit"
+      }
+    ]
+  },
+  "flavor": "A watched pot never boils. An angry one does.",
+  "art": {
+    "image": "art/cards/fire-kettle-boil.png",
+    "prompt": "A round copper kettle on a stove whistling furiously, puffs of bright steam and orange magical sparks bursting from the spout, cozy kitchen"
+  }
+}
