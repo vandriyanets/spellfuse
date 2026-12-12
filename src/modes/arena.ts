@@ -1,4 +1,4 @@
-import { type Difficulty, harderOf } from '../ai/ai';
+import { type Difficulty, harderOf } from '../ai';
 import { draftDeck, draftOffer } from '../ai/draft';
 import type { ContentDB } from '../content/db';
 import type { CoreElement } from '../content/schema';

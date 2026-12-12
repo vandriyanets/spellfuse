@@ -1,4 +1,4 @@
-import { type AIConfig, chooseAction } from '../ai/ai';
+import { type AIConfig, chooseAction } from '../ai';
 import { getDB } from '../content/db';
 import type { Action, GameState } from '../engine/types';
 

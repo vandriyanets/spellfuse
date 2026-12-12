@@ -1,7 +1,7 @@
 import { ArrowLeft, Shuffle } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DIFFICULTIES, type Difficulty } from '../../ai/ai';
+import { DIFFICULTIES, type Difficulty } from '../../ai';
 import type { DeckDef } from '../../content/schema';
 import { CardArt } from '../components/CardArt';
 import { type DeckChoice, db, useStore } from '../store';

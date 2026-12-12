@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { type AIConfig, aiMulligan, type Difficulty } from '../ai/ai';
+import { type AIConfig, aiMulligan, type Difficulty } from '../ai';
 import { getDB } from '../content/db';
 import type { CoreElement } from '../content/schema';
 import { applyAction, newGame, viewFor } from '../engine';

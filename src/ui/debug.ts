@@ -49,7 +49,14 @@ export function installDebug() {
         };
         g.players[pid].board.push(u);
       }),
-    clearBoard: (pid: PlayerId) => edit((g) => void (g.players[pid].board = [])),
-    clearGlyphs: (pid: PlayerId) => edit((g) => void (g.players[pid].glyphs = [])),
+    clearBoard: (pid: PlayerId) =>
+      edit((g) => {
+        g.players[pid].board = [];
+      }),
+    health: (pid: PlayerId) => useStore.getState().battle?.game.players[pid].health,
+    clearGlyphs: (pid: PlayerId) =>
+      edit((g) => {
+        g.players[pid].glyphs = [];
+      }),
   };
 }

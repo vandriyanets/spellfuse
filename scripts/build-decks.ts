@@ -12,8 +12,7 @@ import { buildDeck } from '../src/ai/deckbuilder';
 import { getDB } from '../src/content/db';
 import type { CoreElement, DeckDef } from '../src/content/schema';
 import { hashSeed } from '../src/engine/rng';
-import type { PlayerId } from '../src/engine/types';
-import { runGame } from '../src/sim/runGame';
+import { winRate } from '../src/sim/matchups';
 
 const db = getDB();
 const tune = process.argv.includes('--tune');
@@ -82,28 +81,6 @@ const decks: DeckDef[] = specs.map((s) => ({
       : buildDeck(db, s.main, s.secondary),
 }));
 
-function winRate(deck: DeckDef, others: DeckDef[], games: number, salt: number) {
-  let wins = 0;
-  let total = 0;
-  others.forEach((o, oi) => {
-    for (let g = 0; g < games; g++) {
-      const me = (g % 2) as PlayerId;
-      const players = [
-        { heroId: deck.hero, secondary: deck.secondary, deck: deck.cards },
-        { heroId: o.hero, secondary: o.secondary, deck: o.cards },
-      ];
-      const r = runGame(
-        db,
-        { seed: hashSeed(salt, oi, g), firstPlayer: me, players: [players[0]!, players[1]!] },
-        [{ difficulty: 'normal' }, { difficulty: 'normal' }],
-      );
-      total++;
-      if (r.state.winner === 0) wins++;
-    }
-  });
-  return wins / total;
-}
-
 if (tune) {
   const CANDIDATES = Number(argValue('candidates') ?? 10);
   const GAMES = 40;
@@ -114,14 +91,14 @@ if (tune) {
       if (only && only !== spec.id) continue;
       const others = decks.filter((_, j) => j !== i);
       let best = decks[i]!;
-      let bestWr = winRate(best, others, GAMES, pass * 100 + i);
+      let bestWr = winRate(db, best, others, GAMES, pass * 100 + i);
       for (let c = 0; c < CANDIDATES; c++) {
         const rng = { rng: hashSeed('deck', spec.id, pass, c) };
         const cand = {
           ...best,
           cards: buildDeck(db, spec.main, spec.secondary, { rng, jitter: Number(argValue('jitter') ?? 3) }),
         };
-        const wr = winRate(cand, others, GAMES, pass * 100 + i);
+        const wr = winRate(db, cand, others, GAMES, pass * 100 + i);
         if (Math.abs(wr - 0.5) < Math.abs(bestWr - 0.5)) {
           best = cand;
           bestWr = wr;

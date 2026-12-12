@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { getDB } from '../content/db';
 import type { Action, GameState } from '../engine/types';
-import { type AIConfig, chooseAction } from './ai';
+import { type AIConfig, chooseAction } from '.';
 
 const db = getDB();
 

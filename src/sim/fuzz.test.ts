@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Difficulty } from '../ai/ai';
+import type { Difficulty } from '../ai';
 import { draftDeck, draftOffer } from '../ai/draft';
 import { getDB } from '../content/db';
 import { hashSeed } from '../engine/rng';

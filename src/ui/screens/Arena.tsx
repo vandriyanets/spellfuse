@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DIFFICULTIES, type Difficulty } from '../../ai/ai';
+import { DIFFICULTIES, type Difficulty } from '../../ai';
 import { bucketOf } from '../../ai/deckbuilder';
 import { ARENA_MAX_LOSSES, ARENA_MAX_WINS } from '../../modes/arena';
 import { CardArt } from '../components/CardArt';
