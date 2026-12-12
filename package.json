@@ -1,0 +1,45 @@
+{
+  "name": "spellfuse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p .",
+    "cards:check": "tsx scripts/cards-check.ts",
+    "cards:prompts": "tsx scripts/cards-prompts.ts",
+    "sim": "tsx scripts/sim.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "clsx": "^2.1.1",
+    "i18next": "^27.2.11",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

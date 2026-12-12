@@ -1,0 +1,87 @@
+[
+  {
+    "id": "hero-fire",
+    "name": "Marigold Emberwhisk",
+    "title": "Lantern-Keeper of the Kiln",
+    "element": "fire",
+    "power": {
+      "name": "Kindle",
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 1,
+          "target": "any-character"
+        }
+      ]
+    },
+    "flavor": "Her lantern has lit the way home for three generations of lost travellers.",
+    "art": {
+      "image": "art/heroes/hero-fire.png",
+      "prompt": "A confident red fox mage in a patched russet cloak with brass buttons, holding a glowing brass lantern on a staff, warm firelight on her fur, cozy kiln workshop with pottery shelves behind her"
+    }
+  },
+  {
+    "id": "hero-water",
+    "name": "Ottilie Brookweather",
+    "title": "Tide-Sage of the Millpond",
+    "element": "water",
+    "power": {
+      "name": "Mend",
+      "effects": [
+        {
+          "do": "heal",
+          "amount": 2,
+          "target": "any-character"
+        }
+      ]
+    },
+    "flavor": "She reads the river like a book, and the river is always happy to be read.",
+    "art": {
+      "image": "art/heroes/hero-water.png",
+      "prompt": "A wise elderly otter sage in a knitted teal shawl and round spectacles, holding a driftwood staff with a swirling water orb, sitting by a misty millpond with lily pads and a wooden waterwheel"
+    }
+  },
+  {
+    "id": "hero-earth",
+    "name": "Barnaby Rootmantle",
+    "title": "Warden of the Hollow Hill",
+    "element": "earth",
+    "power": {
+      "name": "Nurture",
+      "effects": [
+        {
+          "do": "buff",
+          "attack": 0,
+          "health": 2,
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "flavor": "Slow to anger, slower to move, and absolutely impossible to push over.",
+    "art": {
+      "image": "art/heroes/hero-earth.png",
+      "prompt": "A sturdy gentle badger warden in a mossy green mantle woven with roots and leaves, leaning on a gnarled oak staff sprouting tiny leaves, standing at the round door of a hillside burrow"
+    }
+  },
+  {
+    "id": "hero-air",
+    "name": "Pip Thistledown",
+    "title": "Windcaller of the High Meadow",
+    "element": "air",
+    "power": {
+      "name": "Wisp Call",
+      "effects": [
+        {
+          "do": "summon",
+          "token": "token-wisp",
+          "count": 1
+        }
+      ]
+    },
+    "flavor": "Pip has never once walked anywhere the wind could carry him instead.",
+    "art": {
+      "image": "art/heroes/hero-air.png",
+      "prompt": "A cheerful young hare windcaller with a long sky-blue scarf fluttering in the breeze, holding a feather-topped staff, tiny glowing wisps and dandelion seeds swirling around him on a breezy hilltop meadow"
+    }
+  }
+]

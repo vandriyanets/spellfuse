@@ -1,0 +1,535 @@
+[
+  {
+    "id": "air-dandelion-sprite",
+    "name": "Dandelion Sprite",
+    "element": "air",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "summon",
+        "token": "token-wisp",
+        "count": 1
+      }
+    ],
+    "flavor": "Make a wish. She'll bring a friend.",
+    "art": {
+      "image": "art/cards/air-dandelion-sprite.png",
+      "prompt": "A tiny fairy sprite with a dandelion-puff hairdo riding a drifting dandelion seed, a small glowing wisp following her through a sunny meadow"
+    },
+    "balance": {
+      "note": "Two small bodies for 1 mana score high on paper but fold to any area damage."
+    }
+  },
+  {
+    "id": "air-swallow-messenger",
+    "name": "Swallow Messenger",
+    "element": "air",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "keywords": ["swift"],
+    "effects": [],
+    "flavor": "The post arrives before you've finished writing it.",
+    "art": {
+      "image": "art/cards/air-swallow-messenger.png",
+      "prompt": "A sleek swallow with a tiny satchel and a rolled letter in its beak swooping low over a wheat field, wind streaks behind it"
+    }
+  },
+  {
+    "id": "air-puff-of-wind",
+    "name": "Puff of Wind",
+    "element": "air",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "bounce",
+        "target": "enemy-unit",
+        "filter": {
+          "maxCost": 2
+        }
+      }
+    ],
+    "echo": true,
+    "flavor": "Off you pop.",
+    "art": {
+      "image": "art/cards/air-puff-of-wind.png",
+      "prompt": "A round-cheeked hare blowing a playful puff of swirling wind that sends a startled little beetle tumbling gently away on a leaf"
+    }
+  },
+  {
+    "id": "air-feather-dart",
+    "name": "Feather Dart",
+    "element": "air",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "enemy-unit"
+      }
+    ],
+    "echo": true,
+    "flavor": "Light as a feather, and just as ticklish.",
+    "art": {
+      "image": "art/cards/air-feather-dart.png",
+      "prompt": "A single glowing white feather spinning through the air like a dart, leaving a soft spiral of breeze and sparkles behind it"
+    }
+  },
+  {
+    "id": "air-moth-lamplighter",
+    "name": "Moth Lamplighter",
+    "element": "air",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "keywords": ["ranged"],
+    "effects": [],
+    "flavor": "Every evening, one lamp at a time.",
+    "art": {
+      "image": "art/cards/air-moth-lamplighter.png",
+      "prompt": "A fuzzy moth lamplighter with a long pole lighting a paper lantern on a high branch at dusk, soft glowing dust trailing from its wings"
+    }
+  },
+  {
+    "id": "air-meadow-hare",
+    "name": "Dashing Meadow Hare",
+    "element": "air",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "keywords": ["swift"],
+    "effects": [],
+    "flavor": "Already there. Already back.",
+    "art": {
+      "image": "art/cards/air-meadow-hare.png",
+      "prompt": "A lean brown hare sprinting across a breezy wildflower meadow with a scarf streaming behind, motion lines of wind and petals"
+    }
+  },
+  {
+    "id": "air-gust-squirrel",
+    "name": "Gust Squirrel",
+    "element": "air",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "bounce",
+        "target": "enemy-unit",
+        "filter": {
+          "maxCost": 2
+        }
+      }
+    ],
+    "flavor": "Glides in, tidies up, glides out.",
+    "art": {
+      "image": "art/cards/air-gust-squirrel.png",
+      "prompt": "A flying squirrel gliding between tall pines with its cape-like flaps spread wide, stirring a gust of swirling leaves below"
+    }
+  },
+  {
+    "id": "air-tailwind",
+    "name": "Tailwind",
+    "element": "air",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "buff",
+        "attack": 2,
+        "health": 2,
+        "target": "friendly-unit"
+      },
+      {
+        "do": "giveKeyword",
+        "keyword": "ranged",
+        "target": "friendly-unit"
+      }
+    ],
+    "echo": true,
+    "flavor": "The wind is on your side today.",
+    "art": {
+      "image": "art/cards/air-tailwind.png",
+      "prompt": "A small archer mouse with a cloak billowing forward as a friendly ribbon of glowing wind curls around her bow, hilltop at golden hour"
+    }
+  },
+  {
+    "id": "air-homeward-breeze",
+    "name": "Homeward Breeze",
+    "element": "air",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "bounce",
+        "target": "friendly-unit"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "Time to come home for supper.",
+    "art": {
+      "image": "art/cards/air-homeward-breeze.png",
+      "prompt": "A gentle breeze carrying a sleepy little hedgehog home on a floating leaf toward a cozy round door with a warm light in the window"
+    }
+  },
+  {
+    "id": "air-cyclone",
+    "name": "Cyclone",
+    "element": "air",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "enemy-unit"
+      }
+    ],
+    "echo": true,
+    "flavor": "Round and round and round it goes.",
+    "art": {
+      "image": "art/cards/air-cyclone.png",
+      "prompt": "A small swirling cyclone of pale blue wind, leaves and petals spinning over a meadow, a surprised field mouse holding its hat"
+    }
+  },
+  {
+    "id": "air-gust-glyph",
+    "name": "Gust Glyph",
+    "element": "air",
+    "type": "glyph",
+    "rarity": "common",
+    "cost": 1,
+    "glyph": {
+      "when": "enemy-attacks"
+    },
+    "effects": [
+      {
+        "do": "bounce",
+        "target": "trigger-unit"
+      }
+    ],
+    "flavor": "Come back when you've calmed down.",
+    "art": {
+      "image": "art/cards/air-gust-glyph.png",
+      "prompt": "A swirling pale rune drawn in the air with wisps of wind, hovering above a meadow path, dandelion seeds caught in its spiral"
+    }
+  },
+  {
+    "id": "air-barn-owl-sentinel",
+    "name": "Barn Owl Sentinel",
+    "element": "air",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 3,
+    "health": 4,
+    "keywords": ["ranged"],
+    "effects": [],
+    "flavor": "Sees everything. Mentions very little.",
+    "art": {
+      "image": "art/cards/air-barn-owl-sentinel.png",
+      "prompt": "A watchful barn owl in a small leather cap perched in the window of a hayloft at night, holding a tiny crossbow, moon behind"
+    }
+  },
+  {
+    "id": "air-dragonfly-duelist",
+    "name": "Dragonfly Duelist",
+    "element": "air",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "keywords": ["swift"],
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "buff",
+        "attack": 1,
+        "health": 0,
+        "target": "self",
+        "duration": "turn"
+      }
+    ],
+    "flavor": "Darts in, bows politely, darts out.",
+    "art": {
+      "image": "art/cards/air-dragonfly-duelist.png",
+      "prompt": "An iridescent dragonfly duelist with a needle-thin sword hovering over a pond, shimmering wings blurred with speed"
+    }
+  },
+  {
+    "id": "air-chime-bat",
+    "name": "Chime Bat",
+    "element": "air",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "summon",
+        "token": "token-wisp",
+        "count": 1
+      }
+    ],
+    "flavor": "Ring the chime, and the wisps come dancing.",
+    "art": {
+      "image": "art/cards/air-chime-bat.png",
+      "prompt": "A cute fruit bat hanging upside down from a branch holding a set of tiny wind chimes, little glowing wisps dancing around the chimes"
+    },
+    "balance": {
+      "note": "Spellsong value is conditional; simulations show it underperforms its paper score."
+    }
+  },
+  {
+    "id": "air-wisp-parade",
+    "name": "Wisp Parade",
+    "element": "air",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "summon",
+        "token": "token-wisp",
+        "count": 2
+      }
+    ],
+    "echo": true,
+    "flavor": "Everyone loves a parade.",
+    "art": {
+      "image": "art/cards/air-wisp-parade.png",
+      "prompt": "A cheerful line of small glowing wind wisps parading through the air above a village festival, ribbons and paper streamers fluttering"
+    }
+  },
+  {
+    "id": "air-windchime-glyph",
+    "name": "Windchime Glyph",
+    "element": "air",
+    "type": "glyph",
+    "rarity": "rare",
+    "cost": 2,
+    "glyph": {
+      "when": "enemy-spell"
+    },
+    "effects": [
+      {
+        "do": "summon",
+        "token": "token-wisp",
+        "count": 2
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "Every spell rings the chimes.",
+    "art": {
+      "image": "art/cards/air-windchime-glyph.png",
+      "prompt": "A glowing rune engraved on a set of wooden wind chimes hanging from a porch, two little wisps spinning out from the ringing chimes"
+    },
+    "balance": {
+      "note": "Air's go-wide plan folds to area damage; simulations needed above-curve Wisp makers."
+    }
+  },
+  {
+    "id": "air-galewing-hawk",
+    "name": "Galewing Hawk",
+    "element": "air",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "keywords": ["swift", "ranged"],
+    "effects": [],
+    "flavor": "She rides the first wind of every storm.",
+    "art": {
+      "image": "art/cards/air-galewing-hawk.png",
+      "prompt": "A proud hawk with silver-tipped wings riding a powerful gust high above cloud-wrapped hills, a small scarf snapping in the wind"
+    }
+  },
+  {
+    "id": "air-wispherd-hare",
+    "name": "Wispherd Hare",
+    "element": "air",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "summon",
+        "token": "token-wisp",
+        "count": 2
+      }
+    ],
+    "flavor": "Counting wisps is harder than counting sheep.",
+    "art": {
+      "image": "art/cards/air-wispherd-hare.png",
+      "prompt": "A gentle hare shepherd with a crook staff guiding a small flock of glowing wind wisps across a hilltop pasture at sunset"
+    },
+    "balance": {
+      "note": "Air's go-wide plan folds to area damage; simulations needed above-curve Wisp makers."
+    }
+  },
+  {
+    "id": "air-squall",
+    "name": "Squall",
+    "element": "air",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 4,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 1,
+        "target": "all-enemy-characters"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "echo": true,
+    "flavor": "Hold on to your hats.",
+    "art": {
+      "image": "art/cards/air-squall.png",
+      "prompt": "A sudden playful squall sweeping across a village square, hats, leaves and laundry flying, woodland folk laughing and chasing them"
+    }
+  },
+  {
+    "id": "air-tempest-owl",
+    "name": "Tempest Owl",
+    "element": "air",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 5,
+    "attack": 4,
+    "health": 5,
+    "keywords": ["ranged"],
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "bounce",
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "Her wings stir the weather for miles.",
+    "art": {
+      "image": "art/cards/air-tempest-owl.png",
+      "prompt": "A great grey owl with storm-cloud patterned feathers spreading her wings as swirling wind and soft lightning glow gather beneath them"
+    }
+  },
+  {
+    "id": "air-eye-of-the-storm",
+    "name": "Eye of the Storm",
+    "element": "air",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 5,
+    "effects": [
+      {
+        "do": "bounce",
+        "target": "all-enemy-units"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "In the middle, it's perfectly calm. Everywhere else, less so.",
+    "art": {
+      "image": "art/cards/air-eye-of-the-storm.png",
+      "prompt": "A calm sunlit clearing at the center of a vast swirling ring of wind and leaves, a small hare windcaller standing serenely in the middle"
+    }
+  },
+  {
+    "id": "air-skyvault-albatross",
+    "name": "Skyvault Albatross",
+    "element": "air",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 6,
+    "attack": 5,
+    "health": 5,
+    "keywords": ["swift", "ranged"],
+    "effects": [],
+    "flavor": "Has flown around the world twice, and brought souvenirs.",
+    "art": {
+      "image": "art/cards/air-skyvault-albatross.png",
+      "prompt": "A huge white albatross with enormous wings soaring above sea cliffs, a tiny mouse passenger with a map riding on its back"
+    }
+  },
+  {
+    "id": "air-call-the-galelings",
+    "name": "Call the Galelings",
+    "element": "air",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 6,
+    "effects": [
+      {
+        "do": "summon",
+        "token": "token-galeling",
+        "count": 2
+      }
+    ],
+    "flavor": "Whistle twice, and they come running on the wind.",
+    "art": {
+      "image": "art/cards/air-call-the-galelings.png",
+      "prompt": "A hare whistling with two fingers on a windy hill as two swallow-shaped wind spirits swoop down from the clouds toward him"
+    }
+  },
+  {
+    "id": "air-old-whistlewind",
+    "name": "Old Whistlewind",
+    "element": "air",
+    "type": "unit",
+    "rarity": "legendary",
+    "cost": 7,
+    "attack": 4,
+    "health": 6,
+    "keywords": ["swift", "ranged"],
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "bounce",
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "The oldest wind in the valley, and still the most mischievous.",
+    "art": {
+      "image": "art/cards/air-old-whistlewind.png",
+      "prompt": "An ancient wind spirit shaped like a long-bearded owl made of clouds and swirling breezes, playfully blowing a gust across the valley rooftops"
+    }
+  }
+]

@@ -1,0 +1,562 @@
+[
+  {
+    "id": "fire-ember-newt",
+    "name": "Ember Newt",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "damage",
+        "amount": 1,
+        "target": "enemy-hero"
+      }
+    ],
+    "flavor": "Small, warm, and very proud of it.",
+    "art": {
+      "image": "art/cards/fire-ember-newt.png",
+      "prompt": "A tiny orange newt with glowing ember spots along its back, sitting on a warm flat stone beside a crackling campfire, sparks drifting upward around it"
+    }
+  },
+  {
+    "id": "fire-kindling-sprite",
+    "name": "Kindling Sprite",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "buff",
+        "attack": 1,
+        "health": 0,
+        "target": "self"
+      }
+    ],
+    "flavor": "Every spell is another twig on its fire.",
+    "art": {
+      "image": "art/cards/fire-kindling-sprite.png",
+      "prompt": "A little flame spirit made of curled twigs with a dancing candle flame for hair and big friendly eyes, hopping happily on a neat pile of kindling"
+    }
+  },
+  {
+    "id": "fire-cinder-flick",
+    "name": "Cinder Flick",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "any-character"
+      }
+    ],
+    "flavor": "Mind the curtains.",
+    "art": {
+      "image": "art/cards/fire-cinder-flick.png",
+      "prompt": "A fox paw flicking a bright glowing cinder through the air, leaving a looping trail of tiny golden sparks, cozy cottage hearth softly blurred behind"
+    }
+  },
+  {
+    "id": "fire-lanternfox-scout",
+    "name": "Lanternfox Scout",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "keywords": ["swift"],
+    "effects": [],
+    "flavor": "Her lantern has never once gone out.",
+    "art": {
+      "image": "art/cards/fire-lanternfox-scout.png",
+      "prompt": "A young red fox scout in a patched travelling cloak, holding up a glowing brass lantern while trotting down a mossy forest path at dusk"
+    }
+  },
+  {
+    "id": "fire-robin-firebrand",
+    "name": "Robin Firebrand",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "damage",
+        "amount": 1,
+        "target": "enemy-character"
+      }
+    ],
+    "flavor": "Sings at dawn. Throws sparks at noon.",
+    "art": {
+      "image": "art/cards/fire-robin-firebrand.png",
+      "prompt": "A plump robin with a glowing ember-red breast wearing a tiny scarf, perched on a branch and tossing a small spark from its beak"
+    }
+  },
+  {
+    "id": "fire-cinder-hedgehog",
+    "name": "Cinder Hedgehog",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "effects": [
+      {
+        "on": "farewell",
+        "do": "damage",
+        "amount": 1,
+        "target": "random-enemy-unit"
+      }
+    ],
+    "flavor": "Curl up, warm up, pop!",
+    "art": {
+      "image": "art/cards/fire-cinder-hedgehog.png",
+      "prompt": "A round little hedgehog whose spine tips glow like warm embers, wearing a leather apron, smiling beside a small forge in a burrow workshop"
+    }
+  },
+  {
+    "id": "fire-kettle-boil",
+    "name": "Kettle Boil",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "enemy-unit"
+      }
+    ],
+    "overcharge": {
+      "lock": 2,
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 5,
+          "target": "enemy-unit"
+        }
+      ]
+    },
+    "flavor": "A watched pot never boils. An angry one does.",
+    "art": {
+      "image": "art/cards/fire-kettle-boil.png",
+      "prompt": "A round copper kettle on a stove whistling furiously, puffs of bright steam and orange magical sparks bursting from the spout, cozy kitchen"
+    }
+  },
+  {
+    "id": "fire-kindle-courage",
+    "name": "Kindle Courage",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "buff",
+        "attack": 2,
+        "health": 1,
+        "target": "friendly-unit"
+      },
+      {
+        "do": "giveKeyword",
+        "keyword": "swift",
+        "target": "friendly-unit"
+      }
+    ],
+    "flavor": "A warm word and a warmer cup of cocoa.",
+    "art": {
+      "image": "art/cards/fire-kindle-courage.png",
+      "prompt": "A small mouse knight standing tall as a warm golden aura of firelight wraps around him, tiny sparks lifting his cape, determined smile"
+    }
+  },
+  {
+    "id": "fire-spark-snare",
+    "name": "Spark Snare",
+    "element": "fire",
+    "type": "glyph",
+    "rarity": "rare",
+    "cost": 2,
+    "glyph": {
+      "when": "enemy-unit-played"
+    },
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 4,
+        "target": "trigger-unit"
+      }
+    ],
+    "flavor": "Please wipe your paws before entering.",
+    "art": {
+      "image": "art/cards/fire-spark-snare.png",
+      "prompt": "A glowing orange rune circle drawn in chalk on a doormat outside a round burrow door, little sparks waiting in its lines"
+    }
+  },
+  {
+    "id": "fire-kettle-salamander",
+    "name": "Kettle Salamander",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "dawn",
+        "do": "damage",
+        "amount": 1,
+        "target": "enemy-hero"
+      }
+    ],
+    "flavor": "Lives in the kettle. Pays rent in warmth.",
+    "art": {
+      "image": "art/cards/fire-kettle-salamander.png",
+      "prompt": "A cheerful orange salamander peeking out of a dented copper kettle, its tail curling into a small flame, morning light in a cottage kitchen"
+    }
+  },
+  {
+    "id": "fire-foxfire-duelist",
+    "name": "Foxfire Duelist",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 3,
+    "attack": 3,
+    "health": 2,
+    "keywords": ["swift"],
+    "effects": [],
+    "flavor": "First to the fight, first to the feast.",
+    "art": {
+      "image": "art/cards/fire-foxfire-duelist.png",
+      "prompt": "A dashing fox duelist in a feathered cap lunging forward with a slender rapier wreathed in pale blue-orange foxfire, autumn leaves swirling"
+    }
+  },
+  {
+    "id": "fire-scorch-trail",
+    "name": "Scorch Trail",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "enemy-unit"
+      },
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "enemy-hero"
+      }
+    ],
+    "flavor": "It always finds its way home.",
+    "art": {
+      "image": "art/cards/fire-scorch-trail.png",
+      "prompt": "A winding ribbon of bright friendly fire racing along a cobblestone path between toadstools, leaving glowing footprints behind"
+    }
+  },
+  {
+    "id": "fire-ember-bolt",
+    "name": "Ember Bolt",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "enemy-character"
+      }
+    ],
+    "overcharge": {
+      "lock": 1,
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 5,
+          "target": "enemy-character"
+        }
+      ]
+    },
+    "flavor": "Aim high. Then aim slightly higher.",
+    "art": {
+      "image": "art/cards/fire-ember-bolt.png",
+      "prompt": "A glowing ember arrow streaking through the twilight sky above a woodland village, trailing warm orange sparks like a comet"
+    }
+  },
+  {
+    "id": "fire-backdraft-glyph",
+    "name": "Backdraft Glyph",
+    "element": "fire",
+    "type": "glyph",
+    "rarity": "rare",
+    "cost": 3,
+    "glyph": {
+      "when": "enemy-attacks"
+    },
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 5,
+        "target": "trigger-unit"
+      }
+    ],
+    "flavor": "Knock first.",
+    "art": {
+      "image": "art/cards/fire-backdraft-glyph.png",
+      "prompt": "A glowing rune carved into a sturdy wooden door, a gust of warm flame and sparks bursting outward from it in a cozy hallway"
+    }
+  },
+  {
+    "id": "fire-blazetail-ranger",
+    "name": "Blazetail Ranger",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "damage",
+        "amount": 2,
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "Her arrows are lit before they leave the bow.",
+    "art": {
+      "image": "art/cards/fire-blazetail-ranger.png",
+      "prompt": "A red squirrel ranger with a bushy tail tipped in soft flame, drawing a wooden bow with a glowing ember arrow, standing on a mossy log"
+    }
+  },
+  {
+    "id": "fire-ember-matron",
+    "name": "Ember Matron",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 4,
+    "attack": 3,
+    "health": 5,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "damage",
+        "amount": 1,
+        "target": "random-enemy-character"
+      }
+    ],
+    "flavor": "She has taught every young salamander in the valley how to glow.",
+    "art": {
+      "image": "art/cards/fire-ember-matron.png",
+      "prompt": "A large motherly salamander in a flowing shawl of embers, gently stirring a cauldron of glowing orange light while tiny salamanders watch"
+    }
+  },
+  {
+    "id": "fire-hearthguard-smith",
+    "name": "Hearthguard Smith",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 3,
+    "health": 4,
+    "keywords": ["guardian"],
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "buff",
+        "attack": 1,
+        "health": 0,
+        "target": "friendly-unit"
+      }
+    ],
+    "flavor": "Every blade she sharpens comes back sharper.",
+    "art": {
+      "image": "art/cards/fire-hearthguard-smith.png",
+      "prompt": "A stout hedgehog blacksmith in a thick leather apron holding up a glowing horseshoe with tongs, standing protectively before her warm forge"
+    }
+  },
+  {
+    "id": "fire-fireworks-volley",
+    "name": "Fireworks Volley",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 4,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 1,
+        "target": "all-enemy-characters"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "The midsummer festival gets a little out of paw.",
+    "art": {
+      "image": "art/cards/fire-fireworks-volley.png",
+      "prompt": "Colorful festival fireworks bursting over a woodland village of round doors and paper lanterns, little animals watching in delight"
+    }
+  },
+  {
+    "id": "fire-torchbearer-vixen",
+    "name": "Torchbearer Vixen",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 5,
+    "attack": 5,
+    "health": 3,
+    "keywords": ["swift"],
+    "effects": [],
+    "flavor": "Where she runs, the night steps aside.",
+    "art": {
+      "image": "art/cards/fire-torchbearer-vixen.png",
+      "prompt": "A fearless vixen sprinting through a dark forest with a bright torch held high, her cloak streaming behind her, fireflies scattering"
+    }
+  },
+  {
+    "id": "fire-great-bonfire",
+    "name": "Great Bonfire",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 5,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 5,
+        "target": "enemy-unit"
+      },
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "neighbours"
+      }
+    ],
+    "flavor": "Everyone is welcome to warm their paws. From a distance.",
+    "art": {
+      "image": "art/cards/fire-great-bonfire.png",
+      "prompt": "A towering festival bonfire in a forest clearing at night, spirals of golden sparks rising to the stars, silhouettes of dancing woodland folk around it"
+    }
+  },
+  {
+    "id": "fire-kiln-elder",
+    "name": "Kiln Elder",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 6,
+    "attack": 4,
+    "health": 5,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "damage",
+        "amount": 1,
+        "target": "all-enemy-characters"
+      }
+    ],
+    "flavor": "She fired the first teacup in Hollowmere and has never let anyone forget it.",
+    "art": {
+      "image": "art/cards/fire-kiln-elder.png",
+      "prompt": "An ancient wise fox potter with silver-tipped fur opening the door of a great brick kiln, a wave of warm golden heat and sparks rolling out"
+    }
+  },
+  {
+    "id": "fire-ember-rain",
+    "name": "Ember Rain",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 5,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "all-enemy-units"
+      }
+    ],
+    "overcharge": {
+      "lock": 2,
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 3,
+          "target": "all-enemy-units"
+        }
+      ]
+    },
+    "flavor": "Bring an umbrella. A fireproof one.",
+    "art": {
+      "image": "art/cards/fire-ember-rain.png",
+      "prompt": "Gentle glowing embers falling like warm rain over a forest valley at dusk, a small fox holding a leaf umbrella looking up in wonder"
+    }
+  },
+  {
+    "id": "fire-sunburst-kettle",
+    "name": "Sunburst Kettle",
+    "element": "fire",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 7,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "all-enemy-units"
+      }
+    ],
+    "flavor": "Tea is ready.",
+    "art": {
+      "image": "art/cards/fire-sunburst-kettle.png",
+      "prompt": "An enormous enchanted copper kettle on a hilltop releasing a brilliant burst of sunlight-colored steam that spreads in rings across the valley"
+    }
+  },
+  {
+    "id": "fire-cinderwing",
+    "name": "Cinderwing, Hearth Phoenix",
+    "element": "fire",
+    "type": "unit",
+    "rarity": "legendary",
+    "cost": 7,
+    "attack": 6,
+    "health": 5,
+    "effects": [
+      {
+        "on": "farewell",
+        "do": "summon",
+        "token": "token-cinder-fledgling",
+        "count": 1
+      }
+    ],
+    "flavor": "Every winter she settles into the village hearth, and every spring she rises again.",
+    "art": {
+      "image": "art/cards/fire-cinderwing.png",
+      "prompt": "A majestic gentle phoenix with long flowing feathers of amber and gold flame, wings spread wide above a village chimney, warm light spilling over snowy rooftops"
+    }
+  }
+]

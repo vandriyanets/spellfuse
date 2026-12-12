@@ -1,0 +1,14 @@
+{
+  "size": "1024x1024 (square, 1:1)",
+  "format": "PNG or WebP",
+  "prefix": "Cozy storybook fantasy illustration for a collectible card game, square 1:1 composition. Warm hand-painted watercolor and gouache textures with delicate ink linework, soft golden light, gentle glowing magic, lush woodland details such as moss, ferns, mushrooms, lanterns and wildflowers. Charming anthropomorphic woodland folk in handmade clothing, wholesome and whimsical, calm and friendly expressions.",
+  "suffix": "Single clear subject, centered, readable silhouette at small size, plenty of breathing room around the subject. No text, no letters, no numbers, no card frame, no border, no watermark, no gore, nothing scary or grim.",
+  "elementAccents": {
+    "fire": "Color accents of ember orange, candle amber and lantern gold.",
+    "water": "Color accents of soft teal, river blue and pearly mist.",
+    "earth": "Color accents of moss green, warm umber and acorn brown.",
+    "air": "Color accents of pale sky blue, cloud white and dandelion silver.",
+    "arcane": "Color accents of lavender, twilight violet and starlight silver."
+  },
+  "heroSuffix": "Character portrait, head and shoulders, facing slightly to the side, framed by a soft vignette."
+}

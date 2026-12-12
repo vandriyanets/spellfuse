@@ -1,0 +1,95 @@
+{
+  "elements": {
+    "fire": {
+      "name": "Fire",
+      "color": "#d9692e",
+      "infusion": { "attack": 2, "health": 0, "keywords": [], "attunement": 0 }
+    },
+    "water": {
+      "name": "Water",
+      "color": "#3489a8",
+      "infusion": { "attack": 0, "health": 2, "keywords": ["lifebond"], "attunement": 0 }
+    },
+    "earth": {
+      "name": "Earth",
+      "color": "#6b8a35",
+      "infusion": { "attack": 0, "health": 3, "keywords": ["guardian"], "attunement": 0 }
+    },
+    "air": {
+      "name": "Air",
+      "color": "#5f97b8",
+      "infusion": { "attack": 1, "health": 1, "keywords": ["ranged"], "attunement": 0 }
+    },
+    "arcane": {
+      "name": "Arcane",
+      "color": "#8a67b4",
+      "infusion": { "attack": 1, "health": 1, "keywords": [], "attunement": 1 }
+    }
+  },
+  "reactions": {
+    "fire+fire": {
+      "id": "blaze",
+      "name": "Blaze",
+      "effects": [{ "do": "damage", "amount": 3, "target": "enemy-hero" }]
+    },
+    "water+water": {
+      "id": "tide",
+      "name": "Tide",
+      "effects": [{ "do": "draw", "amount": 1 }]
+    },
+    "earth+earth": {
+      "id": "grove",
+      "name": "Grove",
+      "effects": [{ "do": "summon", "token": "token-mossback-stump", "count": 1 }]
+    },
+    "air+air": {
+      "id": "whirl",
+      "name": "Whirl",
+      "effects": [{ "do": "bounce", "target": "enemy-unit", "filter": { "maxCost": 3 } }]
+    },
+    "fire+water": {
+      "id": "steam",
+      "name": "Steam",
+      "effects": [{ "do": "hush", "target": "enemy-unit" }]
+    },
+    "fire+earth": {
+      "id": "magma",
+      "name": "Magma",
+      "effects": [{ "do": "damage", "amount": 1, "target": "all-enemy-units" }]
+    },
+    "fire+air": {
+      "id": "wildfire",
+      "name": "Wildfire",
+      "effects": [
+        { "do": "damage", "amount": 2, "target": "enemy-unit" },
+        { "do": "damage", "amount": 1, "target": "neighbours" }
+      ]
+    },
+    "water+earth": {
+      "id": "bloom",
+      "name": "Bloom",
+      "effects": [{ "do": "heal", "amount": 3, "target": "all-friendly-characters" }]
+    },
+    "water+air": {
+      "id": "frost",
+      "name": "Frost",
+      "effects": [
+        { "do": "freeze", "target": "enemy-unit" },
+        { "do": "freeze", "target": "random-other-enemy-unit" }
+      ]
+    },
+    "earth+air": {
+      "id": "sandstorm",
+      "name": "Sandstorm",
+      "effects": [
+        {
+          "do": "buff",
+          "attack": -1,
+          "health": 0,
+          "target": "all-enemy-units",
+          "duration": "until-your-next-turn"
+        }
+      ]
+    }
+  }
+}

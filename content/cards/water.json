@@ -1,0 +1,539 @@
+[
+  {
+    "id": "water-puddle-frog",
+    "name": "Puddle Frog",
+    "element": "water",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "heal",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "Every puddle is a pond if you're small enough.",
+    "art": {
+      "image": "art/cards/water-puddle-frog.png",
+      "prompt": "A tiny green frog wearing a yellow raincoat splashing happily in a rain puddle on a cobblestone lane, raindrops sparkling"
+    }
+  },
+  {
+    "id": "water-kingfisher-lookout",
+    "name": "Kingfisher Lookout",
+    "element": "water",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "freeze",
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "Nothing moves on the river without her noticing.",
+    "art": {
+      "image": "art/cards/water-kingfisher-lookout.png",
+      "prompt": "A bright blue and orange kingfisher perched on a reed above a misty river, wearing a tiny spyglass on a ribbon, frost crystals forming on the reed"
+    }
+  },
+  {
+    "id": "water-frost-nip",
+    "name": "Frost Nip",
+    "element": "water",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 1,
+        "target": "enemy-unit"
+      },
+      {
+        "do": "freeze",
+        "target": "enemy-unit"
+      }
+    ],
+    "echo": true,
+    "flavor": "Just a little chill. Mind your nose.",
+    "art": {
+      "image": "art/cards/water-frost-nip.png",
+      "prompt": "A delicate swirl of glittering frost blowing from an otter's cupped paws, tiny snowflakes and ice crystals sparkling in the air"
+    }
+  },
+  {
+    "id": "water-otter-courier",
+    "name": "Otter Courier",
+    "element": "water",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 1,
+    "health": 2,
+    "effects": [
+      {
+        "on": "farewell",
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "The letters always arrive. Slightly damp.",
+    "art": {
+      "image": "art/cards/water-otter-courier.png",
+      "prompt": "A young otter floating on its back down a gentle stream with a satchel of sealed letters on its belly, wearing a little postal cap"
+    }
+  },
+  {
+    "id": "water-reed-heron",
+    "name": "Reed Heron",
+    "element": "water",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "keywords": ["lifebond"],
+    "effects": [],
+    "flavor": "Patient as the river, and twice as kind.",
+    "art": {
+      "image": "art/cards/water-reed-heron.png",
+      "prompt": "A graceful grey heron in a flowing teal robe standing among tall reeds at dawn, a soft healing glow around its long beak"
+    }
+  },
+  {
+    "id": "water-brook-blessing",
+    "name": "Brook Blessing",
+    "element": "water",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "heal",
+        "amount": 3,
+        "target": "any-character"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "A sip of springwater and a good night's sleep.",
+    "art": {
+      "image": "art/cards/water-brook-blessing.png",
+      "prompt": "Paws cupping clear glowing springwater from a mossy brook, gentle blue light rising like mist, forget-me-not flowers along the bank"
+    }
+  },
+  {
+    "id": "water-bubble-ward",
+    "name": "Bubble Ward",
+    "element": "water",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "giveKeyword",
+        "keyword": "barrier",
+        "target": "friendly-unit"
+      },
+      {
+        "do": "buff",
+        "attack": 0,
+        "health": 2,
+        "target": "friendly-unit"
+      }
+    ],
+    "flavor": "Perfectly safe, until someone sneezes.",
+    "art": {
+      "image": "art/cards/water-bubble-ward.png",
+      "prompt": "A little vole curled up safely inside a giant shimmering iridescent soap bubble floating above a pond, rainbow reflections on its surface"
+    }
+  },
+  {
+    "id": "water-undertow",
+    "name": "Undertow",
+    "element": "water",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "bounce",
+        "target": "enemy-unit"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "The river decides who stays.",
+    "art": {
+      "image": "art/cards/water-undertow.png",
+      "prompt": "A gentle swirling current in a clear stream carrying a surprised beetle in a leaf boat back downstream, ripples glowing teal"
+    }
+  },
+  {
+    "id": "water-frozen-pond-glyph",
+    "name": "Frozen Pond Glyph",
+    "element": "water",
+    "type": "glyph",
+    "rarity": "common",
+    "cost": 2,
+    "glyph": {
+      "when": "enemy-attacks"
+    },
+    "effects": [
+      {
+        "do": "freeze",
+        "target": "trigger-unit"
+      },
+      {
+        "do": "heal",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "Slippery when crossed.",
+    "art": {
+      "image": "art/cards/water-frozen-pond-glyph.png",
+      "prompt": "A glowing pale blue rune etched in the ice of a small frozen pond, frost patterns spreading from it, snowy reeds around"
+    }
+  },
+  {
+    "id": "water-brook-otter-sage",
+    "name": "Brook Otter Sage",
+    "element": "water",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "heal",
+        "amount": 1,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "Every spell is a song, and every song soothes.",
+    "art": {
+      "image": "art/cards/water-brook-otter-sage.png",
+      "prompt": "A calm otter sage sitting cross-legged on a smooth river stone playing a reed flute, glowing music notes drifting over the water like bubbles"
+    }
+  },
+  {
+    "id": "water-mistcaller-toad",
+    "name": "Mistcaller Toad",
+    "element": "water",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "freeze",
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "One croak, and the whole marsh goes still.",
+    "art": {
+      "image": "art/cards/water-mistcaller-toad.png",
+      "prompt": "A plump wise toad in a hooded cloak puffing out a cool silvery mist that frosts the lily pads around it, moonlit marsh"
+    }
+  },
+  {
+    "id": "water-shellback-crab",
+    "name": "Shellback Crab",
+    "element": "water",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 2,
+    "health": 5,
+    "keywords": ["guardian"],
+    "effects": [],
+    "flavor": "He has guarded this bridge for years. Nobody has tried to cross it.",
+    "art": {
+      "image": "art/cards/water-shellback-crab.png",
+      "prompt": "A sturdy river crab with a mossy shell and a tiny knitted hat standing guard at the end of a little wooden footbridge, claws raised politely"
+    }
+  },
+  {
+    "id": "water-riverwise-study",
+    "name": "Riverwise Study",
+    "element": "water",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "draw",
+        "amount": 2
+      }
+    ],
+    "flavor": "Some books are best read by the water.",
+    "art": {
+      "image": "art/cards/water-riverwise-study.png",
+      "prompt": "An open book on a riverside rock with glowing blue letters lifting off the pages like water droplets, a teacup and spectacles beside it"
+    }
+  },
+  {
+    "id": "water-still-waters-glyph",
+    "name": "Still Waters Glyph",
+    "element": "water",
+    "type": "glyph",
+    "rarity": "rare",
+    "cost": 4,
+    "glyph": {
+      "when": "enemy-spell"
+    },
+    "effects": [
+      {
+        "do": "counter"
+      }
+    ],
+    "flavor": "Shh. Listen to the water.",
+    "art": {
+      "image": "art/cards/water-still-waters-glyph.png",
+      "prompt": "A perfectly still moonlit pond with a glowing circular rune reflected on its mirror surface, a single ripple frozen mid-spread"
+    }
+  },
+  {
+    "id": "water-millpond-duchess",
+    "name": "Millpond Duchess",
+    "element": "water",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "She knows everyone's secrets, and keeps most of them.",
+    "art": {
+      "image": "art/cards/water-millpond-duchess.png",
+      "prompt": "An elegant duck duchess in a lace bonnet and pearl necklace gliding across a millpond, reading a letter, the waterwheel turning behind her"
+    }
+  },
+  {
+    "id": "water-lilypad-warden",
+    "name": "Lilypad Warden",
+    "element": "water",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 3,
+    "health": 4,
+    "keywords": ["guardian"],
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "heal",
+        "amount": 3,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "No one swims past without being offered a towel.",
+    "art": {
+      "image": "art/cards/water-lilypad-warden.png",
+      "prompt": "A large frog warden in leafy armor holding a lily-pad shield and a reed spear, standing on a giant lily pad with a gentle smile"
+    }
+  },
+  {
+    "id": "water-millpond-tea",
+    "name": "Millpond Tea",
+    "element": "water",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 4,
+    "effects": [
+      {
+        "do": "heal",
+        "amount": 4,
+        "target": "friendly-hero"
+      },
+      {
+        "do": "draw",
+        "amount": 2
+      }
+    ],
+    "flavor": "Everything is better after tea.",
+    "art": {
+      "image": "art/cards/water-millpond-tea.png",
+      "prompt": "A cozy tea party on a wooden jetty over a millpond, a steaming teapot with blue swirling steam, cups and cakes on a checkered cloth"
+    }
+  },
+  {
+    "id": "water-tidecaller-elder",
+    "name": "Tidecaller Elder",
+    "element": "water",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 5,
+    "attack": 4,
+    "health": 5,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "freeze",
+        "target": "random-enemy-unit"
+      }
+    ],
+    "flavor": "When she raises her staff, the river holds its breath.",
+    "art": {
+      "image": "art/cards/water-tidecaller-elder.png",
+      "prompt": "An ancient otter elder with a long white beard raising a coral staff, a spiral of teal water and frost swirling around her above a misty lake"
+    }
+  },
+  {
+    "id": "water-frog-chorus",
+    "name": "Frog Chorus",
+    "element": "water",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 5,
+    "attack": 4,
+    "health": 5,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "freeze",
+        "target": "random-enemy-unit",
+        "count": 2
+      }
+    ],
+    "flavor": "Their evening song can freeze you in your tracks. Mostly with embarrassment.",
+    "art": {
+      "image": "art/cards/water-frog-chorus.png",
+      "prompt": "A choir of frogs in tiny bow ties singing on a log at twilight, their song visible as glowing frosty notes drifting over the pond"
+    }
+  },
+  {
+    "id": "water-hailstorm",
+    "name": "Hailstorm",
+    "element": "water",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 5,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "all-enemy-units"
+      },
+      {
+        "do": "freeze",
+        "target": "all-enemy-units"
+      }
+    ],
+    "flavor": "Bring the washing in.",
+    "art": {
+      "image": "art/cards/water-hailstorm.png",
+      "prompt": "Sparkling hailstones and swirling snow falling over a woodland clearing, glowing blue magic in the clouds, a little hedgehog hiding under a mushroom"
+    }
+  },
+  {
+    "id": "water-moonpool-matriarch",
+    "name": "Moonpool Matriarch",
+    "element": "water",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 6,
+    "attack": 5,
+    "health": 5,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "bounce",
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "She sends visitors home with a gentle wave.",
+    "art": {
+      "image": "art/cards/water-moonpool-matriarch.png",
+      "prompt": "A serene otter matriarch rising from a moonlit pool wearing a crown of water lilies, a graceful wave of silver water curling from her paws"
+    }
+  },
+  {
+    "id": "water-tidal-wave",
+    "name": "Tidal Wave",
+    "element": "water",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 6,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "all-enemy-units"
+      }
+    ],
+    "flavor": "The pond overflows, and everyone gets a bath.",
+    "art": {
+      "image": "art/cards/water-tidal-wave.png",
+      "prompt": "A huge curling wave of glowing teal water sweeping across a meadow, carrying leaves and lily pads, sunlight shining through its crest"
+    }
+  },
+  {
+    "id": "water-deluge",
+    "name": "Deluge",
+    "element": "water",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 8,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 4,
+        "target": "all-units"
+      }
+    ],
+    "flavor": "Afterwards, the whole valley smells of rain and fresh starts.",
+    "art": {
+      "image": "art/cards/water-deluge.png",
+      "prompt": "A torrential magical downpour over a woodland valley, rivers of rain flowing between the trees, woodland folk sheltering under huge leaves"
+    }
+  },
+  {
+    "id": "water-grandmother-brook",
+    "name": "Grandmother Brook",
+    "element": "water",
+    "type": "unit",
+    "rarity": "legendary",
+    "cost": 8,
+    "attack": 5,
+    "health": 7,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "freeze",
+        "target": "all-enemy-units"
+      }
+    ],
+    "flavor": "The river is old, and she is the river.",
+    "art": {
+      "image": "art/cards/water-grandmother-brook.png",
+      "prompt": "A colossal gentle river spirit shaped like an old turtle made of flowing water and moss, rising from a waterfall pool, small animals riding on her shell"
+    },
+    "balance": {
+      "note": "Freezing the whole enemy board is a huge tempo swing; simulations rated it far above its paper value, so the body is small."
+    }
+  }
+]

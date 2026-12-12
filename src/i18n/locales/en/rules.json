@@ -1,0 +1,138 @@
+{
+  "kw": {
+    "guardian": "Guardian",
+    "swift": "Swift",
+    "ranged": "Ranged",
+    "barrier": "Barrier",
+    "lifebond": "Lifebond",
+    "elusive": "Elusive",
+    "attunement": "Attunement +{{n}}",
+    "echo": "Echo",
+    "overcharge": "Overcharge ({{n}})",
+    "frozen": "Frozen",
+    "hushed": "Hushed",
+    "ascended": "Ascended"
+  },
+  "kwHelp": {
+    "guardian": "Enemies must attack Guardians first (Ranged units ignore this).",
+    "swift": "Can attack the turn it is played.",
+    "ranged": "Can attack any target, ignoring Guardians.",
+    "barrier": "Prevents the first damage this unit would take.",
+    "lifebond": "Damage this unit deals also heals your hero.",
+    "elusive": "Enemy spells, hero powers and Reactions can't target this unit.",
+    "attunement": "Your spells deal and restore +{{n}} more while this unit is on the board.",
+    "echo": "After you cast it, a copy that costs {{n}} more returns to your hand until the end of the turn.",
+    "overcharge": "You may cast the stronger version; {{n}} of your mana crystals are then locked next turn.",
+    "frozen": "Frozen units skip their next attack.",
+    "hushed": "Hushed units lost their text, keywords, buffs and infusions.",
+    "ascended": "Infused with two elements: it unleashed their Reaction.",
+    "arrive": "Happens when you play this unit from your hand.",
+    "farewell": "Happens when this unit faints.",
+    "dawn": "Happens at the start of your turn.",
+    "dusk": "Happens at the end of your turn.",
+    "spellsong": "Happens after you cast a spell (a fusion counts as two).",
+    "glyph": "Set face-down. It springs automatically during the opponent's turn."
+  },
+  "trigger": {
+    "arrive": "Arrive",
+    "farewell": "Farewell",
+    "dawn": "Dawn",
+    "dusk": "Dusk",
+    "spellsong": "Spellsong"
+  },
+  "glyph": {
+    "enemy-unit-played": "When the enemy plays a unit:",
+    "enemy-attacks": "When an enemy unit attacks:",
+    "enemy-spell": "When the enemy casts a spell:",
+    "friendly-unit-faints": "When a friendly unit faints:"
+  },
+  "target": {
+    "any-character": "a character",
+    "enemy-character": "an enemy",
+    "enemy-unit": "an enemy unit",
+    "friendly-unit": "a friendly unit",
+    "any-unit": "a unit",
+    "friendly-character": "a friendly character",
+    "self": "this unit",
+    "enemy-hero": "the enemy hero",
+    "friendly-hero": "your hero",
+    "all-enemy-units": "all enemy units",
+    "all-friendly-units": "your units",
+    "all-other-friendly-units": "your other units",
+    "all-units": "all units",
+    "all-enemy-characters": "all enemies",
+    "all-friendly-characters": "all friendly characters",
+    "random-enemy-unit_one": "a random enemy unit",
+    "random-enemy-unit_other": "{{countWord}} random enemy units",
+    "random-enemy-character": "a random enemy",
+    "random-other-enemy-unit": "another random enemy unit",
+    "neighbours": "its neighbours",
+    "trigger-unit": "it",
+    "maxCost": "{{base}} that costs {{n}} or less",
+    "maxAttack": "{{base}} with {{n}} or less Attack",
+    "it": "it",
+    "them": "them"
+  },
+  "num": {
+    "1": "one",
+    "2": "two",
+    "3": "three",
+    "4": "four",
+    "5": "five"
+  },
+  "do": {
+    "damage": "Deal {{amount}} damage to {{target}}.",
+    "heal": "Restore {{amount}} Health to {{target}}.",
+    "armor": "Gain {{amount}} Armor.",
+    "draw_one": "Draw a card.",
+    "draw_other": "Draw {{count}} cards.",
+    "summon_one": "Summon a {{stats}} {{name}}.",
+    "summon_other": "Summon {{countWord}} {{stats}} {{name}}s.",
+    "buff": "Give {{target}} {{stats}}{{duration}}.",
+    "buff_self": "Gain {{stats}}{{duration}}.",
+    "giveKeyword": "Give {{target}} {{keyword}}.",
+    "freeze": "Freeze {{target}}.",
+    "hush": "Hush {{target}}.",
+    "bounce": "Return {{target}} to its owner's hand.",
+    "bounce_many": "Return {{target}} to their owners' hands.",
+    "bounce_friendly": "Return {{target}} to your hand.",
+    "destroy": "Destroy {{target}}.",
+    "transform": "Transform {{target}} into a {{stats}} {{name}}.",
+    "addToHand": "Add a {{name}} to your hand.",
+    "addToHand_trigger": "Add a copy of it to your hand.",
+    "costModify": "Your next spell this turn costs {{amount}} less.",
+    "counter": "Counter it.",
+    "gainMana": "Gain {{amount}} Mana this turn."
+  },
+  "duration": {
+    "turn": " this turn",
+    "until-your-next-turn": " until your next turn"
+  },
+  "stats": {
+    "attack": "{{sign}}{{n}} Attack",
+    "health": "+{{n}} Health",
+    "both": "{{a}}/{{h}}"
+  },
+  "cond": {
+    "spellsThisTurn": "If you've cast another spell this turn, {{text}}"
+  },
+  "overchargeLine": "Overcharge ({{n}}): {{text}}",
+  "type": {
+    "unit": "Unit",
+    "spell": "Spell",
+    "glyph": "Glyph"
+  },
+  "rarity": {
+    "common": "Common",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  },
+  "element": {
+    "fire": "Fire",
+    "water": "Water",
+    "earth": "Earth",
+    "air": "Air",
+    "arcane": "Arcane"
+  }
+}

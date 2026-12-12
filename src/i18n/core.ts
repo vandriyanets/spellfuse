@@ -1,0 +1,23 @@
+import i18next from 'i18next';
+import enRules from './locales/en/rules.json';
+import enUi from './locales/en/ui.json';
+
+export const LANGUAGES = [{ code: 'en', name: 'English' }] as const;
+
+/** Framework-free i18n instance shared by the UI, the rules-text generator and the Node scripts. */
+export const i18n = i18next.createInstance();
+void i18n.init({
+  lng: 'en',
+  fallbackLng: 'en',
+  ns: ['ui', 'rules'],
+  defaultNS: 'ui',
+  resources: { en: { ui: enUi, rules: enRules } },
+  interpolation: { escapeValue: false },
+  initAsync: false,
+  returnNull: false,
+});
+
+export const tr = (key: string, opts?: Record<string, unknown>) =>
+  i18n.t(key, { ns: 'rules', ...opts }) as string;
+export const tu = (key: string, opts?: Record<string, unknown>) =>
+  i18n.t(key, { ns: 'ui', ...opts }) as string;

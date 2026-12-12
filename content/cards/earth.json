@@ -1,0 +1,547 @@
+[
+  {
+    "id": "earth-mossling-sprout",
+    "name": "Mossling Sprout",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "keywords": ["guardian"],
+    "effects": [],
+    "flavor": "Small, green, and absolutely not moving.",
+    "art": {
+      "image": "art/cards/earth-mossling-sprout.png",
+      "prompt": "A tiny round moss creature with a single sprout leaf on its head, standing firmly on a pebble with its stubby arms crossed, forest floor"
+    }
+  },
+  {
+    "id": "earth-acorn-beetle",
+    "name": "Acorn Beetle",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "keywords": ["barrier"],
+    "effects": [],
+    "flavor": "Wears an acorn cap. Takes it very seriously.",
+    "art": {
+      "image": "art/cards/earth-acorn-beetle.png",
+      "prompt": "A shiny little beetle wearing an acorn cap as a helmet, holding a leaf shield, with a soft green protective glow around it"
+    }
+  },
+  {
+    "id": "earth-barkskin-balm",
+    "name": "Barkskin Balm",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "buff",
+        "attack": 1,
+        "health": 2,
+        "target": "friendly-unit"
+      }
+    ],
+    "flavor": "Rub in gently. Smells of pine.",
+    "art": {
+      "image": "art/cards/earth-barkskin-balm.png",
+      "prompt": "A small clay jar of glowing green salve with pine needles and bark, a badger paw scooping some out, herbs drying above a workbench"
+    }
+  },
+  {
+    "id": "earth-tunnel-mole",
+    "name": "Tunnel Mole",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "armor",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "Digs in. Literally.",
+    "art": {
+      "image": "art/cards/earth-tunnel-mole.png",
+      "prompt": "A cheerful mole with a miner's lantern helmet popping out of a fresh tunnel in a garden, clumps of soil and roots around him"
+    }
+  },
+  {
+    "id": "earth-toadstool-guard",
+    "name": "Toadstool Guard",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "keywords": ["guardian"],
+    "effects": [],
+    "flavor": "Halt! Who goes there? Oh, hello.",
+    "art": {
+      "image": "art/cards/earth-toadstool-guard.png",
+      "prompt": "A little mushroom-folk guard with a red spotted toadstool cap, holding a twig spear, standing at attention beside a tiny gate in the woods"
+    }
+  },
+  {
+    "id": "earth-badger-cub",
+    "name": "Badger Cub",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "effects": [
+      {
+        "on": "dawn",
+        "do": "buff",
+        "attack": 0,
+        "health": 1,
+        "target": "self"
+      }
+    ],
+    "flavor": "Grows a little bigger every morning, and a little hungrier.",
+    "art": {
+      "image": "art/cards/earth-badger-cub.png",
+      "prompt": "A sleepy fluffy badger cub stretching and yawning in the morning sun outside a burrow, wearing an oversized knitted sweater"
+    }
+  },
+  {
+    "id": "earth-pebble-shield",
+    "name": "Pebble Shield",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "armor",
+        "amount": 3,
+        "target": "friendly-hero"
+      },
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "Every pebble promises to do its part.",
+    "art": {
+      "image": "art/cards/earth-pebble-shield.png",
+      "prompt": "Dozens of smooth river pebbles floating together to form a round glowing shield in front of a small badger, soft green light"
+    }
+  },
+  {
+    "id": "earth-rootgrip",
+    "name": "Rootgrip",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "destroy",
+        "target": "enemy-unit",
+        "filter": {
+          "maxAttack": 2
+        }
+      }
+    ],
+    "flavor": "The forest floor is very welcoming. Sometimes too welcoming.",
+    "art": {
+      "image": "art/cards/earth-rootgrip.png",
+      "prompt": "Gentle curling tree roots rising from the forest floor to wrap a surprised little creature in a cozy cocoon of roots and moss"
+    }
+  },
+  {
+    "id": "earth-sprouting-ward",
+    "name": "Sprouting Ward",
+    "element": "earth",
+    "type": "glyph",
+    "rarity": "common",
+    "cost": 2,
+    "glyph": {
+      "when": "friendly-unit-faints"
+    },
+    "effects": [
+      {
+        "do": "summon",
+        "token": "token-mossback-stump",
+        "count": 1
+      }
+    ],
+    "flavor": "Where one falls, something new takes root.",
+    "art": {
+      "image": "art/cards/earth-sprouting-ward.png",
+      "prompt": "A glowing green rune drawn in the soil of a garden bed, a little seedling sprouting from its center in a beam of soft light"
+    }
+  },
+  {
+    "id": "earth-mushroom-elder",
+    "name": "Mushroom Elder",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 3,
+    "health": 4,
+    "keywords": ["guardian"],
+    "effects": [],
+    "flavor": "He has seen a thousand rains and liked every one.",
+    "art": {
+      "image": "art/cards/earth-mushroom-elder.png",
+      "prompt": "An old wise mushroom-folk elder with a broad brown cap and a long mossy beard, leaning on a twisted root cane in a damp shady glade"
+    }
+  },
+  {
+    "id": "earth-shellhome-tortoise",
+    "name": "Shellhome Tortoise",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 3,
+    "attack": 1,
+    "health": 4,
+    "keywords": ["guardian", "barrier"],
+    "effects": [],
+    "flavor": "Carries a whole garden on her back, and her neighbours too.",
+    "art": {
+      "image": "art/cards/earth-shellhome-tortoise.png",
+      "prompt": "A gentle tortoise with a tiny cottage garden growing on her shell, complete with flowers and a little fence, a faint green shield shimmering around her"
+    }
+  },
+  {
+    "id": "earth-tremor",
+    "name": "Tremor",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 1,
+        "target": "all-enemy-units"
+      },
+      {
+        "do": "armor",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "overcharge": {
+      "lock": 2,
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 2,
+          "target": "all-enemy-units"
+        },
+        {
+          "do": "armor",
+          "amount": 2,
+          "target": "friendly-hero"
+        }
+      ]
+    },
+    "flavor": "The hill clears its throat.",
+    "art": {
+      "image": "art/cards/earth-tremor.png",
+      "prompt": "A grassy hillside rippling like a wave, pebbles and acorns bouncing into the air, a badger stamping his staff with a ring of green light"
+    }
+  },
+  {
+    "id": "earth-harvest-feast",
+    "name": "Harvest Feast",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "buff",
+        "attack": 1,
+        "health": 1,
+        "target": "all-friendly-units"
+      },
+      {
+        "do": "armor",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "Seconds for everyone.",
+    "art": {
+      "image": "art/cards/earth-harvest-feast.png",
+      "prompt": "A long wooden table under an oak tree laden with pies, pumpkins, berries and bread, woodland folk raising cups in a warm autumn glow"
+    }
+  },
+  {
+    "id": "earth-quicksand-glyph",
+    "name": "Quicksand Glyph",
+    "element": "earth",
+    "type": "glyph",
+    "rarity": "rare",
+    "cost": 2,
+    "glyph": {
+      "when": "enemy-attacks"
+    },
+    "effects": [
+      {
+        "do": "freeze",
+        "target": "trigger-unit"
+      },
+      {
+        "do": "damage",
+        "amount": 1,
+        "target": "trigger-unit"
+      }
+    ],
+    "flavor": "Slow down. Stay a while.",
+    "art": {
+      "image": "art/cards/earth-quicksand-glyph.png",
+      "prompt": "A glowing earthen rune swirling in a patch of soft golden sand in a woodland clearing, sand gently spiraling around it"
+    }
+  },
+  {
+    "id": "earth-stag-beetle-knight",
+    "name": "Stag Beetle Knight",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "giveKeyword",
+        "keyword": "guardian",
+        "target": "friendly-unit"
+      }
+    ],
+    "flavor": "He teaches young beetles to stand their ground.",
+    "art": {
+      "image": "art/cards/earth-stag-beetle-knight.png",
+      "prompt": "A noble stag beetle knight with polished bronze shell armor and a leafy banner, raising his great antlers proudly on a mossy stump"
+    }
+  },
+  {
+    "id": "earth-rootmantle-badger",
+    "name": "Rootmantle Badger",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 4,
+    "health": 5,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "armor",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "Wears the forest like a warm coat.",
+    "art": {
+      "image": "art/cards/earth-rootmantle-badger.png",
+      "prompt": "A broad-shouldered badger in a mantle woven from living roots and ivy, planting a heavy oak staff as moss spreads at his feet"
+    }
+  },
+  {
+    "id": "earth-moss-golem",
+    "name": "Moss Golem",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 4,
+    "attack": 4,
+    "health": 5,
+    "keywords": ["guardian"],
+    "effects": [],
+    "flavor": "Built from a garden wall that wanted to help.",
+    "art": {
+      "image": "art/cards/earth-moss-golem.png",
+      "prompt": "A friendly golem made of stacked mossy stones with flowers growing between them, glowing green eyes, gently cradling a bird's nest"
+    }
+  },
+  {
+    "id": "earth-earthen-summons",
+    "name": "Earthen Summons",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 4,
+    "effects": [
+      {
+        "do": "summon",
+        "token": "token-stoneling",
+        "count": 2
+      }
+    ],
+    "flavor": "Two pebbles answered the call. Two very brave pebbles.",
+    "art": {
+      "image": "art/cards/earth-earthen-summons.png",
+      "prompt": "Two little pebble creatures with mossy patches rising out of a glowing green circle in the soil, blinking awake under a mushroom"
+    }
+  },
+  {
+    "id": "earth-elder-oak-tortoise",
+    "name": "Elder Oak Tortoise",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 5,
+    "attack": 3,
+    "health": 4,
+    "keywords": ["guardian"],
+    "effects": [
+      {
+        "on": "dusk",
+        "do": "buff",
+        "attack": 1,
+        "health": 0,
+        "target": "all-other-friendly-units"
+      }
+    ],
+    "flavor": "An oak tree grows on his shell, and everyone who rests in its shade grows a little stronger.",
+    "art": {
+      "image": "art/cards/earth-elder-oak-tortoise.png",
+      "prompt": "An ancient giant tortoise with a small oak tree growing from his shell, golden evening light filtering through its leaves, fireflies around"
+    }
+  },
+  {
+    "id": "earth-mountains-patience",
+    "name": "Mountain's Patience",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 4,
+    "effects": [
+      {
+        "do": "armor",
+        "amount": 4,
+        "target": "friendly-hero"
+      },
+      {
+        "do": "draw",
+        "amount": 2
+      }
+    ],
+    "flavor": "Mountains don't hurry, and they are never late.",
+    "art": {
+      "image": "art/cards/earth-mountains-patience.png",
+      "prompt": "A badger sitting peacefully meditating on a mountain ledge, a calm aura of stone and moss forming a protective mantle around him, sunrise behind"
+    }
+  },
+  {
+    "id": "earth-hillshoulder-badger",
+    "name": "Hillshoulder Badger",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 6,
+    "attack": 5,
+    "health": 5,
+    "keywords": ["guardian"],
+    "effects": [],
+    "flavor": "Some say the hill is just him, napping.",
+    "art": {
+      "image": "art/cards/earth-hillshoulder-badger.png",
+      "prompt": "An enormous gentle badger guardian with grass and wildflowers growing on his shoulders, standing protectively in front of a hillside village"
+    },
+    "balance": {
+      "note": "Large Guardians outperform their paper value (they absorb whole turns of attacks); trimmed after simulations."
+    }
+  },
+  {
+    "id": "earth-avalanche",
+    "name": "Avalanche",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 6,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "all-units"
+      },
+      {
+        "do": "armor",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "The hill rearranges its furniture.",
+    "art": {
+      "image": "art/cards/earth-avalanche.png",
+      "prompt": "A tumbling cascade of rounded boulders, leaves and soil rolling down a hillside, a badger shielding his burrow door with a glowing green barrier"
+    }
+  },
+  {
+    "id": "earth-awaken-the-grove",
+    "name": "Awaken the Grove",
+    "element": "earth",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 7,
+    "effects": [
+      {
+        "do": "summon",
+        "token": "token-grove-treant",
+        "count": 1
+      },
+      {
+        "do": "armor",
+        "amount": 2,
+        "target": "friendly-hero"
+      }
+    ],
+    "flavor": "The old trees were only waiting to be asked.",
+    "art": {
+      "image": "art/cards/earth-awaken-the-grove.png",
+      "prompt": "An ancient grove of oak trees stirring awake at dawn, one tall tree spirit stepping forward with a kindly bark face, golden motes of light in the air"
+    },
+    "balance": {
+      "note": "Late-game finisher: at the paper budget it won 70% of games in arena simulations, so it sits below curve on purpose."
+    }
+  },
+  {
+    "id": "earth-grandfather-mossback",
+    "name": "Grandfather Mossback",
+    "element": "earth",
+    "type": "unit",
+    "rarity": "legendary",
+    "cost": 8,
+    "attack": 5,
+    "health": 7,
+    "keywords": ["guardian"],
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "buff",
+        "attack": 1,
+        "health": 1,
+        "target": "all-other-friendly-units"
+      }
+    ],
+    "flavor": "When the walking hill stands up, the whole valley stands a little taller.",
+    "art": {
+      "image": "art/cards/earth-grandfather-mossback.png",
+      "prompt": "A colossal ancient tortoise-like hill creature covered in forest, streams and tiny cottages, small woodland folk cheering on his back at sunset"
+    }
+  }
+]

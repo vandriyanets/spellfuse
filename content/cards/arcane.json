@@ -1,0 +1,512 @@
+[
+  {
+    "id": "arcane-glowfly-apprentice",
+    "name": "Glowfly Apprentice",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "attunement": 1,
+    "effects": [],
+    "flavor": "Glows brighter whenever someone casts a spell nearby.",
+    "art": {
+      "image": "art/cards/arcane-glowfly-apprentice.png",
+      "prompt": "A tiny firefly apprentice in an oversized wizard hat, its abdomen glowing soft violet, reading a miniature spellbook by its own light"
+    }
+  },
+  {
+    "id": "arcane-mouse-scribe",
+    "name": "Mouse Scribe",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "effects": [
+      {
+        "on": "farewell",
+        "do": "addToHand",
+        "token": "token-spark"
+      }
+    ],
+    "flavor": "Leaves a little magic in every margin.",
+    "art": {
+      "image": "art/cards/arcane-mouse-scribe.png",
+      "prompt": "A small mouse scribe with ink-stained paws writing with a quill on a scroll, a little violet spark floating up from the inkwell"
+    }
+  },
+  {
+    "id": "arcane-glimmer",
+    "name": "Glimmer",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "A small idea, sparkling at the edge of your mind.",
+    "art": {
+      "image": "art/cards/arcane-glimmer.png",
+      "prompt": "A tiny twinkling star of violet light hovering over an open book in a dark cozy library, dust motes glittering around it"
+    }
+  },
+  {
+    "id": "arcane-soft-hush",
+    "name": "Soft Hush",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 1,
+    "effects": [
+      {
+        "do": "hush",
+        "target": "enemy-unit"
+      }
+    ],
+    "flavor": "Shhh. Everyone is sleeping.",
+    "art": {
+      "image": "art/cards/arcane-soft-hush.png",
+      "prompt": "A sleepy cat librarian holding a paw to her lips, a soft lavender glow settling like a blanket over a dozing creature"
+    }
+  },
+  {
+    "id": "arcane-spellbound-tabby",
+    "name": "Spellbound Tabby",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "buff",
+        "attack": 1,
+        "health": 0,
+        "target": "self"
+      }
+    ],
+    "flavor": "Chases every spell like a ball of yarn.",
+    "art": {
+      "image": "art/cards/arcane-spellbound-tabby.png",
+      "prompt": "A playful striped tabby kitten pouncing at floating glowing violet runes in a cluttered wizard's study"
+    }
+  },
+  {
+    "id": "arcane-moonshell-snail",
+    "name": "Moonshell Snail",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 0,
+    "health": 3,
+    "keywords": ["guardian"],
+    "attunement": 1,
+    "effects": [],
+    "flavor": "Slow, steady, and humming with starlight.",
+    "art": {
+      "image": "art/cards/arcane-moonshell-snail.png",
+      "prompt": "A gentle snail whose spiral shell glows with tiny stars and a crescent moon, sliding along a mossy windowsill at night"
+    }
+  },
+  {
+    "id": "arcane-bookish-raccoon",
+    "name": "Bookish Raccoon",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 2,
+    "attack": 1,
+    "health": 2,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "Borrows books. Returns most of them.",
+    "art": {
+      "image": "art/cards/arcane-bookish-raccoon.png",
+      "prompt": "A curious raccoon in round spectacles carrying a tall wobbly stack of old books with glowing bookmarks, in a candlelit library aisle"
+    }
+  },
+  {
+    "id": "arcane-starlight-bolt",
+    "name": "Starlight Bolt",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "any-character"
+      }
+    ],
+    "flavor": "Wish upon it, and then duck.",
+    "art": {
+      "image": "art/cards/arcane-starlight-bolt.png",
+      "prompt": "A bright bolt of silvery starlight streaking down from a violet night sky over a sleeping forest, leaving a trail of tiny stars"
+    }
+  },
+  {
+    "id": "arcane-prism-shard",
+    "name": "Prism Shard",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "enemy-unit"
+      },
+      {
+        "do": "draw",
+        "amount": 1,
+        "if": {
+          "spellsThisTurn": 1
+        }
+      }
+    ],
+    "flavor": "Catches one spell and splits it into rainbows.",
+    "art": {
+      "image": "art/cards/arcane-prism-shard.png",
+      "prompt": "A small crystal prism held up by a mouse paw, splitting a beam of violet light into a fan of rainbow colors across a wooden desk"
+    }
+  },
+  {
+    "id": "arcane-weavers-thread",
+    "name": "Weaver's Thread",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 2,
+    "effects": [
+      {
+        "do": "draw",
+        "amount": 1
+      },
+      {
+        "do": "costModify",
+        "amount": 2
+      }
+    ],
+    "flavor": "Every great spell starts with a single thread.",
+    "art": {
+      "image": "art/cards/arcane-weavers-thread.png",
+      "prompt": "A spider weaver at a tiny loom spinning glowing violet thread into a pattern of runes, moonlight through a round window"
+    }
+  },
+  {
+    "id": "arcane-hushing-glyph",
+    "name": "Hushing Glyph",
+    "element": "arcane",
+    "type": "glyph",
+    "rarity": "common",
+    "cost": 2,
+    "glyph": {
+      "when": "enemy-unit-played"
+    },
+    "effects": [
+      {
+        "do": "hush",
+        "target": "trigger-unit"
+      },
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "trigger-unit"
+      }
+    ],
+    "flavor": "Library rules apply everywhere.",
+    "art": {
+      "image": "art/cards/arcane-hushing-glyph.png",
+      "prompt": "A glowing lavender rune shaped like a finger over lips, floating above a library doorway with a little sign reading quiet in symbols"
+    }
+  },
+  {
+    "id": "arcane-mouse-archivist",
+    "name": "Mouse Archivist",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "attunement": 1,
+    "effects": [],
+    "flavor": "Knows exactly where every spell was shelved.",
+    "art": {
+      "image": "art/cards/arcane-mouse-archivist.png",
+      "prompt": "An old mouse archivist on a rolling ladder in a towering library, sorting glowing scrolls into cubbyholes, a candle on his hat"
+    }
+  },
+  {
+    "id": "arcane-hushcloak-cat",
+    "name": "Hushcloak Cat",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "rare",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "hush",
+        "target": "any-unit"
+      }
+    ],
+    "flavor": "Her cloak swallows every sound, and most magic too.",
+    "art": {
+      "image": "art/cards/arcane-hushcloak-cat.png",
+      "prompt": "A sleek grey cat in a deep violet hooded cloak stepping silently through moonlit shadows, faint runes fading as she passes"
+    }
+  },
+  {
+    "id": "arcane-wandering-tinker",
+    "name": "Wandering Tinker",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "common",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "effects": [
+      {
+        "on": "arrive",
+        "do": "addToHand",
+        "token": "token-spark"
+      }
+    ],
+    "flavor": "Mends pots, sharpens knives, sells sparks.",
+    "art": {
+      "image": "art/cards/arcane-wandering-tinker.png",
+      "prompt": "A traveling mouse tinker with a huge backpack full of pots, gears and glowing jars, offering a tiny violet spark to the viewer on a country road"
+    }
+  },
+  {
+    "id": "arcane-moth-charm",
+    "name": "Moth Charm",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "transform",
+        "target": "enemy-unit",
+        "token": "token-glowmoth"
+      }
+    ],
+    "flavor": "Much better. Much fluffier.",
+    "art": {
+      "image": "art/cards/arcane-moth-charm.png",
+      "prompt": "A swirl of lavender sparkles transforming a surprised creature into a small fluffy glowing moth, a cat wizard waving a wand nearby"
+    }
+  },
+  {
+    "id": "arcane-midnight-reading",
+    "name": "Midnight Reading",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "common",
+    "cost": 3,
+    "effects": [
+      {
+        "do": "draw",
+        "amount": 2
+      }
+    ],
+    "flavor": "Just one more chapter.",
+    "art": {
+      "image": "art/cards/arcane-midnight-reading.png",
+      "prompt": "A cozy armchair by a window at midnight with a cat curled up reading a glowing book, a mug of cocoa and a sleeping candle"
+    }
+  },
+  {
+    "id": "arcane-recollection-glyph",
+    "name": "Recollection Glyph",
+    "element": "arcane",
+    "type": "glyph",
+    "rarity": "rare",
+    "cost": 2,
+    "glyph": {
+      "when": "friendly-unit-faints"
+    },
+    "effects": [
+      {
+        "do": "addToHand",
+        "token": "trigger-card"
+      }
+    ],
+    "flavor": "Nobody is ever truly gone from the library's memory.",
+    "art": {
+      "image": "art/cards/arcane-recollection-glyph.png",
+      "prompt": "A glowing rune on the cover of an old leather photo album, translucent silhouettes of little creatures rising gently from its pages"
+    }
+  },
+  {
+    "id": "arcane-starlit-familiar",
+    "name": "Starlit Familiar",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "keywords": ["elusive"],
+    "attunement": 1,
+    "effects": [],
+    "flavor": "Is she there? Is she not? She is purring, so probably.",
+    "art": {
+      "image": "art/cards/arcane-starlit-familiar.png",
+      "prompt": "A mysterious black cat familiar with a coat full of twinkling stars and constellations, half-fading into the night sky on a rooftop"
+    }
+  },
+  {
+    "id": "arcane-falling-star",
+    "name": "Falling Star",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 4,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 5,
+        "target": "enemy-unit"
+      },
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "enemy-hero"
+      }
+    ],
+    "flavor": "Make a wish. Quickly.",
+    "art": {
+      "image": "art/cards/arcane-falling-star.png",
+      "prompt": "A brilliant falling star with a long sparkling tail plunging toward a distant hill, woodland folk on a hill pointing up in amazement"
+    }
+  },
+  {
+    "id": "arcane-prism-moth",
+    "name": "Prism Moth",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 5,
+    "attack": 3,
+    "health": 5,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "addToHand",
+        "token": "token-spark"
+      }
+    ],
+    "flavor": "Its wings scatter every spell into sparks.",
+    "art": {
+      "image": "art/cards/arcane-prism-moth.png",
+      "prompt": "A large luminous moth with crystal-like wings that split moonlight into rainbow sparks, resting on a glowing lantern in a garden"
+    }
+  },
+  {
+    "id": "arcane-great-unravelling",
+    "name": "Great Unravelling",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "epic",
+    "cost": 6,
+    "effects": [
+      {
+        "do": "hush",
+        "target": "all-enemy-units"
+      },
+      {
+        "do": "damage",
+        "amount": 2,
+        "target": "all-enemy-units"
+      }
+    ],
+    "flavor": "Pull one loose thread, and the whole spell comes apart.",
+    "art": {
+      "image": "art/cards/arcane-great-unravelling.png",
+      "prompt": "Shimmering violet threads of magic unravelling and drifting away from a tangle of runes, a cat sorceress gently pulling a single glowing thread"
+    }
+  },
+  {
+    "id": "arcane-old-snail-sage",
+    "name": "Old Snail Sage",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "epic",
+    "cost": 6,
+    "attack": 3,
+    "health": 6,
+    "keywords": ["guardian"],
+    "attunement": 2,
+    "effects": [],
+    "flavor": "He has been walking to the library for forty years. He is nearly there.",
+    "art": {
+      "image": "art/cards/arcane-old-snail-sage.png",
+      "prompt": "An ancient snail sage with a long white beard and a shell carved with glowing runes and tiny bookshelves, wearing a starry nightcap"
+    }
+  },
+  {
+    "id": "arcane-comet-shower",
+    "name": "Comet Shower",
+    "element": "arcane",
+    "type": "spell",
+    "rarity": "rare",
+    "cost": 7,
+    "effects": [
+      {
+        "do": "damage",
+        "amount": 3,
+        "target": "all-enemy-characters"
+      }
+    ],
+    "flavor": "Best viewed from the hilltop. Far from the hilltop.",
+    "art": {
+      "image": "art/cards/arcane-comet-shower.png",
+      "prompt": "A dazzling shower of small violet and silver comets streaking across the night sky over a quiet woodland valley, reflecting in a lake"
+    }
+  },
+  {
+    "id": "arcane-professor-whiskerton",
+    "name": "Professor Whiskerton",
+    "element": "arcane",
+    "type": "unit",
+    "rarity": "legendary",
+    "cost": 7,
+    "attack": 4,
+    "health": 5,
+    "attunement": 1,
+    "effects": [
+      {
+        "on": "spellsong",
+        "do": "draw",
+        "amount": 1
+      }
+    ],
+    "flavor": "Grand Archivist of Hollowmere, and the only cat who has read every book twice.",
+    "art": {
+      "image": "art/cards/arcane-professor-whiskerton.png",
+      "prompt": "A distinguished old cat professor with long white whiskers, half-moon spectacles and a violet academic robe, surrounded by floating open books in a grand library"
+    }
+  }
+]

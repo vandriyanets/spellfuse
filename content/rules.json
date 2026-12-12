@@ -1,0 +1,21 @@
+{
+  "startingHealth": 30,
+  "maxMana": 10,
+  "boardSize": 6,
+  "handLimit": 10,
+  "deckSize": 30,
+  "maxCopies": 2,
+  "maxLegendaryCopies": 1,
+  "firstHand": 3,
+  "secondHand": 4,
+  "secondPlayerBonusCard": "token-lucky-acorn",
+  "fusionDiscount": 1,
+  "fusionsPerTurn": 1,
+  "infusionCost": 2,
+  "maxInfusions": 2,
+  "maxGlyphs": 3,
+  "heroPowerCost": 2,
+  "echoCostIncrease": 2,
+  "turnCap": 50,
+  "firstTurnDraw": true
+}
