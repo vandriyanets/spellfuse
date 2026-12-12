@@ -16,7 +16,7 @@ import {
   sameRef,
   spellCost,
   unitRef,
-} from '../../engine/engine';
+} from '../../engine';
 import type { CardInst, GameState, TargetRef } from '../../engine/types';
 import { CardView } from '../components/CardView';
 import { ElementIcon } from '../components/ElementIcon';

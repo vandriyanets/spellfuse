@@ -1,6 +1,6 @@
 import { aiMulligan, chooseAction, type Difficulty } from '../src/ai/ai';
 import { getDB } from '../src/content/db';
-import { applyAction, newGame, viewFor } from '../src/engine/engine';
+import { applyAction, newGame, viewFor } from '../src/engine';
 import type { GameEvent, PlayerId } from '../src/engine/types';
 
 const db = getDB();

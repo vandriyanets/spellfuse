@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { Crown, Eye, HeartPulse, Moon, Shield, Snowflake, Sparkles, Target, Wind } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { atk } from '../../engine/engine';
+import { atk } from '../../engine';
 import type { Unit } from '../../engine/types';
 import { db, useStore } from '../store';
 import { CardArt } from './CardArt';

@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { type AIConfig, aiMulligan, type Difficulty } from '../ai/ai';
 import { getDB } from '../content/db';
 import type { CoreElement } from '../content/schema';
-import { applyAction, newGame, viewFor } from '../engine/engine';
+import { applyAction, newGame, viewFor } from '../engine';
 import type { Action, GameEvent, GameState, PlayerId, TargetRef } from '../engine/types';
 import { i18n, tu } from '../i18n/core';
 import {

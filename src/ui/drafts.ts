@@ -9,7 +9,7 @@ import {
   reactionFor,
   reactionKeyFor,
   type SourceKind,
-} from '../engine/engine';
+} from '../engine';
 import type { Action, GameState, PlayerId, TargetRef } from '../engine/types';
 
 /** An action the player is building step by step in the UI. `null` = skipped/none. */

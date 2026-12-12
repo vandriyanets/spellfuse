@@ -11,7 +11,7 @@ import {
   reactionKeyFor,
   type SourceKind,
   spellCost,
-} from '../engine/engine';
+} from '../engine';
 import { type Action, type GameState, HIDDEN, type PlayerId, type TargetRef } from '../engine/types';
 
 const HOSTILE = new Set(['damage', 'destroy', 'freeze', 'hush', 'transform']);

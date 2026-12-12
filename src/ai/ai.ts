@@ -1,5 +1,5 @@
 import type { ContentDB } from '../content/db';
-import { applyAction } from '../engine/engine';
+import { applyAction } from '../engine';
 import { nextRandom } from '../engine/rng';
 import type { Action, GameState, PlayerId } from '../engine/types';
 import { candidateActions } from './candidates';

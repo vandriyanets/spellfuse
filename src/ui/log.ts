@@ -1,5 +1,5 @@
 import type { ContentDB } from '../content/db';
-import { findUnit } from '../engine/engine';
+import { findUnit } from '../engine';
 import type { GameEvent, GameState, PlayerId, TargetRef } from '../engine/types';
 import { tu } from '../i18n/core';
 

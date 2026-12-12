@@ -1,7 +1,7 @@
 import { cardScore } from '../balance/score';
 import type { ContentDB } from '../content/db';
 import type { Keyword } from '../content/schema';
-import { alive, atk, has } from '../engine/engine';
+import { alive, atk, has } from '../engine';
 import { type GameState, other, type PlayerId, type PlayerState, type Unit } from '../engine/types';
 
 export interface Persona {
