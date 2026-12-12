@@ -7,7 +7,8 @@ import { App } from './ui/App';
 import { applyCardLocale } from './ui/cardLocale';
 import { installDebug } from './ui/debug';
 import { db, reducedMotion, useStore } from './ui/store';
-import './ui/styles.css';
+import './ui/styles/global.css';
+import './ui/styles/elements.css';
 
 function Root() {
   const settings = useStore((s) => s.settings);

@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
-import { ArenaScreen } from './screens/Arena';
-import { BattleScreen } from './screens/Battle';
-import { HowToPlay } from './screens/HowToPlay';
-import { Library } from './screens/Library';
-import { MainMenu } from './screens/MainMenu';
-import { QuickMatch } from './screens/QuickMatch';
-import { SettingsScreen } from './screens/Settings';
+import { BattleScreen } from './battle/BattleScreen';
+import { ArenaScreen } from './screens/arena/ArenaScreen';
+import { HowToPlay } from './screens/howto/HowToPlay';
+import { LibraryScreen } from './screens/library/LibraryScreen';
+import { MainMenu } from './screens/menu/MainMenu';
+import { QuickMatch } from './screens/quick/QuickMatch';
+import { SettingsScreen } from './screens/settings/SettingsScreen';
 import { reducedMotion, useStore } from './store';
 
+/** Applies theme / motion / language to <html> and shows the current screen. */
 export function App() {
   const screen = useStore((s) => s.screen);
   const battle = useStore((s) => s.battle);
@@ -21,13 +22,13 @@ export function App() {
   }, [settings]);
   switch (screen) {
     case 'battle':
-      return battle ? <BattleScreen /> : <MainMenu />;
+      return battle ? <BattleScreen battle={battle} /> : <MainMenu />;
     case 'quick':
       return <QuickMatch />;
     case 'arena':
       return <ArenaScreen />;
     case 'library':
-      return <Library />;
+      return <LibraryScreen />;
     case 'settings':
       return <SettingsScreen />;
     case 'howto':

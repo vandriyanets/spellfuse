@@ -1,0 +1,42 @@
+.btn {
+  border: 2px solid var(--wood);
+  background: linear-gradient(var(--panel), var(--panel-2));
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 0.55em 1.1em;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn[data-variant="primary"] {
+  background: linear-gradient(#c9763f, #a2522c);
+  color: var(--on-dark);
+  border-color: #7a3a1c;
+}
+.btn[data-variant="ghost"] {
+  background: transparent;
+  box-shadow: none;
+}
+.btn[data-size="sm"] {
+  padding: 0.3em 0.7em;
+  font-size: 0.85em;
+  border-radius: 9px;
+}
+.btn[data-size="lg"] {
+  font-size: 1.1rem;
+  padding: 0.8em;
+}

@@ -1,0 +1,26 @@
+.stat {
+  position: absolute;
+  width: 2em;
+  height: 2em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15em;
+  color: #fff;
+  border: 2px solid var(--cream);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+.stat[data-kind="atk"] {
+  background: radial-gradient(circle at 35% 30%, #f3b46c, #c06a22 70%);
+}
+.stat[data-kind="hp"] {
+  background: radial-gradient(circle at 35% 30%, #f08a7c, #b2463a 70%);
+}
+.stat[data-kind="hp"][data-hurt] {
+  background: radial-gradient(circle at 35% 30%, #ffb3a7, #e0392b 70%);
+}
+.stat[data-buffed] {
+  color: #d8ffcf;
+}

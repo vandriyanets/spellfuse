@@ -1,18 +1,25 @@
-/** Every DOM selector the smoke test relies on, in one place. */
+/**
+ * Every DOM selector the smoke test relies on, in one place.
+ * Components expose state as data-* attributes (class names are hashed by CSS Modules).
+ */
+const hand = '[data-testid="hand"]';
+const mine = '[data-testid="lane-mine"]';
+const theirs = '[data-testid="lane-theirs"]';
+
 export const S = {
-  endTurnReady: '.end-turn:not([disabled])',
-  endTurn: '.end-turn',
-  gameOver: '.overlay h1',
-  thinking: '.thinking',
-  playableHandCard: '.hand .card.playable',
-  handCard: '.hand .card',
-  handCandidate: '.hand .card.candidate',
-  primaryChip: '.chips .btn.primary:not([disabled])',
-  anyCandidate: '.unit.candidate:not([inert]), .hero.candidate .portrait',
-  readyAttacker: '.lane.mine .unit.can-attack:not([inert])',
-  enemyHeroCandidate: '.side.top .hero.candidate .portrait',
-  enemyUnitCandidate: '.lane.theirs .unit.candidate',
-  myUnitCandidate: '.lane.mine .unit.candidate',
-  myAscendedUnit: '.lane.mine .unit.ascended',
-  pickButton: '.pick',
+  endTurnReady: '[data-testid="end-turn"]:not([disabled])',
+  endTurn: '[data-testid="end-turn"]',
+  gameOver: '[data-testid="game-over"] h1',
+  thinking: '[data-testid="ai-thinking"]',
+  playableHandCard: `${hand} [data-card][data-playable]`,
+  handCard: `${hand} [data-card]`,
+  handCandidate: `${hand} [data-card][data-candidate]`,
+  primaryChip: '[data-testid="card-actions"] button[data-variant="primary"]:not([disabled])',
+  anyCandidate: '[data-unit][data-candidate]:not([inert]), [data-hero][data-candidate] button',
+  readyAttacker: `${mine} [data-unit][data-can-attack]:not([inert])`,
+  enemyHeroCandidate: '[data-testid="opponent-row"] [data-hero][data-candidate] button',
+  enemyUnitCandidate: `${theirs} [data-unit][data-candidate]`,
+  myUnitCandidate: `${mine} [data-unit][data-candidate]`,
+  myAscendedUnit: `${mine} [data-unit][data-ascended]`,
+  pickButton: '[data-pick]',
 };

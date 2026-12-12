@@ -1,0 +1,110 @@
+.card {
+  --w: 150px;
+  width: var(--w);
+  aspect-ratio: 5 / 7;
+  font-size: calc(var(--w) * 0.075);
+  font-family: inherit;
+  text-align: inherit;
+  position: relative;
+  border-radius: calc(var(--w) * 0.07);
+  background: var(--card-bg);
+  color: #3a2a1c;
+  border: calc(var(--w) * 0.025) solid var(--el);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  padding: 0;
+}
+/* Clickable cards inherit the page font size (as before the CSS Modules refactor). */
+button.card {
+  cursor: pointer;
+  font: inherit;
+}
+.card[data-size="sm"] {
+  --w: 118px;
+}
+.card[data-size="md"] {
+  --w: 160px;
+}
+.card[data-size="lg"] {
+  --w: 228px;
+}
+.card[data-size="xl"] {
+  --w: 280px;
+}
+.card[data-playable] {
+  box-shadow:
+    0 0 0 3px var(--ready),
+    var(--shadow);
+}
+.card[data-selected] {
+  box-shadow:
+    0 0 0 4px var(--gold),
+    var(--shadow-lg);
+}
+.card[data-candidate] {
+  box-shadow:
+    0 0 0 4px var(--candidate),
+    var(--shadow-lg);
+  cursor: pointer;
+}
+.card[data-dim] {
+  filter: grayscale(0.6) brightness(0.85);
+}
+.artSlot {
+  height: 46%;
+  border-bottom: 2px solid var(--el);
+}
+.card[data-size="sm"] .artSlot {
+  height: 40%;
+}
+.cost {
+  position: absolute;
+  top: 3%;
+  left: 4%;
+  z-index: 2;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.25em;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #7fb0e8, var(--mana) 70%);
+  border: 2px solid var(--cream);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+.cost[data-delta="up"] {
+  background: radial-gradient(circle at 35% 30%, #f0a07a, #b2463a 70%);
+}
+.cost[data-delta="down"] {
+  background: radial-gradient(circle at 35% 30%, #a9e08f, #4f7f3a 70%);
+}
+.atk {
+  bottom: 2.5%;
+  left: 4%;
+}
+.hp {
+  bottom: 2.5%;
+  right: 4%;
+}
+.glyphTag {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--el);
+}
+@media (max-width: 700px) {
+  .card[data-size="sm"] {
+    --w: 86px;
+  }
+}

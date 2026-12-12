@@ -1,0 +1,38 @@
+.power {
+  border: 3px solid var(--el);
+  background: var(--panel);
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  position: relative;
+  box-shadow: var(--shadow);
+  padding: 0;
+}
+.cost {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mana);
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  border: 2px solid var(--cream);
+}
+.power:disabled {
+  filter: grayscale(0.8);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.power[data-ready] {
+  box-shadow:
+    0 0 0 3px var(--ready),
+    var(--shadow);
+}

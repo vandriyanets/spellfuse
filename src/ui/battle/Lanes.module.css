@@ -1,0 +1,26 @@
+.lane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px;
+  min-height: 150px;
+  position: relative;
+}
+.lane[data-side="mine"] {
+  border-top: 2px dashed rgb(255 248 236 / 0.35);
+}
+.lane[data-drop] {
+  outline: 3px dashed rgb(255 248 236 / 0.7);
+  outline-offset: -8px;
+}
+.empty {
+  color: rgb(255 248 236 / 0.65);
+  font-style: italic;
+}
+@media (max-width: 700px) {
+  .lane {
+    min-height: 104px;
+    gap: 6px;
+  }
+}

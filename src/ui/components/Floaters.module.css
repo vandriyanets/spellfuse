@@ -1,0 +1,30 @@
+.floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  z-index: 6;
+}
+.floater {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 22px;
+  text-shadow:
+    0 0 3px #000,
+    0 2px 4px #000;
+  white-space: nowrap;
+}
+.floater[data-kind="damage"] {
+  color: #ff6a5a;
+}
+.floater[data-kind="heal"] {
+  color: #8cf08a;
+}
+.floater[data-kind="armor"] {
+  color: #d9dde3;
+}
+.floater[data-kind="status"] {
+  color: #fff3c4;
+  font-size: 16px;
+}

@@ -1,0 +1,15 @@
+.panel {
+  display: grid;
+  gap: 14px;
+}
+.label {
+  min-width: 160px;
+}
+.panel select {
+  font: inherit;
+  padding: 0.4em 0.7em;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}

@@ -1,0 +1,23 @@
+.mana {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.crystal {
+  width: 16px;
+  height: 20px;
+  clip-path: polygon(50% 0, 100% 35%, 80% 100%, 20% 100%, 0 35%);
+  background: var(--mana-empty);
+}
+.crystal[data-state="full"] {
+  background: linear-gradient(#9cc7f5, var(--mana));
+}
+.crystal[data-state="locked"] {
+  background: repeating-linear-gradient(45deg, #b2463a 0 3px, #7a2e25 3px 6px);
+}
+.label {
+  color: var(--on-dark);
+  font-weight: 800;
+  margin-left: 6px;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}

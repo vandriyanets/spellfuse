@@ -1,0 +1,64 @@
+.side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  min-height: 116px;
+}
+.top {
+  background: linear-gradient(rgb(0 0 0 / 0.18), transparent);
+}
+.bottom {
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.18));
+}
+.spacer {
+  flex: 1;
+}
+.oppHand {
+  display: flex;
+}
+.cardBack {
+  width: 34px;
+  height: 48px;
+  margin-left: -16px;
+  border-radius: 6px;
+  border: 2px solid var(--cream);
+  background:
+    radial-gradient(circle at 50% 50%, #c99a3d 0 18%, transparent 19%),
+    repeating-linear-gradient(45deg, #5c3d24 0 6px, #6e4a2c 6px 12px);
+  box-shadow: var(--shadow);
+}
+.thinking {
+  color: var(--on-dark);
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000;
+}
+.endTurn {
+  font-size: 1.05rem;
+  padding: 0.7em 1.3em;
+}
+.endTurn[data-urgent] {
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow:
+      0 0 0 6px rgb(201 154 61 / 0.45),
+      var(--shadow);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .endTurn[data-urgent] {
+    animation: none;
+  }
+}
+:global(:root[data-motion="off"]) .endTurn[data-urgent] {
+  animation: none;
+}
+@media (max-width: 700px) {
+  .side {
+    min-height: 90px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+}

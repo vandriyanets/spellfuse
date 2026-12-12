@@ -1,0 +1,26 @@
+.battle {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  height: 100vh;
+  overflow: hidden;
+}
+.table {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto auto;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.25)),
+    repeating-linear-gradient(90deg, var(--table-1) 0 46px, var(--table-2) 46px 48px);
+  overflow: hidden;
+  min-width: 0;
+}
+@media (max-width: 980px) {
+  .battle {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .battle {
+    height: 100dvh;
+  }
+}

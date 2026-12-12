@@ -1,0 +1,22 @@
+.glyphs {
+  display: flex;
+  gap: 5px;
+}
+.slot {
+  width: 30px;
+  height: 40px;
+  border-radius: 6px;
+  border: 2px dashed rgb(255 248 236 / 0.4);
+}
+.slot[data-on] {
+  border: 2px solid var(--cream);
+  background: radial-gradient(
+    circle,
+    var(--el, #8a67b4),
+    color-mix(in srgb, var(--el, #8a67b4) 40%, #1b1208)
+  );
+  box-shadow: 0 0 10px var(--el, #8a67b4);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}

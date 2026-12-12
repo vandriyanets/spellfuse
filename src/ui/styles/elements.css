@@ -1,0 +1,21 @@
+/* Element colors: any element with data-el="fire" etc. gets --el / --el-soft. */
+[data-el="fire"] {
+  --el: #d9692e;
+  --el-soft: #f6d6bf;
+}
+[data-el="water"] {
+  --el: #3489a8;
+  --el-soft: #cfe6ee;
+}
+[data-el="earth"] {
+  --el: #6b8a35;
+  --el-soft: #dfe8c9;
+}
+[data-el="air"] {
+  --el: #5f97b8;
+  --el-soft: #dde9f1;
+}
+[data-el="arcane"] {
+  --el: #8a67b4;
+  --el-soft: #e6dcf1;
+}

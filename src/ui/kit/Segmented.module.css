@@ -1,0 +1,17 @@
+.seg {
+  display: inline-flex;
+  border: 2px solid var(--wood);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 0.45em 0.9em;
+  font-weight: 800;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--wood);
+  color: var(--on-dark);
+}

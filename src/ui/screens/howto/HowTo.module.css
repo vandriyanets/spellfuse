@@ -1,0 +1,23 @@
+.section {
+  margin-bottom: 22px;
+}
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+.table td,
+.table th {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.element {
+  color: var(--el);
+  margin-right: 4px;
+}
+.strongElement {
+  color: var(--el);
+  font-weight: 800;
+}

@@ -1,0 +1,31 @@
+import { Moon, Snowflake } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { Unit } from '../../../engine/types';
+import styles from './Unit.module.css';
+
+/** Overlays for Barrier, Frozen, "just arrived" and infusion pips. */
+export function UnitEffects({ unit, sleepy }: { unit: Unit; sleepy: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {unit.keywords.includes('barrier') && <div className={styles.barrier} />}
+      {unit.frozen && (
+        <div className={styles.frozen}>
+          <Snowflake size={34} />
+        </div>
+      )}
+      {sleepy && (
+        <div className={styles.sleep} title={t('battle.sleepy')}>
+          <Moon size={14} />
+        </div>
+      )}
+      {unit.infusions.length > 0 && (
+        <div className={styles.pips}>
+          {unit.infusions.map((el, i) => (
+            <span key={i} className={styles.pip} data-el={el} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}

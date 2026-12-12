@@ -1,0 +1,27 @@
+.hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 16px 10px;
+  min-height: 178px;
+}
+.slot {
+  transition: transform 0.15s;
+  position: relative;
+}
+.slot:hover,
+.slot[data-selected] {
+  transform: translateY(-44px) scale(1.14);
+  z-index: 5;
+}
+.chips {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 10;
+  white-space: nowrap;
+}

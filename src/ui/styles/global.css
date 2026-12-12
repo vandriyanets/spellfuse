@@ -1,0 +1,111 @@
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+
+/* Design tokens. Component styles live next to each component as *.module.css. */
+:root {
+  --bg: #ecdfc4;
+  --bg-2: #e3d2b0;
+  --panel: #f7efdf;
+  --panel-2: #efe3cb;
+  --ink: #3a2a1c;
+  --ink-soft: #6d5843;
+  --line: #c9b38c;
+  --wood: #7a5232;
+  --wood-dark: #4e341f;
+  --table-1: #b99466;
+  --table-2: #a07a4c;
+  --gold: #c99a3d;
+  --accent: #a2522c;
+  --good: #4f7f3a;
+  --bad: #b2463a;
+  --mana: #3f6fa8;
+  --mana-empty: #cbbfa8;
+  --card-bg: #fbf5e8;
+  --cream: #f3e7cf;
+  --on-dark: #fff8ec;
+  --candidate: #4fb3e6;
+  --ready: #7bd16a;
+  --shadow: 0 2px 8px rgb(60 40 20 / 0.25);
+  --shadow-lg: 0 10px 30px rgb(50 30 10 / 0.35);
+  --focus: #2d6fb5;
+  --common: #8d8170;
+  --rare: #3f7fc1;
+  --epic: #8a4fc4;
+  --legendary: #d98a1e;
+  --serif: Fraunces, Georgia, serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d221e;
+    --bg-2: #252b26;
+    --panel: #2c322c;
+    --panel-2: #353c35;
+    --ink: #efe6d2;
+    --ink-soft: #b9ad95;
+    --line: #4f574d;
+    --wood: #8a6a46;
+    --wood-dark: #c4a274;
+    --table-1: #3b3226;
+    --table-2: #2f281e;
+    --card-bg: #f4ecda;
+    --mana-empty: #4a4f47;
+    --shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d221e;
+  --bg-2: #252b26;
+  --panel: #2c322c;
+  --panel-2: #353c35;
+  --ink: #efe6d2;
+  --ink-soft: #b9ad95;
+  --line: #4f574d;
+  --wood: #8a6a46;
+  --wood-dark: #c4a274;
+  --table-1: #3b3226;
+  --table-2: #2f281e;
+  --card-bg: #f4ecda;
+  --mana-empty: #4a4f47;
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: radial-gradient(circle at 50% 0%, var(--bg-2), var(--bg) 70%) fixed;
+  color: var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}

@@ -1,0 +1,86 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portrait {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 4px solid var(--el);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+  flex: none;
+  font-size: 11px;
+  padding: 0;
+}
+.art {
+  width: 100%;
+  height: 100%;
+}
+.hero[data-candidate] .portrait {
+  box-shadow:
+    0 0 0 5px var(--candidate),
+    var(--shadow-lg);
+  cursor: pointer;
+}
+.hp {
+  position: absolute;
+  bottom: -4px;
+  left: 64px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #f08a7c, #b2463a 70%);
+  color: #fff;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  border: 2px solid var(--cream);
+  z-index: 2;
+}
+.armor {
+  position: absolute;
+  top: -4px;
+  left: 64px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: 8px;
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  background: #8b8f96;
+  color: #fff;
+  font-weight: 800;
+  border: 2px solid var(--cream);
+  z-index: 2;
+}
+.meta {
+  color: var(--on-dark);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+  margin-left: 14px;
+}
+.name {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.sub {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+@media (max-width: 700px) {
+  .portrait {
+    width: 64px;
+    height: 64px;
+  }
+  .hp,
+  .armor {
+    left: 44px;
+  }
+}

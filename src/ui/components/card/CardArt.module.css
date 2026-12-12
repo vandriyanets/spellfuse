@@ -1,0 +1,55 @@
+.art {
+  position: relative;
+  overflow: hidden;
+  background: var(--el-soft, #ddd);
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Styled text placeholder shown until the image file exists. */
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6%;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.35), transparent 45%),
+    radial-gradient(circle at 75% 80%, rgb(0 0 0 / 0.18), transparent 50%),
+    linear-gradient(145deg, var(--el), color-mix(in srgb, var(--el) 55%, #2a1c10));
+}
+.fallback::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border: 1.5px dashed rgb(255 255 255 / 0.45);
+  border-radius: 10px;
+}
+.glyph {
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+}
+.name {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.05;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+  margin-top: 0.3em;
+}
+.art[data-size="hero"] .name {
+  font-size: 1.05em;
+}
+.note {
+  font-size: 0.62em;
+  opacity: 0.8;
+  margin-top: 0.3em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
