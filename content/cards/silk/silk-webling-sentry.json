@@ -1,0 +1,20 @@
+{
+  "id": "silk-webling-sentry",
+  "name": "Webling Sentry",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 2,
+  "health": 3,
+  "keywords": ["web"],
+  "effects": [],
+  "flavor": "Anything that brushes her threads stays put until morning.",
+  "art": {
+    "image": "art/cards/silk-webling-sentry.png",
+    "prompt": "A small watchful orb-weaver spider with eight hairy legs, a round furry body and a cluster of shiny black eyes, wearing a tiny hooded cloak, guarding a dewy web strung between two fern fronds, mist curling through the dark undergrowth"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

@@ -1,14 +1,41 @@
 .lane {
+  /* A size container, so units can shrink to fit the lane on short or narrow screens. */
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  /* Room between units for their keyword auras (KeywordAura). */
+  gap: 18px;
   padding: 8px 12px;
   min-height: 150px;
   position: relative;
 }
+/*
+ * Board size setting, three steps: a share of the room the lane has (--unit-k) up to a
+ * fixed width (--unit-w), so the steps stay distinct on short screens too.
+ */
+.lane[data-size="sm"] {
+  --unit-w: 96px;
+  --unit-k: 0.72;
+}
+.lane[data-size="md"] {
+  --unit-w: 128px;
+  --unit-k: 0.86;
+}
+.lane[data-size="lg"] {
+  --unit-w: 164px;
+  --unit-k: 1;
+}
+/*
+ * --room: the biggest unit that fits the lane's content box (cq units exclude its padding;
+ * badges may overhang into it) and six units across.
+ */
+.lane [data-unit] {
+  --room: min((100cqh - 8px) / 1.3, (100cqw - 60px) / 6);
+  --w: min(var(--unit-w, 128px), var(--room) * var(--unit-k, 0.86));
+}
 .lane[data-side="mine"] {
-  border-top: 2px dashed rgb(255 248 236 / 0.35);
+  border-top: 2px dashed var(--board-line, rgb(255 248 236 / 0.35));
 }
 .lane[data-drop] {
   outline: 3px dashed rgb(255 248 236 / 0.7);
@@ -22,5 +49,14 @@
   .lane {
     min-height: 104px;
     gap: 6px;
+  }
+  .lane[data-size="sm"] {
+    --unit-w: 64px;
+  }
+  .lane[data-size="md"] {
+    --unit-w: 80px;
+  }
+  .lane[data-size="lg"] {
+    --unit-w: 96px;
   }
 }

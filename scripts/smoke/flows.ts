@@ -117,7 +117,8 @@ export async function tour({ page, shot }: Session) {
   await page.getByRole('button', { name: 'Start a new run' }).click();
   await shot('6-arena-hero');
   await page.locator(S.pickButton).first().click();
-  await page.waitForTimeout(300);
+  // The chosen mage animates out before the draft deals its first cards.
+  await page.waitForTimeout(1500);
   await shot('7-arena-draft');
   await back();
   await page.getByRole('button', { name: 'How to Play' }).click();

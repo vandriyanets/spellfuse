@@ -1,8 +1,14 @@
 import type { CardDef, Effect } from '../../content/schema';
-import { costOf, pickCandidates, pickSpecOf, type SourceKind, spellCost } from '../../engine';
+import { canWield, costOf, pickCandidates, pickSpecOf, type SourceKind, spellCost } from '../../engine';
 import type { CardInst, GameState } from '../../engine/types';
 import { db, HUMAN } from '../store';
 import { type Draft, fusionPartners } from './drafts';
+
+/** What a hand card costs right now (spells use the spell-cost rules). */
+export const handCost = (s: GameState, inst: CardInst) => {
+  const def = db.cards.get(inst.cardId);
+  return def?.type === 'spell' ? spellCost(db, s.players[HUMAN], inst) : costOf(db, inst);
+};
 
 /** Whether an effect list with a picked target has at least one valid target. */
 export const hasTargets = (s: GameState, effects: Effect[], kind: SourceKind) => {
@@ -46,6 +52,14 @@ export function chipsFor(
       disabled:
         p.mana < cost ? notEnough : p.board.length >= rules.boardSize ? t('chip.boardFull') : undefined,
       draft: { kind: 'playUnit', uid: inst.uid },
+    });
+  } else if (def.type === 'weapon') {
+    const cost = costOf(db, inst);
+    chips.push({
+      label: t('chip.equip', { n: cost }),
+      primary: true,
+      disabled: !canWield(db, p) ? t('chip.cannotWield') : p.mana < cost ? notEnough : undefined,
+      draft: { kind: 'equip', uid: inst.uid },
     });
   } else if (def.type === 'spell') {
     const cost = spellCost(db, p, inst);
@@ -107,5 +121,6 @@ export function isPlayable(s: GameState, inst: CardInst): boolean {
   if (!def) return false;
   if (def.type === 'unit') return costOf(db, inst) <= p.mana && p.board.length < db.rules.boardSize;
   if (def.type === 'spell') return spellCost(db, p, inst) <= p.mana && hasTargets(s, def.effects, 'spell');
+  if (def.type === 'weapon') return costOf(db, inst) <= p.mana && canWield(db, p);
   return costOf(db, inst) <= p.mana && p.glyphs.length < db.rules.maxGlyphs;
 }

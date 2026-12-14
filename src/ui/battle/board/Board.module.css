@@ -1,0 +1,75 @@
+/*
+ * The battlefield layers sit behind the table's content (BattleScreen's .table isolates a
+ * stacking context, so z-index -1 still paints above the table's own background).
+ */
+.backdrop,
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* The painting slowly settles in when the battle starts. */
+  animation: settle 1.6s ease-out backwards;
+}
+/* Dimmer in the middle, where the cards are; the painting shows at the edges. */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(20 14 8 / calc(var(--board-dim, 0.3) + 0.1)),
+    rgb(20 14 8 / calc(var(--board-dim, 0.3) * 0.5)) 70%,
+    rgb(10 6 2 / 0.35)
+  );
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+.ambient {
+  container-type: size;
+}
+/* Above the mulligan overlay, which is open while the name shows. */
+.caption {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  translate: -50% -50%;
+  z-index: 35;
+  pointer-events: none;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--on-dark);
+  text-shadow:
+    0 2px 10px rgb(0 0 0 / 0.7),
+    0 0 30px rgb(0 0 0 / 0.5);
+  white-space: nowrap;
+  animation: caption 3.2s ease-in-out forwards;
+}
+@keyframes caption {
+  from {
+    opacity: 0;
+    letter-spacing: 0.3em;
+  }
+  20%,
+  70% {
+    opacity: 1;
+    letter-spacing: 0.06em;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -12,7 +12,7 @@
   "token": true,
   "flavor": "Here, there, gone.",
   "art": {
-    "image": "art/tokens/token-galeling.png",
+    "image": "art/tokens/token-galeling.jpg",
     "prompt": "A swift little wind spirit shaped like a swallow made of swirling air and leaves, darting across a bright cloudy sky"
   }
 }

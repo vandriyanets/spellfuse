@@ -1,7 +1,8 @@
-import type { GlyphWhen } from '../content/schema';
+import { type GlyphWhen, SPIDERLING } from '../content/schema';
 import { type Ctx, cardDef } from './context';
 import { runEffects, unitSource } from './effects';
-import { alive, findUnit, isOver } from './queries/refs';
+import { summon } from './primitives';
+import { alive, findUnit, has, isOver } from './queries/refs';
 import { other, type PlayerId, type Unit } from './types';
 
 export function checkHeroes(ctx: Ctx) {
@@ -35,6 +36,7 @@ export function cleanup(ctx: Ctx) {
     checkHeroes(ctx);
     for (const { u, index } of dead) {
       if (isOver(s)) break;
+      if (has(u, 'cocoon')) summon(ctx, u.owner, SPIDERLING, unitSource(u, index));
       const fw = u.effects.filter((e) => e.on === 'farewell');
       if (fw.length) runEffects(ctx, fw, unitSource(u, index));
       fireGlyphs(ctx, u.owner, 'friendly-unit-faints', { triggerCard: u.cardId });

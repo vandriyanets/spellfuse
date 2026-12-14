@@ -1,0 +1,26 @@
+{
+  "id": "silk-rimed-threads",
+  "name": "Rimed Threads",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 4,
+      "target": "enemy-unit",
+      "filter": {
+        "frozen": true
+      }
+    }
+  ],
+  "flavor": "Frozen silk is brittle. So is whatever it holds.",
+  "art": {
+    "image": "art/cards/silk-rimed-threads.png",
+    "prompt": "A spider web covered in thick white frost, its strands cracking like glass into glittering shards of rime and tiny icicles, only empty moonlit mist and bare branches behind it"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

@@ -2,7 +2,7 @@
   position: fixed;
   left: 50%;
   bottom: 28px;
-  transform: translateX(-50%);
+  translate: -50% 0;
   background: var(--wood-dark);
   color: var(--on-dark);
   padding: 10px 18px;

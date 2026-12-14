@@ -1,0 +1,28 @@
+{
+  "id": "silk-silkworm-apprentice",
+  "name": "Silkworm Apprentice",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 3,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "draw",
+      "amount": 1,
+      "if": {
+        "enemyFrozen": true
+      }
+    }
+  ],
+  "flavor": "Takes careful notes on every knot the spiders tie.",
+  "art": {
+    "image": "art/cards/silk-silkworm-apprentice.png",
+    "prompt": "A plump pale silkworm caterpillar apprentice in tiny round spectacles reading a scroll of woven silk by the light of a glow-worm lamp inside a dim root hollow"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

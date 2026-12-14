@@ -1,4 +1,8 @@
+import { CUE_IDS } from '../audio/cues';
+import { playCue } from '../audio/engine';
+import type { BoardSignal } from '../content/schema';
 import type { PlayerId, Unit } from '../engine/types';
+import { boardBus } from './battle/board/signals';
 import { db, useStore } from './store';
 
 /**
@@ -16,6 +20,14 @@ export function installDebug() {
   };
   (window as unknown as Record<string, unknown>).spellfuse = {
     useStore,
+    /** Sound check: spellfuse.playCue('hit') or spellfuse.playAll() to hear every sound in turn. */
+    playCue,
+    cues: CUE_IDS,
+    playAll: (gapMs = 900) => {
+      for (const [i, id] of CUE_IDS.entries()) setTimeout(() => playCue(id), i * gapMs);
+    },
+    /** Battlefield check: open with ?debug&board=dungeon, then spellfuse.boardSignal('impact'). */
+    boardSignal: (s: BoardSignal) => boardBus.emit([s]),
     setHand: (pid: PlayerId, ids: string[]) =>
       edit((g) => {
         g.players[pid].hand = ids.map((cardId) => ({ uid: g.nextUid++, cardId }));
@@ -24,6 +36,14 @@ export function installDebug() {
       edit((g) => {
         g.players[pid].mana = n;
         g.players[pid].maxMana = Math.max(g.players[pid].maxMana, n);
+      }),
+    /** Overcharge state: crystals locked this turn and next turn. */
+    setLocks: (pid: PlayerId, locked: number, lockNext: number) =>
+      edit((g) => {
+        const p = g.players[pid];
+        p.locked = locked;
+        p.lockNext = lockNext;
+        p.mana = Math.min(p.mana, p.maxMana - locked);
       }),
     addUnit: (pid: PlayerId, cardId: string) =>
       edit((g) => {

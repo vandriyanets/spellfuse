@@ -1,0 +1,24 @@
+{
+  "id": "nature-bark-and-bramble",
+  "name": "Bark and Bramble",
+  "element": "nature",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "armor",
+      "amount": 6,
+      "target": "friendly-hero"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Bark for the body, bramble for anyone who comes too close.",
+  "art": {
+    "image": "art/cards/nature-bark-and-bramble.jpg",
+    "prompt": "A sturdy suit of armor made of overlapping bark plates laced with flowering brambles, standing on a wooden mannequin in a cozy forest workshop"
+  }
+}

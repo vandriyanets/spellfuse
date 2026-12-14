@@ -1,6 +1,6 @@
 import type { ContentDB } from '../../content/db';
 import type { CardDef } from '../../content/schema';
-import { costOf, reactionFor, reactionKeyFor, spellCost } from '../../engine';
+import { canWield, costOf, reactionFor, reactionKeyFor, spellCost } from '../../engine';
 import type { Action, CardInst, GameState } from '../../engine/types';
 import type { CandidateOptions } from '.';
 import { targetsFor } from './targets';
@@ -22,6 +22,13 @@ export function cardActions(
     const arrive = def.effects.filter((e) => e.on === 'arrive');
     for (const target of targetsFor(db, s, pid, arrive, 'unit', opts.targetLimit) ?? []) {
       out.push({ type: 'playUnit', uid: inst.uid, target });
+    }
+    return out;
+  }
+  if (def.type === 'weapon') {
+    if (!canWield(db, p) || costOf(db, inst) > p.mana) return out;
+    for (const target of targetsFor(db, s, pid, def.effects, 'weapon', opts.targetLimit) ?? []) {
+      out.push({ type: 'equip', uid: inst.uid, target });
     }
     return out;
   }

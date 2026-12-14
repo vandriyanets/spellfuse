@@ -14,7 +14,7 @@
   ],
   "flavor": "Tea is ready.",
   "art": {
-    "image": "art/cards/fire-sunburst-kettle.png",
+    "image": "art/cards/fire-sunburst-kettle.jpg",
     "prompt": "An enormous enchanted copper kettle on a hilltop releasing a brilliant burst of sunlight-colored steam that spreads in rings across the valley"
   }
 }

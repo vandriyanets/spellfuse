@@ -1,6 +1,7 @@
 import { tr } from '../i18n/core';
 import type { ContentDB } from './db';
 import { type CardDef, type Effect, isPickTarget, type Keyword, type ReactionDef } from './schema';
+import { weaponEffectText } from './weaponText';
 
 const countWord = (n: number) => tr(`num.${n}`, { defaultValue: String(n) });
 
@@ -11,14 +12,20 @@ function statsText(attack: number, health: number) {
   return tr('stats.both', { a: s(attack), h: s(health) });
 }
 
+/** Effects whose target is a direct object. Languages with cases translate `target.<x>_acc` for them. */
+const ACCUSATIVE = new Set(['freeze', 'hush', 'bounce', 'destroy', 'transform']);
+
 function targetText(e: Effect, pronoun?: 'it' | 'them') {
   const t = e.target;
   if (!t) return '';
-  if (pronoun) return tr(`target.${pronoun}`);
+  const context = ACCUSATIVE.has(e.do) ? 'acc' : undefined;
+  if (pronoun) return tr(`target.${pronoun}`, { context });
   let base =
     t === 'random-enemy-unit'
-      ? tr('target.random-enemy-unit', { count: e.count ?? 1, countWord: countWord(e.count ?? 1) })
-      : tr(`target.${t}`);
+      ? tr('target.random-enemy-unit', { context, count: e.count ?? 1, countWord: countWord(e.count ?? 1) })
+      : e.filter?.frozen
+        ? tr(`target.frozen-${t}`, { context })
+        : tr(`target.${t}`, { context });
   if (e.filter?.maxCost !== undefined) base = tr('target.maxCost', { base, n: e.filter.maxCost });
   if (e.filter?.maxAttack !== undefined) base = tr('target.maxAttack', { base, n: e.filter.maxAttack });
   return base;
@@ -77,12 +84,15 @@ export function effectText(db: ContentDB, e: Effect, pronoun?: 'it' | 'them'): s
           ? tr('do.addToHand_trigger')
           : tr('do.addToHand', { name: tokenDef?.name ?? e.token });
       break;
+    case 'equip':
+    case 'buffWeapon':
+      text = weaponEffectText(e, tokenDef);
+      break;
     default:
       text = tr(`do.${e.do}`, { target });
   }
-  if (e.if?.spellsThisTurn) {
-    text = tr('cond.spellsThisTurn', { text: text.charAt(0).toLowerCase() + text.slice(1) });
-  }
+  for (const c of ['spellsThisTurn', 'hasWeapon', 'enemyFrozen'] as const)
+    if (e.if?.[c]) text = tr(`cond.${c}`, { text: text.charAt(0).toLowerCase() + text.slice(1) });
   return text;
 }
 
@@ -122,6 +132,8 @@ export function cardRulesText(db: ContentDB, def: CardDef): string[] {
     }
   } else if (def.type === 'glyph') {
     lines.push(`${tr(`glyph.${def.glyph!.when}`)} ${effectsText(db, def.effects)}`);
+  } else if (def.type === 'weapon') {
+    if (def.effects.length) lines.push(`${tr('trigger.equip')}: ${effectsText(db, def.effects)}`);
   } else if (def.effects.length) {
     lines.push(effectsText(db, def.effects));
   }

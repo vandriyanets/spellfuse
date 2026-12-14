@@ -1,0 +1,26 @@
+{
+  "id": "silk-spin-a-cocoon",
+  "name": "Spin a Cocoon",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 1,
+      "health": 2,
+      "target": "friendly-unit"
+    },
+    {
+      "do": "giveKeyword",
+      "keyword": "cocoon",
+      "target": "friendly-unit"
+    }
+  ],
+  "flavor": "Snug as a moth in a mitten.",
+  "art": {
+    "image": "art/cards/silk-spin-a-cocoon.png",
+    "prompt": "A small grey spider with eight hairy legs, a round furry body and a cluster of shiny black eyes wrapping a sleeping field mouse in a glowing silver silk cocoon with its legs, on a mossy stone at night"
+  }
+}

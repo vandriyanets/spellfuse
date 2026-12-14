@@ -19,7 +19,7 @@
   "echo": true,
   "flavor": "Just a little chill. Mind your nose.",
   "art": {
-    "image": "art/cards/water-frost-nip.png",
+    "image": "art/cards/water-frost-nip.jpg",
     "prompt": "A delicate swirl of glittering frost blowing from an otter's cupped paws, tiny snowflakes and ice crystals sparkling in the air"
   }
 }

@@ -23,6 +23,10 @@ export function toAction(d: Draft): Action {
       return { type: 'heroPower', target: opt(d.target) };
     case 'attack':
       return { type: 'attack', attacker: d.attacker, target: d.target! };
+    case 'equip':
+      return { type: 'equip', uid: d.uid, target: opt(d.target) };
+    case 'heroAttack':
+      return { type: 'heroAttack', target: d.target! };
   }
 }
 

@@ -15,6 +15,7 @@ const clonePlayer = (p: PlayerState): PlayerState => ({
   board: p.board.map(cloneUnit),
   glyphs: p.glyphs.slice(),
   graveyard: p.graveyard.slice(),
+  weapon: p.weapon && { ...p.weapon, keywords: p.weapon.keywords.slice() },
   stats: {
     ...p.stats,
     played: p.stats.played.slice(),

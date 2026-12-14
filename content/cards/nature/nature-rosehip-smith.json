@@ -1,0 +1,22 @@
+{
+  "id": "nature-rosehip-smith",
+  "name": "Rosehip Smith",
+  "element": "nature",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 3,
+  "attack": 3,
+  "health": 4,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "equip",
+      "token": "token-bramble-blade"
+    }
+  ],
+  "flavor": "Her forge burns on dried rosehips, so everything she makes smells faintly of jam.",
+  "art": {
+    "image": "art/cards/nature-rosehip-smith.jpg",
+    "prompt": "A muscular stoat blacksmith in a leather apron hammering a glowing wooden sword on an anvil of mossy stone, rosehips and roses hanging from the forge"
+  }
+}

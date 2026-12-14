@@ -1,0 +1,83 @@
+/* A full-screen title painting behind the main menu. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+/* One per scene; the new one fades in over the old one. */
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Fades in, then drifts slowly, away from the side the heroes stand on. */
+  animation:
+    reveal 1.4s ease-out backwards,
+    drift 40s ease-in-out 1.4s infinite alternate;
+}
+.layer[data-focus="left"] img {
+  object-position: 20% 50%;
+  --pan: 2%;
+}
+.layer[data-focus="right"] img {
+  object-position: 80% 50%;
+  --pan: -2%;
+}
+.layer[data-focus="bottom"] img {
+  object-position: 50% 80%;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+@keyframes drift {
+  from {
+    scale: 1;
+    translate: 0 0;
+  }
+  to {
+    scale: 1.08;
+    translate: var(--pan, 0) -1.5%;
+  }
+}
+/* A soft glow of the page color behind the logo and buttons, darker at the edges. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 38% 60% at var(--menu-x, 50%) var(--menu-y, 50%),
+      color-mix(in srgb, var(--bg) 82%, transparent),
+      color-mix(in srgb, var(--bg) 45%, transparent) 55%,
+      transparent 80%
+    ),
+    radial-gradient(ellipse at center, transparent 55%, rgb(20 12 4 / 0.45));
+}
+.layer[data-focus="left"] .shade {
+  --menu-x: 64%;
+}
+.layer[data-focus="right"] .shade {
+  --menu-x: 36%;
+}
+.layer[data-focus="bottom"] .shade {
+  --menu-y: 38%;
+}
+.dust {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+@media (max-width: 1100px) {
+  .backdrop .shade {
+    --menu-x: 50%;
+  }
+}

@@ -11,7 +11,7 @@
   "effects": [],
   "flavor": "Every evening, one lamp at a time.",
   "art": {
-    "image": "art/cards/air-moth-lamplighter.png",
+    "image": "art/cards/air-moth-lamplighter.jpg",
     "prompt": "A fuzzy moth lamplighter with a long pole lighting a paper lantern on a high branch at dusk, soft glowing dust trailing from its wings"
   }
 }

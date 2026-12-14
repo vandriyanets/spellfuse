@@ -1,0 +1,23 @@
+{
+  "id": "nature-hawthorn-longbow",
+  "name": "Hawthorn Longbow",
+  "element": "nature",
+  "type": "weapon",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 2,
+  "durability": 3,
+  "keywords": ["ranged"],
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "Strung with spider silk and blessed by every wren in the hedge.",
+  "art": {
+    "image": "art/cards/nature-hawthorn-longbow.jpg",
+    "prompt": "A young hedgehog archer with spiky brown quills drawing a graceful pale hawthorn-wood longbow twined with white blossoms, an arrow fletched with robin feathers, beneath a flowering hawthorn branch"
+  }
+}

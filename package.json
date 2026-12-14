@@ -14,9 +14,11 @@
     "typecheck": "tsc -p .",
     "cards:check": "tsx scripts/cards-check.ts",
     "cards:prompts": "tsx scripts/cards-prompts.ts",
+    "cards:images": "tsx scripts/cards-images.ts",
     "sim": "tsx scripts/sim.ts",
     "smoke": "tsx scripts/smoke/index.ts",
-    "cards:patch": "tsx scripts/patch-cards.ts"
+    "cards:patch": "tsx scripts/patch-cards.ts",
+    "sfx:import": "tsx scripts/sfx-import.ts"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.1",

@@ -8,13 +8,21 @@ import { cardRulesText, effectsText } from './text';
 const db = getDB();
 
 describe('card database', () => {
-  it('has 24 draftable cards per element with the planned rarity spread', () => {
+  it('has the planned number of draftable cards and rarity spread per element', () => {
+    // Nature is one mage's own element, so it is half the size of the shared ones.
+    const planned = (el: string) => (el === 'nature' ? [5, 4, 2, 1] : [12, 7, 4, 1]);
     for (const el of ELEMENTS) {
       const cards = db.pool.filter((c) => c.element === el);
-      expect(cards, el).toHaveLength(24);
       const count = (r: string) => cards.filter((c) => c.rarity === r).length;
-      expect([count('common'), count('rare'), count('epic'), count('legendary')], el).toEqual([12, 7, 4, 1]);
+      expect([count('common'), count('rare'), count('epic'), count('legendary')], el).toEqual(planned(el));
     }
+  });
+
+  it('keeps Nature cards and weapons for the weapon-wielding Nature mage', () => {
+    const wielders = db.heroList.filter((h) => h.wieldsWeapons).map((h) => h.element);
+    expect(wielders).toEqual(['nature']);
+    for (const c of db.pool.filter((x) => x.type === 'weapon')) expect(c.element, c.id).toBe('nature');
+    for (const d of db.decks) expect(d.secondary, d.id).not.toBe('nature');
   });
 
   it('references only existing tokens and cards', () => {
@@ -47,13 +55,32 @@ describe('card database', () => {
     }
     for (const h of db.heroList)
       expect(h.art.image.replace(/\.(png|webp|jpe?g)$/, '')).toBe(`art/heroes/${h.id}`);
+    for (const h of db.heroList)
+      expect(h.power.art.image.replace(/\.(png|webp|jpe?g)$/, '')).toBe(
+        `art/powers/${h.id.replace('hero-', 'power-')}`,
+      );
+  });
+
+  it('has several title scenes, each with heroes from heroes.json', () => {
+    expect(db.menu.length).toBeGreaterThanOrEqual(3);
+    for (const m of db.menu) {
+      expect(m.art.image.replace(/\.(png|webp|jpe?g)$/, '')).toBe(`art/menu/${m.id}`);
+      for (const h of m.heroes) expect(db.heroes.has(h), `${m.id}: ${h}`).toBe(true);
+    }
+    // Every hero appears in at least one scene.
+    for (const h of db.heroList)
+      expect(
+        db.menu.some((m) => m.heroes.includes(h.id)),
+        h.id,
+      ).toBe(true);
   });
 
   it('generates rules text without missing translations', () => {
     for (const c of db.cards.values()) {
       const text = cardRulesText(db, c).join(' ');
       expect(text, c.id).not.toMatch(/\{\{|\b(do|target|kw|trigger|glyph)\.[a-z]/);
-      if (c.type !== 'unit' || c.effects.length || c.keywords?.length)
+      // Units and weapons show their stats as badges, so a vanilla one has no text.
+      if ((c.type !== 'unit' && c.type !== 'weapon') || c.effects.length || c.keywords?.length)
         expect(text.length, c.id).toBeGreaterThan(3);
     }
     for (const r of Object.values(db.elements.reactions))
@@ -66,7 +93,7 @@ describe('card database', () => {
   });
 
   it('ships legal starter decks', () => {
-    expect(db.decks).toHaveLength(6);
+    expect(db.decks).toHaveLength(8);
     for (const d of db.decks) expect(deckProblems(db, d.hero, d.secondary, d.cards), d.name).toEqual([]);
   });
 });

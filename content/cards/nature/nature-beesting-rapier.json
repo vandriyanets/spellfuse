@@ -1,0 +1,17 @@
+{
+  "id": "nature-beesting-rapier",
+  "name": "Beesting Rapier",
+  "element": "nature",
+  "type": "weapon",
+  "rarity": "rare",
+  "cost": 2,
+  "attack": 3,
+  "durability": 2,
+  "keywords": ["lifebond"],
+  "effects": [],
+  "flavor": "Each jab is a little sting, and every sting is a little sweeter.",
+  "art": {
+    "image": "art/cards/nature-beesting-rapier.jpg",
+    "prompt": "A small hedgehog fencer with spiky brown quills lunging with an elegant slim rapier whose guard is striped gold and black like a bee, a single drop of golden honey on the blade, a honeycomb on a branch nearby"
+  }
+}

@@ -1,0 +1,45 @@
+/** Small things for the particle effect: specks, embers, leaves, seeds, smoke. */
+type P = { color?: string };
+
+export const Leaf = ({ color = '#c88a3a' }: P) => (
+  <svg viewBox="-8 -5 16 10" width="16" height="10" aria-hidden>
+    <path d="M-7 0 Q0 -7 7 0 Q0 7 -7 0 Z" fill={color} />
+    <path d="M-7 0 L7 0" stroke="rgb(60 40 20 / 0.4)" strokeWidth="0.6" />
+  </svg>
+);
+
+export const Seed = ({ color = '#fffaf0' }: P) => (
+  <svg viewBox="-7 -9 14 18" width="14" height="18" aria-hidden>
+    <path d="M0 8 L0 -2" stroke="#d8cdb4" strokeWidth="0.8" />
+    <g stroke={color} strokeWidth="0.7" strokeLinecap="round" opacity="0.9">
+      <path d="M0 -2 L-6 -6 M0 -2 L-3 -8 M0 -2 L0 -9 M0 -2 L3 -8 M0 -2 L6 -6" />
+    </g>
+  </svg>
+);
+
+/** A soft round dot; `glow` gives it a halo (embers, fireflies). */
+export const Dot = ({ color = '#fff7e0', size = 4, glow = 0 }: P & { size?: number; glow?: number }) => (
+  <span
+    style={{
+      display: 'block',
+      width: size,
+      height: size,
+      borderRadius: '50%',
+      background: color,
+      boxShadow: glow ? `0 0 ${glow}px ${glow / 2}px ${color}` : undefined,
+    }}
+  />
+);
+
+export const Smoke = ({ color = 'rgb(230 220 210 / 0.22)' }: P) => (
+  <span
+    style={{
+      display: 'block',
+      width: 46,
+      height: 46,
+      borderRadius: '50%',
+      background: `radial-gradient(circle, ${color}, transparent 70%)`,
+      filter: 'blur(2px)',
+    }}
+  />
+);

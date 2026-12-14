@@ -1,31 +1,65 @@
 import { Shield } from 'lucide-react';
+import { type PointerEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { PlayerState } from '../../../engine/types';
-import { flag } from '../../kit';
-import { db } from '../../store';
+import { targetKey, useAimedAt } from '../../battle/aim/aimStore';
+import { flag, useBump } from '../../kit';
+import { db, HUMAN, useStore } from '../../store';
 import { CardArt } from '../card/CardArt';
 import { Floaters } from '../Floaters';
 import styles from './HeroView.module.css';
+import { WeaponBadge } from './WeaponBadge';
 
-/** A mage: portrait (clickable when targetable), Health, Armor, elements and deck size. */
+/** A mage: portrait (clickable when targetable or ready to swing a weapon), Health, Armor, weapon, elements and deck size. */
 export function HeroView({
   player,
   candidate,
+  canAttack,
+  selected,
   onClick,
+  onPointerDown,
+  onHover,
 }: {
   player: PlayerState;
   candidate?: boolean;
+  /** Holding a weapon that can swing now (green glow). */
+  canAttack?: boolean;
+  /** Picked as the attacker of the action being built. */
+  selected?: boolean;
   onClick?: () => void;
+  /** Press to start dragging a weapon attack (see startAimDrag). */
+  onPointerDown?: (e: PointerEvent<HTMLElement>) => void;
+  onHover?: (cardId: string | null) => void;
 }) {
   const { t } = useTranslation();
   const hero = db.heroes.get(player.heroId)!;
+  const lunge = useStore((s) => s.heroLunge === player.id);
+  const key = targetKey({ kind: 'hero', player: player.id });
+  const aimed = useAimedAt(key);
+  const hp = useRef<HTMLDivElement>(null);
+  const armor = useRef<HTMLDivElement>(null);
+  useBump(hp, player.health);
+  useBump(armor, player.armor);
   return (
-    <div className={styles.hero} data-hero={hero.id} data-el={hero.element} data-candidate={flag(candidate)}>
+    <div
+      className={styles.hero}
+      data-hero={hero.id}
+      data-el={hero.element}
+      data-candidate={flag(candidate)}
+      data-can-attack={flag(canAttack)}
+      data-selected={flag(selected)}
+      data-lunge={flag(lunge)}
+      data-aimed={aimed}
+      style={{ ['--lunge' as string]: player.id === HUMAN ? '-22px' : '22px' }}
+    >
       <button
         type="button"
         className={styles.portrait}
+        data-target={key}
         onClick={onClick}
+        onPointerDown={onPointerDown}
         aria-label={t('battle.heroLabel', { name: hero.name, hp: player.health, armor: player.armor })}
+        title={canAttack ? t('battle.heroCanAttack') : undefined}
         disabled={!onClick}
       >
         <CardArt
@@ -37,12 +71,13 @@ export function HeroView({
         />
         <Floaters target={{ kind: 'hero', player: player.id }} />
       </button>
-      <div className={styles.hp} aria-hidden>
+      {player.weapon && <WeaponBadge weapon={player.weapon} onHover={onHover} />}
+      <div ref={hp} className={styles.hp} aria-hidden>
         {player.health}
       </div>
       {player.armor > 0 && (
-        <div className={styles.armor} aria-hidden title={t('battle.armor')}>
-          <Shield size={12} />
+        <div ref={armor} className={styles.armor} aria-hidden title={t('battle.armor')}>
+          <Shield size="0.9em" />
           {player.armor}
         </div>
       )}

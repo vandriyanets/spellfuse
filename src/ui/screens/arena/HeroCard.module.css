@@ -1,0 +1,150 @@
+/*
+ * Sized by --hw from the parent; everything inside scales with it. Heights are explicit:
+ * a <button> centers overflowing content and percentage heights don't resolve in it,
+ * which pushed the portrait down and left a paper-colored band under the top border.
+ */
+.card {
+  width: var(--hw, 300px);
+  height: calc(var(--hw, 300px) * 5 / 3);
+  font-size: calc(var(--hw, 300px) * 0.047);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  border-radius: var(--tilt-radius);
+  border: calc(var(--hw, 300px) * 0.022) solid var(--el);
+  background: var(--card-bg);
+  color: #3a2a1c;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.5),
+    0 14px 30px -8px rgb(0 0 0 / 0.6);
+}
+.art {
+  position: relative;
+  flex: none;
+  height: calc(var(--hw, 300px) * 0.95);
+  overflow: hidden;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  font-size: 1.6em;
+}
+:global([data-active]) .img {
+  --art-zoom: 1.32;
+}
+.art::after {
+  /* Fade the portrait into the parchment body. */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(transparent, var(--card-bg));
+  pointer-events: none;
+}
+.elements {
+  position: absolute;
+  top: 0.6em;
+  left: 0.6em;
+  z-index: 1;
+  display: flex;
+  gap: 0.3em;
+}
+.gem {
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--el) 55%, white), var(--el) 70%);
+  border: 2px solid var(--cream);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.4);
+}
+.gem + .gem {
+  width: 1.6em;
+  height: 1.6em;
+  align-self: center;
+}
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0 0.9em 0.9em;
+  margin-top: -1.2em;
+  position: relative;
+  min-height: 0;
+}
+.name {
+  margin: 0;
+  font-size: 1.45em;
+  line-height: 1.05;
+}
+.title {
+  font-style: italic;
+  color: #6d5843;
+  font-size: 0.9em;
+}
+.pair {
+  font-size: 0.72em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--el);
+}
+.power {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  margin-top: 0.4em;
+  padding: 0.55em 0.7em;
+  border-radius: 0.8em;
+  background: color-mix(in srgb, var(--el) 14%, white);
+  border: 1px solid color-mix(in srgb, var(--el) 35%, transparent);
+}
+.cost {
+  flex: none;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #7fb0e8, var(--mana) 70%);
+  border: 2px solid var(--cream);
+}
+.powerName {
+  font-weight: 800;
+}
+.powerName small {
+  font-weight: 700;
+  font-size: 0.75em;
+  color: #8a7660;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: 0.3em;
+}
+.powerText {
+  font-size: 0.88em;
+  line-height: 1.2;
+}
+.flavor {
+  margin: auto 0 0;
+  font-style: italic;
+  font-size: 0.8em;
+  line-height: 1.25;
+  color: #7d6a52;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

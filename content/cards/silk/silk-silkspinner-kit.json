@@ -1,0 +1,29 @@
+{
+  "id": "silk-silkspinner-kit",
+  "name": "Silkspinner Kit",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "giveKeyword",
+      "keyword": "cocoon",
+      "target": "friendly-unit",
+      "filter": {
+        "lacks": "cocoon"
+      }
+    }
+  ],
+  "flavor": "Her first cocoon was lumpy. Her second saved a badger.",
+  "art": {
+    "image": "art/cards/silk-silkspinner-kit.png",
+    "prompt": "A small young spider apprentice with eight hairy legs, a round furry body and a cluster of shiny black eyes and oversized round eyes, holding a tiny spindle of silver thread on a gnarled root under a crescent moon, winding a glowing thread around a sleeping beetle"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

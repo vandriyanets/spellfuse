@@ -3,6 +3,7 @@ import type { Effect } from '../../../content/schema';
 import {
   attackTargets,
   findUnit,
+  heroAttackTargets,
   pickCandidates,
   pickSpecOf,
   reactionFor,
@@ -30,6 +31,14 @@ function targetStep(
   if (!candidates.length) return null;
   return { t: 'target', field, prompt, candidates, optional: kind === 'reaction' };
 }
+
+const attackStep = (candidates: TargetRef[], t: (k: string) => string): Step => ({
+  t: 'target',
+  field: 'target',
+  prompt: t('step.attackTarget'),
+  candidates,
+  optional: false,
+});
 
 /** The next choice the player must make, or null when the action is complete. */
 export function nextStep(
@@ -108,14 +117,14 @@ export function nextStep(
     case 'attack': {
       if (d.target !== undefined) return null;
       const u = findUnit(s, d.attacker)?.unit;
-      return u
-        ? {
-            t: 'target',
-            field: 'target',
-            prompt: t('step.attackTarget'),
-            candidates: attackTargets(s, u),
-            optional: false,
-          }
+      return u ? attackStep(attackTargets(s, u), t) : null;
+    }
+    case 'heroAttack':
+      return d.target !== undefined ? null : attackStep(heroAttackTargets(s, pid), t);
+    case 'equip': {
+      const C = card(db, s, pid, d.uid);
+      return C
+        ? targetStep(db, s, pid, C.def.effects, 'weapon', 'target', t('step.equipTarget'), d.target)
         : null;
     }
   }

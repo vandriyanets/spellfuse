@@ -1,0 +1,31 @@
+{
+  "id": "silk-snare-net",
+  "name": "Snare Net",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "freeze",
+      "target": "enemy-unit"
+    },
+    {
+      "do": "freeze",
+      "target": "neighbours"
+    }
+  ],
+  "flavor": "Cast wide, pulled tight.",
+  "art": {
+    "image": "art/cards/silk-snare-net.png",
+    "prompt": "A heavy silk net flung through the misty night air, unfurling over a startled group of beetle soldiers in a dark clearing"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

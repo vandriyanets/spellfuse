@@ -1,5 +1,7 @@
 {
-  "common": { "back": "Back" },
+  "common": {
+    "back": "Back"
+  },
   "menu": {
     "tagline": "A cozy card game of elemental magic. Fuse spells, infuse your friends.",
     "quick": "Quick Match",
@@ -36,12 +38,31 @@
     "deckSoFar": "Your deck ({{n}})",
     "yourDeck": "Your deck",
     "curve": "Mana curve",
-    "ready": "Record: {{w}} wins, {{l}} losses. Ready for the next match?",
-    "play": "Play next match",
     "abandon": "Retire run",
     "abandonConfirm": "Retire this arena run? Your progress will be lost.",
-    "finished": "Run complete: {{w}} wins, {{l}} losses",
-    "record": "{{w}} wins, {{l}} losses"
+    "you": "Your mage",
+    "nextFoe": "Next challenger",
+    "matchN": "Match {{n}}",
+    "fight": "To battle!",
+    "keepGoing": "Keep going",
+    "road": "Road to the crown",
+    "victories": "Victories",
+    "lives": "Lives",
+    "toughFoes": "Tougher foes from here on",
+    "tougher": "Tougher foe",
+    "beat": "Defeated {{name}}",
+    "lostTo": "Lost to {{name}}",
+    "champion": "The champion's crown",
+    "championRun": "Champion of the Arena!",
+    "runOver": "The run is over",
+    "newBest": "Best run yet!",
+    "record": "{{w}} wins, {{l}} losses",
+    "draftPrompt": "Choose a card for your deck",
+    "heroPower": "Hero Power",
+    "keysHint": "Hover to inspect · click or press 1–{{n}} to pick",
+    "split": "{{u}} units · {{s}} spells · {{g}} glyphs",
+    "splitWeapons": "{{u}} units · {{s}} spells · {{g}} glyphs · {{w}} weapons",
+    "emptyDeck": "Your picks will appear here."
   },
   "library": {
     "title": "Card Library",
@@ -71,6 +92,13 @@
   "settings": {
     "title": "Settings",
     "language": "Language",
+    "sound": "Sound",
+    "sound_on": "On",
+    "sound_off": "Off (M)",
+    "volume": "Volume",
+    "sfxVolume": "Game effects",
+    "uiVolume": "Interface",
+    "musicVolume": "Music",
     "aiSpeed": "Opponent speed",
     "aiSpeed_slow": "Slow",
     "aiSpeed_normal": "Normal",
@@ -83,6 +111,14 @@
     "reducedMotion_system": "System",
     "reducedMotion_on": "On",
     "reducedMotion_off": "Off",
+    "boardSize": "Board card size",
+    "boardSize_sm": "Small",
+    "boardSize_md": "Medium",
+    "boardSize_lg": "Large",
+    "heroSize": "Hero size",
+    "heroSize_sm": "Small",
+    "heroSize_md": "Medium",
+    "heroSize_lg": "Large",
     "translateHint": "Translations: add src/i18n/locales/<lang>/ui.json and rules.json, plus content/locales/<lang>.json for card names, then list the language in src/i18n/core.ts."
   },
   "howto": {
@@ -92,7 +128,7 @@
     "turnTitle": "Your turn",
     "turn1": "You gain a mana crystal (up to {{max}}) and refill your mana, then draw a card.",
     "turn2": "Dawn effects happen.",
-    "turn3": "Do anything, in any order: play units (up to {{board}} on the board), cast spells, Fuse once, Infuse, set Glyphs, use your hero power ({{power}} mana, once), attack with each ready unit.",
+    "turn3": "Do anything, in any order: play units (up to {{board}} on the board), cast spells, Fuse once, Infuse, set Glyphs, use your hero power ({{power}} mana, once), attack with each ready unit. A hero holding a weapon can attack once too.",
     "turn4": "End your turn. Dusk effects happen and Echo copies fade away.",
     "second": "The player who goes second starts with an extra card and a {{card}}.",
     "fusionTitle": "Spell Fusion",
@@ -107,7 +143,8 @@
     "glyphs": "You can have up to {{max}} Glyphs set, never two of the same.",
     "keywordsTitle": "Keywords",
     "heroesTitle": "Heroes",
-    "controls": "Controls: click a card to see its actions, drag a card onto the table to play it, click a glowing unit to attack. Right-click or Esc cancels, E ends your turn, keys 1–9 select hand cards."
+    "controls": "Controls: click a card to see its actions, drag a card onto the table to play it, click a glowing unit (or your armed hero) to attack. Right-click or Esc cancels, E ends your turn, M mutes sound, keys 1–9 select hand cards.",
+    "weapons": "Weapons: only Bramwell, the Nature mage, can equip them. His hero attacks once per turn with the weapon's Attack; units hit back, and each swing costs 1 Durability."
   },
   "battle": {
     "endTurn": "End turn",
@@ -128,11 +165,26 @@
     "hiddenGlyph": "A hidden enemy Glyph",
     "emptyGlyph": "Empty glyph slot",
     "enemyHand": "Enemy hand: {{n}} cards",
-    "sleepy": "Just arrived: can attack next turn"
+    "sleepy": "Just arrived: can attack next turn",
+    "manaNeed": "Need {{n}} more",
+    "manaLeft": "{{n}} left",
+    "heroPower": "Hero Power",
+    "enemyPower": "Enemy Hero Power",
+    "oncePerTurn": "once per turn",
+    "power_ready": "Ready: click to use",
+    "power_used": "Already used this turn",
+    "power_noMana": "Needs {{n}} mana",
+    "power_noTarget": "No valid target right now",
+    "power_wait": "Usable on your turn",
+    "boardSize": "Board card size (− / +)",
+    "heroSize": "Hero size: portrait, weapon and Hero Power",
+    "weapon": "{{name}}: {{attack}} Attack, {{durability}} Durability",
+    "heroCanAttack": "Drag your hero onto a target (or click it) to attack with the weapon"
   },
   "card": {
     "cost": "costs {{n}}",
-    "glyph": "Glyph"
+    "glyph": "Glyph",
+    "weapon": "Weapon"
   },
   "chip": {
     "play": "Play ({{n}})",
@@ -147,7 +199,9 @@
     "boardFull": "Your board is full",
     "fusedAlready": "You already fused this turn",
     "glyphsFull": "All glyph slots are used",
-    "glyphDup": "That glyph is already set"
+    "glyphDup": "That glyph is already set",
+    "equip": "Equip ({{n}})",
+    "cannotWield": "Your mage can't wield weapons"
   },
   "step": {
     "arriveTarget": "Choose a target for its Arrive effect",
@@ -163,7 +217,8 @@
     "skip": "Skip",
     "cancel": "Cancel",
     "noPartner": "No other spell you can afford to fuse with",
-    "noUnit": "You have no unit that can be infused"
+    "noUnit": "You have no unit that can be infused",
+    "equipTarget": "Choose a target for its Equip effect"
   },
   "fusion": {
     "reaction": "Reaction: {{name}}",
@@ -180,7 +235,8 @@
   "float": {
     "blocked": "Blocked",
     "frozen": "Frozen",
-    "hushed": "Hushed"
+    "hushed": "Hushed",
+    "broke": "Broke!"
   },
   "mulligan": {
     "first": "You go first",
@@ -196,7 +252,13 @@
     "loss": "Defeat",
     "draw": "Draw",
     "stats": "{{turns}} turns · {{fusions}} fusions · {{infusions}} infusions · {{glyphs}} glyphs sprung",
-    "arenaRecord": "Arena record: {{w}} wins, {{l}} losses",
+    "line_win": "The whole woodland cheers your name!",
+    "line_loss": "Dust off your cloak, another tale awaits.",
+    "line_draw": "Neither mage would yield.",
+    "turns": "Turns",
+    "fusions": "Fusions",
+    "infusions": "Infusions",
+    "glyphs": "Glyphs sprung",
     "rematch": "Rematch",
     "menu": "Main menu",
     "backToArena": "Back to the arena"
@@ -206,30 +268,79 @@
     "missing": "No image yet: save one as {{file}}"
   },
   "log": {
-    "you": "You",
-    "opponent": "Opponent",
     "yourHero": "your hero",
     "enemyHero": "the enemy hero",
-    "aUnit": "a unit",
-    "turn": "— {{who}}: turn {{n}} —",
-    "play": "{{who}} played {{card}}.",
-    "cast": "{{who}} cast {{card}}.",
-    "castOver": "{{who}} cast {{card}} (Overcharged).",
-    "fusion": "{{who}} fused {{a}} + {{b}}.",
-    "reaction": "Reaction: {{reaction}}!",
-    "infuse": "{{who}} infused {{card}}.",
-    "ascend": "A unit Ascended!",
-    "glyphSet": "{{who}} set a Glyph.",
-    "glyph": "Glyph sprung: {{card}}!",
-    "countered": "The spell was countered!",
-    "power": "{{who}} used {{power}}.",
-    "attack": "{{attacker}} attacked {{target}}.",
-    "death": "{{card}} fainted.",
-    "burn": "{{who}} had a full hand; a card burned.",
-    "fatigue": "{{who}} ran out of cards ({{n}} damage).",
-    "bounce": "{{card}} returned to hand.",
-    "transform": "Transformed into {{card}}.",
-    "draw": "The game is a draw.",
-    "winner": "{{who}} won!"
+    "aUnit": "a unit"
+  },
+  "history": {
+    "title": "Battle history",
+    "empty": "Moves will appear here.",
+    "you": "You",
+    "opponent": "Opponent",
+    "yourTurn": "Your turn {{n}}",
+    "enemyTurn": "Opponent's turn {{n}}",
+    "now": "Now",
+    "verb": {
+      "turn": "Turn start",
+      "dusk": "End of turn",
+      "play": "played",
+      "cast": "cast",
+      "castOver": "cast · Overcharged",
+      "fusion": "fused",
+      "infuse": "infused into {{target}}",
+      "glyphSet": "set a Glyph",
+      "power": "used Hero Power",
+      "attack": "attacked {{target}}",
+      "equip": "equipped"
+    },
+    "hiddenGlyph": "Hidden Glyph",
+    "reaction": "Reaction: {{reaction}}",
+    "noEffects": "No visible effect.",
+    "effects": "Effects",
+    "fx": {
+      "damage": "{{target}} took {{n}} damage",
+      "heal": "{{target}} healed {{n}}",
+      "armor": "{{target}} gained {{n}} Armor",
+      "barrier": "{{target}}'s Barrier blocked the hit",
+      "freeze": "{{target}} was Frozen",
+      "hush": "{{target}} was Hushed",
+      "death": "{{card}} fainted",
+      "summon": "{{card}} was summoned",
+      "bounce": "{{card}} returned to hand",
+      "transform": "Transformed into {{card}}",
+      "buff": "{{target}} {{a}}/{{h}}",
+      "statsSet": "{{target}}'s stats changed",
+      "echo": "An Echo of {{card}} was added to your hand",
+      "mana": "You gained {{n}} mana",
+      "draw": "You drew {{card}}",
+      "drawHidden": "Opponent drew a card",
+      "burn": "Your {{card}} burned (hand full)",
+      "burnHidden": "An opponent's card burned (hand full)",
+      "fatigue": "You're out of cards: {{n}} damage",
+      "reaction": "Reaction: {{reaction}}!",
+      "ascend": "{{target}} Ascended!",
+      "glyph": "Glyph sprung: {{card}}!",
+      "countered": "{{card}} was countered!",
+      "won": "Victory!",
+      "lost": "Defeat.",
+      "gameDraw": "The game is a draw.",
+      "echoTheirs": "An Echo of {{card}} was added to the opponent's hand",
+      "manaTheirs": "Opponent gained {{n}} mana",
+      "fatigueTheirs": "Opponent is out of cards: {{n}} damage",
+      "equip": "{{card}} was equipped",
+      "weaponBreak": "{{card}} broke",
+      "weaponBuff": "Weapon {{a}}/{{d}}"
+    },
+    "stage": {
+      "you": "You",
+      "opponent": "Opponent",
+      "yourTurn": "Your turn",
+      "enemyTurn": "Opponent's turn",
+      "turnN": "Turn {{n}}"
+    },
+    "verbShort": {
+      "attack": "attacked",
+      "infuse": "infused"
+    }
   }
 }

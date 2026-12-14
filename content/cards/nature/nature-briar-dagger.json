@@ -1,0 +1,16 @@
+{
+  "id": "nature-briar-dagger",
+  "name": "Briar Dagger",
+  "element": "nature",
+  "type": "weapon",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 2,
+  "durability": 3,
+  "effects": [],
+  "flavor": "Small, sharp, and fond of pockets.",
+  "art": {
+    "image": "art/cards/nature-briar-dagger.jpg",
+    "prompt": "A tiny dagger made from a single curved rose thorn with a twine-wrapped handle, held up proudly in the paw of a small hedgehog with spiky brown quills, a ladybird resting on the hilt, clover all around"
+  }
+}

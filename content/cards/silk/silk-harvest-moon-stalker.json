@@ -1,0 +1,30 @@
+{
+  "id": "silk-harvest-moon-stalker",
+  "name": "Harvest Moon Stalker",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 5,
+  "health": 5,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "buff",
+      "attack": 2,
+      "health": 2,
+      "target": "self",
+      "if": {
+        "enemyFrozen": true
+      }
+    }
+  ],
+  "flavor": "It never chases. It only collects.",
+  "art": {
+    "image": "art/cards/silk-harvest-moon-stalker.png",
+    "prompt": "A tall shadowy spider hunter with eight hairy legs, a round furry body and a cluster of shiny black eyes, a tattered cloak over its back, holding a curved reed scythe in one front leg in a misty wheat field under a huge amber harvest moon"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

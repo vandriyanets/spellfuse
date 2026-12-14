@@ -3,6 +3,14 @@
   margin: 0 auto;
   padding: 24px 16px 48px;
 }
+/* The header drops in, then the sections rise one after another. */
+.page > * {
+  animation: sf-rise 0.4s ease-out backwards;
+  animation-delay: calc(0.05s + min(var(--i), 8) * 0.06s);
+}
+.page > .head {
+  animation-name: sf-drop;
+}
 .head {
   display: flex;
   align-items: center;

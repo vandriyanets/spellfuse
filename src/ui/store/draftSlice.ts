@@ -1,3 +1,4 @@
+import { playCue } from '../../audio/engine';
 import { tu } from '../../i18n/core';
 import { assign, type Draft, nextStep, toAction } from '../battle/drafts';
 import { db, HUMAN } from './constants';
@@ -19,7 +20,10 @@ export const createDraftSlice: Slice<DraftSlice> = (set, get) => ({
   selected: null,
   draft: null,
 
-  selectCard: (uid) => set({ selected: uid, draft: null }),
+  selectCard: (uid) => {
+    if (uid !== null) playCue('card.select');
+    set({ selected: uid, draft: null });
+  },
 
   /** Start (or continue) a draft; dispatches it as soon as no choice is left. */
   beginDraft: (d) => {

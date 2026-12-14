@@ -15,7 +15,7 @@
   "echo": true,
   "flavor": "Everyone loves a parade.",
   "art": {
-    "image": "art/cards/air-wisp-parade.png",
+    "image": "art/cards/air-wisp-parade.jpg",
     "prompt": "A cheerful line of small glowing wind wisps parading through the air above a village festival, ribbons and paper streamers fluttering"
   }
 }

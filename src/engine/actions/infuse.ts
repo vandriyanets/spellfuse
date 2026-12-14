@@ -14,7 +14,7 @@ export function doInfuse(ctx: Ctx, act: Extract<Action, { type: 'infuse' }>) {
   const pid = s.active;
   const p = s.players[pid];
   const { inst, def } = handCard(ctx, p, act.uid);
-  if (def.type === 'unit') fail('Only spells and glyphs can be infused');
+  if (def.type === 'unit' || def.type === 'weapon') fail('Only spells and glyphs can be infused');
   if (p.mana < db.rules.infusionCost) fail('Not enough mana');
   const f = findUnit(s, act.unit);
   if (!f || f.player !== pid || !alive(f.unit)) fail('Choose one of your units');

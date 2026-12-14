@@ -1,6 +1,6 @@
 import type { ContentDB } from '../content/db';
 import type { CardDef, Effect } from '../content/schema';
-import { budgetFor, TOLERANCE, unitStatsValue } from './budget';
+import { budgetFor, TOLERANCE, unitStatsValue, weaponStatsValue } from './budget';
 import { effectValue } from './effectValue';
 
 export { budgetFor, keywordValue, RARITY_ALLOWANCE, TOLERANCE } from './budget';
@@ -19,6 +19,7 @@ const sumEffects = (db: ContentDB, list: Effect[]) =>
 
 export function cardScore(db: ContentDB, def: CardDef): number {
   if (def.type === 'unit') return unitStatsValue(def) + sumEffects(db, def.effects);
+  if (def.type === 'weapon') return weaponStatsValue(def) + sumEffects(db, def.effects);
   let v = sumEffects(db, def.effects);
   if (def.overcharge)
     v = Math.max(v, sumEffects(db, def.overcharge.effects) - 1.6 * def.overcharge.lock) + 0.5;

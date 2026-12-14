@@ -1,0 +1,23 @@
+{
+  "id": "silk-moonlit-orbweaver",
+  "name": "Moonlit Orbweaver",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 3,
+  "health": 5,
+  "keywords": ["web"],
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "freeze",
+      "target": "enemy-unit"
+    }
+  ],
+  "flavor": "She spins only by moonlight. The threads remember it.",
+  "art": {
+    "image": "art/cards/silk-moonlit-orbweaver.png",
+    "prompt": "A graceful orb-weaver spider spinning a vast glowing web across the face of a full moon between two black twisted branches, strands shimmering silver"
+  }
+}

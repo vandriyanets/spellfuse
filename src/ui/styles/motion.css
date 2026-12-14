@@ -1,0 +1,95 @@
+/*
+ * Shared entrance animations (global names, so any CSS Module can use them) and the
+ * "reduce motion" switch. Animations use the `translate` / `scale` properties, so they
+ * compose with a component's own `transform` instead of replacing it.
+ */
+@keyframes sf-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes sf-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+@keyframes sf-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sf-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.08;
+  }
+}
+@keyframes sf-slide {
+  from {
+    opacity: 0;
+    translate: -18px 0;
+  }
+}
+
+/* Children of [data-stagger] get --i = their position (0..11, later ones 12) for delays. */
+[data-stagger] > * {
+  --i: 12;
+}
+[data-stagger] > :nth-child(1) {
+  --i: 0;
+}
+[data-stagger] > :nth-child(2) {
+  --i: 1;
+}
+[data-stagger] > :nth-child(3) {
+  --i: 2;
+}
+[data-stagger] > :nth-child(4) {
+  --i: 3;
+}
+[data-stagger] > :nth-child(5) {
+  --i: 4;
+}
+[data-stagger] > :nth-child(6) {
+  --i: 5;
+}
+[data-stagger] > :nth-child(7) {
+  --i: 6;
+}
+[data-stagger] > :nth-child(8) {
+  --i: 7;
+}
+[data-stagger] > :nth-child(9) {
+  --i: 8;
+}
+[data-stagger] > :nth-child(10) {
+  --i: 9;
+}
+[data-stagger] > :nth-child(11) {
+  --i: 10;
+}
+[data-stagger] > :nth-child(12) {
+  --i: 11;
+}
+
+/* Settings → Reduce motion (or the system setting): everything settles at once.
+   !important so it beats every component animation. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
+  animation-duration: 1ms !important;
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
+  animation-delay: 0s !important;
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
+  animation-iteration-count: 1 !important;
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
+  transition-duration: 1ms !important;
+  /* biome-ignore lint/complexity/noImportantStyles: see above */
+  transition-delay: 0s !important;
+}

@@ -8,7 +8,19 @@
     "water": "Color accents of soft teal, river blue and pearly mist.",
     "earth": "Color accents of moss green, warm umber and acorn brown.",
     "air": "Color accents of pale sky blue, cloud white and dandelion silver.",
-    "arcane": "Color accents of lavender, twilight violet and starlight silver."
+    "arcane": "Color accents of lavender, twilight violet and starlight silver.",
+    "nature": "Color accents of wild rose pink, fresh spring green and honey gold.",
+    "silk": "Color accents of cold moonlit silver, deep indigo and misty slate grey, with the pale glow of dew on spider silk and a few small warm points of lantern or firefly light."
   },
-  "heroSuffix": "Character portrait, head and shoulders, facing slightly to the side, framed by a soft vignette."
+  "elementStyles": {
+    "silk": {
+      "prefix": "Dark fairy-tale painting in hand-painted gouache and watercolor with fine ink linework, a darker atmospheric palette: deep blue-grey shadows, cold silver moonlight, soft mist and a few small warm lantern or firefly lights.",
+      "suffix": "A full-bleed painting that fills the whole canvas edge to edge. Eerie and shadowy but charming, no gore. No text, no letters, no frame, no border, no white margin, no watermark.",
+      "cardSuffix": "Close-up: the one main subject is large and centered, filling most of the frame, in sharp focus against a simple dark misty background."
+    }
+  },
+  "heroSuffix": "Character portrait, head and shoulders, facing slightly to the side, framed by a soft vignette.",
+  "menuSuffix": "Wide cinematic title-screen illustration: the characters stay small, near the edges or the bottom, and the middle of the picture is calm open space for a game logo and menu buttons.",
+  "boardSuffix": "Wide game table background seen from above: an open, uncluttered middle with a soft even texture where cards will lie, details only along the edges, an empty scene with no figures, gentle low contrast.",
+  "powerSuffix": "Ability emblem for a small round button: one bold magical object or spell effect, centered and large, filling most of the frame on a soft glowing round background, simple shapes that read clearly at a tiny size."
 }

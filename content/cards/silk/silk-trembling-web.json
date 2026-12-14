@@ -1,0 +1,28 @@
+{
+  "id": "silk-trembling-web",
+  "name": "Trembling Web",
+  "element": "silk",
+  "type": "glyph",
+  "rarity": "epic",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 2
+    },
+    {
+      "do": "freeze",
+      "target": "random-enemy-unit",
+      "count": 2
+    }
+  ],
+  "glyph": {
+    "when": "enemy-spell"
+  },
+  "flavor": "Magic hums along the threads like a plucked string.",
+  "art": {
+    "image": "art/cards/silk-trembling-web.png",
+    "prompt": "A great dewy spider web vibrating with sparks of stray magic in the dark, droplets flying off the strands, a tiny spider bracing at its center"
+  }
+}

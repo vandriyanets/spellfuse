@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { infusionText } from '../../content/text';
 import { Button } from '../kit';
 import { db, useStore } from '../store';
+import { useAim } from './aim/aimStore';
 import { useBattle } from './BattleContext';
 import type { Step } from './drafts';
 import styles from './PromptBar.module.css';
@@ -34,7 +35,9 @@ export function PromptBar({ step, prefix, suffix }: { step: Step; prefix?: React
 export function StepPrompt() {
   const { t } = useTranslation();
   const { step, draft, me } = useBattle();
-  if (!step || draft?.kind === 'fuse') return null;
+  // Mid-drag the arrow already says "pick a target"; the bar would sit on top of it.
+  const aiming = useAim((s) => s.from !== null);
+  if (!step || draft?.kind === 'fuse' || aiming) return null;
   if (step.t !== 'target' && step.t !== 'unit' && step.t !== 'secondSpell') return null;
   const infusing =
     draft?.kind === 'infuse' && step.t === 'unit' ? me.hand.find((c) => c.uid === draft.uid) : null;

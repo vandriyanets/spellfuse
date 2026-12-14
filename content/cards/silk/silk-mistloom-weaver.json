@@ -1,0 +1,24 @@
+{
+  "id": "silk-mistloom-weaver",
+  "name": "Mistloom Weaver",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 7,
+  "attack": 6,
+  "health": 7,
+  "keywords": ["web"],
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "freeze",
+      "target": "random-enemy-unit",
+      "count": 2
+    }
+  ],
+  "flavor": "Her loom weaves fog. Whatever walks into it does not walk out quickly.",
+  "art": {
+    "image": "art/cards/silk-mistloom-weaver.png",
+    "prompt": "An enormous elderly spider weaver with eight hairy legs, a round furry body and a cluster of shiny black eyes, working a great dark wooden loom with her front legs, the loom spinning out rolling banks of silver fog across a black forest clearing"
+  }
+}

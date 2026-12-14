@@ -15,7 +15,7 @@
   "echo": true,
   "flavor": "Light as a feather, and just as ticklish.",
   "art": {
-    "image": "art/cards/air-feather-dart.png",
+    "image": "art/cards/air-feather-dart.jpg",
     "prompt": "A single glowing white feather spinning through the air like a dart, leaving a soft spiral of breeze and sparkles behind it"
   }
 }

@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../../i18n/core';
 import { Muted, Page, Panel, Row, Segmented } from '../../kit';
-import { type Settings, useStore } from '../../store';
+import { BOARD_SIZES, type Settings, useStore } from '../../store';
 import styles from './Settings.module.css';
+import { VolumeRow } from './VolumeRow';
 
-type Choice = Exclude<keyof Settings, 'language'>;
+type Choice = 'aiSpeed' | 'theme' | 'reducedMotion' | 'boardSize' | 'heroSize' | 'sound';
 
 /** A labelled segmented control for one setting. */
 function SettingRow<K extends Choice>({ field, options }: { field: K; options: Settings[K][] }) {
@@ -32,7 +33,7 @@ export function SettingsScreen() {
   const setSettings = useStore((s) => s.setSettings);
   return (
     <Page title={t('settings.title')} onBack={() => go('menu')} maxWidth={720}>
-      <Panel padded className={styles.panel}>
+      <Panel padded className={styles.panel} data-stagger>
         <Row>
           <b className={styles.label}>{t('settings.language')}</b>
           <select
@@ -47,9 +48,16 @@ export function SettingsScreen() {
             ))}
           </select>
         </Row>
+        <SettingRow field="sound" options={['on', 'off']} />
+        <VolumeRow field="volume" />
+        <VolumeRow field="sfxVolume" />
+        <VolumeRow field="uiVolume" />
+        <VolumeRow field="musicVolume" />
         <SettingRow field="aiSpeed" options={['slow', 'normal', 'fast']} />
         <SettingRow field="theme" options={['system', 'light', 'dark']} />
         <SettingRow field="reducedMotion" options={['system', 'on', 'off']} />
+        <SettingRow field="boardSize" options={[...BOARD_SIZES]} />
+        <SettingRow field="heroSize" options={[...BOARD_SIZES]} />
         <Muted>{t('settings.translateHint')}</Muted>
       </Panel>
     </Page>

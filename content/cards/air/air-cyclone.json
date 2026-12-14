@@ -15,7 +15,7 @@
   "echo": true,
   "flavor": "Round and round and round it goes.",
   "art": {
-    "image": "art/cards/air-cyclone.png",
+    "image": "art/cards/air-cyclone.jpg",
     "prompt": "A small swirling cyclone of pale blue wind, leaves and petals spinning over a meadow, a surprised field mouse holding its hat"
   }
 }

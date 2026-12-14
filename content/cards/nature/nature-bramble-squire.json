@@ -1,0 +1,22 @@
+{
+  "id": "nature-bramble-squire",
+  "name": "Bramble Squire",
+  "element": "nature",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "buffWeapon",
+      "attack": 1
+    }
+  ],
+  "flavor": "Polishes the knight's blade every morning, and occasionally his own.",
+  "art": {
+    "image": "art/cards/nature-bramble-squire.jpg",
+    "prompt": "An eager young dormouse squire in an oversized leaf tabard carrying a polishing cloth and a tiny wooden shield, standing proudly by a hedge"
+  }
+}

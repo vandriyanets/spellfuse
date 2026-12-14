@@ -1,8 +1,9 @@
 import clsx from 'clsx';
-import { flag } from '../../kit';
+import { useRef } from 'react';
+import { flag, useBump } from '../../kit';
 import styles from './StatBadge.module.css';
 
-/** Attack or Health bubble. Position it with `className`. */
+/** Attack, Health or (weapon) Durability bubble. Position it with `className`. */
 export function StatBadge({
   kind,
   value,
@@ -10,14 +11,17 @@ export function StatBadge({
   buffed,
   className,
 }: {
-  kind: 'atk' | 'hp';
+  kind: 'atk' | 'hp' | 'dur';
   value: number;
   hurt?: boolean;
   buffed?: boolean;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useBump(ref, value);
   return (
     <div
+      ref={ref}
       className={clsx(styles.stat, className)}
       data-kind={kind}
       data-hurt={flag(hurt)}

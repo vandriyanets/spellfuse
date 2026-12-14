@@ -1,5 +1,5 @@
 /**
- * Regenerates content/decks.json (the 6 starter decks).
+ * Regenerates content/decks.json (the starter decks).
  *
  *   pnpm tsx scripts/build-decks.ts          # greedy build only
  *   pnpm tsx scripts/build-decks.ts --tune   # + simulation tuning toward 50% win rates
@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildDeck } from '../src/ai/deckbuilder';
 import { getDB } from '../src/content/db';
-import type { CoreElement, DeckDef } from '../src/content/schema';
+import type { CoreElement, DeckDef, SecondaryElement } from '../src/content/schema';
 import { hashSeed } from '../src/engine/rng';
 import { winRate } from '../src/sim/matchups';
 
@@ -22,51 +22,71 @@ const argValue = (name: string) => {
 };
 const only = argValue('only');
 const existing = JSON.parse(readFileSync('content/decks.json', 'utf8')) as DeckDef[];
-const specs: { id: string; name: string; main: CoreElement; secondary: CoreElement; description: string }[] =
-  [
-    {
-      id: 'wildfire-run',
-      name: 'Wildfire Run',
-      main: 'fire',
-      secondary: 'air',
-      description: 'Fast and fiery: Swift units, burn spells and Wildfire fusions.',
-    },
-    {
-      id: 'kiln-and-clay',
-      name: 'Kiln & Clay',
-      main: 'fire',
-      secondary: 'earth',
-      description: 'Sturdy Guardians hold the line while Magma fusions scorch the board.',
-    },
-    {
-      id: 'kettle-brew',
-      name: 'Kettle Brew',
-      main: 'water',
-      secondary: 'fire',
-      description: 'Spell-heavy control: Steam fusions, freezes and card draw.',
-    },
-    {
-      id: 'frostwind',
-      name: 'Frostwind',
-      main: 'water',
-      secondary: 'air',
-      description: 'Tempo and tricks: freeze, bounce and Frost fusions.',
-    },
-    {
-      id: 'bramble-marsh',
-      name: 'Bramble Marsh',
-      main: 'earth',
-      secondary: 'water',
-      description: 'Growing Guardians and Bloom healing. Outlast, then overwhelm.',
-    },
-    {
-      id: 'dust-devils',
-      name: 'Dust Devils',
-      main: 'air',
-      secondary: 'earth',
-      description: 'Flood the board with Wisps and Stonelings, then Sandstorm.',
-    },
-  ];
+const specs: {
+  id: string;
+  name: string;
+  main: CoreElement;
+  secondary: SecondaryElement;
+  description: string;
+}[] = [
+  {
+    id: 'wildfire-run',
+    name: 'Wildfire Run',
+    main: 'fire',
+    secondary: 'air',
+    description: 'Fast and fiery: Swift units, burn spells and Wildfire fusions.',
+  },
+  {
+    id: 'kiln-and-clay',
+    name: 'Kiln & Clay',
+    main: 'fire',
+    secondary: 'earth',
+    description: 'Sturdy Guardians hold the line while Magma fusions scorch the board.',
+  },
+  {
+    id: 'kettle-brew',
+    name: 'Kettle Brew',
+    main: 'water',
+    secondary: 'fire',
+    description: 'Spell-heavy control: Steam fusions, freezes and card draw.',
+  },
+  {
+    id: 'frostwind',
+    name: 'Frostwind',
+    main: 'water',
+    secondary: 'air',
+    description: 'Tempo and tricks: freeze, bounce and Frost fusions.',
+  },
+  {
+    id: 'bramble-marsh',
+    name: 'Bramble Marsh',
+    main: 'earth',
+    secondary: 'water',
+    description: 'Growing Guardians and Bloom healing. Outlast, then overwhelm.',
+  },
+  {
+    id: 'dust-devils',
+    name: 'Dust Devils',
+    main: 'air',
+    secondary: 'earth',
+    description: 'Flood the board with Wisps and Stonelings, then Sandstorm.',
+  },
+  {
+    id: 'thornwood-vanguard',
+    name: 'Thornwood Vanguard',
+    main: 'nature',
+    secondary: 'fire',
+    description: 'Bramwell takes up his blades: weapons, honeybees and Brushfire fusions.',
+  },
+  {
+    id: 'silk-and-frost',
+    name: 'Silk & Frost',
+    main: 'silk',
+    secondary: 'water',
+    description:
+      'Moira spins her web: freeze the enemy, wrap your units in Cocoons, feast on what is frozen.',
+  },
+];
 
 const decks: DeckDef[] = specs.map((s) => ({
   id: s.id,

@@ -26,7 +26,7 @@ export function pickCandidates(
   s: GameState,
   pid: PlayerId,
   spec: PickTarget,
-  opts: { kind: SourceKind; filter?: { maxCost?: number; maxAttack?: number }; excludeUid?: number },
+  opts: { kind: SourceKind; filter?: Effect['filter']; excludeUid?: number },
 ): TargetRef[] {
   const me = s.players[pid];
   const op = s.players[other(pid)];
@@ -34,7 +34,9 @@ export function pickCandidates(
     alive(u) &&
     u.uid !== opts.excludeUid &&
     (opts.filter?.maxCost === undefined || (db.cards.get(u.cardId)?.cost ?? 0) <= opts.filter.maxCost) &&
-    (opts.filter?.maxAttack === undefined || atk(u) <= opts.filter.maxAttack);
+    (opts.filter?.maxAttack === undefined || atk(u) <= opts.filter.maxAttack) &&
+    (!opts.filter?.frozen || u.frozen) &&
+    (!opts.filter?.lacks || !has(u, opts.filter.lacks));
   const mine = me.board.filter(ok).map(unitRef);
   const theirs = op.board.filter((u) => ok(u) && !(opts.kind !== 'unit' && has(u, 'elusive'))).map(unitRef);
   switch (spec) {
@@ -53,10 +55,23 @@ export function pickCandidates(
   }
 }
 
-export function attackTargets(s: GameState, attacker: Unit): TargetRef[] {
-  const op = s.players[other(attacker.owner)];
-  const units = op.board.filter(alive);
+/** What an attack may hit: a Guardian while the enemy has one (unless the attacker ignores Guardians), else anything. */
+function targetsAgainst(s: GameState, enemy: PlayerId, ignoresGuardians: boolean): TargetRef[] {
+  const units = s.players[enemy].board.filter(alive);
   const guards = units.filter((u) => has(u, 'guardian'));
-  if (guards.length && !has(attacker, 'ranged')) return guards.map(unitRef);
-  return [heroRef(op.id), ...units.map(unitRef)];
+  if (guards.length && !ignoresGuardians) return guards.map(unitRef);
+  return [heroRef(enemy), ...units.map(unitRef)];
 }
+
+export const attackTargets = (s: GameState, attacker: Unit): TargetRef[] =>
+  targetsAgainst(s, other(attacker.owner), has(attacker, 'ranged'));
+
+/** A hero attacks with a weapon: once per turn, while the weapon has Attack. */
+export function canHeroAttack(s: GameState, pid: PlayerId) {
+  const p = s.players[pid];
+  return pid === s.active && !!p.weapon && p.weapon.attack > 0 && p.heroAttacksLeft > 0 && p.health > 0;
+}
+
+/** A Ranged weapon ignores Guardians. */
+export const heroAttackTargets = (s: GameState, pid: PlayerId): TargetRef[] =>
+  targetsAgainst(s, other(pid), !!s.players[pid].weapon?.keywords.includes('ranged'));

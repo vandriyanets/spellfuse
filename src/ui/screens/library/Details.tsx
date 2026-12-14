@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { cardBalance } from '../../../balance/score';
 import type { CardDef, HeroDef } from '../../../content/schema';
 import { effectsText } from '../../../content/text';
+import { CardArt } from '../../components/card/CardArt';
 import { CardView } from '../../components/card/CardView';
 import { MiniPortrait } from '../../components/MiniPortrait';
 import { Muted } from '../../kit';
@@ -34,9 +35,19 @@ export function HeroDetail({ hero }: { hero: HeroDef }) {
       </div>
       <h2 style={{ marginBottom: 0 }}>{hero.name}</h2>
       <Muted style={{ margin: 0 }}>{hero.title}</Muted>
-      <p>
-        <b>{hero.power.name}</b> ({db.rules.heroPowerCost}): {effectsText(db, hero.power.effects)}
-      </p>
+      <div className={styles.power}>
+        <CardArt
+          className={styles.powerArt}
+          image={hero.power.art.image}
+          name={hero.power.name}
+          element={hero.element}
+          size="hero"
+          compact
+        />
+        <p>
+          <b>{hero.power.name}</b> ({db.rules.heroPowerCost}): {effectsText(db, hero.power.effects)}
+        </p>
+      </div>
       <Muted>
         <i>{hero.flavor}</i>
       </Muted>

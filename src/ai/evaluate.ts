@@ -22,6 +22,9 @@ const KW: Partial<Record<Keyword, (a: number) => number>> = {
   lifebond: (a) => 0.4 * a,
   ranged: () => 0.7,
   elusive: () => 0.6,
+  // A Cocoon leaves a 1/1 Web Spiderling behind; Web freezes what the unit hits.
+  cocoon: () => 2,
+  web: (a) => (a > 0 ? 0.8 : 0),
 };
 
 export function unitValue(u: Unit): number {
@@ -42,6 +45,14 @@ export function heroValue(p: PlayerState): number {
   return 2 * Math.min(e, 10) + 1.3 * Math.min(Math.max(e - 10, 0), 10) + 0.8 * Math.max(e - 20, 0);
 }
 
+/** A held weapon: each remaining swing is worth most of its Attack (units hit back). */
+export function weaponValue(p: PlayerState): number {
+  const w = p.weapon;
+  if (!w) return 0;
+  const kw = (w.keywords.includes('lifebond') ? 0.3 : 0) + (w.keywords.includes('ranged') ? 0.2 : 0);
+  return (0.7 + kw) * Math.max(0, w.attack) * Math.min(w.durability, 4);
+}
+
 const glyphCache = new Map<string, number>();
 /** A set glyph is worth most of its printed value; hidden enemy glyphs get an average. */
 function glyphValue(db: ContentDB, cardId: string) {
@@ -56,7 +67,8 @@ function glyphValue(db: ContentDB, cardId: string) {
 
 /** Damage `attacker` side could push through next turn, roughly. */
 function threat(attacker: PlayerState, defender: PlayerState) {
-  const atkSum = attacker.board.filter((u) => alive(u) && !u.frozen).reduce((n, u) => n + atk(u), 0);
+  const weapon = attacker.weapon ? Math.max(0, attacker.weapon.attack) : 0;
+  const atkSum = attacker.board.filter((u) => alive(u) && !u.frozen).reduce((n, u) => n + atk(u), weapon);
   const wall = defender.board.filter((u) => alive(u) && has(u, 'guardian')).reduce((n, u) => n + u.health, 0);
   return Math.max(0, atkSum - wall * 0.6);
 }
@@ -76,6 +88,7 @@ export function evaluate(
   const m = s.players[me];
   const o = s.players[other(me)];
   let score = heroValue(m) - persona.aggression * heroValue(o);
+  score += weaponValue(m) - weaponValue(o);
   for (const u of m.board) score += unitValue(u);
   for (const u of o.board) score -= unitValue(u);
   score += persona.cardValue * Math.min(m.hand.filter((c) => !c.echo).length, 9);

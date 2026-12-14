@@ -1,0 +1,23 @@
+{
+  "id": "silk-sticky-thread",
+  "name": "Sticky Thread",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "freeze",
+      "target": "enemy-unit"
+    },
+    {
+      "do": "summon",
+      "token": "token-spiderling"
+    }
+  ],
+  "flavor": "One thread holds it. The second brings friends.",
+  "art": {
+    "image": "art/cards/silk-sticky-thread.png",
+    "prompt": "A single shining sticky silk thread snagging the leg of a startled stag beetle soldier in tiny armor on a mossy log at night, a tiny spiderling sliding down the strand toward it"
+  }
+}

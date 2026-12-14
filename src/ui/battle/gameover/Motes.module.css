@@ -1,0 +1,55 @@
+.motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.motes span {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: linear infinite;
+}
+.motes[data-result="win"] span {
+  bottom: -10px;
+  border-radius: 50%;
+  background: #ffe7a8;
+  box-shadow: 0 0 8px 2px rgb(255 200 90 / 0.8);
+  animation-name: rise;
+}
+.motes[data-result="loss"] span {
+  top: -10px;
+  border-radius: 50% 0;
+  background: rgb(190 200 222 / 0.6);
+  animation-name: fall;
+}
+.motes[data-result="draw"] {
+  display: none;
+}
+@keyframes rise {
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    translate: 30px -105vh;
+    opacity: 0;
+  }
+}
+@keyframes fall {
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    translate: -40px 105vh;
+    rotate: 260deg;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motes {
+    display: none;
+  }
+}
+:global(:root[data-motion="off"]) .motes {
+  display: none;
+}

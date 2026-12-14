@@ -1,0 +1,127 @@
+/* Sized by --g (crystal width); compact (opponent, phones) shrinks it. */
+.mana {
+  --g: 19px;
+  --orb: 54px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  background: linear-gradient(rgb(12 20 36 / 0.72), rgb(12 20 36 / 0.5));
+  border: 1px solid rgb(150 190 255 / 0.25);
+  box-shadow:
+    0 6px 16px -6px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+.mana[data-compact] {
+  --g: 13px;
+  --orb: 38px;
+  gap: 7px;
+  padding-right: 9px;
+}
+
+.orb {
+  position: relative;
+  flex: none;
+  width: var(--orb);
+  height: var(--orb);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 34% 28%, #e4f2ff, #63a8f3 42%, #2456a6 78%, #173a75);
+  border: 2px solid #d4e8ff;
+  box-shadow:
+    0 0 0 3px rgb(0 0 0 / 0.35),
+    0 0 22px rgb(90 165 255 / 0.75),
+    inset 0 -6px 12px rgb(10 30 80 / 0.5);
+  transition:
+    filter 0.4s,
+    box-shadow 0.4s;
+}
+.mana[data-empty] .orb {
+  filter: grayscale(0.75) brightness(0.75);
+  box-shadow:
+    0 0 0 3px rgb(0 0 0 / 0.35),
+    inset 0 -6px 12px rgb(10 30 80 / 0.5);
+}
+.count {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: calc(var(--orb) * 0.5);
+  line-height: 1;
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 0.55),
+    0 0 10px rgb(180 220 255 / 0.8);
+}
+.max {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-size: calc(var(--orb) * 0.22);
+  font-weight: 800;
+  background: #10203a;
+  border: 1px solid rgb(150 190 255 / 0.45);
+}
+
+.chip,
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  background: #f0b53a;
+  color: #3a2508;
+}
+/* The cost bubble floats above the bar, so showing it never changes the bar's width. */
+.chip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: calc(var(--orb) + 14px);
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
+}
+.chip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 14px;
+  border: 6px solid transparent;
+  border-top-color: #f0b53a;
+}
+.chip[data-short]::after {
+  border-top-color: #c0473a;
+}
+.left {
+  margin-left: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+.chip[data-short],
+.lock {
+  background: #c0473a;
+  color: #fff;
+}
+/* The player row gets crowded on narrower tables (the sidebar takes 260px). */
+@media (max-width: 1360px) {
+  .mana:not([data-compact]) {
+    --g: 15px;
+    --orb: 46px;
+  }
+}
+@media (max-width: 700px) {
+  .mana {
+    --g: 12px;
+    --orb: 36px;
+    gap: 6px;
+  }
+}

@@ -1,7 +1,8 @@
 .card {
   --w: 150px;
   width: var(--w);
-  aspect-ratio: 5 / 7;
+  /* Two squares: the art on top, the description below. */
+  aspect-ratio: 1 / 2;
   font-size: calc(var(--w) * 0.075);
   font-family: inherit;
   text-align: inherit;
@@ -9,18 +10,25 @@
   border-radius: calc(var(--w) * 0.07);
   background: var(--card-bg);
   color: #3a2a1c;
-  border: calc(var(--w) * 0.025) solid var(--el);
+  border: 0;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   user-select: none;
   padding: 0;
+  transition:
+    box-shadow 0.2s,
+    filter 0.25s,
+    translate 0.16s ease-out;
 }
 /* Clickable cards inherit the page font size (as before the CSS Modules refactor). */
 button.card {
   cursor: pointer;
   font: inherit;
+}
+button.card:hover {
+  translate: 0 -4px;
 }
 .card[data-size="sm"] {
   --w: 118px;
@@ -53,12 +61,14 @@ button.card {
 .card[data-dim] {
   filter: grayscale(0.6) brightness(0.85);
 }
+/* Full-bleed square art; the art is generated 1:1, so nothing is cropped. */
 .artSlot {
-  height: 46%;
-  border-bottom: 2px solid var(--el);
-}
-.card[data-size="sm"] .artSlot {
-  height: 40%;
+  width: 100%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-bottom: calc(var(--w) * 0.02) solid var(--el);
+  /* Only trims the ragged paint edge; see CardArt.module.css. */
+  --art-zoom: 1.05;
 }
 .cost {
   position: absolute;
@@ -83,6 +93,17 @@ button.card {
 }
 .cost[data-delta="down"] {
   background: radial-gradient(circle at 35% 30%, #a9e08f, #4f7f3a 70%);
+}
+/* Keyword bubbles down the art's right edge, the same ones the unit wears on the board. */
+.keywords {
+  position: absolute;
+  top: 3%;
+  right: 4%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 0.9em;
 }
 .atk {
   bottom: 2.5%;

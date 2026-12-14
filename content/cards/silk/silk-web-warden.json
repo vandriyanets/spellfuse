@@ -1,0 +1,17 @@
+{
+  "id": "silk-web-warden",
+  "name": "Web Warden",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 1,
+  "health": 4,
+  "keywords": ["guardian", "web"],
+  "effects": [],
+  "flavor": "The gate is open. The gate is also sticky.",
+  "art": {
+    "image": "art/cards/silk-web-warden.png",
+    "prompt": "A stout trapdoor spider guard in a mossy leather jerkin standing before a round silk-covered burrow door set into an old stump at night, holding a dim lantern on a crooked stick"
+  }
+}

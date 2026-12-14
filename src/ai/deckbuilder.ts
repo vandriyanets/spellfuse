@@ -14,6 +14,7 @@ export function cardPriority(db: ContentDB, def: CardDef, main: Element, seconda
   else if (def.element === secondary) p += 0.4;
   if (def.type === 'spell') p += 0.4; // fusion fodder
   if (def.type === 'glyph') p -= 0.6;
+  if (def.type === 'weapon') p += 0.8; // the hero swings it every turn
   if (def.cost >= 7) p -= 0.5;
   return p;
 }
@@ -24,10 +25,12 @@ export function fitScore(db: ContentDB, deck: CardDef[], def: CardDef, main: Ele
   let units = 0;
   let spells = 0;
   let glyphs = 0;
+  let weapons = 0;
   for (const c of deck) {
     buckets[bucketOf(c.cost)]++;
     if (c.type === 'unit') units++;
     else if (c.type === 'spell') spells++;
+    else if (c.type === 'weapon') weapons++;
     else glyphs++;
   }
   const b = bucketOf(def.cost);
@@ -37,7 +40,8 @@ export function fitScore(db: ContentDB, deck: CardDef[], def: CardDef, main: Ele
   if (def.type === 'unit' && units < 15 * progress) fit += 0.8;
   if (def.type === 'spell' && spells < 11 * progress) fit += 0.6;
   if (def.type === 'glyph' && glyphs >= 2) fit -= 3;
-  if (def.type !== 'unit' && units < 13 && deck.length > 20) fit -= 2;
+  if (def.type === 'weapon' && weapons >= 5) fit -= 3;
+  if (def.type !== 'unit' && def.type !== 'weapon' && units < 13 && deck.length > 20) fit -= 2;
   return fit;
 }
 
@@ -91,6 +95,7 @@ export function deckProblems(db: ContentDB, heroId: string, secondary: Element, 
       continue;
     }
     if (c.token) out.push(`${id} is a token`);
+    if (c.type === 'weapon' && !hero.wieldsWeapons) out.push(`${hero.name} cannot wield ${id}`);
     if (![hero.element, secondary, 'arcane'].includes(c.element))
       out.push(`${id} is not ${hero.element}/${secondary}/arcane`);
     const max = c.rarity === 'legendary' ? db.rules.maxLegendaryCopies : db.rules.maxCopies;

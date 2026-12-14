@@ -13,7 +13,7 @@ export function CardActions({ inst, def }: { inst: CardInst; def: CardDef }) {
   const { game } = useBattle();
   const { beginDraft, dispatch } = useStore.getState();
   return (
-    <div className={styles.chips} data-testid="card-actions">
+    <div className={styles.chips} data-testid="card-actions" data-stagger>
       {chipsFor(game, inst, def, (k, o) => String(t(k, o ?? {}))).map((c) => (
         <Button
           key={c.label}

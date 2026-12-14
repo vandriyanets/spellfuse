@@ -1,0 +1,23 @@
+{
+  "id": "nature-rosethorn",
+  "name": "Rosethorn, Heart of the Briar",
+  "element": "nature",
+  "type": "weapon",
+  "rarity": "legendary",
+  "cost": 5,
+  "attack": 5,
+  "durability": 3,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 1,
+      "health": 1,
+      "target": "all-friendly-units"
+    }
+  ],
+  "flavor": "The old hedge grew it for a single knight, and will not let anyone else hold it.",
+  "art": {
+    "image": "art/cards/nature-rosethorn.jpg",
+    "prompt": "A hedgehog knight with spiky brown quills and shining silver armor, alone in a sunlit glade, raising a legendary greatsword grown from living rosewood, its blade a sweep of glossy thorns and its crossguard blooming with deep pink wild roses, glowing softly"
+  }
+}

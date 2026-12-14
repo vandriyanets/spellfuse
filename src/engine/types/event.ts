@@ -17,6 +17,10 @@ export type GameEvent =
   | { t: 'countered'; player: PlayerId; cardId: string }
   | { t: 'power'; player: PlayerId; heroId: string }
   | { t: 'attack'; player: PlayerId; attacker: number; target: TargetRef }
+  | { t: 'equip'; player: PlayerId; cardId: string; fromHand?: boolean }
+  | { t: 'heroAttack'; player: PlayerId; target: TargetRef }
+  | { t: 'weaponBreak'; player: PlayerId; cardId: string }
+  | { t: 'weaponBuff'; player: PlayerId; attack: number; durability: number }
   | { t: 'damage'; target: TargetRef; amount: number }
   | { t: 'heal'; target: TargetRef; amount: number }
   | { t: 'armor'; player: PlayerId; amount: number }

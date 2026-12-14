@@ -1,6 +1,6 @@
 import type { AIConfig } from '../ai';
 import type { ContentDB } from '../content/db';
-import type { CoreElement } from '../content/schema';
+import type { SecondaryElement } from '../content/schema';
 import type { PlayerId } from '../engine/types';
 import type { GameResult } from './runGame';
 
@@ -8,7 +8,7 @@ import type { GameResult } from './runGame';
 export interface Entry {
   label: string;
   hero: string;
-  secondary: CoreElement;
+  secondary: SecondaryElement;
   cards: string[];
 }
 

@@ -1,0 +1,27 @@
+{
+  "id": "nature-thorn-lash",
+  "name": "Thorn Lash",
+  "element": "nature",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 2,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "draw",
+      "amount": 1,
+      "if": {
+        "hasWeapon": true
+      }
+    }
+  ],
+  "flavor": "The hedge has a long memory and a longer reach.",
+  "art": {
+    "image": "art/cards/nature-thorn-lash.jpg",
+    "prompt": "A hedgehog in a leaf-green tabard cracking a long thorny bramble vine like a whip, a burst of pink petals and little thorns flying through the air beside a hedgerow"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "silk-cocoon-nanny",
+  "name": "Cocoon Nanny",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 4,
+  "health": 5,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "giveKeyword",
+      "keyword": "cocoon",
+      "target": "all-other-friendly-units"
+    }
+  ],
+  "flavor": "Hush now, wrap up warm. Whatever happens, you'll wake up small and safe.",
+  "art": {
+    "image": "art/cards/silk-cocoon-nanny.png",
+    "prompt": "A motherly old spider with eight hairy legs, a round furry body and a cluster of shiny black eyes, no human features, a knitted grey shawl draped over her round back, carefully wrapping a sleeping baby mouse in a soft silk blanket with her front legs inside a candle-lit root burrow"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

@@ -18,6 +18,10 @@ export const alive = (u: Unit) => u.health > 0;
 /** Function form avoids TypeScript narrowing `phase` across calls that may end the game. */
 export const isOver = (s: GameState) => s.phase === 'over';
 
+/** Does `pid`'s opponent have a frozen unit (the Silk condition "if an enemy unit is frozen")? */
+export const enemyHasFrozen = (s: GameState, pid: PlayerId) =>
+  s.players[pid === 0 ? 1 : 0].board.some((u) => alive(u) && u.frozen);
+
 export function findUnit(s: GameState, uid: number | undefined) {
   if (uid === undefined) return null;
   for (const p of s.players) {

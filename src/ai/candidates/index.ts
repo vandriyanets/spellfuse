@@ -1,6 +1,6 @@
 import type { ContentDB } from '../../content/db';
 import type { CardDef } from '../../content/schema';
-import { attackTargets, canAttack } from '../../engine';
+import { attackTargets, canAttack, canHeroAttack, heroAttackTargets } from '../../engine';
 import { type Action, type GameState, HIDDEN } from '../../engine/types';
 import { cardActions } from './card';
 import { fusionActions } from './fusion';
@@ -45,5 +45,7 @@ export function candidateActions(db: ContentDB, s: GameState, opts: CandidateOpt
     if (!canAttack(s, u)) continue;
     for (const target of attackTargets(s, u)) out.push({ type: 'attack', attacker: u.uid, target });
   }
+  if (canHeroAttack(s, pid))
+    for (const target of heroAttackTargets(s, pid)) out.push({ type: 'heroAttack', target });
   return out;
 }

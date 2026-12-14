@@ -15,7 +15,7 @@ export interface Ctx {
   depth: number;
 }
 
-export type SourceKind = 'spell' | 'unit' | 'power' | 'reaction' | 'glyph';
+export type SourceKind = 'spell' | 'unit' | 'power' | 'reaction' | 'glyph' | 'weapon';
 
 export interface Source {
   kind: SourceKind;

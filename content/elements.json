@@ -3,79 +3,180 @@
     "fire": {
       "name": "Fire",
       "color": "#d9692e",
-      "infusion": { "attack": 2, "health": 0, "keywords": [], "attunement": 0 }
+      "infusion": {
+        "attack": 2,
+        "health": 0,
+        "keywords": [],
+        "attunement": 0
+      }
     },
     "water": {
       "name": "Water",
       "color": "#3489a8",
-      "infusion": { "attack": 0, "health": 2, "keywords": ["lifebond"], "attunement": 0 }
+      "infusion": {
+        "attack": 0,
+        "health": 2,
+        "keywords": ["lifebond"],
+        "attunement": 0
+      }
     },
     "earth": {
       "name": "Earth",
       "color": "#6b8a35",
-      "infusion": { "attack": 0, "health": 3, "keywords": ["guardian"], "attunement": 0 }
+      "infusion": {
+        "attack": 0,
+        "health": 3,
+        "keywords": ["guardian"],
+        "attunement": 0
+      }
     },
     "air": {
       "name": "Air",
       "color": "#5f97b8",
-      "infusion": { "attack": 1, "health": 1, "keywords": ["ranged"], "attunement": 0 }
+      "infusion": {
+        "attack": 1,
+        "health": 1,
+        "keywords": ["ranged"],
+        "attunement": 0
+      }
     },
     "arcane": {
       "name": "Arcane",
       "color": "#8a67b4",
-      "infusion": { "attack": 1, "health": 1, "keywords": [], "attunement": 1 }
+      "infusion": {
+        "attack": 1,
+        "health": 1,
+        "keywords": [],
+        "attunement": 1
+      }
+    },
+    "nature": {
+      "name": "Nature",
+      "color": "#c0567a",
+      "infusion": {
+        "attack": 1,
+        "health": 1,
+        "keywords": ["barrier"],
+        "attunement": 0
+      }
+    },
+    "silk": {
+      "name": "Silk",
+      "color": "#6b6f8a",
+      "infusion": {
+        "attack": 1,
+        "health": 1,
+        "keywords": ["cocoon"],
+        "attunement": 0
+      }
     }
   },
   "reactions": {
     "fire+fire": {
       "id": "blaze",
       "name": "Blaze",
-      "effects": [{ "do": "damage", "amount": 3, "target": "enemy-hero" }]
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 3,
+          "target": "enemy-hero"
+        }
+      ]
     },
     "water+water": {
       "id": "tide",
       "name": "Tide",
-      "effects": [{ "do": "draw", "amount": 1 }]
+      "effects": [
+        {
+          "do": "draw",
+          "amount": 1
+        }
+      ]
     },
     "earth+earth": {
       "id": "grove",
       "name": "Grove",
-      "effects": [{ "do": "summon", "token": "token-mossback-stump", "count": 1 }]
+      "effects": [
+        {
+          "do": "summon",
+          "token": "token-mossback-stump",
+          "count": 1
+        }
+      ]
     },
     "air+air": {
       "id": "whirl",
       "name": "Whirl",
-      "effects": [{ "do": "bounce", "target": "enemy-unit", "filter": { "maxCost": 3 } }]
+      "effects": [
+        {
+          "do": "bounce",
+          "target": "enemy-unit",
+          "filter": {
+            "maxCost": 3
+          }
+        }
+      ]
     },
     "fire+water": {
       "id": "steam",
       "name": "Steam",
-      "effects": [{ "do": "hush", "target": "enemy-unit" }]
+      "effects": [
+        {
+          "do": "hush",
+          "target": "enemy-unit"
+        }
+      ]
     },
     "fire+earth": {
       "id": "magma",
       "name": "Magma",
-      "effects": [{ "do": "damage", "amount": 1, "target": "all-enemy-units" }]
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 1,
+          "target": "all-enemy-units"
+        }
+      ]
     },
     "fire+air": {
       "id": "wildfire",
       "name": "Wildfire",
       "effects": [
-        { "do": "damage", "amount": 2, "target": "enemy-unit" },
-        { "do": "damage", "amount": 1, "target": "neighbours" }
+        {
+          "do": "damage",
+          "amount": 2,
+          "target": "enemy-unit"
+        },
+        {
+          "do": "damage",
+          "amount": 1,
+          "target": "neighbours"
+        }
       ]
     },
     "water+earth": {
       "id": "bloom",
       "name": "Bloom",
-      "effects": [{ "do": "heal", "amount": 3, "target": "all-friendly-characters" }]
+      "effects": [
+        {
+          "do": "heal",
+          "amount": 3,
+          "target": "all-friendly-characters"
+        }
+      ]
     },
     "water+air": {
       "id": "frost",
       "name": "Frost",
       "effects": [
-        { "do": "freeze", "target": "enemy-unit" },
-        { "do": "freeze", "target": "random-other-enemy-unit" }
+        {
+          "do": "freeze",
+          "target": "enemy-unit"
+        },
+        {
+          "do": "freeze",
+          "target": "random-other-enemy-unit"
+        }
       ]
     },
     "earth+air": {
@@ -88,6 +189,148 @@
           "health": 0,
           "target": "all-enemy-units",
           "duration": "until-your-next-turn"
+        }
+      ]
+    },
+    "nature+nature": {
+      "id": "thornburst",
+      "name": "Thornburst",
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 1,
+          "target": "all-enemy-characters"
+        }
+      ]
+    },
+    "fire+nature": {
+      "id": "brushfire",
+      "name": "Brushfire",
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 2,
+          "target": "random-enemy-unit",
+          "count": 2
+        }
+      ]
+    },
+    "water+nature": {
+      "id": "spring-rain",
+      "name": "Spring Rain",
+      "effects": [
+        {
+          "do": "buff",
+          "attack": 0,
+          "health": 2,
+          "target": "all-friendly-units"
+        }
+      ]
+    },
+    "earth+nature": {
+      "id": "entangle",
+      "name": "Entangle",
+      "effects": [
+        {
+          "do": "destroy",
+          "target": "enemy-unit",
+          "filter": {
+            "maxAttack": 2
+          }
+        }
+      ]
+    },
+    "air+nature": {
+      "id": "swarm",
+      "name": "Swarm",
+      "effects": [
+        {
+          "do": "summon",
+          "token": "token-honeybee",
+          "count": 2
+        }
+      ]
+    },
+    "fire+silk": {
+      "id": "lantern-web",
+      "name": "Lantern Web",
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 2,
+          "target": "enemy-unit"
+        },
+        {
+          "do": "freeze",
+          "target": "enemy-unit"
+        }
+      ]
+    },
+    "water+silk": {
+      "id": "dewdrop-threads",
+      "name": "Dewdrop Threads",
+      "effects": [
+        {
+          "do": "freeze",
+          "target": "random-enemy-unit",
+          "count": 2
+        }
+      ]
+    },
+    "earth+silk": {
+      "id": "rootbound-cocoon",
+      "name": "Rootbound Cocoon",
+      "effects": [
+        {
+          "do": "buff",
+          "health": 3,
+          "target": "friendly-unit"
+        },
+        {
+          "do": "giveKeyword",
+          "keyword": "cocoon",
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "air+silk": {
+      "id": "gossamer-drift",
+      "name": "Gossamer Drift",
+      "effects": [
+        {
+          "do": "summon",
+          "token": "token-spiderling"
+        },
+        {
+          "do": "freeze",
+          "target": "random-enemy-unit"
+        }
+      ]
+    },
+    "nature+silk": {
+      "id": "briar-cocoon",
+      "name": "Briar Cocoon",
+      "effects": [
+        {
+          "do": "giveKeyword",
+          "keyword": "barrier",
+          "target": "friendly-unit"
+        },
+        {
+          "do": "giveKeyword",
+          "keyword": "cocoon",
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "silk+silk": {
+      "id": "brood",
+      "name": "Brood",
+      "effects": [
+        {
+          "do": "summon",
+          "token": "token-spiderling",
+          "count": 2
         }
       ]
     }

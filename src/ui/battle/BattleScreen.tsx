@@ -1,8 +1,10 @@
 import { Toast } from '../kit';
-import { type Battle, useStore } from '../store';
+import { type Battle, db, useStore } from '../store';
+import { AimArrow } from './aim/AimArrow';
 import { Banner } from './Banner';
 import { BattleProvider, useBattleController } from './BattleContext';
 import styles from './BattleScreen.module.css';
+import { BoardLayer, boardStyle } from './board/BoardLayer';
 import { FusionTray } from './FusionTray';
 import { GameOverOverlay } from './GameOverOverlay';
 import { Hand } from './Hand';
@@ -12,6 +14,7 @@ import { PrismPicker } from './PrismPicker';
 import { StepPrompt } from './PromptBar';
 import { OpponentRow, PlayerRow } from './Rows';
 import { Sidebar } from './Sidebar';
+import { Stage } from './stage/Stage';
 import { useBattleKeys } from './useBattleKeys';
 
 /** The battle table: rows, boards, hand, prompts and overlays, plus the sidebar. */
@@ -19,12 +22,15 @@ export function BattleScreen({ battle }: { battle: Battle }) {
   const controller = useBattleController(battle);
   const { draft, selected, myTurn, me, setDragOver, onDrop } = controller;
   const toast = useStore((s) => s.toast);
+  const board = db.boards.find((b) => b.id === battle.board) ?? db.boards[0]!;
   useBattleKeys(myTurn, !!draft, me.hand);
   return (
     <BattleProvider value={controller}>
-      <div className={styles.battle}>
+      <div className={styles.battle} style={boardStyle(board)}>
         <main
           className={styles.table}
+          data-board={board.id}
+          data-art={board.art ? '' : undefined}
           onContextMenu={(e) => {
             if (draft || selected) {
               e.preventDefault();
@@ -38,17 +44,20 @@ export function BattleScreen({ battle }: { battle: Battle }) {
           onDragLeave={() => setDragOver(false)}
           onDrop={onDrop}
         >
+          <BoardLayer board={board} />
           <OpponentRow />
           <Lanes />
           <PlayerRow />
           <Hand />
+          <AimArrow />
           <StepPrompt />
           <FusionTray />
           <PrismPicker />
+          <Stage />
           <Banner />
           <MulliganOverlay />
           <GameOverOverlay />
-          {toast && <Toast text={toast} />}
+          <Toast text={toast} />
         </main>
         <Sidebar />
       </div>

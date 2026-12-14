@@ -1,0 +1,23 @@
+{
+  "id": "nature-hive-keeper",
+  "name": "Hive Keeper",
+  "element": "nature",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 2,
+  "health": 3,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "summon",
+      "count": 1,
+      "token": "token-honeybee"
+    }
+  ],
+  "flavor": "She knows every bee by name, and they all pretend not to listen.",
+  "art": {
+    "image": "art/cards/nature-hive-keeper.jpg",
+    "prompt": "A gentle round brown vole beekeeper, a small mouse-like rodent with round ears and long whiskers, wearing a veiled straw hat and a honey-stained apron, holding a smoking brass smoker, a honeybee perched on her nose"
+  }
+}

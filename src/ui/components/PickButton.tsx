@@ -39,5 +39,9 @@ export function PickButton({
 }
 
 export function PickGrid({ children }: { children: ReactNode }) {
-  return <div className={styles.grid}>{children}</div>;
+  return (
+    <div className={styles.grid} data-stagger>
+      {children}
+    </div>
+  );
 }

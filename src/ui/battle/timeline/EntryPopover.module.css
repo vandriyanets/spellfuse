@@ -1,0 +1,158 @@
+/* Detail card that floats beside the timeline while a row is hovered. */
+.pop {
+  --me: #3d8f6a;
+  --foe: #b84a3c;
+  --side: var(--foe);
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(400px, calc(100vw - 320px));
+  padding: 14px 16px 12px;
+  border-radius: 16px;
+  border: 2px solid var(--el, var(--line));
+  background:
+    radial-gradient(
+      120% 70% at 50% 0%,
+      color-mix(in srgb, var(--el, var(--side)) 16%, transparent),
+      transparent 70%
+    ),
+    var(--panel);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 34px color-mix(in srgb, var(--el, var(--side)) 40%, transparent);
+  pointer-events: none;
+  overflow: hidden;
+  transform-origin: right center;
+}
+.pop[data-side="me"] {
+  --side: var(--me);
+}
+.pop::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--side), var(--el, var(--side)));
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--side);
+}
+.who {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--side);
+  color: var(--on-dark);
+}
+.title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 4px 0 2px;
+}
+.cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+.join {
+  flex: none;
+  color: var(--el, var(--ink-soft));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--el, var(--side)) 60%, transparent));
+}
+.cardBack {
+  width: 150px;
+  height: 210px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 3px solid #b9a1d8;
+  background: repeating-linear-gradient(45deg, #4a3566 0 10px, #3c2b54 10px 20px);
+  color: #e6dcf1;
+}
+.power {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 4px;
+}
+.power p {
+  margin: 0;
+  max-width: 220px;
+  font-size: 0.88rem;
+}
+.reaction {
+  width: fit-content;
+  margin: 2px auto 6px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--el, var(--side)),
+    color-mix(in srgb, var(--el, var(--side)) 50%, #1b1208)
+  );
+  color: var(--on-dark);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.effects {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.effects li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  background: var(--panel-2);
+  border-left: 3px solid transparent;
+}
+.effects li[data-side="me"] {
+  border-left-color: var(--me);
+}
+.effects li[data-side="foe"] {
+  border-left-color: var(--foe);
+}
+.effects li svg {
+  flex: none;
+  color: var(--ink-soft);
+}
+.effects li[data-kind="damage"] svg,
+.effects li[data-kind="fatigue"] svg,
+.effects li[data-kind="burn"] svg {
+  color: #d9452f;
+}
+.effects li[data-kind="heal"] svg {
+  color: #3f9a35;
+}
+.effects li[data-kind="death"] svg,
+.effects li[data-kind="countered"] svg {
+  color: var(--ink);
+}
+.effects li[data-kind="glyph"] svg,
+.effects li[data-kind="reaction"] svg,
+.effects li[data-kind="ascend"] svg {
+  color: #8a67b4;
+}
+.effects li[data-kind="freeze"] svg,
+.effects li[data-kind="armor"] svg,
+.effects li[data-kind="barrier"] svg {
+  color: #3489a8;
+}
+.effects .none {
+  color: var(--ink-soft);
+  font-style: italic;
+}

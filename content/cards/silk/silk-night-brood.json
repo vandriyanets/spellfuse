@@ -1,0 +1,27 @@
+{
+  "id": "silk-night-brood",
+  "name": "Night Brood",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 2
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Count them. Now count again.",
+  "art": {
+    "image": "art/cards/silk-night-brood.png",
+    "prompt": "A cluster of tiny fuzzy spiderlings tumbling out of a split silver egg sac onto a mossy stone at midnight"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

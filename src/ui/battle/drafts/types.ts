@@ -18,7 +18,9 @@ export type Draft =
     }
   | { kind: 'infuse'; uid: number; unit?: number; prism?: string; tr?: TargetRef | null }
   | { kind: 'heroPower'; target?: TargetRef | null }
-  | { kind: 'attack'; attacker: number; target?: TargetRef | null };
+  | { kind: 'attack'; attacker: number; target?: TargetRef | null }
+  | { kind: 'equip'; uid: number; target?: TargetRef | null }
+  | { kind: 'heroAttack'; target?: TargetRef | null };
 
 export type Step =
   | { t: 'target'; field: string; prompt: string; candidates: TargetRef[]; optional: boolean }

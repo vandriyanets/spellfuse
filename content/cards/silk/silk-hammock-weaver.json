@@ -1,0 +1,29 @@
+{
+  "id": "silk-hammock-weaver",
+  "name": "Hammock Weaver",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 5,
+  "attack": 5,
+  "health": 7,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "giveKeyword",
+      "keyword": "cocoon",
+      "target": "friendly-unit",
+      "filter": {
+        "lacks": "cocoon"
+      }
+    }
+  ],
+  "flavor": "Every hammock is a cocoon if you stay in it long enough.",
+  "art": {
+    "image": "art/cards/silk-hammock-weaver.png",
+    "prompt": "A gentle long-legged orb-weaver spider with eight hairy legs, a round furry body and a cluster of shiny black eyes, stringing a silken hammock between two mossy black branches, a sleepy field mouse curled inside it, moonlit mist below"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

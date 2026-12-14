@@ -8,8 +8,9 @@ export function Overlay({ children, pop, testId }: { children: ReactNode; pop?: 
     <div className={styles.overlay} data-testid={testId}>
       <motion.div
         className={styles.panel}
-        initial={pop ? { scale: 0.8, opacity: 0 } : false}
-        animate={{ scale: 1, opacity: 1 }}
+        initial={pop ? { scale: 0.8, opacity: 0 } : { y: 24, opacity: 0 }}
+        animate={{ scale: 1, y: 0, opacity: 1 }}
+        transition={pop ? { type: 'spring', stiffness: 300, damping: 18 } : { duration: 0.25 }}
       >
         {children}
       </motion.div>

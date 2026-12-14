@@ -12,7 +12,7 @@
   "token": true,
   "flavor": "It has been sitting here for a hundred years and sees no reason to stop.",
   "art": {
-    "image": "art/tokens/token-mossback-stump.png",
+    "image": "art/tokens/token-mossback-stump.jpg",
     "prompt": "A sleepy old tree stump covered in thick moss and tiny mushrooms, with a gentle face in the bark and a little fern sprouting on top, forest floor"
   }
 }

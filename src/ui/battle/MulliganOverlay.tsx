@@ -20,7 +20,7 @@ export function MulliganOverlay() {
         {game.firstPlayer === HUMAN ? t('mulligan.first') : t('mulligan.second')}
       </h2>
       <Muted>{t('mulligan.help')}</Muted>
-      <div className={styles.cards}>
+      <div className={styles.cards} data-stagger>
         {me.hand.map((c) => {
           const out = replace.includes(c.uid);
           return (

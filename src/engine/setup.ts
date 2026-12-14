@@ -33,6 +33,8 @@ export function newGame(db: ContentDB, cfg: GameConfig): GameState {
       graveyard: [],
       fatigue: 0,
       heroPowerUsed: false,
+      weapon: null,
+      heroAttacksLeft: 0,
       fusionsThisTurn: 0,
       spellsThisTurn: 0,
       spellDiscount: 0,
@@ -45,6 +47,7 @@ export function newGame(db: ContentDB, cfg: GameConfig): GameState {
         glyphsFired: 0,
         reactions: [],
         heroPowers: 0,
+        heroAttacks: 0,
       },
     };
   }) as [PlayerState, PlayerState];

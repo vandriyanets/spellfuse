@@ -1,0 +1,17 @@
+{
+  "id": "silk-old-crossback",
+  "name": "Old Crossback",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 5,
+  "attack": 3,
+  "health": 6,
+  "keywords": ["guardian", "web", "cocoon"],
+  "effects": [],
+  "flavor": "He has guarded the hollow since before the oak was an acorn.",
+  "art": {
+    "image": "art/cards/silk-old-crossback.png",
+    "prompt": "A huge ancient garden cross spider with a pale cross pattern on its back, wearing a mossy iron helm, crouched in a crumbling stone archway draped with thick old webs"
+  }
+}

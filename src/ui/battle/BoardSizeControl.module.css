@@ -1,0 +1,69 @@
+/* The board-size and hero-size groups, pushed to the end of the sidebar's tool row. */
+.sizes {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.group {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+}
+.step {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: end center;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+.step span {
+  width: 8px;
+  height: 10px;
+  border-radius: 2px;
+  border: 2px solid currentColor;
+  opacity: 0.6;
+}
+.step[data-size="md"] span {
+  width: 11px;
+  height: 14px;
+}
+.step[data-size="lg"] span {
+  width: 14px;
+  height: 18px;
+}
+/* Hero size: round portraits instead of cards. */
+.group[data-field="heroSize"] .step {
+  place-items: center;
+  padding: 0;
+}
+.group[data-field="heroSize"] span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.group[data-field="heroSize"] [data-size="md"] span {
+  width: 13px;
+  height: 13px;
+}
+.group[data-field="heroSize"] [data-size="lg"] span {
+  width: 18px;
+  height: 18px;
+}
+.step:hover span {
+  opacity: 1;
+}
+.step[aria-pressed="true"] {
+  background: var(--wood);
+  color: var(--on-dark);
+}
+.step[aria-pressed="true"] span {
+  opacity: 1;
+}

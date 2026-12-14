@@ -1,7 +1,7 @@
 import { type Difficulty, harderOf } from '../ai';
 import { draftDeck, draftOffer } from '../ai/draft';
 import type { ContentDB } from '../content/db';
-import type { CoreElement } from '../content/schema';
+import { CORE_ELEMENTS, SECONDARY_ELEMENTS, type SecondaryElement } from '../content/schema';
 import { hashSeed, pickRandom, shuffle } from '../engine/rng';
 
 export const ARENA_MAX_WINS = 7;
@@ -9,7 +9,7 @@ export const ARENA_MAX_LOSSES = 3;
 
 export interface HeroChoice {
   heroId: string;
-  secondary: CoreElement;
+  secondary: SecondaryElement;
 }
 
 export interface ArenaRun {
@@ -27,13 +27,15 @@ export interface ArenaRun {
   startedAt: number;
 }
 
-const CORE: CoreElement[] = ['fire', 'water', 'earth', 'air'];
+/** Every mage can lead an Arena run; Nature is a main element only. */
+const pairsOf = () =>
+  CORE_ELEMENTS.flatMap((main) =>
+    SECONDARY_ELEMENTS.filter((s) => s !== main).map((secondary) => ({ main, secondary })),
+  );
 
 export function newRun(db: ContentDB, difficulty: Difficulty, seed: number): ArenaRun {
   const rng = { rng: seed >>> 0 || 1 };
-  const pairs: HeroChoice[] = [];
-  for (const main of CORE)
-    for (const secondary of CORE) if (main !== secondary) pairs.push({ heroId: `hero-${main}`, secondary });
+  const pairs: HeroChoice[] = pairsOf().map((p) => ({ heroId: `hero-${p.main}`, secondary: p.secondary }));
   // Three options with three different heroes.
   const options: HeroChoice[] = [];
   for (const p of shuffle(rng, pairs)) {
@@ -76,7 +78,7 @@ export function pickCard(db: ContentDB, run: ArenaRun, cardId: string): ArenaRun
 
 export interface Opponent {
   heroId: string;
-  secondary: CoreElement;
+  secondary: SecondaryElement;
   cards: string[];
   difficulty: Difficulty;
 }
@@ -85,10 +87,10 @@ export interface Opponent {
 export function nextOpponent(db: ContentDB, run: ArenaRun): Opponent {
   const game = run.wins + run.losses;
   const rng = { rng: hashSeed(run.startedAt, 'opponent', game) };
-  const main = pickRandom(rng, CORE)!;
+  const main = pickRandom(rng, CORE_ELEMENTS)!;
   const secondary = pickRandom(
     rng,
-    CORE.filter((e) => e !== main),
+    SECONDARY_ELEMENTS.filter((e) => e !== main),
   )!;
   const late = run.wins >= ARENA_MAX_WINS - 2;
   return {

@@ -21,7 +21,7 @@
   "echo": true,
   "flavor": "The wind is on your side today.",
   "art": {
-    "image": "art/cards/air-tailwind.png",
+    "image": "art/cards/air-tailwind.jpg",
     "prompt": "A small archer mouse with a cloak billowing forward as a friendly ribbon of glowing wind curls around her bow, hilltop at golden hour"
   }
 }

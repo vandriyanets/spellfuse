@@ -1,6 +1,6 @@
 .battle {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 290px;
   height: 100vh;
   overflow: hidden;
 }
@@ -11,8 +11,16 @@
   background:
     radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.25)),
     repeating-linear-gradient(90deg, var(--table-1) 0 46px, var(--table-2) 46px 48px);
-  overflow: hidden;
+  /* clip, not hidden: hand cards hang below the edge, and a hidden-overflow box can still
+     be scrolled (focus, scrollIntoView), which would shift the whole table up. */
+  overflow: clip;
   min-width: 0;
+  /* The battlefield layers (board/) paint at z-index -1 inside this context. */
+  isolation: isolate;
+}
+/* A painted battlefield replaces the wood; its color shows while the painting loads. */
+.table[data-art] {
+  background: var(--board-table);
 }
 @media (max-width: 980px) {
   .battle {

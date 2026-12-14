@@ -1,7 +1,9 @@
 import artStyle from '../../content/art-style.json';
+import boards from '../../content/boards.json';
 import decks from '../../content/decks.json';
 import elements from '../../content/elements.json';
 import heroes from '../../content/heroes.json';
+import menu from '../../content/menu.json';
 import rules from '../../content/rules.json';
 
 /** File path (e.g. /content/cards/fire/fire-ember-newt.json) → parsed JSON. */
@@ -15,6 +17,8 @@ export interface RawContent {
   rules: unknown;
   decks: unknown;
   artStyle: unknown;
+  boards: unknown;
+  menu: unknown;
 }
 
 /** Vite, Vitest and the AI worker: Vite inlines the files at build time. */
@@ -58,5 +62,5 @@ function nodeFiles(): Pick<RawContent, 'cards' | 'tokens'> {
 }
 
 export function loadRawContent(): RawContent {
-  return { ...(viteFiles() ?? nodeFiles()), heroes, elements, rules, decks, artStyle };
+  return { ...(viteFiles() ?? nodeFiles()), heroes, elements, rules, decks, artStyle, boards, menu };
 }

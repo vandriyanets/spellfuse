@@ -15,8 +15,10 @@ export type Action =
   | { type: 'fuse'; a: SpellPlay; b: SpellPlay; reactionTarget?: TargetRef; prism?: string }
   | { type: 'infuse'; uid: number; unit: number; reactionTarget?: TargetRef; prism?: string }
   | { type: 'setGlyph'; uid: number }
+  | { type: 'equip'; uid: number; target?: TargetRef }
   | { type: 'heroPower'; target?: TargetRef }
   | { type: 'attack'; attacker: number; target: TargetRef }
+  | { type: 'heroAttack'; target: TargetRef }
   | { type: 'endTurn' }
   | { type: 'concede'; player: PlayerId };
 

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "menu-campfire",
+    "heroes": ["hero-fire", "hero-water", "hero-earth", "hero-air", "hero-nature"],
+    "focus": "bottom",
+    "art": {
+      "image": "art/menu/menu-campfire.jpg",
+      "prompt": "Five small woodland mages resting together around a little campfire along the bottom edge on a mossy hilltop at dusk: a red fox mage in a russet cloak holding a brass lantern on a staff, an elderly otter sage in a teal knitted shawl and round spectacles, a sturdy badger in a mossy green mantle with an oak staff, a young hare with a long sky-blue scarf, and a little hedgehog knight in a leaf-green tabard with an acorn-cap helmet; a vast calm twilight sky with the first stars fills the upper two thirds"
+    }
+  },
+  {
+    "id": "menu-lantern-path",
+    "heroes": ["hero-fire", "hero-air"],
+    "focus": "left",
+    "art": {
+      "image": "art/menu/menu-lantern-path.jpg",
+      "prompt": "A red fox mage in a patched russet cloak with brass buttons, holding a glowing brass lantern on a staff, walking beside a young hare windcaller with a long sky-blue scarf fluttering, on a winding forest path at the far left edge; golden evening light, an open sunlit glade with drifting dandelion seeds fills the middle and right"
+    }
+  },
+  {
+    "id": "menu-millpond",
+    "heroes": ["hero-water", "hero-earth"],
+    "focus": "sides",
+    "art": {
+      "image": "art/menu/menu-millpond.jpg",
+      "prompt": "A misty morning millpond: an elderly otter sage in a teal knitted shawl and round spectacles fishing from a small wooden dock at the far left, a sturdy badger warden in a mossy green mantle leaning on an oak staff by a wooden waterwheel at the far right; calm mirror-like water with lily pads and soft mist across the wide open middle"
+    }
+  },
+  {
+    "id": "menu-briar-gate",
+    "heroes": ["hero-nature"],
+    "focus": "right",
+    "art": {
+      "image": "art/menu/menu-briar-gate.jpg",
+      "prompt": "A brave little hedgehog knight with chestnut-brown quills, a leaf-green tabard embroidered with a wild rose and an acorn-cap helmet, holding a slender thorn sword, standing guard at an arched gate of flowering wild-rose briars at the far right edge, bumblebees around him; a wide sunny spring meadow with soft rolling hills fills the middle and left"
+    }
+  },
+  {
+    "id": "menu-starfall",
+    "heroes": ["hero-air", "hero-water"],
+    "focus": "right",
+    "art": {
+      "image": "art/menu/menu-starfall.jpg",
+      "prompt": "A young hare windcaller with a long sky-blue scarf and an elderly otter sage in a teal shawl sitting together on a mossy ledge in the lower right corner, watching shooting stars; below them the warm windows of a sleeping woodland village; a vast deep-blue starry night sky with gentle streaks of falling stars fills the middle and left"
+    }
+  },
+  {
+    "id": "menu-moonweb",
+    "heroes": ["hero-silk"],
+    "focus": "right",
+    "style": "silk",
+    "art": {
+      "image": "art/menu/menu-moonweb.png",
+      "prompt": "Moira Moonspinner, a small fuzzy grey jumping spider with two huge glossy black eyes and eight slender hairy legs, wearing a hooded indigo cloak embroidered with silver stars, sits on a mossy black branch near the right edge stitching a glowing thread of moonlight that drifts across a misty forest hollow strung with dewy webs; the left side and the middle are calm, open, misty space under a pale full moon"
+    }
+  }
+]

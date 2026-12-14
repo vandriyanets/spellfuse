@@ -12,8 +12,9 @@ describe('AI fuzz', () => {
   it('plays 300 seeded games to completion without illegal actions', () => {
     const diffs: Difficulty[] = ['easy', 'normal'];
     for (let g = 0; g < 300; g++) {
-      const a = db.decks[g % 6]!;
-      const b = db.decks[(g * 5 + 1) % 6]!;
+      const n = db.decks.length;
+      const a = db.decks[g % n]!;
+      const b = db.decks[(g * 5 + 1) % n]!;
       const r = runGame(
         db,
         {
@@ -32,9 +33,10 @@ describe('AI fuzz', () => {
   });
 
   it('Hard AI finishes games too', () => {
-    for (let g = 0; g < 6; g++) {
+    const n = db.decks.length;
+    for (let g = 0; g < n; g++) {
       const a = db.decks[g]!;
-      const b = db.decks[5 - g]!;
+      const b = db.decks[n - 1 - g]!;
       const r = runGame(
         db,
         {
@@ -62,6 +64,30 @@ describe('AI fuzz', () => {
       expect(deck.filter((id) => db.cards.get(id)!.rarity === 'legendary').length).toBe(
         new Set(deck.filter((id) => db.cards.get(id)!.rarity === 'legendary')).size,
       );
+      const nature = draftDeck(db, 'nature', 'fire', rng);
+      for (const id of nature) expect(['nature', 'fire', 'arcane']).toContain(db.cards.get(id)!.element);
     }
+  });
+
+  it('the Nature mage equips weapons and attacks with them', () => {
+    const deck = db.decks.find((d) => d.hero === 'hero-nature')!;
+    let swings = 0;
+    for (let g = 0; g < 20; g++) {
+      const foe = db.decks[g % (db.decks.length - 1)]!;
+      const r = runGame(
+        db,
+        {
+          seed: hashSeed('weapons', g),
+          players: [
+            { heroId: deck.hero, secondary: deck.secondary, deck: deck.cards },
+            { heroId: foe.hero, secondary: foe.secondary, deck: foe.cards },
+          ],
+        },
+        [{ difficulty: 'normal' }, { difficulty: 'normal' }],
+      );
+      expect(r.illegal).toBe(0);
+      swings += r.state.players[0].stats.heroAttacks;
+    }
+    expect(swings).toBeGreaterThan(20);
   });
 });

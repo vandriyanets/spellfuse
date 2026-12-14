@@ -1,0 +1,59 @@
+/* --tilt-radius lets the parent match the wrapped card's corner radius. */
+.slot {
+  position: relative;
+  border-radius: var(--tilt-radius, 14px);
+}
+.tilt {
+  position: relative;
+  border-radius: var(--tilt-radius, 14px);
+  will-change: transform;
+}
+.glow {
+  position: absolute;
+  inset: -3%;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, var(--el, var(--gold)) 40%, transparent);
+  filter: blur(26px);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  pointer-events: none;
+}
+.tilt[data-active] .glow {
+  opacity: 0.95;
+  transform: scale(1.12);
+}
+.tilt::after {
+  /* A crisp element-colored rim on top of the card's own border. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--el, var(--gold)) 70%, white),
+    0 26px 50px -12px rgb(0 0 0 / 0.7);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tilt[data-active]::after {
+  opacity: 1;
+}
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tilt[data-active] .sheen {
+  opacity: 1;
+}
+.tilt :global(button:focus-visible) {
+  outline-offset: 4px;
+}

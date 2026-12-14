@@ -1,0 +1,347 @@
+[
+  {
+    "id": "board-tavern",
+    "name": "Old Oak Tavern",
+    "palette": {
+      "table": "#a07a4c",
+      "dim": 0,
+      "line": "rgb(255 248 236 / 0.35)",
+      "light": "#ffc46b"
+    },
+    "ambient": [
+      {
+        "effect": "glow",
+        "count": 1,
+        "area": {
+          "x": [0.02, 0.08],
+          "y": [0.1, 0.3]
+        }
+      },
+      {
+        "effect": "glow",
+        "count": 1,
+        "area": {
+          "x": [0.92, 0.98],
+          "y": [0.7, 0.9]
+        }
+      },
+      {
+        "effect": "particles",
+        "sprite": "mote",
+        "count": 10
+      },
+      {
+        "effect": "scurry",
+        "sprite": "mouse",
+        "every": [18, 55],
+        "area": {
+          "x": [0, 1],
+          "y": [0.47, 0.53]
+        }
+      }
+    ]
+  },
+  {
+    "id": "board-dungeon",
+    "name": "Mossy Undercroft",
+    "art": {
+      "image": "art/boards/board-dungeon.jpg",
+      "prompt": "An old stone dungeon floor seen from above at a slight angle, worn grey flagstones with moss in the cracks, a few strands of straw, iron torch sconces on the side walls casting warm pools of light, cool blue shadows, dusty cobwebs in the far corners"
+    },
+    "palette": {
+      "table": "#2e2c2a",
+      "dim": 0.35,
+      "line": "rgb(220 230 255 / 0.3)",
+      "light": "#ffb055"
+    },
+    "ambient": [
+      {
+        "effect": "glow",
+        "count": 1,
+        "area": {
+          "x": [0.02, 0.06],
+          "y": [0.2, 0.3]
+        },
+        "on": ["turn"]
+      },
+      {
+        "effect": "glow",
+        "count": 1,
+        "area": {
+          "x": [0.94, 0.98],
+          "y": [0.65, 0.75]
+        },
+        "on": ["turn"]
+      },
+      {
+        "effect": "flyer",
+        "sprite": "bat",
+        "every": [6, 24],
+        "burst": 0.35,
+        "area": {
+          "x": [0, 1],
+          "y": [0.05, 0.6]
+        },
+        "on": ["impact"]
+      },
+      {
+        "effect": "dangler",
+        "sprite": "spider",
+        "every": [9, 32],
+        "burst": 0.15,
+        "area": {
+          "x": [0.05, 0.95],
+          "y": [0.15, 0.4]
+        }
+      },
+      {
+        "effect": "drip",
+        "every": [3, 10],
+        "area": {
+          "x": [0.05, 0.95],
+          "y": [0.3, 0.95]
+        }
+      },
+      {
+        "effect": "particles",
+        "sprite": "mote",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "board-glade",
+    "name": "Foxglove Glade",
+    "art": {
+      "image": "art/boards/board-glade.jpg",
+      "prompt": "A sunlit forest glade floor seen from above, a soft carpet of moss and clover, scattered fallen leaves and tiny white flowers, ferns and mushrooms around the edges, dappled golden light"
+    },
+    "palette": {
+      "table": "#4d5e33",
+      "dim": 0.3,
+      "line": "rgb(255 250 220 / 0.4)",
+      "light": "#f6f2a0"
+    },
+    "ambient": [
+      {
+        "effect": "particles",
+        "sprite": "firefly",
+        "count": 14
+      },
+      {
+        "effect": "particles",
+        "sprite": "leaf",
+        "count": 6
+      },
+      {
+        "effect": "flyer",
+        "sprite": "butterfly",
+        "every": [7, 22],
+        "burst": 0.3,
+        "area": {
+          "x": [0, 1],
+          "y": [0.1, 0.9]
+        },
+        "on": ["win"]
+      }
+    ]
+  },
+  {
+    "id": "board-millpond",
+    "name": "Willow Millpond",
+    "art": {
+      "image": "art/boards/board-millpond.jpg",
+      "prompt": "A calm millpond surface seen from above, clear teal water with a few lily pads and reeds around the edges, the wooden planks of a small dock along the bottom edge, soft reflections and gentle ripples"
+    },
+    "palette": {
+      "table": "#2f5a5e",
+      "dim": 0.3,
+      "line": "rgb(230 250 255 / 0.4)",
+      "light": "#bff2ff"
+    },
+    "ambient": [
+      {
+        "effect": "ripple",
+        "every": [2, 7],
+        "burst": 0.3,
+        "area": {
+          "x": [0.05, 0.95],
+          "y": [0.1, 0.9]
+        },
+        "on": ["impact"]
+      },
+      {
+        "effect": "leaper",
+        "sprite": "fish",
+        "every": [10, 30],
+        "area": {
+          "x": [0.1, 0.9],
+          "y": [0.3, 0.8]
+        }
+      },
+      {
+        "effect": "flyer",
+        "sprite": "dragonfly",
+        "every": [8, 24],
+        "burst": 0.2,
+        "area": {
+          "x": [0, 1],
+          "y": [0.1, 0.9]
+        }
+      },
+      {
+        "effect": "particles",
+        "sprite": "seed",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "board-kiln",
+    "name": "Emberwhisk Kiln",
+    "art": {
+      "image": "art/boards/board-kiln.jpg",
+      "prompt": "A warm terracotta tile floor seen straight from above, bare open tiles dusted with clay and a few scattered wood shavings across the whole middle, the glowing mouth of a brick kiln peeking in at the top left corner, a few clay pots along the very edges, warm orange firelight"
+    },
+    "palette": {
+      "table": "#6b3b22",
+      "dim": 0.35,
+      "line": "rgb(255 230 200 / 0.4)",
+      "light": "#ff8a3c"
+    },
+    "ambient": [
+      {
+        "effect": "glow",
+        "count": 1,
+        "area": {
+          "x": [0.08, 0.16],
+          "y": [0.08, 0.18]
+        },
+        "scale": 2,
+        "on": ["turn", "impact"]
+      },
+      {
+        "effect": "particles",
+        "sprite": "ember",
+        "count": 16
+      },
+      {
+        "effect": "particles",
+        "sprite": "smoke",
+        "count": 4
+      },
+      {
+        "effect": "flyer",
+        "sprite": "moth",
+        "every": [12, 32],
+        "area": {
+          "x": [0, 1],
+          "y": [0.1, 0.7]
+        }
+      }
+    ]
+  },
+  {
+    "id": "board-library",
+    "name": "Starlit Library",
+    "art": {
+      "image": "art/boards/board-library.jpg",
+      "prompt": "A wizard's starlit library floor seen from above, a large round woven rug with faint star patterns on dark wooden floorboards, stacks of old books and candles along the edges, silver moonlight from a tall window"
+    },
+    "palette": {
+      "table": "#2a2440",
+      "dim": 0.35,
+      "line": "rgb(225 215 255 / 0.4)",
+      "light": "#ffd98a"
+    },
+    "ambient": [
+      {
+        "effect": "streak",
+        "every": [5, 18],
+        "burst": 0.25,
+        "area": {
+          "x": [0.1, 0.9],
+          "y": [0, 0.5]
+        },
+        "on": ["win"]
+      },
+      {
+        "effect": "glow",
+        "count": 3,
+        "area": {
+          "x": [0.02, 0.98],
+          "y": [0.05, 0.95]
+        },
+        "on": ["turn"]
+      },
+      {
+        "effect": "particles",
+        "sprite": "mote",
+        "count": 12
+      },
+      {
+        "effect": "flyer",
+        "sprite": "moth",
+        "every": [10, 28],
+        "area": {
+          "x": [0, 1],
+          "y": [0.1, 0.8]
+        }
+      }
+    ]
+  },
+  {
+    "id": "board-moonweb",
+    "name": "Moonweb Hollow",
+    "style": "silk",
+    "art": {
+      "image": "art/boards/board-moonweb.png",
+      "prompt": "An empty dark mossy forest floor in a misty hollow seen from above at a slight angle, flat old stones and fallen leaves across the open middle, great dewy spider webs strung between gnarled roots along the edges catching cold moonlight, a few tiny glowing fireflies near the corners"
+    },
+    "palette": {
+      "table": "#22252e",
+      "dim": 0.35,
+      "line": "rgb(215 225 255 / 0.35)",
+      "light": "#cfd8ff"
+    },
+    "ambient": [
+      {
+        "effect": "particles",
+        "sprite": "firefly",
+        "count": 7
+      },
+      {
+        "effect": "particles",
+        "sprite": "mote",
+        "count": 6
+      },
+      {
+        "effect": "dangler",
+        "sprite": "spider",
+        "every": [7, 22],
+        "burst": 0.25,
+        "area": {
+          "x": [0.04, 0.96],
+          "y": [0.1, 0.4]
+        }
+      },
+      {
+        "effect": "flyer",
+        "sprite": "moth",
+        "every": [14, 40],
+        "area": {
+          "x": [0, 1],
+          "y": [0.05, 0.6]
+        }
+      },
+      {
+        "effect": "drip",
+        "every": [5, 14],
+        "area": {
+          "x": [0.05, 0.95],
+          "y": [0.3, 0.95]
+        }
+      }
+    ]
+  }
+]

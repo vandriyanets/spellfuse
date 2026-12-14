@@ -19,7 +19,7 @@
   "token": true,
   "flavor": "Given to whoever goes second, for luck. It seems to work.",
   "art": {
-    "image": "art/tokens/token-lucky-acorn.png",
+    "image": "art/tokens/token-lucky-acorn.jpg",
     "prompt": "A single shiny golden acorn glowing softly on a mossy stump, tiny sparkles around it, warm morning light in a forest glade"
   }
 }

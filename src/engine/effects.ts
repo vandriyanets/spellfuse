@@ -1,10 +1,11 @@
 import type { Effect } from '../content/schema';
-import type { Ctx, Source } from './context';
-import { addCardToHand, dealDamage, drawCards, heal, summon } from './primitives';
-import { attunementOf, findUnit, isOver } from './queries/refs';
+import { type Ctx, cardDef, type Source } from './context';
+import { addCardToHand, dealDamage, drawCards, freezeUnit, heal, summon } from './primitives';
+import { attunementOf, enemyHasFrozen, findUnit, isOver } from './queries/refs';
 import { resolveTargets } from './targeting';
 import { HIDDEN, type PlayerId, type TargetRef, type Unit } from './types';
 import { addKeyword, bounceUnit, hushUnit, transformUnit } from './unitOps';
+import { buffWeapon, equipWeapon } from './weapons';
 
 export function applyEffect(ctx: Ctx, e: Effect, src: Source, targets: TargetRef[]) {
   const s = ctx.s;
@@ -61,11 +62,7 @@ export function applyEffect(ctx: Ctx, e: Effect, src: Source, targets: TargetRef
       }
       break;
     case 'freeze':
-      for (const u of units()) {
-        u.frozen = true;
-        u.frozenTurn = s.turn;
-        ctx.ev.push({ t: 'freeze', unit: u.uid });
-      }
+      for (const u of units()) freezeUnit(ctx, u);
       break;
     case 'hush':
       for (const u of units()) hushUnit(ctx, u);
@@ -94,6 +91,14 @@ export function applyEffect(ctx: Ctx, e: Effect, src: Source, targets: TargetRef
       me.mana += amount;
       ctx.ev.push({ t: 'mana', player: src.player, amount });
       break;
+    case 'equip': {
+      const def = cardDef(ctx, e.token ?? '');
+      if (def) equipWeapon(ctx, src.player, def);
+      break;
+    }
+    case 'buffWeapon':
+      buffWeapon(ctx, src.player, e.attack ?? 0, e.durability ?? 0);
+      break;
   }
 }
 
@@ -109,6 +114,8 @@ export function runEffects(ctx: Ctx, effects: Effect[], src: Source, picked?: Ta
   for (const e of effects) {
     if (isOver(ctx.s)) break;
     if (e.if?.spellsThisTurn && ctx.s.players[src.player].spellsThisTurn < e.if.spellsThisTurn) continue;
+    if (e.if?.hasWeapon && !ctx.s.players[src.player].weapon) continue;
+    if (e.if?.enemyFrozen && !enemyHasFrozen(ctx.s, src.player)) continue;
     applyEffect(ctx, e, src, resolveTargets(ctx, e, src, picked, pickedPos));
   }
   ctx.depth--;

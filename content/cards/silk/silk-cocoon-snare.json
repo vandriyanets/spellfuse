@@ -1,0 +1,23 @@
+{
+  "id": "silk-cocoon-snare",
+  "name": "Cocoon Snare",
+  "element": "silk",
+  "type": "glyph",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 2
+    }
+  ],
+  "glyph": {
+    "when": "friendly-unit-faints"
+  },
+  "flavor": "Nothing in the hollow is ever truly gone.",
+  "art": {
+    "image": "art/cards/silk-cocoon-snare.png",
+    "prompt": "A hanging silver cocoon splitting open under the moon, small spiderlings climbing out onto a mossy black branch"
+  }
+}

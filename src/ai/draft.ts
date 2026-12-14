@@ -39,15 +39,14 @@ export function draftOffer(
   let pool = allowed.filter((c) => c.rarity === order[ri]);
   while (pool.length < 3 && ri < order.length - 1) pool = allowed.filter((c) => c.rarity === order[++ri]);
   const byElement = (el: Element) => pool.filter((c) => c.element === el);
+  // A smaller element (Nature has 12 cards) is offered less often, so its cards don't repeat endlessly.
+  const size = (el: Element) => db.pool.filter((c) => c.element === el).length;
+  const wMain = ELEMENT_WEIGHTS.main * Math.min(1, size(main) / Math.max(1, size(secondary)));
+  const total = wMain + ELEMENT_WEIGHTS.secondary + ELEMENT_WEIGHTS.arcane;
   const offer: CardDef[] = [];
   for (let slot = 0; slot < 3; slot++) {
-    const r = random(rng);
-    const el =
-      r < ELEMENT_WEIGHTS.main
-        ? main
-        : r < ELEMENT_WEIGHTS.main + ELEMENT_WEIGHTS.secondary
-          ? secondary
-          : 'arcane';
+    const r = random(rng) * total;
+    const el = r < wMain ? main : r < wMain + ELEMENT_WEIGHTS.secondary ? secondary : 'arcane';
     const choices = byElement(el).filter((c) => !offer.includes(c));
     const fallback = pool.filter((c) => !offer.includes(c));
     const pick = pickRandom(rng, choices.length ? choices : fallback);

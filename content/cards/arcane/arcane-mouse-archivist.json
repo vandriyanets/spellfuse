@@ -11,7 +11,7 @@
   "effects": [],
   "flavor": "Knows exactly where every spell was shelved.",
   "art": {
-    "image": "art/cards/arcane-mouse-archivist.png",
+    "image": "art/cards/arcane-mouse-archivist.jpg",
     "prompt": "An old mouse archivist on a rolling ladder in a towering library, sorting glowing scrolls into cubbyholes, a candle on his hat"
   }
 }

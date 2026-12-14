@@ -1,0 +1,30 @@
+{
+  "id": "silk-doorway-web",
+  "name": "Doorway Web",
+  "element": "silk",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "freeze",
+      "target": "trigger-unit"
+    },
+    {
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 2
+    }
+  ],
+  "glyph": {
+    "when": "enemy-attacks"
+  },
+  "flavor": "Mind the doorway. No, really.",
+  "art": {
+    "image": "art/cards/silk-doorway-web.png",
+    "prompt": "A thick glittering cobweb stretched across a round wooden burrow doorway at night, a single lantern glowing faintly behind it"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

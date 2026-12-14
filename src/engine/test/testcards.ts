@@ -50,6 +50,21 @@ const glyph = (id: string, element: string, cost: number, when: string, effects:
   art: art(id),
 });
 
+const weapon = (id: string, cost: number, attack: number, durability: number, extra: Raw = {}): Raw => ({
+  id,
+  name: id,
+  element: 'nature',
+  type: 'weapon',
+  rarity: 'common',
+  cost,
+  attack,
+  durability,
+  effects: [],
+  flavor: '',
+  art: art(id),
+  ...extra,
+});
+
 export const TEST_CARDS: Raw[] = [
   unit('test-filler', 'earth', 1, 1, 2, { keywords: ['guardian'] }),
   unit('test-wall', 'earth', 4, 3, 6, { keywords: ['guardian'] }),
@@ -89,4 +104,15 @@ export const TEST_CARDS: Raw[] = [
   glyph('test-snare', 'fire', 2, 'enemy-unit-played', [{ do: 'damage', amount: 4, target: 'trigger-unit' }]),
   glyph('test-counter', 'water', 3, 'enemy-spell', [{ do: 'counter' }]),
   glyph('test-pond', 'water', 2, 'enemy-attacks', [{ do: 'freeze', target: 'trigger-unit' }]),
+  weapon('test-sword', 2, 3, 2),
+  weapon('test-leech', 2, 2, 2, { keywords: ['lifebond'] }),
+  weapon('test-bow', 3, 2, 3, {
+    keywords: ['ranged'],
+    effects: [{ do: 'damage', amount: 1, target: 'enemy-unit' }],
+  }),
+  spell('test-hone', 'nature', 1, [{ do: 'buffWeapon', attack: 1, durability: 1 }]),
+  spell('test-if-armed', 'nature', 1, [{ do: 'draw', amount: 1, if: { hasWeapon: true } }]),
+  unit('test-smith', 'nature', 2, 1, 1, {
+    effects: [{ on: 'arrive', do: 'equip', token: 'token-bramble-blade' }],
+  }),
 ];

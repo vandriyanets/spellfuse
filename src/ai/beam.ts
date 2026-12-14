@@ -1,9 +1,12 @@
 import type { ContentDB } from '../content/db';
 import { applyAction } from '../engine';
-import type { Action, GameState, PlayerId } from '../engine/types';
+import type { Action, GameState, PlayerId, PlayerState } from '../engine/types';
 import { candidateActions } from './candidates';
 import { END } from './end';
 import { evaluate, type Persona } from './evaluate';
+
+const weaponSig = (p: PlayerState) =>
+  p.weapon ? `${p.weapon.cardId}:${p.weapon.attack}:${p.weapon.durability}:${p.heroAttacksLeft}` : '-';
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -11,7 +14,7 @@ function signature(s: GameState) {
   return s.players
     .map(
       (p) =>
-        `${p.health}.${p.armor}.${p.mana}.${p.hand.length}|${p.board.map((u) => `${u.uid}:${u.health}:${u.attacksLeft}`).join(',')}`,
+        `${p.health}.${p.armor}.${p.mana}.${p.hand.length}.${weaponSig(p)}|${p.board.map((u) => `${u.uid}:${u.health}:${u.attacksLeft}`).join(',')}`,
     )
     .join('/');
 }
@@ -35,7 +38,7 @@ function replyScore(db: ContentDB, s: GameState, me: PlayerId, persona: Persona)
     let best: GameState | null = null;
     let bestScore = evaluate(db, cur, opp) + 0.05;
     for (const a of candidateActions(db, cur)) {
-      if (a.type !== 'attack') continue;
+      if (a.type !== 'attack' && a.type !== 'heroAttack') continue;
       r = applyAction(db, cur, a);
       if (r.error) continue;
       const sc = evaluate(db, r.state, opp);

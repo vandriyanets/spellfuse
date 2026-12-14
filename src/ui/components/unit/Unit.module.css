@@ -1,48 +1,101 @@
+/* The unit's box (sizing, motion); its card is .body, its auras sit behind (KeywordAura). */
 .unit {
   --w: 96px;
   width: var(--w);
   height: calc(var(--w) * 1.22);
   position: relative;
-  border-radius: 14px;
-  border: 3px solid var(--el);
-  background: var(--card-bg);
-  box-shadow: var(--shadow);
-  font-size: 10px;
+  /* 10px at the 96px base size; everything inside is in em so it scales with --w. */
+  font-size: calc(var(--w) * 0.104);
+  border: 0;
+  background: none;
   cursor: default;
   flex: none;
   padding: 0;
+  transition: scale 0.15s ease-out;
+}
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.4em;
+  border: max(3px, 0.3em) solid var(--el);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s;
 }
 .art {
   position: absolute;
   inset: 0;
-  border-radius: 11px;
+  border-radius: 1.1em;
+  transition: filter 0.3s;
 }
-.unit[data-guardian] {
-  border-width: 5px;
-  border-color: #8c8f96;
-  border-radius: 14px 14px 26px 26px;
+.unit[data-guardian] .body {
+  border-width: max(5px, 0.5em);
+  border-color: #9aa2ab;
+  border-radius: 1.4em 1.4em 2.6em 2.6em;
 }
+/* Can still attack: glows (the green aura behind is KeywordAura's), no frame. Drag it to attack. */
 .unit[data-can-attack] {
+  cursor: grab;
+  touch-action: none;
+}
+.unit[data-selected] {
+  touch-action: none;
+}
+.unit[data-can-attack] .body {
   box-shadow:
-    0 0 0 3px var(--ready),
-    0 0 16px var(--ready),
+    0 0 0.5em 0.15em var(--ready),
+    0 0 1.4em 0.3em color-mix(in srgb, var(--ready) 60%, transparent),
     var(--shadow);
-  cursor: pointer;
 }
 .unit[data-candidate] {
+  cursor: pointer;
+}
+.unit[data-candidate] .body {
   box-shadow:
     0 0 0 4px var(--candidate),
     0 0 18px var(--candidate);
-  cursor: pointer;
 }
-.unit[data-selected] {
+.unit[data-selected] .body {
   box-shadow:
     0 0 0 4px var(--gold),
     0 0 18px var(--gold);
 }
-.unit[data-ascended] {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
+/* Under the aiming arrow: a lock-on ring (red attack, blue hero power) and a small lift. */
+.unit[data-aimed] {
+  --lock: #ff5a43;
+  scale: 1.08;
+}
+.unit[data-aimed="cast"] {
+  --lock: #5fd0ff;
+}
+.unit[data-aimed] .body {
+  box-shadow:
+    0 0 0 4px var(--lock),
+    0 0 24px 6px var(--lock);
+}
+.unit[data-ascended] .body {
+  border-color: color-mix(in srgb, var(--gold) 70%, var(--el));
+}
+/* Elusive: the card flickers faintly, as if not quite there. */
+.unit[data-elusive] .body {
+  animation: phase 5s ease-in-out infinite;
+}
+@keyframes phase {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.72;
+  }
+  78% {
+    opacity: 0.95;
+  }
+}
+/* Hushed: its magic is gone, the colors drain. */
+.unit[data-hushed] .art {
+  filter: grayscale(0.85) brightness(0.9);
 }
 .unit[data-lunge] {
   animation: lunge 0.35s ease;
@@ -54,78 +107,23 @@
 }
 .unit .atk,
 .unit .hp {
-  font-size: 13px;
-  bottom: -9px;
+  font-size: 1.3em;
+  bottom: -0.5em;
 }
 .unit .atk {
-  left: -9px;
+  left: -0.5em;
 }
 .unit .hp {
-  right: -9px;
+  right: -0.5em;
 }
 .badges {
   position: absolute;
-  top: -10px;
+  top: -0.8em;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 2px;
+  gap: 0.2em;
   z-index: 3;
-}
-.badge {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  border: 1.5px solid var(--line);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-}
-.barrier {
-  position: absolute;
-  inset: -7px;
-  border-radius: 20px;
-  border: 3px solid rgb(255 236 150 / 0.9);
-  box-shadow:
-    0 0 14px rgb(255 226 120 / 0.9),
-    inset 0 0 12px rgb(255 226 120 / 0.6);
-  pointer-events: none;
-}
-.frozen {
-  position: absolute;
-  inset: 0;
-  border-radius: 11px;
-  background: linear-gradient(135deg, rgb(190 230 255 / 0.65), rgb(120 180 230 / 0.35));
-  display: grid;
-  place-items: center;
-  color: #fff;
-  pointer-events: none;
-}
-.sleep {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  color: #fff;
-  font-weight: 800;
-  text-shadow: 0 1px 2px #000;
-  font-size: 12px;
-}
-.pips {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 3px;
-}
-.pip {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--el);
-  border: 1.5px solid #fff;
 }
 @media (prefers-reduced-motion: reduce) {
   .unit[data-lunge] {

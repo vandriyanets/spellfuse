@@ -5,13 +5,26 @@
   overflow: hidden;
 }
 .seg button {
+  position: relative;
   border: 0;
   background: transparent;
   padding: 0.45em 0.9em;
   font-weight: 800;
   cursor: pointer;
+  transition: color 0.2s;
 }
 .seg button[aria-pressed="true"] {
-  background: var(--wood);
   color: var(--on-dark);
+}
+/* The pressed highlight; it slides between buttons (Segmented.tsx). */
+.pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--wood);
+}
+/* Above every pill, even one sliding across from a neighbouring button. */
+.text {
+  position: relative;
+  z-index: 1;
 }

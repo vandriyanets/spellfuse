@@ -20,7 +20,8 @@ export async function runAITurn({
     for (let guard = 0; guard < 80; guard++) {
       const b = get().battle;
       if (!b || b.id !== myId || b.game.phase !== 'main' || b.game.active !== AI) break;
-      await sleep(AI_DELAY[get().settings.aiSpeed]);
+      // Let the opponent's last card (or the turn splash) finish its spotlight first.
+      await Promise.all([sleep(AI_DELAY[get().settings.aiSpeed]), get().whenStageIdle()]);
       const cur = get().battle;
       if (!cur || cur.id !== myId) return;
       let action = await requestAIAction(viewFor(cur.game, AI), { difficulty: cur.config.difficulty });

@@ -2,6 +2,10 @@
   display: grid;
   gap: 14px;
 }
+.panel > * {
+  animation: sf-slide 0.3s ease-out backwards;
+  animation-delay: calc(0.15s + var(--i) * 0.04s);
+}
 .label {
   min-width: 160px;
 }
@@ -12,4 +16,13 @@
   border: 2px solid var(--line);
   background: var(--panel);
   color: var(--ink);
+}
+.range {
+  flex: 1;
+  max-width: 280px;
+  accent-color: var(--gold);
+}
+.value {
+  min-width: 3.5em;
+  font-variant-numeric: tabular-nums;
 }

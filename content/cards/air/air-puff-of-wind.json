@@ -17,7 +17,7 @@
   "echo": true,
   "flavor": "Off you pop.",
   "art": {
-    "image": "art/cards/air-puff-of-wind.png",
+    "image": "art/cards/air-puff-of-wind.jpg",
     "prompt": "A round-cheeked hare blowing a playful puff of swirling wind that sends a startled little beetle tumbling gently away on a leaf"
   }
 }

@@ -15,7 +15,7 @@
   "token": true,
   "flavor": "A little extra, just when you need it.",
   "art": {
-    "image": "art/tokens/token-spark.png",
+    "image": "art/tokens/token-spark.jpg",
     "prompt": "A single tiny glowing violet star cupped gently in two small mouse paws, soft sparkles floating upward in a dim cozy study"
   }
 }

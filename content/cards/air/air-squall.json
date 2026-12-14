@@ -19,7 +19,7 @@
   "echo": true,
   "flavor": "Hold on to your hats.",
   "art": {
-    "image": "art/cards/air-squall.png",
+    "image": "art/cards/air-squall.jpg",
     "prompt": "A sudden playful squall sweeping across a village square, hats, leaves and laundry flying, woodland folk laughing and chasing them"
   }
 }

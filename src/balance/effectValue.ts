@@ -1,6 +1,6 @@
 import type { ContentDB } from '../content/db';
 import type { Effect } from '../content/schema';
-import { ENEMY_BOARD, FRIENDLY_BOARD, keywordValue, unitStatsValue } from './budget';
+import { ENEMY_BOARD, FRIENDLY_BOARD, keywordValue, unitStatsValue, weaponStatsValue } from './budget';
 
 /** Points for one effect (before trigger weights). */
 export function effectValue(db: ContentDB, e: Effect): number {
@@ -58,9 +58,14 @@ export function effectValue(db: ContentDB, e: Effect): number {
       else v = (a + h) * r;
       break;
     }
-    case 'giveKeyword':
-      v = keywordValue(e.keyword!, 3) * 0.9;
+    case 'giveKeyword': {
+      const reach: Record<string, number> = {
+        'all-friendly-units': FRIENDLY_BOARD,
+        'all-other-friendly-units': FRIENDLY_BOARD - 0.5,
+      };
+      v = keywordValue(e.keyword!, 3) * 0.9 * (reach[t] ?? 1);
       break;
+    }
     case 'freeze':
       v =
         t === 'trigger-unit'
@@ -103,6 +108,14 @@ export function effectValue(db: ContentDB, e: Effect): number {
       break;
     case 'gainMana':
       v = 2 * n;
+      break;
+    case 'equip': {
+      const tok = e.token ? db.cards.get(e.token) : undefined;
+      v = tok ? weaponStatsValue(tok) : 3;
+      break;
+    }
+    case 'buffWeapon':
+      v = 1.2 * ((e.attack ?? 0) + (e.durability ?? 0));
       break;
   }
   return e.if ? v * 0.6 : v;

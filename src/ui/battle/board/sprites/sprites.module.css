@@ -1,0 +1,67 @@
+/* Life in the sprites: wings beat, legs twitch, tails swish. Random --beat comes from the effect. */
+.wingL,
+.wingR {
+  transform-box: fill-box;
+  animation: flap var(--beat, 0.22s) ease-in-out infinite alternate;
+}
+.wingL {
+  transform-origin: 100% 60%;
+}
+.wingR {
+  transform-origin: 0% 60%;
+}
+@keyframes flap {
+  to {
+    transform: scaleY(-0.45);
+  }
+}
+.flutter,
+.flutterFast {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: flutter var(--beat, 0.28s) ease-in-out infinite alternate;
+}
+.flutterFast {
+  animation-duration: 0.09s;
+}
+@keyframes flutter {
+  to {
+    transform: scaleX(0.25);
+  }
+}
+.buzz {
+  animation: buzz 0.05s linear infinite alternate;
+}
+@keyframes buzz {
+  to {
+    opacity: 0.4;
+  }
+}
+.legs {
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+  animation: twitch 0.6s steps(2) infinite;
+}
+@keyframes twitch {
+  50% {
+    transform: scaleX(0.92) rotate(3deg);
+  }
+}
+.tail {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: swish 0.18s ease-in-out infinite alternate;
+}
+@keyframes swish {
+  to {
+    transform: scaleY(0.6);
+  }
+}
+.scamper {
+  animation: scamper 0.14s ease-in-out infinite alternate;
+}
+@keyframes scamper {
+  to {
+    transform: translateY(-1.5px) rotate(-2deg);
+  }
+}

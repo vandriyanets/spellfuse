@@ -1,0 +1,93 @@
+/* A keyword badge: a glossy orb in the keyword's own material, with a white icon. */
+.bubble {
+  --top: #f3ecdc;
+  --bottom: #8d8170;
+  --ring: rgb(255 248 236 / 0.9);
+  position: relative;
+  width: 2em;
+  height: 2em;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 35% 28%, var(--top), var(--bottom) 72%);
+  border: 0.12em solid var(--ring);
+  box-shadow:
+    0 0.1em 0.25em rgb(0 0 0 / 0.4),
+    inset 0 -0.15em 0.3em rgb(0 0 0 / 0.25);
+  animation: sf-pop 0.35s ease-out;
+}
+.bubble svg {
+  filter: drop-shadow(0 0.06em 0.08em rgb(0 0 0 / 0.55));
+}
+/* The shine on the glass. */
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 12%;
+  width: 40%;
+  height: 26%;
+  border-radius: 50%;
+  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+.bubble[data-kw="guardian"] {
+  --top: #f4f6f9;
+  --bottom: #6c7580;
+  --ring: #c9ced5;
+  color: #2c3138;
+}
+.bubble[data-kw="guardian"] svg {
+  filter: drop-shadow(0 0.05em 0 rgb(255 255 255 / 0.6));
+}
+.bubble[data-kw="swift"] {
+  --top: #d8f1ff;
+  --bottom: #3d8fc8;
+}
+.bubble[data-kw="ranged"] {
+  --top: #ffe0a3;
+  --bottom: #c06d16;
+}
+.bubble[data-kw="barrier"] {
+  --top: #fff6c4;
+  --bottom: #c99a1a;
+  --ring: #fff2b0;
+}
+.bubble[data-kw="lifebond"] {
+  --top: #ffc4cf;
+  --bottom: #b8365d;
+}
+.bubble[data-kw="elusive"] {
+  --top: #e6dbff;
+  --bottom: #6c4fae;
+}
+/* Silk: a pearly cocoon, and a cobweb in moonlit silver. */
+.bubble[data-kw="cocoon"] {
+  --top: #fbf8ff;
+  --bottom: #8c84a6;
+  --ring: #ece6ff;
+  color: #3d3752;
+}
+.bubble[data-kw="web"] {
+  --top: #e9edf7;
+  --bottom: #4f5670;
+  --ring: #d8deec;
+}
+.bubble[data-kw="ascended"] {
+  --top: #fff0b8;
+  --bottom: #c98612;
+  --ring: #ffe7a0;
+  box-shadow:
+    0 0 0.6em rgb(255 210 110 / 0.8),
+    inset 0 -0.15em 0.3em rgb(0 0 0 / 0.25);
+}
+.bubble[data-kw="attunement"] {
+  --top: #ecd6ff;
+  --bottom: #7d3fb8;
+}
+.bubble[data-kw="hushed"] {
+  --top: #d6d6d6;
+  --bottom: #5f5f5f;
+}

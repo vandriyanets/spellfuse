@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { CardDef } from '../../../content/schema';
 import { flag } from '../../kit';
+import { KeywordBubble } from '../keywords/KeywordBubble';
 import { CardArt } from './CardArt';
 import { CardBody } from './CardBody';
 import styles from './CardView.module.css';
@@ -64,11 +65,25 @@ export function CardView({
         element={def.element}
         compact={size === 'sm'}
       />
+      {!!def.keywords?.length && (
+        <div className={styles.keywords}>
+          {def.keywords.map((k) => (
+            <KeywordBubble key={k} mark={k} title={t(`rules:kw.${k}`)} />
+          ))}
+        </div>
+      )}
       <CardBody def={def} flavor={flavor} />
       {def.type === 'unit' && (
         <>
           <StatBadge kind="atk" value={def.attack ?? 0} className={styles.atk} />
           <StatBadge kind="hp" value={def.health ?? 0} className={styles.hp} />
+        </>
+      )}
+      {def.type === 'weapon' && (
+        <>
+          <StatBadge kind="atk" value={def.attack ?? 0} className={styles.atk} />
+          <StatBadge kind="dur" value={def.durability ?? 0} className={styles.hp} />
+          <div className={styles.glyphTag}>{t('card.weapon')}</div>
         </>
       )}
       {def.type === 'glyph' && <div className={styles.glyphTag}>{t('card.glyph')}</div>}

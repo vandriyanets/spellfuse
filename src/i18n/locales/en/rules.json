@@ -11,14 +11,16 @@
     "overcharge": "Overcharge ({{n}})",
     "frozen": "Frozen",
     "hushed": "Hushed",
-    "ascended": "Ascended"
+    "ascended": "Ascended",
+    "cocoon": "Cocoon",
+    "web": "Web"
   },
   "kwHelp": {
     "guardian": "Enemies must attack Guardians first (Ranged units ignore this).",
     "swift": "Can attack the turn it is played.",
     "ranged": "Can attack any target, ignoring Guardians.",
     "barrier": "Prevents the first damage this unit would take.",
-    "lifebond": "Damage this unit deals also heals your hero.",
+    "lifebond": "Damage this unit (or weapon) deals also heals your hero.",
     "elusive": "Enemy spells, hero powers and Reactions can't target this unit.",
     "attunement": "Your spells deal and restore +{{n}} more while this unit is on the board.",
     "echo": "After you cast it, a copy that costs {{n}} more returns to your hand until the end of the turn.",
@@ -31,14 +33,19 @@
     "dawn": "Happens at the start of your turn.",
     "dusk": "Happens at the end of your turn.",
     "spellsong": "Happens after you cast a spell (a fusion counts as two).",
-    "glyph": "Set face-down. It springs automatically during the opponent's turn."
+    "glyph": "Set face-down. It springs automatically during the opponent's turn.",
+    "equip": "Happens when you equip this weapon.",
+    "weapon": "Your hero holds it and can attack once per turn. Each attack costs 1 Durability; units hit back.",
+    "cocoon": "When this unit faints, a 1/1 Spiderling takes its place. Doesn't stack.",
+    "web": "Freezes any unit it deals damage to."
   },
   "trigger": {
     "arrive": "Arrive",
     "farewell": "Farewell",
     "dawn": "Dawn",
     "dusk": "Dusk",
-    "spellsong": "Spellsong"
+    "spellsong": "Spellsong",
+    "equip": "Equip"
   },
   "glyph": {
     "enemy-unit-played": "When the enemy plays a unit:",
@@ -71,7 +78,8 @@
     "maxCost": "{{base}} that costs {{n}} or less",
     "maxAttack": "{{base}} with {{n}} or less Attack",
     "it": "it",
-    "them": "them"
+    "them": "them",
+    "frozen-enemy-unit": "a frozen enemy unit"
   },
   "num": {
     "1": "one",
@@ -102,7 +110,9 @@
     "addToHand_trigger": "Add a copy of it to your hand.",
     "costModify": "Your next spell this turn costs {{amount}} less.",
     "counter": "Counter it.",
-    "gainMana": "Gain {{amount}} Mana this turn."
+    "gainMana": "Gain {{amount}} Mana this turn.",
+    "equip": "Equip a {{stats}} {{name}}.",
+    "buffWeapon": "Give your weapon {{stats}}."
   },
   "duration": {
     "turn": " this turn",
@@ -111,16 +121,20 @@
   "stats": {
     "attack": "{{sign}}{{n}} Attack",
     "health": "+{{n}} Health",
-    "both": "{{a}}/{{h}}"
+    "both": "{{a}}/{{h}}",
+    "durability": "+{{n}} Durability"
   },
   "cond": {
-    "spellsThisTurn": "If you've cast another spell this turn, {{text}}"
+    "spellsThisTurn": "If you've cast another spell this turn, {{text}}",
+    "hasWeapon": "If you have a weapon, {{text}}",
+    "enemyFrozen": "If an enemy unit is frozen, {{text}}"
   },
   "overchargeLine": "Overcharge ({{n}}): {{text}}",
   "type": {
     "unit": "Unit",
     "spell": "Spell",
-    "glyph": "Glyph"
+    "glyph": "Glyph",
+    "weapon": "Weapon"
   },
   "rarity": {
     "common": "Common",
@@ -133,6 +147,8 @@
     "water": "Water",
     "earth": "Earth",
     "air": "Air",
-    "arcane": "Arcane"
+    "arcane": "Arcane",
+    "nature": "Nature",
+    "silk": "Silk"
   }
 }

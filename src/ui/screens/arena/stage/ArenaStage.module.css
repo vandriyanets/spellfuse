@@ -1,0 +1,140 @@
+/* Registered so the backdrop glow cross-fades when the element changes. */
+@property --aura {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c99a3d;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--on-dark);
+}
+.backdrop {
+  --aura: var(--gold);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  transition: --aura 0.6s ease;
+  background:
+    radial-gradient(
+      ellipse 55% 48% at 50% 52%,
+      color-mix(in srgb, var(--aura) 42%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(ellipse 120% 95% at 50% 45%, rgb(0 0 0 / 0.05) 25%, rgb(0 0 0 / 0.78) 100%),
+    repeating-linear-gradient(90deg, var(--table-1) 0 46px, var(--table-2) 46px 48px);
+}
+.backdrop[data-el] {
+  --aura: var(--el);
+}
+.mote {
+  position: absolute;
+  bottom: -12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--aura) 55%, white);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--aura) 75%, transparent);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(40px, -105vh);
+    opacity: 0;
+  }
+}
+:global(:root[data-motion="off"]) .mote {
+  display: none;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px clamp(16px, 3vw, 36px);
+  background: linear-gradient(rgb(0 0 0 / 0.5), transparent);
+  min-width: 0;
+}
+.back {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  background: rgb(0 0 0 / 0.3);
+  color: var(--on-dark);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+.back:hover {
+  background: rgb(0 0 0 / 0.5);
+  border-color: var(--gold);
+  transform: translateX(-2px);
+}
+.heading {
+  flex: 1;
+  min-width: 0;
+}
+.heading h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+}
+.sub {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.content {
+  min-height: 0;
+  display: grid;
+  padding: 0 clamp(16px, 3vw, 36px) clamp(14px, 3vh, 28px);
+}
+@media (max-width: 760px) {
+  .hud {
+    gap: 10px;
+  }
+  .back {
+    width: 36px;
+    height: 36px;
+  }
+  .heading h1,
+  .sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stage {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .backdrop {
+    position: fixed;
+  }
+}

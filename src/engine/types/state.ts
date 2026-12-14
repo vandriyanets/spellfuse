@@ -42,6 +42,14 @@ export interface Unit {
   mods: AttackMod[];
 }
 
+/** The weapon a mage is holding: the hero attacks with its Attack, and each attack costs 1 Durability. */
+export interface Weapon {
+  cardId: string;
+  attack: number;
+  durability: number;
+  keywords: Keyword[];
+}
+
 export interface GlyphInst {
   uid: number;
   cardId: string;
@@ -56,6 +64,7 @@ export interface PlayerStats {
   glyphsFired: number;
   reactions: string[];
   heroPowers: number;
+  heroAttacks: number;
 }
 
 export interface PlayerState {
@@ -79,6 +88,9 @@ export interface PlayerState {
   graveyard: string[];
   fatigue: number;
   heroPowerUsed: boolean;
+  weapon: Weapon | null;
+  /** Hero attacks left this turn (needs a weapon). */
+  heroAttacksLeft: number;
   fusionsThisTurn: number;
   spellsThisTurn: number;
   spellDiscount: number;

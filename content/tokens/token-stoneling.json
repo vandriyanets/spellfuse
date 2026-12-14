@@ -12,7 +12,7 @@
   "token": true,
   "flavor": "Small pebble, big heart.",
   "art": {
-    "image": "art/tokens/token-stoneling.png",
+    "image": "art/tokens/token-stoneling.jpg",
     "prompt": "A small round pebble creature with mossy patches and stubby little arms holding a tiny acorn-cap shield, standing bravely on a garden path"
   }
 }

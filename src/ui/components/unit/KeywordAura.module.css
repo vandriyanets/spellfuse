@@ -1,0 +1,121 @@
+/*
+ * Keyword auras behind a unit (KeywordAura.tsx). The box matches the unit; each aura spills
+ * past its edges. z-index -1 puts every aura under every unit body on the lane.
+ */
+.auras {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.auras > * {
+  position: absolute;
+}
+/* Over the art, inside the card's frame. */
+.front {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.1em;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Can still attack: a breathing green glow instead of a frame. */
+.ready {
+  inset: -1.1em;
+  border-radius: 2.4em;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ready) 85%, white), transparent);
+  filter: blur(0.5em);
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    opacity: 0.55;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+/* Elusive: a veil of violet mist curling over the top and bottom edges. */
+.mist {
+  inset: -22% -12%;
+}
+.mist span {
+  position: absolute;
+  width: 70%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(214 196 255 / 0.95), rgb(150 120 230 / 0.5) 60%, transparent);
+  filter: blur(0.35em);
+  animation: mist 6s ease-in-out infinite alternate;
+}
+.mist span:nth-child(1) {
+  left: -6%;
+  top: 0;
+}
+.mist span:nth-child(2) {
+  right: -6%;
+  bottom: 0;
+  animation-duration: 8s;
+  animation-delay: -3s;
+}
+.mist span:nth-child(3) {
+  left: 30%;
+  top: 4%;
+  animation-duration: 10s;
+  animation-delay: -6s;
+}
+@keyframes mist {
+  to {
+    translate: 18% 8%;
+    scale: 1.3;
+    opacity: 0.55;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Ascended: sun rays turning slowly behind. */
+.rays {
+  left: -40%;
+  top: 50%;
+  translate: 0 -50%;
+  width: 180%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(255 214 120 / 0.75) 0deg 7deg, transparent 7deg 20deg);
+  mask: radial-gradient(closest-side, #000 35%, transparent 100%);
+  animation: turn 40s linear infinite;
+}
+/* Attunement: arcane sparks circling the unit. */
+.orbit {
+  left: -14%;
+  top: 50%;
+  translate: 0 -50%;
+  width: 128%;
+  aspect-ratio: 1;
+  animation: turn 6s linear infinite;
+}
+.orbit span {
+  position: absolute;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #f1dcff;
+  box-shadow: 0 0 0.6em 0.25em #a35ee8;
+}
+.orbit span:nth-child(1) {
+  left: calc(50% - 0.35em);
+  top: 0;
+}
+.orbit span:nth-child(2) {
+  left: 7%;
+  bottom: 22%;
+}
+.orbit span:nth-child(3) {
+  right: 7%;
+  bottom: 22%;
+}

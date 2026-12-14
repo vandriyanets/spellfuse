@@ -1,20 +1,27 @@
 .hero {
+  /* Portrait size; the Health, Armor and weapon badges are placed relative to it. */
+  --portrait: calc(124px * var(--hk));
+  /* The row's hero size factor (Rows.module.css); 1 anywhere else. */
+  --hk: var(--hero-k, 1);
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .portrait {
-  width: 92px;
-  height: 92px;
+  width: var(--portrait);
+  height: var(--portrait);
   border-radius: 50%;
   border: 4px solid var(--el);
   box-shadow: var(--shadow);
   overflow: hidden;
   position: relative;
   flex: none;
-  font-size: 11px;
+  font-size: calc(var(--portrait) * 0.12);
   padding: 0;
+  transition:
+    box-shadow 0.2s,
+    scale 0.15s ease-out;
 }
 .art {
   width: 100%;
@@ -26,32 +33,84 @@
     var(--shadow-lg);
   cursor: pointer;
 }
+/* Holding a weapon that can swing: a breathing glow, not a frame. Drag it to attack. */
+.hero[data-can-attack] .portrait {
+  cursor: grab;
+  touch-action: none;
+  animation: hero-ready 1.6s ease-in-out infinite alternate;
+}
+@keyframes hero-ready {
+  from {
+    box-shadow:
+      0 0 12px 2px color-mix(in srgb, var(--ready) 70%, transparent),
+      var(--shadow);
+  }
+  to {
+    box-shadow:
+      0 0 26px 8px color-mix(in srgb, var(--ready) 85%, transparent),
+      var(--shadow);
+  }
+}
+.hero[data-selected] .portrait {
+  box-shadow:
+    0 0 0 5px var(--gold),
+    0 0 20px var(--gold);
+  touch-action: none;
+}
+/* Under the aiming arrow: a lock-on ring (red attack, blue hero power) and a small lift. */
+.hero[data-aimed] .portrait {
+  --lock: #ff5a43;
+  scale: 1.06;
+  box-shadow:
+    0 0 0 5px var(--lock),
+    0 0 26px 8px var(--lock);
+}
+.hero[data-aimed="cast"] .portrait {
+  --lock: #5fd0ff;
+}
+.hero[data-lunge] .portrait {
+  animation: lunge 0.35s ease;
+}
+@keyframes lunge {
+  50% {
+    transform: translateY(var(--lunge, -22px)) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-lunge] .portrait {
+    animation: none;
+  }
+}
+:global(:root[data-motion="off"]) .hero[data-lunge] .portrait {
+  animation: none;
+}
 .hp {
   position: absolute;
   bottom: -4px;
-  left: 64px;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 6px;
-  border-radius: 17px;
+  left: calc(var(--portrait) * 0.7);
+  min-width: calc(40px * var(--hk));
+  height: calc(40px * var(--hk));
+  padding: 0 calc(7px * var(--hk));
+  border-radius: calc(20px * var(--hk));
   display: grid;
   place-items: center;
   background: radial-gradient(circle at 35% 30%, #f08a7c, #b2463a 70%);
   color: #fff;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: calc(1.3rem * var(--hk));
   border: 2px solid var(--cream);
   z-index: 2;
 }
 .armor {
   position: absolute;
   top: -4px;
-  left: 64px;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 5px;
-  border-radius: 8px;
+  left: calc(var(--portrait) * 0.7);
+  min-width: calc(32px * var(--hk));
+  height: calc(32px * var(--hk));
+  padding: 0 calc(6px * var(--hk));
+  border-radius: calc(9px * var(--hk));
+  font-size: calc(1rem * var(--hk));
   display: grid;
   grid-auto-flow: column;
   place-items: center;
@@ -60,27 +119,35 @@
   font-weight: 800;
   border: 2px solid var(--cream);
   z-index: 2;
+  animation: sf-pop 0.35s ease-out;
 }
 .meta {
   color: var(--on-dark);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
-  margin-left: 14px;
+  margin-left: 18px;
 }
 .name {
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 .sub {
   font-size: 0.8rem;
   opacity: 0.9;
 }
 @media (max-width: 700px) {
-  .portrait {
-    width: 64px;
-    height: 64px;
+  .hero {
+    --portrait: calc(80px * var(--hk));
   }
-  .hp,
+  .hp {
+    min-width: calc(32px * var(--hk));
+    height: calc(32px * var(--hk));
+    font-size: calc(1.05rem * var(--hk));
+  }
   .armor {
-    left: 44px;
+    min-width: calc(26px * var(--hk));
+    height: calc(26px * var(--hk));
+  }
+  .meta {
+    margin-left: 12px;
   }
 }

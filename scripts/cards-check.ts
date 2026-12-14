@@ -66,7 +66,12 @@ if (renamed.length) {
   console.log(`  ${renamed.length} images use a different extension than the JSON says:`);
   for (const [a, b] of renamed) console.log(`    ${a} → ${b}`);
   if (fix) {
-    for (const file of ['content/heroes.json', ...cardFiles().values()]) {
+    for (const file of [
+      'content/heroes.json',
+      'content/boards.json',
+      'content/menu.json',
+      ...cardFiles().values(),
+    ]) {
       let text = readFileSync(file, 'utf8');
       for (const [a, b] of renamed) text = text.split(`"${a}"`).join(`"${b}"`);
       writeFileSync(file, text);

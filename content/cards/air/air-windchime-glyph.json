@@ -21,7 +21,7 @@
   ],
   "flavor": "Every spell rings the chimes.",
   "art": {
-    "image": "art/cards/air-windchime-glyph.png",
+    "image": "art/cards/air-windchime-glyph.jpg",
     "prompt": "A glowing rune engraved on a set of wooden wind chimes hanging from a porch, two little wisps spinning out from the ringing chimes"
   },
   "balance": {

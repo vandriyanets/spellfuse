@@ -20,9 +20,9 @@ export function Page({
 }) {
   const { t } = useTranslation();
   return (
-    <div className={styles.page} style={maxWidth ? { maxWidth } : undefined}>
+    <div className={styles.page} style={maxWidth ? { maxWidth } : undefined} data-stagger>
       <div className={styles.head}>
-        <Button size="sm" variant="ghost" onClick={onBack} aria-label={t('common.back')}>
+        <Button size="sm" variant="ghost" onClick={onBack} aria-label={t('common.back')} data-sound="ui.back">
           <ArrowLeft size={18} />
         </Button>
         <h1>{title}</h1>

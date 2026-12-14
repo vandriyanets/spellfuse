@@ -1,0 +1,51 @@
+.fusion {
+  position: relative;
+  display: flex;
+}
+.flash {
+  position: absolute;
+  inset: -15% 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0%,
+    color-mix(in srgb, var(--el, var(--gold)) 70%, #fff) 28%,
+    transparent 66%
+  );
+  pointer-events: none;
+}
+.power {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.power > :first-child {
+  box-shadow:
+    0 0 0 4px var(--cream),
+    0 0 34px var(--el, var(--gold));
+}
+.powerText {
+  max-width: 240px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 3px solid var(--el, var(--gold));
+  background: var(--panel);
+  color: var(--ink);
+}
+.powerText b {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+.powerText p {
+  margin: 4px 0 0;
+}
+.cardBack {
+  width: 160px;
+  height: 320px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 4px solid #b9a1d8;
+  background: repeating-linear-gradient(45deg, #4a3566 0 12px, #3c2b54 12px 24px);
+  color: #e6dcf1;
+}

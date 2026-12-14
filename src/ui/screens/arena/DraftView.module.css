@@ -1,0 +1,81 @@
+.draft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 22vw, 320px);
+  gap: clamp(16px, 2.5vw, 36px);
+  min-height: 0;
+}
+.table {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+}
+.banner {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.progress {
+  width: min(420px, 70vw);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.4);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+}
+.progress > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), #f3d58a);
+  box-shadow: 0 0 10px #f3d58a;
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.count {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.offers {
+  /* Card width: as large as the viewport allows (cards are 1:2, see CardView). */
+  --offer-w: clamp(150px, min(21vw, calc((100dvh - 330px) * 0.5)), 300px);
+  --tilt-radius: calc(var(--offer-w) * 0.07);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+}
+.offers [data-card][data-size] {
+  --w: var(--offer-w);
+  font-size: calc(var(--offer-w) * 0.062);
+}
+@media (max-width: 900px) {
+  .draft {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .offers {
+    --offer-w: clamp(96px, 29vw, 240px);
+    gap: 10px;
+    padding: 18px 0 8px;
+  }
+}
+@media (max-width: 760px) {
+  .offers {
+    --offer-w: min(64vw, 260px);
+    justify-self: stretch;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 16px;
+    padding: 28px calc(50% - var(--offer-w) / 2) 12px;
+  }
+  .offers > * {
+    flex: none;
+    scroll-snap-align: center;
+  }
+}

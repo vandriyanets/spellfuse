@@ -1,0 +1,72 @@
+.splash {
+  --side: #b84a3c;
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 118px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+}
+.splash[data-side="me"] {
+  --side: #3d8f6a;
+}
+.band {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--side) 88%, #120a04) 18%,
+    var(--side) 50%,
+    color-mix(in srgb, var(--side) 88%, #120a04) 82%,
+    transparent
+  );
+  border-block: 3px solid color-mix(in srgb, var(--gold) 80%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--side) 60%, transparent);
+  overflow: hidden;
+}
+/* A streak of light runs along the ribbon. */
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  translate: -100% 0;
+  animation: streak 0.9s ease-in-out 0.3s both;
+}
+@keyframes streak {
+  to {
+    translate: 100% 0;
+  }
+}
+.content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--on-dark);
+  text-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+}
+.content > :first-child {
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 24px var(--gold);
+}
+.title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.sub {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  opacity: 0.85;
+}
+:global([data-motion="off"]) .band::after {
+  animation: none;
+}

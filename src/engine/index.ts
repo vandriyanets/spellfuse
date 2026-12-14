@@ -9,10 +9,18 @@ export { applyAction } from './apply';
 export { RuleError, type SourceKind } from './context';
 export { costOf, fusionCost, reactionFor, reactionKeyFor, spellCost } from './queries/costs';
 export { alive, atk, attunementOf, findUnit, has, heroRef, isOver, sameRef, unitRef } from './queries/refs';
-export { attackTargets, canAttack, pickCandidates, pickSpecOf } from './queries/targets';
+export {
+  attackTargets,
+  canAttack,
+  canHeroAttack,
+  heroAttackTargets,
+  pickCandidates,
+  pickSpecOf,
+} from './queries/targets';
 export { newGame } from './setup';
 export * from './types';
 export { viewFor } from './view';
+export { canWield } from './weapons';
 
 /** Convenience wrapper binding a content DB. */
 export function makeEngine(db: ContentDB) {

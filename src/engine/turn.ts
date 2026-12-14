@@ -14,6 +14,7 @@ export function startTurn(ctx: Ctx, pid: PlayerId) {
   p.lockNext = 0;
   p.mana = Math.max(0, p.maxMana - p.locked);
   p.heroPowerUsed = false;
+  p.heroAttacksLeft = 1;
   p.fusionsThisTurn = 0;
   p.spellsThisTurn = 0;
   p.spellDiscount = 0;

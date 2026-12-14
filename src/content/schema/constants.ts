@@ -1,9 +1,29 @@
 /** The vocabulary of the card database: every allowed enum value. */
-export const ELEMENTS = ['fire', 'water', 'earth', 'air', 'arcane'] as const;
-export const CORE_ELEMENTS = ['fire', 'water', 'earth', 'air'] as const;
-export const KEYWORDS = ['guardian', 'swift', 'ranged', 'barrier', 'lifebond', 'elusive'] as const;
+export const ELEMENTS = ['fire', 'water', 'earth', 'air', 'arcane', 'nature', 'silk'] as const;
+/** Elements a mage can have as main element; every pair of them has a Reaction. */
+export const CORE_ELEMENTS = ['fire', 'water', 'earth', 'air', 'nature', 'silk'] as const;
+/** Elements a deck can take as its secondary. Nature belongs to its own mage only. */
+export const SECONDARY_ELEMENTS = ['fire', 'water', 'earth', 'air', 'silk'] as const;
+/**
+ * cocoon: when the unit faints, a Spiderling takes its place (Silk).
+ * web: freezes any unit it deals damage to (Silk).
+ */
+export const KEYWORDS = [
+  'guardian',
+  'swift',
+  'ranged',
+  'barrier',
+  'lifebond',
+  'elusive',
+  'cocoon',
+  'web',
+] as const;
+/** The unit a Cocoon turns into. */
+export const SPIDERLING = 'token-spiderling';
 export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
-export const CARD_TYPES = ['unit', 'spell', 'glyph'] as const;
+export const CARD_TYPES = ['unit', 'spell', 'glyph', 'weapon'] as const;
+/** Keywords a weapon may carry. */
+export const WEAPON_KEYWORDS = ['lifebond', 'ranged'] as const;
 export const TRIGGERS = ['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'] as const;
 export const GLYPH_WHEN = [
   'enemy-unit-played',
@@ -58,10 +78,13 @@ export const ACTIONS = [
   'costModify',
   'counter',
   'gainMana',
+  'equip',
+  'buffWeapon',
 ] as const;
 
 export type Element = (typeof ELEMENTS)[number];
 export type CoreElement = (typeof CORE_ELEMENTS)[number];
+export type SecondaryElement = (typeof SECONDARY_ELEMENTS)[number];
 export type Keyword = (typeof KEYWORDS)[number];
 export type Rarity = (typeof RARITIES)[number];
 export type CardType = (typeof CARD_TYPES)[number];

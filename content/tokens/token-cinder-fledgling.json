@@ -11,7 +11,7 @@
   "token": true,
   "flavor": "Every ending leaves a little warmth behind.",
   "art": {
-    "image": "art/tokens/token-cinder-fledgling.png",
+    "image": "art/tokens/token-cinder-fledgling.jpg",
     "prompt": "A fluffy baby phoenix chick with soft ember-orange down and tiny flickering flame feathers, peeping happily from a nest of warm glowing coals"
   }
 }

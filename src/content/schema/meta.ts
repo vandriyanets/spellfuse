@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ArtSchema } from './card';
-import { CORE_ELEMENTS, ELEMENTS, KEYWORDS } from './constants';
+import { CORE_ELEMENTS, ELEMENTS, KEYWORDS, SECONDARY_ELEMENTS } from './constants';
 import { EffectSchema } from './effect';
 
 export const HeroSchema = z
@@ -9,7 +9,10 @@ export const HeroSchema = z
     name: z.string(),
     title: z.string(),
     element: z.enum(CORE_ELEMENTS),
-    power: z.object({ name: z.string(), effects: z.array(EffectSchema) }).strict(),
+    /** Only a mage with this flag can equip weapons. */
+    wieldsWeapons: z.boolean().optional(),
+    /** `art` is the emblem on the hero power button (art/powers/power-<element>). */
+    power: z.object({ name: z.string(), effects: z.array(EffectSchema), art: ArtSchema }).strict(),
     flavor: z.string(),
     art: ArtSchema,
   })
@@ -72,7 +75,7 @@ export const DeckSchema = z
     id: z.string(),
     name: z.string(),
     hero: z.string(),
-    secondary: z.enum(CORE_ELEMENTS),
+    secondary: z.enum(SECONDARY_ELEMENTS),
     description: z.string(),
     cards: z.array(z.string()),
   })
@@ -86,7 +89,20 @@ export const ArtStyleSchema = z
     prefix: z.string(),
     suffix: z.string(),
     elementAccents: z.record(z.enum(ELEMENTS), z.string()),
+    /**
+     * An element painted in its own mood (Silk: darker, misty): replaces the shared prefix / suffix;
+     * `cardSuffix` frames its cards and tokens (heroes, powers, boards and menus keep their own framing).
+     */
+    elementStyles: z
+      .partialRecord(
+        z.enum(ELEMENTS),
+        z.object({ prefix: z.string(), suffix: z.string(), cardSuffix: z.string().optional() }).strict(),
+      )
+      .optional(),
     heroSuffix: z.string(),
+    powerSuffix: z.string(),
+    boardSuffix: z.string(),
+    menuSuffix: z.string(),
   })
   .strict();
 export type ArtStyle = z.infer<typeof ArtStyleSchema>;

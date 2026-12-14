@@ -1,6 +1,7 @@
 import { aiMulligan } from '../../ai';
 import { applyAction, newGame, viewFor } from '../../engine';
 import type { Action, GameState } from '../../engine/types';
+import { pickBoard } from '../battle/board/pickBoard';
 import { runAITurn } from './aiRunner';
 import { AI, db, HUMAN } from './constants';
 import type { Battle, BattleConfig, Slice } from './types';
@@ -18,6 +19,8 @@ export interface BattleSlice {
 }
 
 let battleSeq = 0;
+/** The last battlefield, so the next battle gets a different one even after leaving. */
+let lastBoard: string | undefined;
 
 export const createBattleSlice: Slice<BattleSlice> = (set, get, api) => {
   function finish(game: GameState) {
@@ -42,7 +45,7 @@ export const createBattleSlice: Slice<BattleSlice> = (set, get, api) => {
       const r = applyAction(db, b.game, action);
       if (r.error) return r.error;
       set({ battle: { ...b, game: r.state } });
-      get().present(r.events);
+      get().present(r.events, b.game);
       if (r.state.phase === 'over') finish(r.state);
       return undefined;
     },
@@ -61,9 +64,19 @@ export const createBattleSlice: Slice<BattleSlice> = (set, get, api) => {
         ],
       });
       game = applyAction(db, game, aiMulligan(db, viewFor(game, AI), AI)).state;
+      get().clearStage();
+      const board = pickBoard(db.boards, lastBoard);
+      lastBoard = board;
       set({
         screen: 'battle',
-        battle: { id: ++battleSeq, config, game, log: [], aiThinking: false },
+        battle: {
+          id: ++battleSeq,
+          config,
+          game,
+          history: [],
+          aiThinking: false,
+          board,
+        },
         draft: null,
         selected: null,
         floaters: [],
@@ -96,6 +109,7 @@ export const createBattleSlice: Slice<BattleSlice> = (set, get, api) => {
 
     leaveBattle: () => {
       const b = get().battle;
+      get().clearStage();
       set({
         battle: null,
         draft: null,

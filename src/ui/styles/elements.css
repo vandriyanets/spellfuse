@@ -19,3 +19,11 @@
   --el: #8a67b4;
   --el-soft: #e6dcf1;
 }
+[data-el="nature"] {
+  --el: #c0567a;
+  --el-soft: #f4d6e0;
+}
+[data-el="silk"] {
+  --el: #6b6f8a;
+  --el-soft: #e2e3ec;
+}

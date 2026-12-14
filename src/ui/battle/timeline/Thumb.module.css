@@ -1,0 +1,66 @@
+/* Small art tiles for history rows: fused pairs fan out, heroes are round. */
+.thumbs,
+.thumb {
+  grid-area: thumb;
+}
+.thumbs {
+  position: relative;
+  display: flex;
+}
+/* The target of an attack / infusion, pinned to the tile's corner. */
+.badge {
+  position: absolute;
+  right: -7px;
+  bottom: -6px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  border-radius: 6px;
+  border: 2px solid var(--el, var(--line));
+  overflow: hidden;
+  font-size: 3px;
+  background: var(--card-bg);
+  box-shadow: 0 0 0 2px var(--panel-2);
+}
+.badge[data-hero] {
+  border-radius: 50%;
+}
+.badge > * {
+  width: 100%;
+  height: 100%;
+}
+.thumb {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 2px solid var(--el, var(--line));
+  overflow: hidden;
+  font-size: 5px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+.thumb > * {
+  width: 100%;
+  height: 100%;
+}
+.thumb[data-hero] {
+  border-radius: 50%;
+}
+.thumb[data-hidden] {
+  background: linear-gradient(135deg, #4a3566, #23182f);
+  color: #d9c8f2;
+}
+.thumb[data-hidden] > * {
+  width: 18px;
+  height: 18px;
+}
+.thumbs[data-count="2"] .thumb:first-child {
+  rotate: -7deg;
+}
+.thumbs[data-count="2"] .thumb + .thumb {
+  margin-left: -18px;
+  rotate: 8deg;
+}

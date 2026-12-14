@@ -1,6 +1,6 @@
 import { createContext, type DragEvent, useContext, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { canAttack, sameRef } from '../../engine';
+import { canAttack, canHeroAttack, sameRef } from '../../engine';
 import type { PlayerId, TargetRef } from '../../engine/types';
 import { AI, type Battle, db, HUMAN, useStore } from '../store';
 import { type Draft, nextStep, type Step } from './drafts';
@@ -12,6 +12,8 @@ export function useBattleController(battle: Battle) {
   const selected = useStore((s) => s.selected);
   const { selectCard, beginDraft, fillDraft, dispatch } = useStore.getState();
   const [hover, setHover] = useState<string | null>(null);
+  /** A mana cost the player is pointing at (hand card, hero power), previewed on the mana bar. */
+  const [costPreview, setCostPreview] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const game = battle.game;
   const me = game.players[HUMAN];
@@ -34,7 +36,9 @@ export function useBattleController(battle: Battle) {
   };
   const clickHero = (player: PlayerId) => {
     const ref: TargetRef = { kind: 'hero', player };
-    if (step?.t === 'target' && isCand(ref)) fillDraft(step.field, ref);
+    if (step?.t === 'target' && isCand(ref)) return fillDraft(step.field, ref);
+    if (!draft && myTurn && player === HUMAN && canHeroAttack(game, HUMAN))
+      beginDraft({ kind: 'heroAttack' });
   };
   const clickHand = (uid: number) => {
     if (step?.t === 'secondSpell') {
@@ -53,6 +57,7 @@ export function useBattleController(battle: Battle) {
     if (!inst || !def || !myTurn || draft) return;
     if (def.type === 'unit') beginDraft({ kind: 'playUnit', uid });
     else if (def.type === 'spell') beginDraft({ kind: 'castSpell', uid, overcharge: false });
+    else if (def.type === 'weapon') beginDraft({ kind: 'equip', uid });
     else dispatch({ type: 'setGlyph', uid });
   };
 
@@ -70,6 +75,8 @@ export function useBattleController(battle: Battle) {
     spellCands,
     hover,
     setHover,
+    costPreview,
+    setCostPreview,
     dragOver,
     setDragOver,
     clickUnit,

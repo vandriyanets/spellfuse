@@ -1,0 +1,29 @@
+{
+  "id": "silk-midnight-feast",
+  "name": "Midnight Feast",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "destroy",
+      "target": "enemy-unit",
+      "filter": {
+        "frozen": true
+      }
+    },
+    {
+      "do": "summon",
+      "token": "token-spiderling"
+    }
+  ],
+  "flavor": "Supper, served cold.",
+  "art": {
+    "image": "art/cards/silk-midnight-feast.png",
+    "prompt": "A long table set with tarnished silver inside a moonlit cave of webs, a large silk-wrapped bundle on a platter at its center, candles guttering"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

@@ -48,10 +48,10 @@ export function HowToPlay() {
             <b>{t('rules:kw.echo')}:</b> {t('rules:kwHelp.echo', { n: r.echoCostIncrease })}
           </li>
           <li>
-            <b>Overcharge:</b> {t('rules:kwHelp.overcharge', { n: 'N' })}
+            <b>{t('rules:kw.overcharge', { n: 'N' })}:</b> {t('rules:kwHelp.overcharge', { n: 'N' })}
           </li>
           <li>
-            <b>Attunement:</b> {t('rules:kwHelp.attunement', { n: 'N' })}
+            <b>{t('rules:kw.attunement', { n: 'N' })}:</b> {t('rules:kwHelp.attunement', { n: 'N' })}
           </li>
           <li>
             <b>{t('card.glyph')}:</b> {t('rules:kwHelp.glyph')} {t('howto.glyphs', { max: r.maxGlyphs })}
@@ -63,6 +63,7 @@ export function HowToPlay() {
       <Section>
         <h2>{t('howto.heroesTitle')}</h2>
         <HeroTable />
+        <p>{t('howto.weapons')}</p>
         <p>{t('howto.controls')}</p>
       </Section>
     </Page>

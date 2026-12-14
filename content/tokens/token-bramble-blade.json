@@ -1,0 +1,17 @@
+{
+  "id": "token-bramble-blade",
+  "name": "Bramble Blade",
+  "element": "nature",
+  "type": "weapon",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "durability": 2,
+  "effects": [],
+  "token": true,
+  "flavor": "Hammered from hawthorn wood and stubbornness.",
+  "art": {
+    "image": "art/tokens/token-bramble-blade.jpg",
+    "prompt": "A small sword carved from dark hawthorn wood with a blade wrapped in curling bramble vines and tiny pink blossoms, resting across the paws of a stoat blacksmith in a leather apron"
+  }
+}

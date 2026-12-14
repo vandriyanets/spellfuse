@@ -7,6 +7,7 @@
   height: 40px;
   border-radius: 6px;
   border: 2px dashed rgb(255 248 236 / 0.4);
+  transition: border-color 0.3s;
 }
 .slot[data-on] {
   border: 2px solid var(--cream);
@@ -19,4 +20,14 @@
   display: grid;
   place-items: center;
   color: #fff;
+  /* Setting a glyph: it flips into its slot with a flash of its element. */
+  animation: glyph-set 0.55s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+@keyframes glyph-set {
+  from {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -25deg;
+    box-shadow: 0 0 30px 10px var(--el, #8a67b4);
+  }
 }

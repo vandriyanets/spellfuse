@@ -12,11 +12,15 @@
           "amount": 1,
           "target": "any-character"
         }
-      ]
+      ],
+      "art": {
+        "image": "art/powers/power-fire.jpg",
+        "prompt": "A small brass lantern standing alone on a mossy stone in an empty clearing, a single bright ember spark leaping up from it in a curling ribbon of orange flame with drifting sparks"
+      }
     },
     "flavor": "Her lantern has lit the way home for three generations of lost travellers.",
     "art": {
-      "image": "art/heroes/hero-fire.png",
+      "image": "art/heroes/hero-fire.jpg",
       "prompt": "A confident red fox mage in a patched russet cloak with brass buttons, holding a glowing brass lantern on a staff, warm firelight on her fur, cozy kiln workshop with pottery shelves behind her"
     }
   },
@@ -33,11 +37,15 @@
           "amount": 2,
           "target": "any-character"
         }
-      ]
+      ],
+      "art": {
+        "image": "art/powers/power-water.jpg",
+        "prompt": "A glowing droplet of clear spring water resting alone on a single floating lily pad in a quiet empty pond, soft healing light and tiny bubbles swirling around it in a gentle spiral"
+      }
     },
     "flavor": "She reads the river like a book, and the river is always happy to be read.",
     "art": {
-      "image": "art/heroes/hero-water.png",
+      "image": "art/heroes/hero-water.jpg",
       "prompt": "A wise elderly otter sage in a knitted teal shawl and round spectacles, holding a driftwood staff with a swirling water orb, sitting by a misty millpond with lily pads and a wooden waterwheel"
     }
   },
@@ -55,11 +63,15 @@
           "health": 2,
           "target": "friendly-unit"
         }
-      ]
+      ],
+      "art": {
+        "image": "art/powers/power-earth.jpg",
+        "prompt": "A sturdy little oak sprout with two broad leaves bursting from a mossy acorn, wrapped in a warm protective glow of floating pollen"
+      }
     },
     "flavor": "Slow to anger, slower to move, and absolutely impossible to push over.",
     "art": {
-      "image": "art/heroes/hero-earth.png",
+      "image": "art/heroes/hero-earth.jpg",
       "prompt": "A sturdy gentle badger warden in a mossy green mantle woven with roots and leaves, leaning on a gnarled oak staff sprouting tiny leaves, standing at the round door of a hillside burrow"
     }
   },
@@ -76,12 +88,69 @@
           "token": "token-wisp",
           "count": 1
         }
-      ]
+      ],
+      "art": {
+        "image": "art/powers/power-air.jpg",
+        "prompt": "A small round glowing wind wisp with a tiny curling tail and happy dot eyes, spiraling out of a swirl of breeze and dandelion seeds"
+      }
     },
     "flavor": "Pip has never once walked anywhere the wind could carry him instead.",
     "art": {
-      "image": "art/heroes/hero-air.png",
+      "image": "art/heroes/hero-air.jpg",
       "prompt": "A cheerful young hare windcaller with a long sky-blue scarf fluttering in the breeze, holding a feather-topped staff, tiny glowing wisps and dandelion seeds swirling around him on a breezy hilltop meadow"
+    }
+  },
+  {
+    "id": "hero-nature",
+    "name": "Bramwell Briarback",
+    "title": "Hedge-Knight of the Wild Briar",
+    "element": "nature",
+    "wieldsWeapons": true,
+    "power": {
+      "name": "Thornbud",
+      "effects": [
+        {
+          "do": "equip",
+          "token": "token-thorn-switch"
+        }
+      ],
+      "art": {
+        "image": "art/powers/power-nature.jpg",
+        "prompt": "A slender green briar switch with sharp little thorns, crowned by a single opening wild rose bud, two fresh leaves and sparkling dew drops"
+      }
+    },
+    "flavor": "He has never lost a duel, mostly because nobody wants to hug him afterwards.",
+    "art": {
+      "image": "art/heroes/hero-nature.jpg",
+      "prompt": "A brave young hedgehog knight with a coat of spiky chestnut-brown quills, a round face and a small black nose, wearing a leaf-green tabard embroidered with a wild rose and a little acorn-cap helmet, a slender thorn sword resting on his shoulder, a flowering briar hedge and bumblebees behind him"
+    }
+  },
+  {
+    "id": "hero-silk",
+    "name": "Moira Moonspinner",
+    "title": "Weaver of Starlit Threads",
+    "element": "silk",
+    "power": {
+      "name": "Spin Cocoon",
+      "effects": [
+        {
+          "do": "giveKeyword",
+          "keyword": "cocoon",
+          "target": "friendly-unit",
+          "filter": {
+            "lacks": "cocoon"
+          }
+        }
+      ],
+      "art": {
+        "image": "art/powers/power-silk.png",
+        "prompt": "A small silk cocoon wound with glowing threads of moonlight, pierced by a shining silver needle, glowing softly against dark blue mist"
+      }
+    },
+    "flavor": "She mends cloaks by day and spins moonlight by night. Nothing she stitches ever stays lost.",
+    "art": {
+      "image": "art/heroes/hero-silk.png",
+      "prompt": "A single small fuzzy grey jumping spider dressed as a young seamstress, an animal character with one round furry head, two huge glossy black eyes and a tiny smile, a soft round body and eight slender hairy legs. She wears a hooded indigo cloak embroidered with silver stars and a measuring ribbon, and holds a silver needle trailing a glowing thread of moonlight. A misty moonlit hollow strung with dewy webs behind her"
     }
   }
 ]

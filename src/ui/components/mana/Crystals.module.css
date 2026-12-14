@@ -1,0 +1,135 @@
+/* Mana crystal sockets; --g (crystal width) and --i (index) come from ManaBar. */
+.crystals {
+  display: flex;
+  gap: calc(var(--g) * 0.22);
+}
+/* slot: unclipped (glow, burst, warning mark) > shape: crystal outline > gem: the fill. */
+.slot {
+  position: relative;
+  width: var(--g);
+  height: calc(var(--g) * 1.4);
+  transition: filter 0.3s;
+}
+.shape,
+.gem {
+  position: absolute;
+  clip-path: polygon(50% 0, 94% 22%, 94% 78%, 50% 100%, 6% 78%, 6% 22%);
+  transition: background 0.3s;
+}
+.shape {
+  inset: 0;
+  background: rgb(255 255 255 / 0.18);
+}
+.gem {
+  inset: 2px;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.28);
+}
+.slot[data-state="full"] {
+  filter: drop-shadow(0 0 4px rgb(90 170 255 / 0.9));
+  transition-delay: calc(var(--i) * 45ms);
+}
+.slot[data-state="full"] .shape {
+  background: #d6ebff;
+}
+.slot[data-state="full"] .gem {
+  background: linear-gradient(115deg, #eef8ff 0 16%, #8fc6ff 16% 44%, #3f86e0 44% 70%, #2a5fb0 70%);
+  transition-delay: calc(var(--i) * 45ms);
+}
+/* A slow highlight sweeps across the available crystals. */
+.slot[data-state="full"] .gem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: shimmer 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+.slot[data-state="spend"] {
+  filter: drop-shadow(0 0 6px rgb(255 205 90 / 0.95));
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.slot[data-state="spend"] .shape {
+  background: #fff3c4;
+}
+.slot[data-state="spend"] .gem {
+  background: linear-gradient(115deg, #fffbe9 0 16%, #ffe08a 16% 44%, #f0b53a 44% 70%, #c98a1c 70%);
+}
+.slot[data-state="short"] {
+  filter: drop-shadow(0 0 5px rgb(255 90 70 / 0.9));
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.slot[data-state="short"] .shape {
+  background: #ff7a6a;
+}
+.slot[data-state="short"] .gem {
+  background: rgb(120 20 20 / 0.75);
+}
+.slot[data-state="spent"] .shape {
+  background: rgb(150 185 230 / 0.5);
+}
+.slot[data-state="spent"] .gem {
+  background: rgb(14 24 44 / 0.88);
+}
+/* Spending a crystal releases a little burst of light. */
+.slot[data-state="spent"]::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(150 205 255 / 0.9), transparent 65%);
+  opacity: 0;
+  animation: burst 0.5s ease-out;
+  pointer-events: none;
+}
+.slot[data-state="locked"] .shape {
+  background: #d0645a;
+}
+.slot[data-state="locked"] .gem {
+  background: repeating-linear-gradient(45deg, #8a2c22 0 3px, #4f1610 3px 6px);
+}
+.slot[data-state="socket"] {
+  opacity: 0.5;
+}
+/* Overcharge: these crystals will be locked next turn. */
+.slot[data-warn]::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: calc(var(--g) * -0.4);
+  height: 3px;
+  border-radius: 2px;
+  background: #ff6a5a;
+  box-shadow: 0 0 6px #ff6a5a;
+}
+@keyframes shimmer {
+  0%,
+  70% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+:global(:root[data-motion="off"]) .slot,
+:global(:root[data-motion="off"]) .slot::after,
+:global(:root[data-motion="off"]) .gem::after {
+  animation: none;
+}

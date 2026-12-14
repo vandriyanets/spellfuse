@@ -1,0 +1,42 @@
+.weapon {
+  position: absolute;
+  left: calc(var(--portrait) * -0.12);
+  bottom: calc(var(--portrait) * -0.1);
+  width: calc(var(--portrait) * 0.46);
+  height: calc(var(--portrait) * 0.46);
+  border-radius: 50%;
+  border: 3px solid var(--el);
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  font-size: calc(var(--portrait) * 0.075);
+  z-index: 3;
+  animation: drawn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.atk,
+.dur {
+  font-size: 1.15em;
+  bottom: -0.55em;
+}
+.atk {
+  left: -0.7em;
+}
+.dur {
+  right: -0.7em;
+}
+@keyframes drawn {
+  from {
+    transform: scale(0.3) rotate(-40deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weapon {
+    animation: none;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "token-spiderling",
+  "name": "Spiderling",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "keywords": ["web"],
+  "effects": [],
+  "token": true,
+  "flavor": "Small enough to fit in a thimble, quick enough to tie your bootlaces together.",
+  "art": {
+    "image": "art/tokens/token-spiderling.png",
+    "prompt": "A tiny round fuzzy spiderling with big glossy eyes dangling from a single glistening silk thread beside a dewdrop, misty moonlit moss below"
+  }
+}

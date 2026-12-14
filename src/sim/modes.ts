@@ -1,14 +1,12 @@
 import type { AIConfig, Difficulty } from '../ai';
 import { draftDeck } from '../ai/draft';
 import type { ContentDB } from '../content/db';
-import type { CoreElement } from '../content/schema';
+import { CORE_ELEMENTS, SECONDARY_ELEMENTS } from '../content/schema';
 import { hashSeed } from '../engine/rng';
 import type { GameConfig, PlayerId } from '../engine/types';
 import type { SimOptions } from './args';
 import { runGame } from './runGame';
 import { type Entry, SimStats } from './stats';
-
-const ELEMENTS: CoreElement[] = ['fire', 'water', 'earth', 'air'];
 
 export const starterEntries = (db: ContentDB): Entry[] =>
   db.decks.map((d) => ({ label: d.name, hero: d.hero, secondary: d.secondary, cards: d.cards }));
@@ -76,11 +74,15 @@ function playLadder(db: ContentDB, o: SimOptions, stats: SimStats, tick: () => v
 function playArena(db: ContentDB, o: SimOptions, stats: SimStats, tick: () => void) {
   const ai: AIConfig = { difficulty: o.difficulty };
   for (let g = 0; g < o.games; g++) {
+    // Every main element meets every other one: the opponent's offset cycles through 1..n-1
+    // (a fixed offset of 3 paired each of 6 elements with a single opponent).
+    const n = CORE_ELEMENTS.length;
+    const mains = [g % n, (g + 1 + (Math.floor(g / n) % (n - 1))) % n];
     const make = (k: number): Entry => {
       const holder = { rng: hashSeed(o.seed, 'arena', g, k) };
-      const main = ELEMENTS[(g + k * 3) % 4]!;
-      const secondary = ELEMENTS[(g + k * 3 + 1 + (g % 3)) % 4]!;
-      const sec = secondary === main ? ELEMENTS[(ELEMENTS.indexOf(main) + 1) % 4]! : secondary;
+      const main = CORE_ELEMENTS[mains[k]!]!;
+      const options = SECONDARY_ELEMENTS.filter((e) => e !== main);
+      const sec = options[(Math.floor(g / (n * (n - 1))) + g + k) % options.length]!;
       return {
         label: `${main}/${sec}`,
         hero: `hero-${main}`,

@@ -1,0 +1,24 @@
+{
+  "id": "nature-whetted-thorn",
+  "name": "Whetted Thorn",
+  "element": "nature",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "buffWeapon",
+      "attack": 1,
+      "durability": 1
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Three strokes on the river stone, and a hum for luck.",
+  "art": {
+    "image": "art/cards/nature-whetted-thorn.jpg",
+    "prompt": "A hedgehog with spiky brown quills kneeling by a stream, sharpening a thorn blade on a smooth river whetstone, little sparks of green light flying, a bramble basket beside him"
+  }
+}

@@ -11,7 +11,7 @@
   "effects": [],
   "flavor": "Glows brighter whenever someone casts a spell nearby.",
   "art": {
-    "image": "art/cards/arcane-glowfly-apprentice.png",
+    "image": "art/cards/arcane-glowfly-apprentice.jpg",
     "prompt": "A tiny firefly apprentice in an oversized wizard hat, its abdomen glowing soft violet, reading a miniature spellbook by its own light"
   }
 }

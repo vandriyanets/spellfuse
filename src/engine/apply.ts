@@ -1,7 +1,9 @@
 import type { ContentDB } from '../content/db';
 import { doAttack } from './actions/attack';
 import { doCastSpell } from './actions/castSpell';
+import { doEquip } from './actions/equip';
 import { doFuse } from './actions/fuse';
+import { doHeroAttack } from './actions/heroAttack';
 import { doHeroPower } from './actions/heroPower';
 import { doInfuse } from './actions/infuse';
 import { doMulligan } from './actions/mulligan';
@@ -52,6 +54,12 @@ export function applyAction(db: ContentDB, state: GameState, action: Action): Ap
         break;
       case 'attack':
         doAttack(ctx, action);
+        break;
+      case 'equip':
+        doEquip(ctx, action);
+        break;
+      case 'heroAttack':
+        doHeroAttack(ctx, action);
         break;
       case 'endTurn':
         endTurn(ctx);

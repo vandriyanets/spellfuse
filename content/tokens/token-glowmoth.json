@@ -11,7 +11,7 @@
   "token": true,
   "flavor": "It seems much happier this way.",
   "art": {
-    "image": "art/tokens/token-glowmoth.png",
+    "image": "art/tokens/token-glowmoth.jpg",
     "prompt": "A small fuzzy moth with softly glowing lavender wings resting on a candle-lit windowsill at night, looking content"
   }
 }

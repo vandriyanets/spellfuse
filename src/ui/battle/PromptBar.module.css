@@ -14,6 +14,7 @@
   box-shadow: var(--shadow-lg);
   font-weight: 700;
   max-width: 90%;
+  animation: sf-pop 0.3s ease-out;
 }
 .hint {
   color: var(--cream);

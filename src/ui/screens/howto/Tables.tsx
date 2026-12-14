@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { type CoreElement, ELEMENTS, KEYWORDS } from '../../../content/schema';
+import { ELEMENTS, type Element, KEYWORDS } from '../../../content/schema';
 import { effectsText, infusionText, reactionText } from '../../../content/text';
 import { ElementIcon } from '../../components/card/ElementIcon';
 import { db } from '../../store';
@@ -23,7 +23,7 @@ export function ReactionTable() {
             <td>
               {k.split('+').map((e, i) => (
                 <span key={i} data-el={e} className={styles.element}>
-                  <ElementIcon element={e as CoreElement} size={16} /> {t(`rules:element.${e}`)}
+                  <ElementIcon element={e as Element} size={16} /> {t(`rules:element.${e}`)}
                 </span>
               ))}
             </td>
@@ -47,7 +47,7 @@ export function InfusionTable() {
         {ELEMENTS.map((e) => (
           <tr key={e}>
             <td data-el={e} className={styles.strongElement}>
-              <ElementIcon element={e} size={16} /> {t(`rules:element.${e}`)}
+              <ElementIcon element={e as Element} size={16} /> {t(`rules:element.${e}`)}
             </td>
             <td>{infusionText(db, e)}</td>
           </tr>

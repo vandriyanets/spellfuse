@@ -1,0 +1,27 @@
+{
+  "id": "silk-gossamer-shroud",
+  "name": "Gossamer Shroud",
+  "element": "silk",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 3,
+  "effects": [
+    {
+      "do": "freeze",
+      "target": "all-enemy-units"
+    },
+    {
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 3
+    }
+  ],
+  "flavor": "The whole glade went silent under one great sheet of silk.",
+  "art": {
+    "image": "art/cards/silk-gossamer-shroud.png",
+    "prompt": "A vast shimmering sheet of gossamer drifting down over a dark forest glade like a silver veil, catching moonlight and mist"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

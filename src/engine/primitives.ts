@@ -44,7 +44,17 @@ export function dealDamage(ctx: Ctx, t: TargetRef, amount: number, sourceUnit?: 
   }
   ctx.ev.push({ t: 'damage', target: t, amount });
   if (sourceUnit && has(sourceUnit, 'lifebond')) heal(ctx, heroRef(sourceUnit.owner), amount);
+  if (t.kind === 'unit' && sourceUnit && has(sourceUnit, 'web')) {
+    const hit = findUnit(ctx.s, t.uid)?.unit;
+    if (hit && !hit.frozen) freezeUnit(ctx, hit);
+  }
   return amount;
+}
+
+export function freezeUnit(ctx: Ctx, u: Unit) {
+  u.frozen = true;
+  u.frozenTurn = ctx.s.turn;
+  ctx.ev.push({ t: 'freeze', unit: u.uid });
 }
 
 export function heal(ctx: Ctx, t: TargetRef, amount: number) {

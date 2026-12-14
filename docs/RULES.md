@@ -7,6 +7,8 @@ lives in `content/rules.json` or `content/elements.json`, so it can be tuned wit
 
 - You and the AI each play a **mage**. A mage has a **main element**, which sets the hero power, and a **secondary element**.
 - A deck has **30 cards** drawn from the main element, the secondary element and **Arcane** (neutral).
+  - **Nature** is the main element of one mage only, Bramwell Briarback. No deck can take Nature as its secondary, so Nature cards (and weapons) are his alone.
+  - **Silk** is the main element of Moira Moonspinner, and any other mage can take it as their secondary.
   - At most 2 copies of a card; Legendaries are limited to 1.
   - Arena drafts have no copy limit except for Legendaries.
 - Each mage starts with **30 Health**. Armor absorbs damage before Health does.
@@ -29,7 +31,8 @@ lives in `content/rules.json` or `content/elements.json`, so it can be tuned wit
    - **Infuse**
    - set **Glyphs** (at most 3)
    - use your **hero power** (2 mana, once per turn)
-   - attack once with each ready unit
+   - **equip** a weapon (Bramwell only)
+   - attack once with each ready unit, and once with your hero if they hold a weapon
 5. End the turn.
    - **Dusk** effects trigger.
    - **Echo** copies vanish.
@@ -39,7 +42,8 @@ lives in `content/rules.json` or `content/elements.json`, so it can be tuned wit
 
 - **Units:** a unit can attack the turn after it is played, unless it has **Swift**.
 - **Targets:** the attacker chooses an enemy unit or the enemy hero. While the enemy has a **Guardian**, attacks must target a Guardian. **Ranged** units ignore this.
-- **Damage:** both units deal their damage at the same time. Heroes don't attack.
+- **Damage:** both units deal their damage at the same time.
+- **Heroes** attack only with a weapon (see below).
 - **Fainting:** units at 0 Health faint all at once, after the current effect.
   - Then their **Farewell** effects resolve: the active player's units first, left to right.
 - **Winning:** a mage at 0 Health loses. If both mages fall at once, the game is a draw. Turn 50 is a draw.
@@ -56,18 +60,29 @@ Once per turn, choose two spells from your hand and cast them as one.
 - **Counters:** a counter-Glyph cancels the whole fusion.
 - **Arcane is a wildcard:** Arcane + Fire = Fire + Fire. **Arcane + Arcane = Prism**: choose any Reaction.
 
-| Elements      | Reaction  | Effect                                                        |
-| ------------- | --------- | ------------------------------------------------------------- |
-| Fire + Fire   | Blaze     | Deal 3 damage to the enemy hero                               |
-| Water + Water | Tide      | Draw a card                                                   |
-| Earth + Earth | Grove     | Summon a 0/4 Guardian Mossback Stump                          |
-| Air + Air     | Whirl     | Return an enemy unit that costs 3 or less to its owner's hand |
-| Fire + Water  | Steam     | Hush an enemy unit                                            |
-| Fire + Earth  | Magma     | Deal 1 damage to all enemy units                              |
-| Fire + Air    | Wildfire  | Deal 2 damage to an enemy unit and 1 to its neighbours        |
-| Water + Earth | Bloom     | Restore 3 Health to all friendly characters                   |
-| Water + Air   | Frost     | Freeze an enemy unit and another random enemy unit            |
-| Earth + Air   | Sandstorm | Enemy units get −1 Attack until your next turn                |
+| Elements        | Reaction         | Effect                                                        |
+| --------------- | ---------------- | ------------------------------------------------------------- |
+| Fire + Fire     | Blaze            | Deal 3 damage to the enemy hero                               |
+| Water + Water   | Tide             | Draw a card                                                   |
+| Earth + Earth   | Grove            | Summon a 0/4 Guardian Mossback Stump                          |
+| Air + Air       | Whirl            | Return an enemy unit that costs 3 or less to its owner's hand |
+| Fire + Water    | Steam            | Hush an enemy unit                                            |
+| Fire + Earth    | Magma            | Deal 1 damage to all enemy units                              |
+| Fire + Air      | Wildfire         | Deal 2 damage to an enemy unit and 1 to its neighbours        |
+| Water + Earth   | Bloom            | Restore 3 Health to all friendly characters                   |
+| Water + Air     | Frost            | Freeze an enemy unit and another random enemy unit            |
+| Earth + Air     | Sandstorm        | Enemy units get −1 Attack until your next turn                |
+| Nature + Nature | Thornburst       | Deal 1 damage to all enemies                                  |
+| Fire + Nature   | Brushfire        | Deal 2 damage to two random enemy units                       |
+| Water + Nature  | Spring Rain      | Give your units +0/+2                                         |
+| Earth + Nature  | Entangle         | Destroy an enemy unit with 2 or less Attack                   |
+| Air + Nature    | Swarm            | Summon two 1/1 Swift Honeybees                                |
+| Silk + Silk     | Brood            | Summon two Spiderlings                                        |
+| Fire + Silk     | Lantern Web      | Deal 2 damage to an enemy unit and freeze it                  |
+| Water + Silk    | Dewdrop Threads  | Freeze two random enemy units                                 |
+| Earth + Silk    | Rootbound Cocoon | Give a friendly unit +0/+3 and Cocoon                         |
+| Air + Silk      | Gossamer Drift   | Summon a Spiderling; freeze a random enemy unit               |
+| Nature + Silk   | Briar Cocoon     | Give a friendly unit Barrier and Cocoon                       |
 
 ## Unit Infusion
 
@@ -81,10 +96,25 @@ effect does **not** happen; instead the unit permanently gains its element's tra
 | Earth   | +0/+3, Guardian      |
 | Air     | +1/+1, Ranged        |
 | Arcane  | +1/+1, Attunement +1 |
+| Nature  | +1/+1, Barrier       |
+| Silk    | +1/+1, Cocoon        |
 
 - A unit holds at most **2 infusions**.
 - The second infusion makes the unit **Ascended** and fires the Reaction of the two infused elements.
 - Hush and bounce remove infusions.
+
+## Weapons
+
+Only a mage who wields weapons (Bramwell Briarback, the Nature mage) can use them.
+
+- **Equip:** play a weapon card for its cost. Your hero holds it; equipping another breaks the old one. Its **Equip** effect (if any) happens right away.
+- **Attack:** once per turn, click your hero to swing the weapon at an enemy unit or the enemy hero. It deals the weapon's Attack.
+  - Guardians must be attacked first, unless the weapon is **Ranged**.
+  - A unit hits back: your hero takes its Attack (Armor first).
+  - **Lifebond** weapons heal your hero for the damage they deal.
+  - "When an enemy unit attacks" Glyphs don't fire: a hero isn't a unit.
+- **Durability:** each swing costs 1 Durability. At 0 the weapon breaks.
+- Weapons can't be fused or infused. A weapon can be swung the turn it is equipped.
 
 ## More magic
 
@@ -98,25 +128,29 @@ effect does **not** happen; instead the unit permanently gains its element's tra
 
 ## Keywords
 
-| Keyword           | Meaning                                                   |
-| ----------------- | --------------------------------------------------------- |
-| Guardian          | Enemies must attack Guardians first (Ranged ignores this) |
-| Swift             | Can attack the turn it is played                          |
-| Ranged            | Can attack any target, ignoring Guardians                 |
-| Barrier           | Prevents the first damage this unit would take            |
-| Lifebond          | Damage it deals also heals your hero                      |
-| Elusive           | Enemy spells, hero powers and Reactions can't target it   |
-| Freeze            | The unit skips its next attack                            |
-| Hush              | Removes text, keywords, buffs and infusions               |
-| Arrive / Farewell | When played from hand / when it faints                    |
-| Dawn / Dusk       | Start / end of your turn                                  |
-| Spellsong         | After you cast a spell                                    |
+| Keyword           | Meaning                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| Guardian          | Enemies must attack Guardians first (Ranged ignores this)                                  |
+| Swift             | Can attack the turn it is played                                                           |
+| Ranged            | Can attack any target, ignoring Guardians                                                  |
+| Barrier           | Prevents the first damage this unit would take                                             |
+| Lifebond          | Damage it deals also heals your hero                                                       |
+| Elusive           | Enemy spells, hero powers and Reactions can't target it                                    |
+| Cocoon            | When it faints, a 1/1 Spiderling with Web takes its place (before Farewell). Doesn't stack |
+| Web               | Freezes any unit it deals damage to (attacking or defending)                               |
+| Freeze            | The unit skips its next attack                                                             |
+| Hush              | Removes text, keywords, buffs and infusions                                                |
+| Arrive / Farewell | When played from hand / when it faints                                                     |
+| Dawn / Dusk       | Start / end of your turn                                                                   |
+| Spellsong         | After you cast a spell                                                                     |
 
 ## Heroes (hero power: 2 mana, once per turn)
 
-| Mage                 | Element | Power                               |
-| -------------------- | ------- | ----------------------------------- |
-| Marigold Emberwhisk  | Fire    | Kindle: deal 1 damage               |
-| Ottilie Brookweather | Water   | Mend: restore 2 Health              |
-| Barnaby Rootmantle   | Earth   | Nurture: give a friendly unit +0/+2 |
-| Pip Thistledown      | Air     | Wisp Call: summon a 1/2 Wisp        |
+| Mage                 | Element | Power                                                     |
+| -------------------- | ------- | --------------------------------------------------------- |
+| Marigold Emberwhisk  | Fire    | Kindle: deal 1 damage                                     |
+| Ottilie Brookweather | Water   | Mend: restore 2 Health                                    |
+| Barnaby Rootmantle   | Earth   | Nurture: give a friendly unit +0/+2                       |
+| Pip Thistledown      | Air     | Wisp Call: summon a 1/2 Wisp                              |
+| Bramwell Briarback   | Nature  | Thornbud: equip a 2/2 Thorn Switch                        |
+| Moira Moonspinner    | Silk    | Spin Cocoon: give Cocoon to a friendly unit that has none |

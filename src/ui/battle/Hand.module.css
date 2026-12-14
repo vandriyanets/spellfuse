@@ -1,27 +1,114 @@
+/*
+ * The hand: full-size card faces (as big as draft cards) drawn at --s scale in a fan,
+ * peeking up from the bottom edge (art and name show). Hovered / focused / selected cards
+ * grow to full size, anchored to the bottom edge.
+ * Set by Hand.tsx: --n (cards in hand), --k (offset from the center card).
+ */
 .hand {
+  --card-ratio: 2; /* height / width, matches CardView's aspect-ratio */
+  --zoom-w: clamp(180px, 30vh, 290px);
+  --s: 0.52;
+  --card-w: calc(var(--zoom-w) * var(--s));
+  --card-h: calc(var(--card-w) * var(--card-ratio));
+  --peek: calc(var(--card-h) * 0.6);
+  --fan: clamp(0.8deg, calc(10deg / var(--n)), 3deg);
+  position: relative;
+  z-index: 10;
+  container-type: inline-size;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding: 0 16px 10px;
-  min-height: 178px;
+  height: var(--peek);
+  /* Room for the outer cards' tilt. */
+  padding: 0 32px;
+}
+.wrap {
+  /* -1..1 from the leftmost to the rightmost card; edge cards grow inward. */
+  --t: calc(var(--k) / max(1, (var(--n) - 1) / 2));
+  --shift: calc(-50% - var(--t) * (var(--zoom-w) - var(--card-w)) / 2);
+  position: relative;
+  flex: none;
+  width: var(--card-w);
+  height: var(--peek);
+  /* Overlap a little (no dead gap between hit areas), more as the hand fills the row. */
+  margin-inline: min(-2px, (100cqw - var(--n) * var(--card-w)) / (2 * var(--n)));
+  /* A drawn card slides in from the right, as if dealt from the deck. */
+  animation: draw 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes draw {
+  from {
+    opacity: 0;
+    translate: 40cqw 40%;
+    rotate: 14deg;
+  }
 }
 .slot {
-  transition: transform 0.15s;
-  position: relative;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  cursor: pointer;
 }
-.slot:hover,
-.slot[data-selected] {
-  transform: translateY(-44px) scale(1.14);
-  z-index: 5;
+.slot:focus-visible {
+  outline: none;
 }
+.face {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--peek) - var(--card-h));
+  width: var(--zoom-w);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) translateY(calc(var(--k) * var(--k) * 12px / var(--n)))
+    rotate(calc(var(--k) * var(--fan))) scale(var(--s));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.face [data-card][data-size] {
+  --w: var(--zoom-w);
+}
+/* Raised: full size, upright, bottom edge just above the screen edge. */
+.slot:hover .face,
+.slot:focus-visible .face,
+.wrap[data-selected] .face {
+  z-index: 1;
+  transform: translateX(var(--shift)) translateY(calc(var(--peek) - var(--card-h) - 8px)) rotate(0deg)
+    scale(1);
+}
+.slot:hover .face,
+.slot:focus-visible .face {
+  z-index: 2;
+}
+.slot:focus-visible .face [data-card] {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+/* Action buttons sit just above the raised selected card. */
 .chips {
   position: absolute;
-  bottom: calc(100% + 8px);
   left: 50%;
-  transform: translateX(-50%);
+  bottom: calc(var(--zoom-w) * var(--card-ratio) + 18px);
+  transform: translateX(var(--shift));
+  z-index: 3;
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  z-index: 10;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(var(--zoom-w) + 120px);
+}
+.chips > * {
+  animation: sf-rise 0.25s ease-out backwards;
+  animation-delay: calc(var(--i) * 0.04s);
+}
+:global(:root[data-motion="off"]) .face {
+  transition: none;
+}
+@media (max-width: 700px) {
+  .hand {
+    --zoom-w: min(56vw, 220px);
+    --s: 0.4;
+    padding: 0 12px;
+  }
 }

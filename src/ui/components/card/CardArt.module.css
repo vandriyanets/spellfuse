@@ -3,11 +3,18 @@
   overflow: hidden;
   background: var(--el-soft, #ddd);
 }
+/*
+ * Generated watercolor art often has a ragged white paper margin (~5-12% per side on a
+ * 1024px image). Zooming past it keeps rounded and round frames filled with paint.
+ * Parents can tune it with --art-zoom (e.g. a hover zoom).
+ */
 .art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: scale(var(--art-zoom, 1.24));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 /* Styled text placeholder shown until the image file exists. */
 .fallback {

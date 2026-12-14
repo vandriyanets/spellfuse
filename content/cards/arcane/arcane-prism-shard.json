@@ -21,7 +21,7 @@
   ],
   "flavor": "Catches one spell and splits it into rainbows.",
   "art": {
-    "image": "art/cards/arcane-prism-shard.png",
+    "image": "art/cards/arcane-prism-shard.jpg",
     "prompt": "A small crystal prism held up by a mouse paw, splitting a beam of violet light into a fan of rainbow colors across a wooden desk"
   }
 }

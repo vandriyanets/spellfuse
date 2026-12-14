@@ -1,0 +1,68 @@
+.lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--on-dark);
+}
+.caption {
+  margin-right: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.heart {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #ff5f57;
+  filter: drop-shadow(0 0 6px rgb(255 80 70 / 0.65));
+}
+.heart svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: #fff1e6;
+  stroke-width: 1.5;
+}
+.heart[data-broken] {
+  color: #7d808b;
+  filter: none;
+  opacity: 0.85;
+}
+.heart[data-broken] svg {
+  fill: rgb(125 128 139 / 0.45);
+  stroke: #b3b6c0;
+}
+/* The newest loss: the heart swells red, shakes and cracks. */
+.heart[data-fresh] {
+  animation: crack 1s 0.9s ease-out backwards;
+}
+@keyframes crack {
+  0% {
+    color: #ff5f57;
+    scale: 1.5;
+  }
+  30% {
+    translate: -4px 0;
+  }
+  45% {
+    translate: 4px 0;
+  }
+  60% {
+    translate: -2px 0;
+  }
+  75% {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart[data-fresh] {
+    animation: none;
+  }
+}
+:global(:root[data-motion="off"]) .heart[data-fresh] {
+  animation: none;
+}

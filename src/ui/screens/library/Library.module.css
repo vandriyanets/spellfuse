@@ -28,6 +28,8 @@
 }
 .cell {
   position: relative;
+  animation: sf-rise 0.35s ease-out backwards;
+  animation-delay: calc(var(--i) * 0.025s);
 }
 .noArt {
   position: absolute;
@@ -47,6 +49,14 @@
   display: grid;
   gap: 10px;
   justify-items: center;
+}
+/* The selected card or hero; keyed by selection, so each pick slides in fresh. */
+.detailBody {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  width: 100%;
+  animation: sf-slide 0.3s ease-out;
 }
 .field {
   width: 100%;
@@ -75,6 +85,20 @@
 }
 .hero {
   text-align: center;
+}
+.power {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.powerArt {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--el);
+  box-shadow: var(--shadow);
 }
 @media (max-width: 980px) {
   .layout {

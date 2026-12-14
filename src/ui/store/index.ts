@@ -8,8 +8,9 @@ import { createSettingsSlice } from './settingsSlice';
 import type { State } from './types';
 
 export { AI, db, HUMAN } from './constants';
-export { reducedMotion } from './settingsSlice';
+export { applySound, reducedMotion } from './settingsSlice';
 export type * from './types';
+export { BOARD_SIZES } from './types';
 
 /** The single UI store, composed of one slice per concern. */
 export const useStore = create<State>()((...a) => ({

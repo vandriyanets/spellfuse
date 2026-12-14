@@ -3,6 +3,8 @@ import { loadRawContent, type RawContent } from './raw';
 import {
   type ArtStyle,
   ArtStyleSchema,
+  type BoardDef,
+  BoardSchema,
   type CardDef,
   CardSchema,
   type DeckDef,
@@ -12,6 +14,8 @@ import {
   ElementsSchema,
   type HeroDef,
   HeroSchema,
+  type MenuScene,
+  MenuSceneSchema,
   type Rules,
   RulesSchema,
 } from './schema';
@@ -26,11 +30,15 @@ export interface ContentDB {
   rules: Rules;
   decks: DeckDef[];
   artStyle: ArtStyle;
+  /** Battlefields; each battle picks one at random. */
+  boards: BoardDef[];
+  /** Title-screen paintings; the main menu shows one at random. */
+  menu: MenuScene[];
 }
 
 export type { RawContent } from './raw';
 
-const ELEMENT_ORDER = ['fire', 'water', 'earth', 'air', 'arcane'];
+const ELEMENT_ORDER = ['fire', 'water', 'earth', 'air', 'nature', 'arcane'];
 const fileName = (path: string) => path.replace(/^.*\//, '').replace(/\.json$/, '');
 const folderName = (path: string) => path.split('/').slice(-2, -1)[0];
 
@@ -78,7 +86,12 @@ export function buildDB(raw: RawContent, ruleOverrides: Partial<Rules> = {}): Co
   const rules = { ...parse(RulesSchema, raw.rules, 'rules.json'), ...ruleOverrides };
   const decks = parse(z.array(DeckSchema), raw.decks, 'decks.json');
   const artStyle = parse(ArtStyleSchema, raw.artStyle, 'art-style.json');
-  return { cards, pool, heroes, heroList, elements, rules, decks, artStyle };
+  const boards = parse(z.array(BoardSchema), raw.boards, 'boards.json');
+  const menu = parse(z.array(MenuSceneSchema), raw.menu, 'menu.json');
+  for (const m of menu)
+    for (const h of m.heroes)
+      if (!heroes.has(h)) throw new ContentError(`menu.json: ${m.id} names unknown hero "${h}"`);
+  return { cards, pool, heroes, heroList, elements, rules, decks, artStyle, boards, menu };
 }
 
 export const rawContent: RawContent = loadRawContent();

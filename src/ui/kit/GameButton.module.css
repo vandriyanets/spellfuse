@@ -1,0 +1,88 @@
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.7em 1.9em;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.07);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:focus-visible {
+  outline: 3px solid #fff1c9;
+  outline-offset: 3px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn svg {
+  flex: none;
+}
+
+/* Polished gold with a light sweeping across it now and then. */
+.btn[data-tone="gold"] {
+  color: #3a2410;
+  background: linear-gradient(#ffe7a8, #e4b24f 48%, #b7802b);
+  border: 2px solid #fff1c9;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.5);
+  box-shadow:
+    0 0 0 3px rgb(110 64 18 / 0.6),
+    0 10px 26px rgb(0 0 0 / 0.45),
+    0 0 30px rgb(255 200 90 / 0.45);
+}
+.btn[data-tone="gold"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  translate: -120% 0;
+  animation: sweep 3.6s 1s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sweep {
+  0% {
+    translate: -120% 0;
+  }
+  35%,
+  100% {
+    translate: 120% 0;
+  }
+}
+
+.btn[data-tone="glass"] {
+  color: var(--on-dark);
+  font-size: 1rem;
+  padding: 0.55em 1.4em;
+  background: rgb(255 255 255 / 0.08);
+  border: 2px solid rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(4px);
+}
+.btn[data-tone="glass"]:hover:not(:disabled) {
+  border-color: #f3d58a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-tone="gold"]::after {
+    animation: none;
+  }
+}
+:global(:root[data-motion="off"]) .btn[data-tone="gold"]::after {
+  animation: none;
+}

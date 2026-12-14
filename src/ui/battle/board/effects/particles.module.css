@@ -1,0 +1,126 @@
+/*
+ * One drifting particle. Particles.tsx sets the path (--dx, --dy, --spin), size and pace
+ * (--dur) per particle and re-rolls them each time it starts over.
+ */
+.particle {
+  position: absolute;
+  scale: var(--size, 1);
+  animation-duration: var(--dur, 10s);
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform, opacity;
+}
+.particle[data-move="rise"] {
+  animation-name: rise;
+  animation-timing-function: ease-out;
+}
+.particle[data-move="billow"] {
+  animation-name: billow;
+}
+.particle[data-move="fall"] {
+  animation-name: fall;
+  animation-timing-function: linear;
+}
+.particle[data-move="waft"] {
+  animation-name: waft;
+  animation-timing-function: linear;
+}
+.particle[data-move="wander"] {
+  animation-name: wander;
+}
+/* Fireflies also blink, at their own random rate. */
+.particle[data-blink] > * {
+  animation: blink var(--blink, 3s) ease-in-out infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: var(--dx) -45cqh;
+  }
+}
+@keyframes billow {
+  from {
+    opacity: 0;
+    translate: 0 0;
+    scale: calc(var(--size) * 0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: var(--dx) -25cqh;
+    scale: calc(var(--size) * 2.2);
+  }
+}
+@keyframes fall {
+  from {
+    opacity: 0;
+    translate: 0 -20cqh;
+    rotate: 0deg;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+  50% {
+    translate: var(--dx) 35cqh;
+  }
+  to {
+    opacity: 0;
+    translate: 0 90cqh;
+    rotate: var(--spin);
+  }
+}
+@keyframes waft {
+  from {
+    opacity: 0;
+    translate: -30cqw 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  50% {
+    translate: 0 var(--dy);
+  }
+  to {
+    opacity: 0;
+    translate: 40cqw calc(var(--dy) * -1);
+  }
+}
+@keyframes wander {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  25% {
+    opacity: 1;
+    translate: var(--dx) var(--dy);
+  }
+  50% {
+    opacity: 0.6;
+    translate: calc(var(--dx) * -0.6) calc(var(--dy) * 0.4);
+  }
+  75% {
+    opacity: 1;
+    translate: calc(var(--dx) * 0.3) calc(var(--dy) * -1);
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}

@@ -1,17 +1,14 @@
-import { ImageOff } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { allArtEntries } from '../../../content/prompts';
 import type { CardDef } from '../../../content/schema';
-import { CardView } from '../../components/card/CardView';
-import { MiniPortrait } from '../../components/MiniPortrait';
-import { PickButton } from '../../components/PickButton';
 import { Chip, Page, Panel, Segmented } from '../../kit';
 import { db, useStore } from '../../store';
 import { ArtInfo } from './ArtInfo';
 import { CardDetail, HeroDetail } from './Details';
 import styles from './Library.module.css';
 import { type Filters, LibraryFilters, NO_FILTERS } from './LibraryFilters';
+import { LibraryGrid } from './LibraryGrid';
 import { useArtStatus } from './useArtStatus';
 
 type Tab = 'cards' | 'tokens' | 'heroes';
@@ -60,34 +57,21 @@ export function LibraryScreen() {
         {tab !== 'heroes' && <LibraryFilters value={f} onChange={setFilters} count={list.length} />}
       </div>
       <div className={styles.layout}>
-        <div className={styles.grid}>
-          {tab === 'heroes'
-            ? db.heroList.map((h) => (
-                <PickButton
-                  key={h.id}
-                  title={h.name}
-                  sub={h.power.name}
-                  element={h.element}
-                  pressed={sel === h.id}
-                  icon={<MiniPortrait hero={h} />}
-                  onClick={() => setSel(h.id)}
-                />
-              ))
-            : list.map((c) => (
-                <div key={c.id} className={styles.cell}>
-                  <CardView def={c} size="sm" selected={sel === c.id} onClick={() => setSel(c.id)} />
-                  {hasArt(c.art.image) === false && (
-                    <span className={styles.noArt} title={t('library.noArt')}>
-                      <ImageOff size={10} />
-                    </span>
-                  )}
-                </div>
-              ))}
-        </div>
+        {/* Keyed by tab: switching tabs deals the grid in again. */}
+        <LibraryGrid
+          key={tab}
+          heroes={tab === 'heroes'}
+          cards={list}
+          selected={sel}
+          onSelect={setSel}
+          hasArt={hasArt}
+        />
         <Panel className={styles.detail}>
-          {def && <CardDetail def={def} />}
-          {hero && <HeroDetail hero={hero} />}
-          {entry && <ArtInfo entry={entry} present={hasArt(entry.image)} />}
+          <div key={sel} className={styles.detailBody}>
+            {def && <CardDetail def={def} />}
+            {hero && <HeroDetail hero={hero} />}
+            {entry && <ArtInfo entry={entry} present={hasArt(entry.image)} />}
+          </div>
         </Panel>
       </div>
     </Page>

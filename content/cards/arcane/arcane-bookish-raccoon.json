@@ -16,7 +16,7 @@
   ],
   "flavor": "Borrows books. Returns most of them.",
   "art": {
-    "image": "art/cards/arcane-bookish-raccoon.png",
+    "image": "art/cards/arcane-bookish-raccoon.jpg",
     "prompt": "A curious raccoon in round spectacles carrying a tall wobbly stack of old books with glowing bookmarks, in a candlelit library aisle"
   }
 }

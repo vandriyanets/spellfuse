@@ -1,0 +1,31 @@
+{
+  "id": "silk-mother-gossamer",
+  "name": "Mother Gossamer",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 6,
+  "attack": 6,
+  "health": 7,
+  "effects": [
+    {
+      "on": "dawn",
+      "do": "summon",
+      "token": "token-spiderling"
+    },
+    {
+      "on": "farewell",
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 2
+    }
+  ],
+  "flavor": "Every spider in the hollow calls her Mother. Some of them are even right.",
+  "art": {
+    "image": "art/cards/silk-mother-gossamer.png",
+    "prompt": "A majestic old spider matriarch with eight hairy legs, a round furry body and a cluster of shiny black eyes, draped in a long silver-grey shawl of woven silk, resting on a throne of tangled roots and moonlit webs, dozens of tiny spiderlings at her feet"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}

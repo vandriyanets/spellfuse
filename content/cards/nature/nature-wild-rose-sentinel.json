@@ -1,0 +1,24 @@
+{
+  "id": "nature-wild-rose-sentinel",
+  "name": "Wild Rose Sentinel",
+  "element": "nature",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 5,
+  "attack": 4,
+  "health": 6,
+  "keywords": ["guardian"],
+  "effects": [
+    {
+      "on": "dawn",
+      "do": "buffWeapon",
+      "attack": 0,
+      "durability": 1
+    }
+  ],
+  "flavor": "Rooted at the hedge gate since before anyone can remember. Nobody gets past without a scratch.",
+  "art": {
+    "image": "art/cards/nature-wild-rose-sentinel.jpg",
+    "prompt": "A tall stoic tortoise sentry whose shell is overgrown with wild roses and thorny briars, holding a long thorn spear at a hedge gate archway"
+  }
+}

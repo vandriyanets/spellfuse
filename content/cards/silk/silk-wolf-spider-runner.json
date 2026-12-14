@@ -1,0 +1,17 @@
+{
+  "id": "silk-wolf-spider-runner",
+  "name": "Wolf Spider Runner",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 3,
+  "attack": 3,
+  "health": 3,
+  "keywords": ["swift", "cocoon"],
+  "effects": [],
+  "flavor": "Fast enough to outrun the dawn. Mostly.",
+  "art": {
+    "image": "art/cards/silk-wolf-spider-runner.png",
+    "prompt": "A lean, fast grey hunting spider courier with eight long striped hairy legs, a fuzzy oval body and a row of big shiny black eyes, wearing a short dark scarf and a tiny satchel of letters, racing across wet moonlit stones through drifting fog"
+  }
+}

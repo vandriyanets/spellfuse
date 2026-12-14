@@ -28,3 +28,32 @@
   color: #fff3c4;
   font-size: 16px;
 }
+.burst {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d8 0%, #ff8a4a 30%, rgb(217 69 47 / 0.5) 55%, transparent 72%);
+  mix-blend-mode: screen;
+}
+/* The thing that was hit recoils: its art shakes and flushes red for a moment. */
+:global(*):has(> .floaters[data-hit]) > :not(.floaters) {
+  animation: hit-shake 0.4s ease-out;
+}
+@keyframes hit-shake {
+  15% {
+    translate: -4px 1px;
+    filter: brightness(1.5) sepia(0.6) hue-rotate(-30deg) saturate(3);
+  }
+  35% {
+    translate: 4px -1px;
+  }
+  55% {
+    translate: -3px 0;
+  }
+  75% {
+    translate: 2px 0;
+  }
+}
+:global([data-motion="off"]) .burst {
+  display: none;
+}

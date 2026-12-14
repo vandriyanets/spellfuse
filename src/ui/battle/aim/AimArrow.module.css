@@ -1,0 +1,58 @@
+/* Drawn in viewport coordinates: above the boards and hand, below the Stage and Banner overlays. */
+.arrow {
+  --c: #f2c45a;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 17;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c) 75%, transparent))
+    drop-shadow(0 3px 4px rgb(0 0 0 / 0.45));
+}
+.arrow[data-aimed="attack"] {
+  --c: #ff5a43;
+}
+.arrow[data-aimed="cast"] {
+  --c: #5fd0ff;
+}
+.track {
+  fill: none;
+  stroke: rgb(30 18 8 / 0.4);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+/* Round dots on a dash pattern, sliding toward the tip. */
+.beads {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 17;
+  animation: flow 0.55s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -17.1;
+  }
+}
+.head {
+  fill: var(--c);
+  stroke: rgb(30 18 8 / 0.6);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.origin {
+  fill: var(--c);
+  stroke: rgb(30 18 8 / 0.6);
+  stroke-width: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beads {
+    animation: none;
+  }
+}
+:global(:root[data-motion="off"]) .beads {
+  animation: none;
+}

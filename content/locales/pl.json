@@ -1,0 +1,830 @@
+{
+  "air-barn-owl-sentinel": {
+    "name": "Płomykówka Wartowniczka",
+    "flavor": "Widzi wszystko. Mówi niewiele."
+  },
+  "air-call-the-galelings": {
+    "name": "Wezwanie Wichrzątek",
+    "flavor": "Gwizdnij dwa razy, a przybiegną z wiatrem."
+  },
+  "air-chime-bat": {
+    "name": "Nietoperz Dzwoneczek",
+    "flavor": "Zadzwoń dzwoneczkiem, a wietrzyki ruszą w tany."
+  },
+  "air-cyclone": {
+    "name": "Cyklon",
+    "flavor": "W kółko, w kółko, w kółko."
+  },
+  "air-dandelion-sprite": {
+    "name": "Wróżka Dmuchawca",
+    "flavor": "Pomyśl życzenie. Przyprowadzi przyjaciółkę."
+  },
+  "air-dragonfly-duelist": {
+    "name": "Ważka Pojedynkowiczka",
+    "flavor": "Doskakuje, kłania się grzecznie, odskakuje."
+  },
+  "air-eye-of-the-storm": {
+    "name": "Oko cyklonu",
+    "flavor": "W samym środku jest zupełnie spokojnie. Wszędzie indziej – mniej."
+  },
+  "air-feather-dart": {
+    "name": "Piórkowa strzałka",
+    "flavor": "Lekka jak piórko i tak samo łaskocze."
+  },
+  "air-galewing-hawk": {
+    "name": "Jastrząb Wichroskrzydły",
+    "flavor": "Dosiada pierwszego wiatru każdej burzy."
+  },
+  "air-gust-glyph": {
+    "name": "Glif podmuchu",
+    "flavor": "Wróć, jak się uspokoisz."
+  },
+  "air-gust-squirrel": {
+    "name": "Wiewiórka Podmuch",
+    "flavor": "Wlatuje, sprząta, wylatuje."
+  },
+  "air-homeward-breeze": {
+    "name": "Wietrzyk do domu",
+    "flavor": "Czas wracać na kolację."
+  },
+  "air-meadow-hare": {
+    "name": "Śmigły Zając Łąkowy",
+    "flavor": "Już tam jest. Już wrócił."
+  },
+  "air-moth-lamplighter": {
+    "name": "Ćma Latarniczka",
+    "flavor": "Co wieczór, latarnia po latarni."
+  },
+  "air-old-whistlewind": {
+    "name": "Stary Świstowiatr",
+    "flavor": "Najstarszy wiatr w dolinie i wciąż najbardziej psotny."
+  },
+  "air-puff-of-wind": {
+    "name": "Dmuchnięcie",
+    "flavor": "Hop i do widzenia."
+  },
+  "air-skyvault-albatross": {
+    "name": "Albatros Niebosklonu",
+    "flavor": "Dwa razy okrążył świat i przywiózł pamiątki."
+  },
+  "air-squall": {
+    "name": "Szkwał",
+    "flavor": "Trzymajcie kapelusze."
+  },
+  "air-swallow-messenger": {
+    "name": "Jaskółka Posłaniec",
+    "flavor": "Poczta przychodzi, zanim skończysz pisać list."
+  },
+  "air-tailwind": {
+    "name": "Wiatr w plecy",
+    "flavor": "Dziś wiatr jest po twojej stronie."
+  },
+  "air-tempest-owl": {
+    "name": "Sowa Nawałnicy",
+    "flavor": "Jej skrzydła mieszają pogodę na wiele mil."
+  },
+  "air-windchime-glyph": {
+    "name": "Glif dzwonków wietrznych",
+    "flavor": "Każdy czar porusza dzwonki."
+  },
+  "air-wisp-parade": {
+    "name": "Parada wietrzyków",
+    "flavor": "Wszyscy kochają parady."
+  },
+  "air-wispherd-hare": {
+    "name": "Zając Pasterz Wietrzyków",
+    "flavor": "Liczenie wietrzyków jest trudniejsze niż liczenie owiec."
+  },
+  "arcane-bookish-raccoon": {
+    "name": "Szop Mól Książkowy",
+    "flavor": "Pożycza książki. Większość oddaje."
+  },
+  "arcane-comet-shower": {
+    "name": "Deszcz komet",
+    "flavor": "Najlepiej oglądać ze wzgórza. Z dalekiego wzgórza."
+  },
+  "arcane-falling-star": {
+    "name": "Spadająca gwiazda",
+    "flavor": "Pomyśl życzenie. Szybko."
+  },
+  "arcane-glimmer": {
+    "name": "Błysk",
+    "flavor": "Mały pomysł migoczący na skraju myśli."
+  },
+  "arcane-glowfly-apprentice": {
+    "name": "Uczeń Świetlik",
+    "flavor": "Świeci jaśniej, gdy ktoś obok rzuca czar."
+  },
+  "arcane-great-unravelling": {
+    "name": "Wielkie rozplątanie",
+    "flavor": "Pociągnij jedną luźną nitkę, a cały czar się rozpadnie."
+  },
+  "arcane-hushcloak-cat": {
+    "name": "Kotka w Płaszczu Ciszy",
+    "flavor": "Jej płaszcz połyka każdy dźwięk i większość magii."
+  },
+  "arcane-hushing-glyph": {
+    "name": "Glif ciszy",
+    "flavor": "Zasady biblioteki obowiązują wszędzie."
+  },
+  "arcane-midnight-reading": {
+    "name": "Lektura o północy",
+    "flavor": "Jeszcze tylko jeden rozdział."
+  },
+  "arcane-moonshell-snail": {
+    "name": "Księżycowy Ślimak",
+    "flavor": "Powolny, wytrwały i brzęczący gwiezdnym światłem."
+  },
+  "arcane-moth-charm": {
+    "name": "Ćmi urok",
+    "flavor": "O wiele lepiej. O wiele puszyściej."
+  },
+  "arcane-mouse-archivist": {
+    "name": "Mysz Archiwistka",
+    "flavor": "Wie dokładnie, na której półce stoi każdy czar."
+  },
+  "arcane-mouse-scribe": {
+    "name": "Mysz Skryba",
+    "flavor": "Zostawia odrobinę magii na każdym marginesie."
+  },
+  "arcane-old-snail-sage": {
+    "name": "Stary Ślimak Mędrzec",
+    "flavor": "Idzie do biblioteki od czterdziestu lat. Jest już prawie na miejscu."
+  },
+  "arcane-prism-moth": {
+    "name": "Ćma Pryzmatu",
+    "flavor": "Jej skrzydła rozsypują każdy czar w iskry."
+  },
+  "arcane-prism-shard": {
+    "name": "Odłamek pryzmatu",
+    "flavor": "Łapie jeden czar i rozszczepia go na tęcze."
+  },
+  "arcane-professor-whiskerton": {
+    "name": "Profesor Wąsalski",
+    "flavor": "Wielki Archiwista Hollowmere i jedyny kot, który przeczytał każdą książkę dwa razy."
+  },
+  "arcane-recollection-glyph": {
+    "name": "Glif wspomnień",
+    "flavor": "Nikt nigdy naprawdę nie znika z pamięci biblioteki."
+  },
+  "arcane-soft-hush": {
+    "name": "Cichutko",
+    "flavor": "Ćśś. Wszyscy śpią."
+  },
+  "arcane-spellbound-tabby": {
+    "name": "Zaczarowany Pręgowany Kot",
+    "flavor": "Goni każdy czar jak kłębek włóczki."
+  },
+  "arcane-starlight-bolt": {
+    "name": "Pocisk gwiezdnego światła",
+    "flavor": "Pomyśl życzenie, a potem zrób unik."
+  },
+  "arcane-starlit-familiar": {
+    "name": "Gwiezdny Chowaniec",
+    "flavor": "Jest tu? A może nie? Mruczy, więc chyba jest."
+  },
+  "arcane-wandering-tinker": {
+    "name": "Wędrowny Druciarz",
+    "flavor": "Łata garnki, ostrzy noże, sprzedaje iskry."
+  },
+  "arcane-weavers-thread": {
+    "name": "Nić tkaczki",
+    "flavor": "Każdy wielki czar zaczyna się od jednej nici."
+  },
+  "earth-acorn-beetle": {
+    "name": "Żuk Żołędziowy",
+    "flavor": "Nosi czapeczkę z żołędzia. Traktuje ją bardzo poważnie."
+  },
+  "earth-avalanche": {
+    "name": "Lawina",
+    "flavor": "Wzgórze przestawia meble."
+  },
+  "earth-awaken-the-grove": {
+    "name": "Przebudzenie gaju",
+    "flavor": "Stare drzewa tylko czekały, aż ktoś je poprosi."
+  },
+  "earth-badger-cub": {
+    "name": "Borsuczek",
+    "flavor": "Co rano trochę większy i trochę bardziej głodny."
+  },
+  "earth-barkskin-balm": {
+    "name": "Balsam z kory",
+    "flavor": "Wcierać delikatnie. Pachnie sosną."
+  },
+  "earth-earthen-summons": {
+    "name": "Wezwanie ziemi",
+    "flavor": "Na wezwanie odpowiedziały dwa kamyki. Dwa bardzo dzielne kamyki."
+  },
+  "earth-elder-oak-tortoise": {
+    "name": "Żółw Starego Dębu",
+    "flavor": "Na jego skorupie rośnie dąb, a każdy, kto odpocznie w jego cieniu, staje się trochę silniejszy."
+  },
+  "earth-grandfather-mossback": {
+    "name": "Dziadek Mchogrzbiet",
+    "flavor": "Gdy chodzące wzgórze wstaje, cała dolina staje się odrobinę wyższa."
+  },
+  "earth-harvest-feast": {
+    "name": "Uczta dożynkowa",
+    "flavor": "Dokładka dla wszystkich."
+  },
+  "earth-hillshoulder-badger": {
+    "name": "Borsuk Wzgórzoramię",
+    "flavor": "Niektórzy mówią, że to wzgórze to po prostu on, ucinający drzemkę."
+  },
+  "earth-moss-golem": {
+    "name": "Mchowy Golem",
+    "flavor": "Zbudowany z ogrodowego muru, który chciał pomóc."
+  },
+  "earth-mossling-sprout": {
+    "name": "Mchowy Kiełek",
+    "flavor": "Mały, zielony i absolutnie nieruchomy."
+  },
+  "earth-mountains-patience": {
+    "name": "Cierpliwość gór",
+    "flavor": "Góry się nie spieszą i nigdy się nie spóźniają."
+  },
+  "earth-mushroom-elder": {
+    "name": "Grzybowy Starszy",
+    "flavor": "Widział tysiąc deszczów i każdy mu się podobał."
+  },
+  "earth-pebble-shield": {
+    "name": "Kamykowa tarcza",
+    "flavor": "Każdy kamyk obiecuje zrobić swoje."
+  },
+  "earth-quicksand-glyph": {
+    "name": "Glif ruchomych piasków",
+    "flavor": "Zwolnij. Zostań na chwilę."
+  },
+  "earth-rootgrip": {
+    "name": "Uścisk korzeni",
+    "flavor": "Leśne poszycie jest bardzo gościnne. Czasem aż za bardzo."
+  },
+  "earth-rootmantle-badger": {
+    "name": "Borsuk w Płaszczu z Korzeni",
+    "flavor": "Nosi las jak ciepły płaszcz."
+  },
+  "earth-shellhome-tortoise": {
+    "name": "Żółwica Domek",
+    "flavor": "Nosi na grzbiecie cały ogród, a przy okazji sąsiadów."
+  },
+  "earth-sprouting-ward": {
+    "name": "Kiełkująca osłona",
+    "flavor": "Gdzie jedno upada, tam coś nowego zapuszcza korzenie."
+  },
+  "earth-stag-beetle-knight": {
+    "name": "Rycerz Jelonek Rogacz",
+    "flavor": "Uczy młode żuki, jak nie ustępować pola."
+  },
+  "earth-toadstool-guard": {
+    "name": "Muchomorowy Strażnik",
+    "flavor": "Stój! Kto idzie? A, cześć."
+  },
+  "earth-tremor": {
+    "name": "Wstrząs",
+    "flavor": "Wzgórze odchrząkuje."
+  },
+  "earth-tunnel-mole": {
+    "name": "Kret Tunelarz",
+    "flavor": "Okopuje się. Dosłownie."
+  },
+  "fire-backdraft-glyph": {
+    "name": "Glif cofki ognia",
+    "flavor": "Najpierw zapukaj."
+  },
+  "fire-blazetail-ranger": {
+    "name": "Płomienioogonowa Tropicielka",
+    "flavor": "Jej strzały płoną, zanim opuszczą łuk."
+  },
+  "fire-cinder-flick": {
+    "name": "Pstryk iskry",
+    "flavor": "Uwaga na zasłony."
+  },
+  "fire-cinder-hedgehog": {
+    "name": "Żarowy Jeżyk",
+    "flavor": "Zwinąć się, nagrzać, puf!"
+  },
+  "fire-cinderwing": {
+    "name": "Popieloskrzydła, Feniks Paleniska",
+    "flavor": "Co zimę osiada w wiejskim palenisku, a co wiosnę odradza się na nowo."
+  },
+  "fire-ember-bolt": {
+    "name": "Pocisk żaru",
+    "flavor": "Celuj wysoko. A potem trochę wyżej."
+  },
+  "fire-ember-matron": {
+    "name": "Matrona Żaru",
+    "flavor": "Nauczyła żarzyć się wszystkie młode salamandry w dolinie."
+  },
+  "fire-ember-newt": {
+    "name": "Żarowa Traszka",
+    "flavor": "Mała, ciepła i bardzo z tego dumna."
+  },
+  "fire-ember-rain": {
+    "name": "Deszcz żaru",
+    "flavor": "Weź parasol. Ognioodporny."
+  },
+  "fire-fireworks-volley": {
+    "name": "Salwa fajerwerków",
+    "flavor": "Święto środka lata trochę wymyka się spod łapy."
+  },
+  "fire-foxfire-duelist": {
+    "name": "Lisi Ognik Pojedynkowicz",
+    "flavor": "Pierwszy do walki, pierwszy do uczty."
+  },
+  "fire-great-bonfire": {
+    "name": "Wielkie ognisko",
+    "flavor": "Każdy może ogrzać łapy. Z daleka."
+  },
+  "fire-hearthguard-smith": {
+    "name": "Kowalka Strażniczka Ogniska",
+    "flavor": "Każde ostrze, które naostrzy, wraca ostrzejsze."
+  },
+  "fire-kettle-boil": {
+    "name": "Wrzący czajnik",
+    "flavor": "Pilnowany garnek nigdy się nie zagotuje. Rozzłoszczony – owszem."
+  },
+  "fire-kettle-salamander": {
+    "name": "Czajnikowa Salamandra",
+    "flavor": "Mieszka w czajniku. Czynsz płaci ciepłem."
+  },
+  "fire-kiln-elder": {
+    "name": "Starsza Pieca",
+    "flavor": "Wypaliła pierwszą filiżankę w Hollowmere i nikomu nie pozwala o tym zapomnieć."
+  },
+  "fire-kindle-courage": {
+    "name": "Rozpal odwagę",
+    "flavor": "Ciepłe słowo i jeszcze cieplejszy kubek kakao."
+  },
+  "fire-kindling-sprite": {
+    "name": "Duszek Podpałki",
+    "flavor": "Każdy czar to kolejna gałązka w jego ognisku."
+  },
+  "fire-lanternfox-scout": {
+    "name": "Lisica Zwiadowczyni z Latarnią",
+    "flavor": "Jej latarnia ani razu nie zgasła."
+  },
+  "fire-robin-firebrand": {
+    "name": "Rudzik Podpalacz",
+    "flavor": "O świcie śpiewa. W południe ciska iskry."
+  },
+  "fire-scorch-trail": {
+    "name": "Ognisty szlak",
+    "flavor": "Zawsze znajduje drogę do domu."
+  },
+  "fire-spark-snare": {
+    "name": "Iskrowe sidła",
+    "flavor": "Prosimy wycierać łapy przed wejściem."
+  },
+  "fire-sunburst-kettle": {
+    "name": "Słoneczny czajnik",
+    "flavor": "Herbata gotowa."
+  },
+  "fire-torchbearer-vixen": {
+    "name": "Lisica Pochodniarka",
+    "flavor": "Gdzie ona biegnie, noc schodzi z drogi."
+  },
+  "nature-bark-and-bramble": {
+    "name": "Kora i jeżyny",
+    "flavor": "Kora dla ciała, jeżyny dla każdego, kto podejdzie za blisko."
+  },
+  "nature-beesting-rapier": {
+    "name": "Rapier Pszczele Żądło",
+    "flavor": "Każde pchnięcie to małe ukłucie, a każde ukłucie jest odrobinę słodsze."
+  },
+  "nature-bramble-squire": {
+    "name": "Jeżynowy Giermek",
+    "flavor": "Co rano poleruje ostrze rycerza, a czasem i swoje."
+  },
+  "nature-briar-dagger": {
+    "name": "Sztylet z ciernia",
+    "flavor": "Mały, ostry i lubi kieszenie."
+  },
+  "nature-hawthorn-longbow": {
+    "name": "Głogowy łuk",
+    "flavor": "Nawleczony pajęczym jedwabiem i pobłogosławiony przez każdego strzyżyka w żywopłocie."
+  },
+  "nature-hive-keeper": {
+    "name": "Opiekunka Ula",
+    "flavor": "Zna każdą pszczołę po imieniu, a one udają, że nie słuchają."
+  },
+  "nature-rosehip-smith": {
+    "name": "Kowalka od Dzikiej Róży",
+    "flavor": "Jej palenisko płonie suszoną dziką różą, więc wszystko, co wykuje, pachnie lekko konfiturą."
+  },
+  "nature-rosethorn": {
+    "name": "Różocierń, Serce Gąszczu",
+    "flavor": "Stary żywopłot wyhodował go dla jednego rycerza i nikomu innemu nie pozwoli go trzymać."
+  },
+  "nature-swarm-of-bees": {
+    "name": "Rój pszczół",
+    "flavor": "Ktoś przewrócił ul. Wszyscy są bardzo zdenerwowani."
+  },
+  "nature-thorn-lash": {
+    "name": "Ciernisty bicz",
+    "flavor": "Żywopłot ma długą pamięć i jeszcze dłuższe ręce."
+  },
+  "nature-whetted-thorn": {
+    "name": "Naostrzony cierń",
+    "flavor": "Trzy pociągnięcia po rzecznym kamieniu i nucenie na szczęście."
+  },
+  "nature-wild-rose-sentinel": {
+    "name": "Wartownik Dzikiej Róży",
+    "flavor": "Zakorzeniony przy bramie żywopłotu od niepamiętnych czasów. Nikt nie przejdzie bez zadrapania."
+  },
+  "water-brook-blessing": {
+    "name": "Błogosławieństwo strumienia",
+    "flavor": "Łyk źródlanej wody i dobry sen."
+  },
+  "water-brook-otter-sage": {
+    "name": "Wydra Mędrczyni Strumienia",
+    "flavor": "Każdy czar to pieśń, a każda pieśń koi."
+  },
+  "water-bubble-ward": {
+    "name": "Bąbelkowa osłona",
+    "flavor": "Całkowicie bezpieczna, dopóki ktoś nie kichnie."
+  },
+  "water-deluge": {
+    "name": "Potop",
+    "flavor": "Potem cała dolina pachnie deszczem i nowym początkiem."
+  },
+  "water-frog-chorus": {
+    "name": "Żabi chór",
+    "flavor": "Ich wieczorna pieśń potrafi zmrozić w miejscu. Głównie ze wstydu."
+  },
+  "water-frost-nip": {
+    "name": "Uszczypnięcie mrozu",
+    "flavor": "Tylko lekki chłód. Uważaj na nos."
+  },
+  "water-frozen-pond-glyph": {
+    "name": "Glif zamarzniętego stawu",
+    "flavor": "Uwaga, ślisko."
+  },
+  "water-grandmother-brook": {
+    "name": "Babcia Strumień",
+    "flavor": "Rzeka jest stara, a ona jest rzeką."
+  },
+  "water-hailstorm": {
+    "name": "Gradobicie",
+    "flavor": "Zdejmijcie pranie."
+  },
+  "water-kingfisher-lookout": {
+    "name": "Zimorodek na Czatach",
+    "flavor": "Nic nie poruszy się na rzece bez jej wiedzy."
+  },
+  "water-lilypad-warden": {
+    "name": "Strażnik Lilii Wodnych",
+    "flavor": "Nikt nie przepłynie obok, nie dostawszy ręcznika."
+  },
+  "water-millpond-duchess": {
+    "name": "Księżna Młyńskiego Stawu",
+    "flavor": "Zna wszystkie sekrety i większość z nich zachowuje dla siebie."
+  },
+  "water-millpond-tea": {
+    "name": "Herbatka nad młyńskim stawem",
+    "flavor": "Po herbacie wszystko jest lepsze."
+  },
+  "water-mistcaller-toad": {
+    "name": "Ropucha Przyzywająca Mgłę",
+    "flavor": "Jedno rechnięcie i całe bagno zamiera."
+  },
+  "water-moonpool-matriarch": {
+    "name": "Matriarchini Księżycowej Sadzawki",
+    "flavor": "Odprawia gości do domu łagodną falą."
+  },
+  "water-otter-courier": {
+    "name": "Wydra Kurierka",
+    "flavor": "Listy zawsze docierają. Trochę wilgotne."
+  },
+  "water-puddle-frog": {
+    "name": "Kałużowa Żaba",
+    "flavor": "Każda kałuża jest stawem, jeśli jesteś dość mały."
+  },
+  "water-reed-heron": {
+    "name": "Czapla z Trzcin",
+    "flavor": "Cierpliwa jak rzeka i dwa razy bardziej życzliwa."
+  },
+  "water-riverwise-study": {
+    "name": "Rzeczna nauka",
+    "flavor": "Niektóre książki najlepiej czytać nad wodą."
+  },
+  "water-shellback-crab": {
+    "name": "Krab Skorupiak",
+    "flavor": "Strzeże tego mostu od lat. Nikt nie próbował go przejść."
+  },
+  "water-still-waters-glyph": {
+    "name": "Glif cichych wód",
+    "flavor": "Ćśś. Posłuchaj wody."
+  },
+  "water-tidal-wave": {
+    "name": "Fala przypływu",
+    "flavor": "Staw wylewa i wszyscy biorą kąpiel."
+  },
+  "water-tidecaller-elder": {
+    "name": "Starsza Przyzywająca Przypływ",
+    "flavor": "Gdy unosi laskę, rzeka wstrzymuje oddech."
+  },
+  "water-undertow": {
+    "name": "Prąd wsteczny",
+    "flavor": "Rzeka decyduje, kto zostanie."
+  },
+  "token-bramble-blade": {
+    "name": "Jeżynowe ostrze",
+    "flavor": "Wykute z głogu i uporu."
+  },
+  "token-cinder-fledgling": {
+    "name": "Popielne Pisklę",
+    "flavor": "Każdy koniec zostawia odrobinę ciepła."
+  },
+  "token-galeling": {
+    "name": "Wichrzątko",
+    "flavor": "Tu, tam, nie ma."
+  },
+  "token-glowmoth": {
+    "name": "Świecąca Ćma",
+    "flavor": "Wygląda na o wiele szczęśliwszą."
+  },
+  "token-grove-treant": {
+    "name": "Gajowy Drzewiec",
+    "flavor": "Obudził się, bo ktoś go grzecznie poprosił."
+  },
+  "token-honeybee": {
+    "name": "Pszczoła miodna",
+    "flavor": "Pracowita, bzycząca i absolutnie pewna, że to ona tu rządzi."
+  },
+  "token-lucky-acorn": {
+    "name": "Szczęśliwy żołądź",
+    "flavor": "Dostaje go ten, kto zaczyna drugi, na szczęście. Chyba działa."
+  },
+  "token-mossback-stump": {
+    "name": "Omszały Pieniek",
+    "flavor": "Siedzi tu od stu lat i nie widzi powodu, żeby przestać."
+  },
+  "token-spark": {
+    "name": "Iskierka",
+    "flavor": "Odrobina więcej, akurat kiedy trzeba."
+  },
+  "token-stoneling": {
+    "name": "Kamyczek",
+    "flavor": "Mały kamyk, wielkie serce."
+  },
+  "token-thorn-switch": {
+    "name": "Ciernista witka",
+    "flavor": "Ułamana z żywopłotu dziś rano i już ostra."
+  },
+  "token-wisp": {
+    "name": "Wietrzyk",
+    "flavor": "Trochę bryzy, trochę chichotu."
+  },
+  "hero-fire": {
+    "name": "Marigold Żarowąs",
+    "title": "Strażniczka Latarni przy Piecu",
+    "power": "Rozpałka",
+    "flavor": "Jej latarnia oświetlała drogę do domu trzem pokoleniom zagubionych wędrowców."
+  },
+  "hero-water": {
+    "name": "Ottilia Strumykowa",
+    "title": "Mędrczyni Przypływów z Młyńskiego Stawu",
+    "power": "Uleczenie",
+    "flavor": "Czyta rzekę jak książkę, a rzeka zawsze chętnie daje się czytać."
+  },
+  "hero-earth": {
+    "name": "Barnaba Korzeniopłaszcz",
+    "title": "Strażnik Pustego Wzgórza",
+    "power": "Troska",
+    "flavor": "Powolny w gniewie, jeszcze wolniejszy w ruchach i absolutnie nie do przewrócenia."
+  },
+  "hero-air": {
+    "name": "Pip Ostopuch",
+    "title": "Przywoływacz Wiatru z Wysokiej Łąki",
+    "power": "Wezwanie wietrzyka",
+    "flavor": "Pip ani razu nie poszedł pieszo tam, dokąd mógł go zanieść wiatr."
+  },
+  "hero-nature": {
+    "name": "Bramwell Kolcogrzbiet",
+    "title": "Rycerz Żywopłotu z Dzikiego Gąszczu",
+    "power": "Cierniopączek",
+    "flavor": "Nigdy nie przegrał pojedynku, głównie dlatego, że nikt nie chce go potem przytulić."
+  },
+  "blaze": {
+    "name": "Płomień"
+  },
+  "tide": {
+    "name": "Przypływ"
+  },
+  "grove": {
+    "name": "Gaj"
+  },
+  "whirl": {
+    "name": "Wir"
+  },
+  "steam": {
+    "name": "Para"
+  },
+  "magma": {
+    "name": "Magma"
+  },
+  "wildfire": {
+    "name": "Pożar"
+  },
+  "bloom": {
+    "name": "Rozkwit"
+  },
+  "frost": {
+    "name": "Szron"
+  },
+  "sandstorm": {
+    "name": "Burza piaskowa"
+  },
+  "thornburst": {
+    "name": "Wybuch cierni"
+  },
+  "brushfire": {
+    "name": "Pożar zarośli"
+  },
+  "spring-rain": {
+    "name": "Wiosenny deszcz"
+  },
+  "entangle": {
+    "name": "Splątanie"
+  },
+  "swarm": {
+    "name": "Rój"
+  },
+  "wildfire-run": {
+    "name": "Pożarny bieg",
+    "description": "Szybko i ogniście: jednostki z Szarżą, palące czary i fuzje Pożar."
+  },
+  "kiln-and-clay": {
+    "name": "Piec i glina",
+    "description": "Wytrzymali Strażnicy trzymają linię, a fuzje Magma przypalają planszę."
+  },
+  "kettle-brew": {
+    "name": "Czajnikowy wywar",
+    "description": "Kontrola czarami: fuzje Para, zamrażanie i dobieranie kart."
+  },
+  "frostwind": {
+    "name": "Mroźny wiatr",
+    "description": "Tempo i sztuczki: zamrażanie, odsyłanie do ręki i fuzje Szron."
+  },
+  "bramble-marsh": {
+    "name": "Jeżynowe bagno",
+    "description": "Rosnący Strażnicy i leczenie Rozkwitem. Przetrwaj, a potem przytłocz."
+  },
+  "dust-devils": {
+    "name": "Pyłowe diabełki",
+    "description": "Zalej planszę Wietrzykami i Kamyczkami, a potem Burza piaskowa."
+  },
+  "thornwood-vanguard": {
+    "name": "Straż przednia Cierniolasu",
+    "description": "Bramwell sięga po ostrza: broń, pszczoły i fuzje Pożar zarośli."
+  },
+  "board-tavern": {
+    "name": "Karczma Pod Starym Dębem"
+  },
+  "board-dungeon": {
+    "name": "Omszałe podziemia"
+  },
+  "board-glade": {
+    "name": "Polana naparstnic"
+  },
+  "board-millpond": {
+    "name": "Wierzbowy staw młyński"
+  },
+  "board-kiln": {
+    "name": "Piec garncarski"
+  },
+  "board-library": {
+    "name": "Gwiezdna biblioteka"
+  },
+  "silk-silkspinner-kit": {
+    "name": "Młoda prządka",
+    "flavor": "Jej pierwszy kokon wyszedł koślawy. Drugi uratował borsuka."
+  },
+  "silk-webling-sentry": {
+    "name": "Pajęcza wartowniczka",
+    "flavor": "Wszystko, co trąci jej nici, zostaje na miejscu do rana."
+  },
+  "silk-web-warden": {
+    "name": "Odźwierny pajęczyny",
+    "flavor": "Brama jest otwarta. I bardzo lepka."
+  },
+  "silk-hollow-lurker": {
+    "name": "Czatownik z kotliny",
+    "flavor": "Czeka w opadłych liściach. Potem czeka jeszcze trochę."
+  },
+  "silk-silkworm-apprentice": {
+    "name": "Jedwabnik-czeladnik",
+    "flavor": "Starannie notuje każdy węzeł, który wiążą pająki."
+  },
+  "silk-wolf-spider-runner": {
+    "name": "Pająk-goniec",
+    "flavor": "Dość szybki, by wyprzedzić świt. Zazwyczaj."
+  },
+  "silk-hammock-weaver": {
+    "name": "Tkacz hamaków",
+    "flavor": "Każdy hamak jest kokonem, jeśli poleżysz w nim dość długo."
+  },
+  "silk-cocoon-nanny": {
+    "name": "Niania kokonów",
+    "flavor": "Cicho, otul się ciepło. Cokolwiek się stanie, obudzisz się mały i bezpieczny."
+  },
+  "silk-moonlit-orbweaver": {
+    "name": "Księżycowa tkaczka",
+    "flavor": "Przędzie tylko przy księżycu. Nici to pamiętają."
+  },
+  "silk-harvest-moon-stalker": {
+    "name": "Łowca żniwnego księżyca",
+    "flavor": "Nigdy nie goni. Tylko zbiera."
+  },
+  "silk-brooding-spider": {
+    "name": "Pajęcza kwoka",
+    "flavor": "Pęknie kokon, a tuzin maleńkich głosików zawoła: „Mama!”"
+  },
+  "silk-old-crossback": {
+    "name": "Stary krzyżak",
+    "flavor": "Strzeże kotliny, odkąd dąb był żołędziem."
+  },
+  "silk-mother-gossamer": {
+    "name": "Matka Babiego Lata",
+    "flavor": "Każdy pająk w kotlinie mówi do niej „Matko”. Niektórzy nawet mają rację."
+  },
+  "silk-mistloom-weaver": {
+    "name": "Tkaczka mgieł",
+    "flavor": "Jej krosno tka mgłę. Kto w nią wejdzie, nieprędko wyjdzie."
+  },
+  "silk-spin-a-cocoon": {
+    "name": "Uprząść kokon",
+    "flavor": "Przytulnie jak ćmie w rękawiczce."
+  },
+  "silk-sticky-thread": {
+    "name": "Lepka nić",
+    "flavor": "Jedna nić trzyma. Druga przyprowadza przyjaciół."
+  },
+  "silk-rimed-threads": {
+    "name": "Oszronione nici",
+    "flavor": "Zamarznięty jedwab jest kruchy. Tak jak to, co trzyma."
+  },
+  "silk-night-brood": {
+    "name": "Nocny wylęg",
+    "flavor": "Policz je. A teraz policz jeszcze raz."
+  },
+  "silk-snare-net": {
+    "name": "Sieć łowcza",
+    "flavor": "Zarzucić szeroko, zaciągnąć mocno."
+  },
+  "silk-midnight-feast": {
+    "name": "Północna uczta",
+    "flavor": "Kolacja podana na zimno."
+  },
+  "silk-gossamer-shroud": {
+    "name": "Całun babiego lata",
+    "flavor": "Cała polana ucichła pod jednym wielkim płótnem jedwabiu."
+  },
+  "silk-doorway-web": {
+    "name": "Pajęczyna w drzwiach",
+    "flavor": "Uwaga na próg. Naprawdę."
+  },
+  "silk-cocoon-snare": {
+    "name": "Kokonowa pułapka",
+    "flavor": "W kotlinie nic nie znika na zawsze."
+  },
+  "silk-trembling-web": {
+    "name": "Drżąca pajęczyna",
+    "flavor": "Magia brzęczy wzdłuż nici jak trącona struna."
+  },
+  "token-spiderling": {
+    "name": "Pajączek",
+    "flavor": "Zmieści się w naparstku, a zdąży związać ci sznurówki."
+  },
+  "hero-silk": {
+    "name": "Moira Księżycoprządka",
+    "title": "Tkaczka Gwiezdnych Nici",
+    "power": "Oprzęd",
+    "flavor": "Za dnia ceruje płaszcze, nocą przędzie księżycowe światło. Nic, co uszyje, nie ginie."
+  },
+  "lantern-web": {
+    "name": "Latarnie w sieci"
+  },
+  "dewdrop-threads": {
+    "name": "Rosa na niciach"
+  },
+  "rootbound-cocoon": {
+    "name": "Kokon w korzeniach"
+  },
+  "gossamer-drift": {
+    "name": "Babie lato"
+  },
+  "briar-cocoon": {
+    "name": "Kolczasty kokon"
+  },
+  "brood": {
+    "name": "Wylęg"
+  },
+  "board-moonweb": {
+    "name": "Księżycowa Kotlina"
+  },
+  "silk-and-frost": {
+    "name": "Jedwab i szron",
+    "description": "Moira tka sieć: zamroź wrogów, owiń swoje jednostki Kokonami i ucztuj na zamrożonych."
+  }
+}

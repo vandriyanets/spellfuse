@@ -12,14 +12,27 @@ export const EffectSchema = z
     token: z.string().optional(),
     attack: z.number().int().optional(),
     health: z.number().int().optional(),
+    /** For buffWeapon: extra Durability. */
+    durability: z.number().int().optional(),
     keyword: z.enum(KEYWORDS).optional(),
     duration: z.enum(DURATIONS).optional(),
+    /** Limits a picked target: cost / Attack caps, frozen units only, units without a keyword. */
     filter: z
-      .object({ maxCost: z.number().int().optional(), maxAttack: z.number().int().optional() })
+      .object({
+        maxCost: z.number().int().optional(),
+        maxAttack: z.number().int().optional(),
+        frozen: z.literal(true).optional(),
+        lacks: z.enum(KEYWORDS).optional(),
+      })
       .strict()
       .optional(),
     if: z
-      .object({ spellsThisTurn: z.number().int().min(1) })
+      .object({
+        spellsThisTurn: z.number().int().min(1).optional(),
+        hasWeapon: z.literal(true).optional(),
+        /** An enemy unit is frozen. */
+        enemyFrozen: z.literal(true).optional(),
+      })
       .strict()
       .optional(),
   })

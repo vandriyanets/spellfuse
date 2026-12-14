@@ -17,7 +17,7 @@ export function fusionCost(db: ContentDB, p: PlayerState, a: CardInst, b: CardIn
   return Math.max(0, costOf(db, a) + costOf(db, b) - db.rules.fusionDiscount - p.spellDiscount);
 }
 
-export const ELEMENT_ORDER: Element[] = ['fire', 'water', 'earth', 'air'];
+export const ELEMENT_ORDER: Element[] = ['fire', 'water', 'earth', 'air', 'nature', 'silk'];
 
 /** Reaction key for two elements. Arcane is a wildcard; Arcane+Arcane is 'prism' (choose any). */
 export function reactionKeyFor(a: Element, b: Element): string {

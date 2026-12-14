@@ -6,6 +6,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
+  animation: sf-fade 0.25s ease-out backwards;
 }
 .panel {
   background: var(--panel);

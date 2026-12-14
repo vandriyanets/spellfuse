@@ -1,0 +1,89 @@
+/* Status overlays on a unit (UnitEffects.tsx). Each one animates in when it is gained. */
+.barrier {
+  position: absolute;
+  inset: -0.7em;
+  border-radius: 2em;
+  border: 3px solid rgb(255 236 150 / 0.9);
+  box-shadow:
+    0 0 14px rgb(255 226 120 / 0.9),
+    inset 0 0 12px rgb(255 226 120 / 0.6);
+  pointer-events: none;
+  animation:
+    barrier-up 0.45s ease-out,
+    barrier-glow 2.4s 0.45s ease-in-out infinite;
+}
+@keyframes barrier-up {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+@keyframes barrier-glow {
+  50% {
+    box-shadow:
+      0 0 22px rgb(255 226 120 / 1),
+      inset 0 0 16px rgb(255 226 120 / 0.8);
+  }
+}
+.frozen {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.1em;
+  background: linear-gradient(135deg, rgb(190 230 255 / 0.65), rgb(120 180 230 / 0.35));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  pointer-events: none;
+  /* Frost creeps in from the top corner; the snowflake spins into place. */
+  animation: frost 0.5s ease-out;
+}
+.frozen > svg {
+  animation: sf-pop 0.5s 0.1s ease-out backwards;
+}
+@keyframes frost {
+  from {
+    opacity: 0;
+    clip-path: circle(0% at 0% 0%);
+  }
+  to {
+    clip-path: circle(150% at 0% 0%);
+  }
+}
+.sleep {
+  position: absolute;
+  top: 0.4em;
+  right: 0.6em;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000;
+  font-size: 1.2em;
+  animation: doze 2.6s ease-in-out infinite;
+}
+@keyframes doze {
+  50% {
+    translate: 0.15em -0.3em;
+    opacity: 0.7;
+  }
+}
+.pips {
+  position: absolute;
+  bottom: 1.4em;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.3em;
+}
+.pip {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: var(--el);
+  border: 1.5px solid #fff;
+  animation: pip-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes pip-in {
+  from {
+    scale: 0;
+    box-shadow: 0 0 12px 6px var(--el);
+  }
+}

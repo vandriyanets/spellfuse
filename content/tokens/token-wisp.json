@@ -11,7 +11,7 @@
   "token": true,
   "flavor": "Mostly breeze, partly giggle.",
   "art": {
-    "image": "art/tokens/token-wisp.png",
+    "image": "art/tokens/token-wisp.jpg",
     "prompt": "A small round glowing wind wisp with tiny curling tail and happy dot eyes, floating among dandelion seeds in a sunny meadow"
   }
 }

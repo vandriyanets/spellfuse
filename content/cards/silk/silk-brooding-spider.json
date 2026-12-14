@@ -1,0 +1,26 @@
+{
+  "id": "silk-brooding-spider",
+  "name": "Brooding Spider",
+  "element": "silk",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 4,
+  "attack": 3,
+  "health": 4,
+  "effects": [
+    {
+      "on": "farewell",
+      "do": "summon",
+      "token": "token-spiderling",
+      "count": 3
+    }
+  ],
+  "flavor": "Pop the cocoon and a dozen tiny voices shout 'Mama!'",
+  "art": {
+    "image": "art/cards/silk-brooding-spider.png",
+    "prompt": "A round mother spider crouched protectively over a large silken egg sac that glows softly inside a hollow log at night, tiny spiderlings peeking out of the threads"
+  },
+  "balance": {
+    "note": "Silk plays well below its paper value in simulation (arena, Dec 2026): 1/1 Spiderlings rarely trade up and frozen-only effects often have no target, so its cards were tuned up from the budget."
+  }
+}
