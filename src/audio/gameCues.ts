@@ -89,6 +89,8 @@ function cueFor(db: ContentDB, e: GameEvent, human: PlayerId): Omit<CueCall, 'de
       return { cue: 'weapon.break' };
     case 'weaponBuff':
       return { cue: 'weapon.buff' };
+    case 'season':
+      return { cue: `season.${e.season}` };
     case 'gameOver':
       return { cue: e.winner === 'draw' ? 'tie' : e.winner === human ? 'win' : 'lose' };
     default:

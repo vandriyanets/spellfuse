@@ -85,6 +85,11 @@ export const CUES = {
   'weapon.break': fx(1, 0.55),
   'weapon.buff': fx(1, 0.45),
   fatigue: fx(1, 0.5),
+  // The Wheel of the Year (synthesized: scripts/sfx-synth/seasons.ts)
+  'season.spring': fx(1, 0.5, { maxVoices: 1, jitter: 0 }),
+  'season.summer': fx(1, 0.5, { maxVoices: 1, jitter: 0 }),
+  'season.autumn': fx(1, 0.5, { maxVoices: 1, jitter: 0 }),
+  'season.winter': fx(1, 0.5, { maxVoices: 1, jitter: 0 }),
   // Turns and results
   'turn.mine': fx(1, 0.5, { maxVoices: 1, jitter: 0 }),
   'turn.theirs': fx(1, 0.32, { maxVoices: 1, jitter: 0 }),
@@ -105,6 +110,7 @@ export const ELEMENT_TINT: Record<Element, { rate: number; lowpass?: number }> =
   arcane: { rate: 1.1 },
   nature: { rate: 1.03, lowpass: 5000 },
   silk: { rate: 0.8, lowpass: 2200 },
+  harvest: { rate: 0.9, lowpass: 3400 },
 };
 
 export const cueFile = (id: CueId, variant: number) => `sfx/${id}-${variant + 1}.m4a`;

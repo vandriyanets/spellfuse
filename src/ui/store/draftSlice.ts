@@ -32,10 +32,7 @@ export const createDraftSlice: Slice<DraftSlice> = (set, get) => ({
     if (!b) return;
     const step = nextStep(db, b.game, HUMAN, d, tu);
     if (!step) get().dispatch(toAction(d));
-    else if (step.t === 'secondSpell' && !step.candidates.length) {
-      set({ draft: null });
-      get().showToast(tu('step.noPartner'));
-    } else if (step.t === 'unit' && !step.candidates.length) {
+    else if (step.t === 'unit' && !step.candidates.length) {
       set({ draft: null });
       get().showToast(tu('step.noUnit'));
     }

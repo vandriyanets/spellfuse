@@ -1,0 +1,144 @@
+/*
+ * The Fusion Altar orb: a carved stone ring with a heart, on the seam between the lanes.
+ * data-state: off | idle | charged | spent. Charged, data-el gives --el / --el-soft
+ * (styles/elements.css); the element's own motion lives in AltarFx.module.css.
+ */
+.orb {
+  --size: 64px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--on-dark);
+  cursor: pointer;
+}
+/* Every layer shares the one cell, so only the heart sets the layout. */
+.orb > * {
+  grid-area: 1 / 1;
+}
+.orb:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%, rgb(255 248 236 / 0.2), transparent 60%),
+    conic-gradient(from 20deg, #4a3c2e, #75614b, #3d3126, #6b5844, #4a3c2e, #75614b, #4a3c2e);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 236 200 / 0.22),
+    inset 0 -6px 12px rgb(0 0 0 / 0.5),
+    0 4px 14px rgb(0 0 0 / 0.55);
+}
+.core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #8c7b66, #3a2f25 75%);
+  box-shadow: inset 0 0 8px rgb(0 0 0 / 0.6);
+  color: rgb(255 248 236 / 0.55);
+}
+.core svg {
+  width: 48%;
+  height: 48%;
+}
+/* Spent: the fused pair as an emblem, one element over the other. */
+.core[data-pair] svg {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7));
+}
+.core[data-pair] svg:first-child {
+  translate: -22% -18%;
+}
+.core[data-pair] svg:last-child {
+  translate: 22% 18%;
+}
+/* Idle: a slow breath, waiting for the first spell. */
+.orb[data-state="idle"] .core {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    color: rgb(255 248 236 / 0.9);
+    box-shadow:
+      inset 0 0 8px rgb(0 0 0 / 0.6),
+      0 0 16px rgb(255 236 200 / 0.5);
+  }
+}
+.orb[data-state="off"] {
+  opacity: 0.55;
+}
+/* Charged: the heart fills with the element and glows. */
+.orb[data-state="charged"] .ring {
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--el) 70%, #fff),
+    inset 0 -6px 12px rgb(0 0 0 / 0.5),
+    0 0 22px color-mix(in srgb, var(--el) 75%, transparent);
+}
+.orb[data-state="charged"] .core {
+  background: radial-gradient(
+    circle at 40% 35%,
+    var(--el-soft),
+    var(--el) 55%,
+    color-mix(in srgb, var(--el) 45%, #120c07)
+  );
+  color: #fff;
+  box-shadow:
+    0 0 18px var(--el),
+    inset 0 0 6px rgb(255 255 255 / 0.5);
+  animation: sf-pop 0.45s ease-out;
+}
+.orb[data-state="charged"] .core svg {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
+}
+/* Spent: cold stone holding the fused pair. */
+.orb[data-state="spent"] .core {
+  background: radial-gradient(circle at 40% 35%, #9a8b7a, #4a3e33 75%);
+}
+.orb[data-state="spent"] .ring {
+  filter: saturate(0.4) brightness(0.85);
+}
+/* The fusion's burst: one ring per element, played once when the Altar is spent. */
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 3px solid var(--el);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 24px var(--el);
+  opacity: 0;
+  animation: burst 0.9s ease-out;
+}
+.burst + .burst {
+  animation-delay: 0.15s;
+}
+@keyframes burst {
+  from {
+    opacity: 1;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+@media (max-width: 700px) {
+  .orb {
+    --size: 48px;
+  }
+}

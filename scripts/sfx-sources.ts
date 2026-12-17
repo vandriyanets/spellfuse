@@ -1,16 +1,22 @@
 import type { CueId } from '../src/audio/cues';
+import { SEASON_SOUNDS } from './sfx-synth/seasons';
 
 /**
  * Where every sound comes from: files inside the unzipped Kenney packs (all CC0, see public/sfx/CREDITS.md).
  * The order matches the variants: the first file becomes <cue>-1.m4a. `maxSec` trims long files (with a fade).
  * To swap a sound, change the path here and run `pnpm sfx:import <folder with the packs>`.
+ * The few sounds no pack has are synthesized instead (SYNTH_SOURCES, `pnpm sfx:synth`).
  */
 const I = 'kenney_interfaceSounds/Audio/';
 const C = 'kenney_casino-audio/Audio/';
 const R = 'RPGsounds_Kenney/OGG/';
 const J = 'jingleSounds_Kenney/OGG/';
 
-export const SFX_SOURCES: Record<CueId, { files: string[]; maxSec?: number }> = {
+/** Sounds rendered from code by `pnpm sfx:synth` (one variant each). */
+export const SYNTH_SOURCES = SEASON_SOUNDS;
+export type SynthCueId = keyof typeof SYNTH_SOURCES;
+
+export const SFX_SOURCES: Record<Exclude<CueId, SynthCueId>, { files: string[]; maxSec?: number }> = {
   'ui.click': { files: [`${I}click_002.ogg`, `${I}click_003.ogg`, `${I}click_005.ogg`] },
   'ui.hover': { files: [`${I}tick_001.ogg`, `${I}tick_002.ogg`] },
   'ui.back': { files: [`${I}back_002.ogg`, `${I}back_004.ogg`] },

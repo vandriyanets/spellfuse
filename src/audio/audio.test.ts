@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { SFX_SOURCES } from '../../scripts/sfx-sources';
+import { SFX_SOURCES, SYNTH_SOURCES } from '../../scripts/sfx-sources';
 import { getDB } from '../content/db';
 import type { GameEvent } from '../engine/types';
 import { CUE_IDS, CUES, cueFile } from './cues';
@@ -24,7 +24,18 @@ describe('sound files', () => {
   });
 
   it('lists one source per variant', () => {
-    for (const id of CUE_IDS) expect(SFX_SOURCES[id].files.length, id).toBe(CUES[id].variants);
+    for (const id of CUE_IDS) {
+      if (id in SYNTH_SOURCES) expect(CUES[id].variants, id).toBe(1);
+      else expect(SFX_SOURCES[id as keyof typeof SFX_SOURCES].files.length, id).toBe(CUES[id].variants);
+    }
+  });
+
+  it('renders the synthesized sounds cleanly', () => {
+    for (const [id, render] of Object.entries(SYNTH_SOURCES)) {
+      const d = render();
+      expect(d.length, id).toBeGreaterThan(44100);
+      expect(d.every(Number.isFinite), id).toBe(true);
+    }
   });
 });
 

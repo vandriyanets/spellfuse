@@ -7,11 +7,10 @@ import {
   pickCandidates,
   pickSpecOf,
   reactionFor,
-  reactionKeyFor,
   type SourceKind,
 } from '../../../engine';
 import type { GameState, PlayerId, TargetRef } from '../../../engine/types';
-import { card, fusionPartners, reactionKeyOfDraft } from './queries';
+import { card, reactionKeyOfDraft } from './queries';
 import type { Draft, Step } from './types';
 
 function targetStep(
@@ -66,28 +65,11 @@ export function nextStep(
     case 'castSpell': {
       const C = card(db, s, pid, d.uid);
       if (!C) return null;
-      const effects = d.overcharge && C.def.overcharge ? C.def.overcharge.effects : C.def.effects;
-      return targetStep(db, s, pid, effects, 'spell', 'target', t('step.spellTarget'), d.target);
-    }
-    case 'fuse': {
-      if (d.b === undefined)
-        return {
-          t: 'secondSpell',
-          prompt: t('step.secondSpell'),
-          candidates: fusionPartners(db, s, pid, d.a),
-        };
-      const A = card(db, s, pid, d.a);
-      const B = card(db, s, pid, d.b);
-      if (!A || !B) return null;
-      const key = reactionKeyFor(A.def.element, B.def.element);
+      const key = d.fuse ? reactionKeyOfDraft(db, s, pid, d) : null;
       if (key === 'prism' && !d.prism) return { t: 'prism', prompt: t('step.prism') };
-      if (!d.confirmed) return { t: 'confirm', prompt: t('step.confirmFusion') };
-      const effA = d.overA && A.def.overcharge ? A.def.overcharge.effects : A.def.effects;
-      const effB = d.overB && B.def.overcharge ? B.def.overcharge.effects : B.def.effects;
-      const sa = targetStep(db, s, pid, effA, 'spell', 'ta', `${A.def.name}: ${t('step.spellTarget')}`, d.ta);
-      if (sa) return sa;
-      const sb = targetStep(db, s, pid, effB, 'spell', 'tb', `${B.def.name}: ${t('step.spellTarget')}`, d.tb);
-      if (sb) return sb;
+      const effects = d.overcharge && C.def.overcharge ? C.def.overcharge.effects : C.def.effects;
+      const spell = targetStep(db, s, pid, effects, 'spell', 'target', t('step.spellTarget'), d.target);
+      if (spell || !key) return spell;
       const r = reactionFor(db, key, d.prism);
       return r
         ? targetStep(db, s, pid, r.effects, 'reaction', 'tr', `${r.name}: ${t('step.reactionTarget')}`, d.tr)

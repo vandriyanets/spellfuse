@@ -17,6 +17,27 @@ const fresh = newGame(db, {
 const game = { ...fresh, phase: 'main' as const };
 
 describe('presentEvents', () => {
+  it('adds one season splash per action, for the season the wheel ended on', () => {
+    let id = 0;
+    const p = presentEvents(
+      db,
+      game,
+      game,
+      [
+        { t: 'power', player: 0, heroId: 'hero-harvest' },
+        { t: 'season', player: 0, season: 'summer' },
+        { t: 'season', player: 0, season: 'autumn' },
+      ],
+      0,
+      () => ++id,
+    );
+    expect(p.stage.map((x) => [x.type, x.season, x.entry.kind])).toEqual([
+      ['card', undefined, 'power'],
+      ['season', 'autumn', 'power'],
+    ]);
+    expect(p.history[0]!.effects.map((f) => f.text)).toEqual(['Summer began', 'Autumn began']);
+  });
+
   it('turns engine events into floaters, history, a stage spotlight and a lunge', () => {
     let id = 0;
     const p = presentEvents(

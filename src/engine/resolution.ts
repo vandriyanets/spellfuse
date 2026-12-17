@@ -3,6 +3,7 @@ import { type Ctx, cardDef } from './context';
 import { runEffects, unitSource } from './effects';
 import { summon } from './primitives';
 import { alive, findUnit, has, isOver } from './queries/refs';
+import { blessing, buryPerennial } from './seasons';
 import { other, type PlayerId, type Unit } from './types';
 
 export function checkHeroes(ctx: Ctx) {
@@ -37,8 +38,10 @@ export function cleanup(ctx: Ctx) {
     for (const { u, index } of dead) {
       if (isOver(s)) break;
       if (has(u, 'cocoon')) summon(ctx, u.owner, SPIDERLING, unitSource(u, index));
+      buryPerennial(ctx, u);
       const fw = u.effects.filter((e) => e.on === 'farewell');
-      if (fw.length) runEffects(ctx, fw, unitSource(u, index));
+      const times = 1 + (blessing(ctx, u.owner)?.farewellRepeats ?? 0);
+      for (let i = 0; i < times && fw.length && !isOver(s); i++) runEffects(ctx, fw, unitSource(u, index));
       fireGlyphs(ctx, u.owner, 'friendly-unit-faints', { triggerCard: u.cardId });
     }
   }
@@ -71,7 +74,7 @@ export function fireGlyphs(
   }
 }
 
-export function runTriggers(ctx: Ctx, pid: PlayerId, on: 'dawn' | 'dusk' | 'spellsong') {
+export function runTriggers(ctx: Ctx, pid: PlayerId, on: 'dawn' | 'dusk' | 'spellsong' | 'season') {
   const p = ctx.s.players[pid];
   for (const u of p.board.slice()) {
     if (ctx.s.phase !== 'main') return;

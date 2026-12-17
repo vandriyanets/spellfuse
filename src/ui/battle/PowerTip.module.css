@@ -77,3 +77,11 @@
 .status[data-status="ready"] {
   color: var(--ready);
 }
+/* Turn the Page: the next season's Gift, in that season's color. */
+.next {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border-left: 3px solid var(--season);
+  background: color-mix(in srgb, var(--season) 18%, transparent);
+}

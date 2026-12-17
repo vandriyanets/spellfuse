@@ -1,10 +1,15 @@
 import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { reactionFor, reactionKeyFor } from '../../engine';
 import type { CardInst } from '../../engine/types';
 import { CardView } from '../components/card/CardView';
+import { SeasonEmblem } from '../components/season/SeasonEmblem';
+import { seasonLive } from '../components/season/seasonInfo';
 import { flag } from '../kit';
 import { db } from '../store';
+import { altarFuseCost } from './altar/altarQueries';
+import { FuseMark } from './altar/FuseMark';
 import { useBattle } from './BattleContext';
 import { CardActions } from './CardActions';
 import { handCost, isPlayable } from './chips';
@@ -17,18 +22,19 @@ import styles from './Hand.module.css';
  */
 function HandCard({ inst, index, count }: { inst: CardInst; index: number; count: number }) {
   const { t } = useTranslation();
-  const { game, myTurn, draft, step, selected, spellCands, clickHand, setHover, setCostPreview } =
-    useBattle();
+  const { game, me, myTurn, draft, selected, altarHover, clickHand, setHover, setCostPreview } = useBattle();
   const def = db.cards.get(inst.cardId);
   if (!def) return null;
   const isSel = selected === inst.uid;
-  const isPartner = spellCands.includes(inst.uid);
-  const inDraft =
-    draft && 'uid' in draft
-      ? draft.uid === inst.uid
-      : draft?.kind === 'fuse' && (draft.a === inst.uid || draft.b === inst.uid);
+  const inDraft = !!draft && 'uid' in draft && draft.uid === inst.uid;
   const playable = myTurn && !draft && isPlayable(game, inst);
   const cost = handCost(game, inst);
+  // It can fuse with the spell waiting on the Fusion Altar.
+  const altar = myTurn && !draft && altarFuseCost(game, inst) !== null ? me.altar : null;
+  const fuseKey = altar && reactionKeyFor(altar.element, def.element);
+  const fusesTo = fuseKey && (reactionFor(db, fuseKey)?.name ?? t('altar.prism'));
+  // Its "In Winter…" bonus applies right now.
+  const live = seasonLive(def, me.season?.current) ? me.season?.current : undefined;
   const point = (on: boolean) => {
     setHover(on ? def.id : null);
     setCostPreview(on ? cost : null);
@@ -48,8 +54,14 @@ function HandCard({ inst, index, count }: { inst: CardInst; index: number; count
         className={styles.slot}
         data-hand-card={def.id}
         data-playable={flag(playable)}
-        data-candidate={flag(isPartner)}
-        aria-label={`${def.name}, ${t('card.cost', { n: cost })}`}
+        data-fusable={flag(altar)}
+        aria-label={[
+          def.name,
+          t('card.cost', { n: cost }),
+          fusesTo && t('altar.fuses', { reaction: fusesTo }),
+        ]
+          .filter(Boolean)
+          .join(', ')}
         aria-pressed={isSel}
         draggable={myTurn && !draft}
         onDragStart={(e) => e.dataTransfer.setData('text/plain', String(inst.uid))}
@@ -59,16 +71,14 @@ function HandCard({ inst, index, count }: { inst: CardInst; index: number; count
         onFocus={() => point(true)}
         onBlur={() => point(false)}
       >
-        <div className={styles.face}>
-          <CardView
-            def={def}
-            size="lg"
-            cost={cost}
-            playable={playable}
-            selected={isSel || !!inDraft}
-            candidate={isPartner}
-            dim={step?.t === 'secondSpell' && !isPartner && !inDraft}
-          />
+        <div className={styles.face} data-season={live}>
+          <CardView def={def} size="lg" cost={cost} playable={playable} selected={isSel || inDraft} />
+          {altar && <FuseMark altar={altar.element} element={def.element} strong={altarHover === fuseKey} />}
+          {live && (
+            <span className={styles.seasonMark} title={t('season.live')}>
+              <SeasonEmblem season={live} />
+            </span>
+          )}
         </div>
       </button>
       {isSel && myTurn && <CardActions inst={inst} def={def} />}

@@ -13,7 +13,8 @@
     "hushed": "Hushed",
     "ascended": "Ascended",
     "cocoon": "Cocoon",
-    "web": "Web"
+    "web": "Web",
+    "perennial": "Perennial"
   },
   "kwHelp": {
     "guardian": "Enemies must attack Guardians first (Ranged units ignore this).",
@@ -37,7 +38,9 @@
     "equip": "Happens when you equip this weapon.",
     "weapon": "Your hero holds it and can attack once per turn. Each attack costs 1 Durability; units hit back.",
     "cocoon": "When this unit faints, a 1/1 Spiderling takes its place. Doesn't stack.",
-    "web": "Freezes any unit it deals damage to."
+    "web": "Freezes any unit it deals damage to.",
+    "perennial": "When this unit faints, it returns to your hand the next time your Spring begins.",
+    "season": "Happens when your season turns. Only the keeper of the Wheel of the Year has seasons."
   },
   "trigger": {
     "arrive": "Arrive",
@@ -45,7 +48,8 @@
     "dawn": "Dawn",
     "dusk": "Dusk",
     "spellsong": "Spellsong",
-    "equip": "Equip"
+    "equip": "Equip",
+    "season": "When the season turns"
   },
   "glyph": {
     "enemy-unit-played": "When the enemy plays a unit:",
@@ -112,7 +116,12 @@
     "counter": "Counter it.",
     "gainMana": "Gain {{amount}} Mana this turn.",
     "equip": "Equip a {{stats}} {{name}}.",
-    "buffWeapon": "Give your weapon {{stats}}."
+    "buffWeapon": "Give your weapon {{stats}}.",
+    "advanceSeason_one": "Advance the season.",
+    "advanceSeason_other": "Advance the season {{count}} times.",
+    "holdSeason_one": "Your season doesn't turn at your next Dawn.",
+    "holdSeason_other": "Your season doesn't turn for your next {{count}} Dawns.",
+    "seasonGift": "Gain your season's Gift."
   },
   "duration": {
     "turn": " this turn",
@@ -127,7 +136,8 @@
   "cond": {
     "spellsThisTurn": "If you've cast another spell this turn, {{text}}",
     "hasWeapon": "If you have a weapon, {{text}}",
-    "enemyFrozen": "If an enemy unit is frozen, {{text}}"
+    "enemyFrozen": "If an enemy unit is frozen, {{text}}",
+    "season": "{{when}}, {{text}}"
   },
   "overchargeLine": "Overcharge ({{n}}): {{text}}",
   "type": {
@@ -149,6 +159,44 @@
     "air": "Air",
     "arcane": "Arcane",
     "nature": "Nature",
-    "silk": "Silk"
+    "silk": "Silk",
+    "harvest": "Harvest"
+  },
+  "season": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "autumn": "Autumn",
+    "winter": "Winter"
+  },
+  "seasonBegins": {
+    "spring": "When Spring begins",
+    "summer": "When Summer begins",
+    "autumn": "When Autumn begins",
+    "winter": "When Winter begins"
+  },
+  "seasonIn": {
+    "spring": "In Spring",
+    "summer": "In Summer",
+    "autumn": "In Autumn",
+    "winter": "In Winter"
+  },
+  "setSeason": {
+    "spring": "Turn the season to Spring.",
+    "summer": "Turn the season to Summer.",
+    "autumn": "Turn the season to Autumn.",
+    "winter": "Turn the season to Winter."
+  },
+  "seasonBlessing": {
+    "unitHealth": "Units you play get +0/+{{n}}.",
+    "spellDamage": "Your spells deal +{{n}} damage.",
+    "farewellRepeats_one": "Your Farewell effects happen twice.",
+    "farewellRepeats_other": "Your Farewell effects happen {{times}} times.",
+    "duskArmor": "Gain {{n}} Armor at your Dusk."
+  },
+  "seasonGift": {
+    "spring": "Sow",
+    "summer": "Sunbeam",
+    "autumn": "Gather",
+    "winter": "First Frost"
   }
 }

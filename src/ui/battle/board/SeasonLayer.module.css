@@ -1,0 +1,40 @@
+/* Behind the table's content, above the battlefield painting (see Board.module.css). */
+.layer,
+.season,
+.weather,
+.tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.layer {
+  z-index: -1;
+  overflow: hidden;
+}
+.weather {
+  container-type: size;
+}
+/* A light color grade from the edges; the middle stays clear for the cards. */
+.tint {
+  mix-blend-mode: soft-light;
+  background: radial-gradient(ellipse at center, transparent 35%, var(--tint) 100%);
+}
+.season[data-season="spring"] {
+  --tint: rgb(255 170 205 / 0.55);
+}
+.season[data-season="summer"] {
+  --tint: rgb(255 196 70 / 0.6);
+}
+.season[data-season="autumn"] {
+  --tint: rgb(214 96 30 / 0.6);
+}
+.season[data-season="winter"] {
+  --tint: rgb(150 200 255 / 0.65);
+}
+/* Winter also frosts the corners. */
+.season[data-season="winter"] .tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(235 245 255 / 0.22) 100%);
+}

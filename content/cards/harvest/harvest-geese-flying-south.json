@@ -1,0 +1,27 @@
+{
+  "id": "harvest-geese-flying-south",
+  "name": "Geese Flying South",
+  "element": "harvest",
+  "type": "spell",
+  "rarity": "rare",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "summon",
+      "token": "token-goose",
+      "count": 3
+    },
+    {
+      "do": "summon",
+      "token": "token-goose",
+      "if": {
+        "season": "autumn"
+      }
+    }
+  ],
+  "flavor": "They honk the way south every year, in case anyone forgot it.",
+  "art": {
+    "image": "art/cards/harvest-geese-flying-south.png",
+    "prompt": "A V-shaped flock of grey geese with long necks, orange beaks and wide feathered wings, each goose wearing a tiny knitted red scarf, flying low over golden autumn fields and red maple trees, a small hedgehog in a knitted hat waving goodbye to them from the grass"
+  }
+}

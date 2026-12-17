@@ -1,41 +1,26 @@
-import type { CardDef, Effect } from '../../content/schema';
-import { canWield, costOf, pickCandidates, pickSpecOf, type SourceKind, spellCost } from '../../engine';
+import type { CardDef } from '../../content/schema';
+import { infusionText } from '../../content/text';
+import { canWield, costOf, spellCost, spellFusionCost } from '../../engine';
 import type { CardInst, GameState } from '../../engine/types';
 import { db, HUMAN } from '../store';
-import { type Draft, fusionPartners } from './drafts';
+import { type ChipSpec, fusesWithAltar, hasTargets, type T } from './chipSpec';
+import { spellChips } from './spellChips';
 
-/** What a hand card costs right now (spells use the spell-cost rules). */
-export const handCost = (s: GameState, inst: CardInst) => {
-  const def = db.cards.get(inst.cardId);
-  return def?.type === 'spell' ? spellCost(db, s.players[HUMAN], inst) : costOf(db, inst);
-};
-
-/** Whether an effect list with a picked target has at least one valid target. */
-export const hasTargets = (s: GameState, effects: Effect[], kind: SourceKind) => {
-  const spec = pickSpecOf(effects);
-  return !spec || pickCandidates(db, s, HUMAN, spec.target, { kind, filter: spec.filter }).length > 0;
-};
-
-export interface ChipSpec {
-  label: string;
-  disabled?: string;
-  draft?: Draft;
-  primary?: boolean;
-}
+export { type ChipKind, type ChipSpec, handCost, hasTargets } from './chipSpec';
 
 /** The actions offered for a selected hand card. */
-export function chipsFor(
-  s: GameState,
-  inst: CardInst,
-  def: CardDef,
-  t: (k: string, o?: Record<string, unknown>) => string,
-): ChipSpec[] {
+export function chipsFor(s: GameState, inst: CardInst, def: CardDef, t: T): ChipSpec[] {
   const p = s.players[HUMAN];
   const rules = db.rules;
-  const chips: ChipSpec[] = [];
   const notEnough = t('chip.noMana');
-  const infuse = (): ChipSpec => ({
-    label: t('chip.infuse', { n: rules.infusionCost }),
+  const cost = costOf(db, inst);
+  const trait = infusionText(db, def.element);
+  const infuse: ChipSpec = {
+    kind: 'infuse',
+    label: t('rune.infuse'),
+    aria: t('chip.infuse', { n: rules.infusionCost }),
+    cost: rules.infusionCost,
+    note: trait ? t('rune.infuseNote', { trait }) : undefined,
     disabled:
       p.mana < rules.infusionCost
         ? notEnough
@@ -43,75 +28,51 @@ export function chipsFor(
           ? t('step.noUnit')
           : undefined,
     draft: { kind: 'infuse', uid: inst.uid },
-  });
+  };
   if (def.type === 'unit') {
-    const cost = costOf(db, inst);
-    chips.push({
-      label: t('chip.play', { n: cost }),
-      primary: true,
-      disabled:
-        p.mana < cost ? notEnough : p.board.length >= rules.boardSize ? t('chip.boardFull') : undefined,
-      draft: { kind: 'playUnit', uid: inst.uid },
-    });
-  } else if (def.type === 'weapon') {
-    const cost = costOf(db, inst);
-    chips.push({
-      label: t('chip.equip', { n: cost }),
-      primary: true,
-      disabled: !canWield(db, p) ? t('chip.cannotWield') : p.mana < cost ? notEnough : undefined,
-      draft: { kind: 'equip', uid: inst.uid },
-    });
-  } else if (def.type === 'spell') {
-    const cost = spellCost(db, p, inst);
-    chips.push({
-      label: t('chip.cast', { n: cost }),
-      primary: true,
-      disabled:
-        p.mana < cost ? notEnough : !hasTargets(s, def.effects, 'spell') ? t('chip.noTarget') : undefined,
-      draft: { kind: 'castSpell', uid: inst.uid, overcharge: false },
-    });
-    if (def.overcharge) {
-      chips.push({
-        label: t('chip.overcharge', { n: cost, lock: def.overcharge.lock }),
-        disabled:
-          p.mana < cost
-            ? notEnough
-            : !hasTargets(s, def.overcharge.effects, 'spell')
-              ? t('chip.noTarget')
-              : undefined,
-        draft: { kind: 'castSpell', uid: inst.uid, overcharge: true },
-      });
-    }
-    if (!def.noFuse && def.cost > 0) {
-      chips.push({
-        label: t('chip.fuse'),
-        disabled:
-          p.fusionsThisTurn >= rules.fusionsPerTurn
-            ? t('chip.fusedAlready')
-            : !fusionPartners(db, s, HUMAN, inst.uid).length
-              ? t('step.noPartner')
-              : undefined,
-        draft: { kind: 'fuse', a: inst.uid, overA: false, overB: false },
-      });
-    }
-    chips.push(infuse());
-  } else {
-    const cost = costOf(db, inst);
-    chips.push({
-      label: t('chip.setGlyph', { n: cost }),
-      primary: true,
-      disabled:
-        p.mana < cost
-          ? notEnough
-          : p.glyphs.length >= rules.maxGlyphs
-            ? t('chip.glyphsFull')
-            : p.glyphs.some((g) => g.cardId === def.id)
-              ? t('chip.glyphDup')
-              : undefined,
-    });
-    chips.push(infuse());
+    const full = p.board.length >= rules.boardSize;
+    return [
+      {
+        kind: 'play',
+        label: t('rune.play'),
+        aria: t('chip.play', { n: cost }),
+        cost,
+        primary: true,
+        disabled: p.mana < cost ? notEnough : full ? t('chip.boardFull') : undefined,
+        draft: { kind: 'playUnit', uid: inst.uid },
+      },
+    ];
   }
-  return chips;
+  if (def.type === 'weapon') {
+    return [
+      {
+        kind: 'equip',
+        label: t('rune.equip'),
+        aria: t('chip.equip', { n: cost }),
+        cost,
+        primary: true,
+        disabled: !canWield(db, p) ? t('chip.cannotWield') : p.mana < cost ? notEnough : undefined,
+        draft: { kind: 'equip', uid: inst.uid },
+      },
+    ];
+  }
+  if (def.type === 'spell') return [...spellChips(s, inst, def, t), infuse];
+  const glyph: ChipSpec = {
+    kind: 'glyph',
+    label: t('rune.setGlyph'),
+    aria: t('chip.setGlyph', { n: cost }),
+    cost,
+    primary: true,
+    disabled:
+      p.mana < cost
+        ? notEnough
+        : p.glyphs.length >= rules.maxGlyphs
+          ? t('chip.glyphsFull')
+          : p.glyphs.some((g) => g.cardId === def.id)
+            ? t('chip.glyphDup')
+            : undefined,
+  };
+  return [glyph, infuse];
 }
 
 /** Whether a hand card can be used right now (for the green glow). */
@@ -120,7 +81,11 @@ export function isPlayable(s: GameState, inst: CardInst): boolean {
   const def = db.cards.get(inst.cardId);
   if (!def) return false;
   if (def.type === 'unit') return costOf(db, inst) <= p.mana && p.board.length < db.rules.boardSize;
-  if (def.type === 'spell') return spellCost(db, p, inst) <= p.mana && hasTargets(s, def.effects, 'spell');
+  if (def.type === 'spell') {
+    // A spell that only fits the mana as a fusion still counts.
+    const cost = fusesWithAltar(p, def) ? spellFusionCost(db, p, inst) : spellCost(db, p, inst);
+    return cost <= p.mana && hasTargets(s, def.effects, 'spell');
+  }
   if (def.type === 'weapon') return costOf(db, inst) <= p.mana && canWield(db, p);
   return costOf(db, inst) <= p.mana && p.glyphs.length < db.rules.maxGlyphs;
 }

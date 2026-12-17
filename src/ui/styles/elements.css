@@ -27,3 +27,21 @@
   --el: #6b6f8a;
   --el-soft: #e2e3ec;
 }
+[data-el="harvest"] {
+  --el: #b5802a;
+  --el-soft: #f3e3c2;
+}
+
+/* Seasons of the Wheel of the Year (Hazel): any element with data-season gets --season. */
+[data-season="spring"] {
+  --season: #e98fb4;
+}
+[data-season="summer"] {
+  --season: #f0b43c;
+}
+[data-season="autumn"] {
+  --season: #cf6a2c;
+}
+[data-season="winter"] {
+  --season: #7fb6de;
+}

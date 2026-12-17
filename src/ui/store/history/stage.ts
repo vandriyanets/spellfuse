@@ -4,8 +4,9 @@ import type { Banner, EntryKind, HistoryEntry, StageItem } from '../types';
 export type Pacing = 'slow' | 'normal' | 'fast';
 
 /** How long each spotlight stays on the table, per AI speed setting. */
-export const STAGE_MS: Record<'turn' | 'mine' | 'theirs', Record<Pacing, number>> = {
+export const STAGE_MS: Record<'turn' | 'season' | 'mine' | 'theirs', Record<Pacing, number>> = {
   turn: { slow: 1300, normal: 1100, fast: 700 },
+  season: { slow: 1500, normal: 1200, fast: 750 },
   mine: { slow: 1000, normal: 800, fast: 550 },
   theirs: { slow: 1900, normal: 1450, fast: 900 },
 };

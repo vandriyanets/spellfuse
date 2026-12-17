@@ -1,4 +1,4 @@
-import type { Element } from '../../content/schema';
+import type { Element, Season } from '../../content/schema';
 import type { PlayerId, TargetRef } from './state';
 
 export type GameEvent =
@@ -35,4 +35,5 @@ export type GameEvent =
   | { t: 'echo'; player: PlayerId; cardId: string }
   | { t: 'mana'; player: PlayerId; amount: number }
   | { t: 'mulligan'; player: PlayerId; count: number }
+  | { t: 'season'; player: PlayerId; season: Season }
   | { t: 'gameOver'; winner: PlayerId | 'draw' };

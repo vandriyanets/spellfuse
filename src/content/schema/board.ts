@@ -35,6 +35,8 @@ export const SPRITES = [
   'firefly',
   'mote',
   'seed',
+  'petal',
+  'snow',
   'smoke',
 ] as const;
 export type Sprite = (typeof SPRITES)[number];

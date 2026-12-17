@@ -1,0 +1,17 @@
+{
+  "id": "harvest-crocus-beetle",
+  "name": "Crocus Beetle",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "keywords": ["perennial"],
+  "effects": [],
+  "flavor": "Squash it in autumn and it comes back in spring, mildly offended.",
+  "art": {
+    "image": "art/cards/harvest-crocus-beetle.png",
+    "prompt": "A cheerful round beetle with a shiny violet shell patterned like crocus petals and six little legs, climbing out of dark soil between purple crocus flowers in early spring sunshine"
+  }
+}

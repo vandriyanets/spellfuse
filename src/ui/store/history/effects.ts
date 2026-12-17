@@ -1,5 +1,5 @@
 import type { GameEvent } from '../../../engine/types';
-import { tu } from '../../../i18n/core';
+import { tr, tu } from '../../../i18n/core';
 import type { EffectKind, HistoryEffect } from '../types';
 import { cardName, type HistoryCtx, reactionName, refLabel, refSide } from './context';
 
@@ -100,6 +100,8 @@ export function effectFor(c: HistoryCtx, e: GameEvent): Fx | null {
       );
     case 'weaponBuff':
       return fx('weapon', { a: signed(e.attack), d: signed(e.durability) }, { side: e.player }, 'weaponBuff');
+    case 'season':
+      return fx('season', { season: tr(`season.${e.season}`) }, { side: e.player });
     case 'gameOver':
       if (e.winner === 'draw') return fx('gameOver', {}, {}, 'gameDraw');
       return fx('gameOver', {}, { side: e.winner }, e.winner === c.human ? 'won' : 'lost');

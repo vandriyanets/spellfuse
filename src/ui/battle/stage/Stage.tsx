@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useStore } from '../../store';
 import { CardSpotlight } from './CardSpotlight';
+import { SeasonSplash } from './SeasonSplash';
 import styles from './Stage.module.css';
 import { TurnSplash } from './TurnSplash';
 
 /**
- * Spotlights over the table, one at a time: the turn-change splash, and every card the
- * opponent plays (plus your own spells), so nothing happens off-screen.
+ * Spotlights over the table, one at a time: the turn-change splash, a new season, and every
+ * card the opponent plays (plus your own spells), so nothing happens off-screen.
  */
 export function Stage() {
   const item = useStore((s) => s.stage[0]);
@@ -27,6 +28,8 @@ export function Stage() {
         {item &&
           (item.type === 'turn' ? (
             <TurnSplash key={item.id} entry={item.entry} />
+          ) : item.type === 'season' ? (
+            <SeasonSplash key={item.id} item={item} />
           ) : (
             <CardSpotlight key={item.id} item={item} />
           ))}

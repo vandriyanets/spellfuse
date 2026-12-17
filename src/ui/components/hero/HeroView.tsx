@@ -7,10 +7,11 @@ import { flag, useBump } from '../../kit';
 import { db, HUMAN, useStore } from '../../store';
 import { CardArt } from '../card/CardArt';
 import { Floaters } from '../Floaters';
+import { HealthHalo } from './HealthHalo';
 import styles from './HeroView.module.css';
 import { WeaponBadge } from './WeaponBadge';
 
-/** A mage: portrait (clickable when targetable or ready to swing a weapon), Health, Armor, weapon, elements and deck size. */
+/** A mage: portrait (clickable when targetable or ready to swing a weapon) in its Health halo, Health, Armor, weapon, elements and deck size. */
 export function HeroView({
   player,
   candidate,
@@ -52,25 +53,28 @@ export function HeroView({
       data-aimed={aimed}
       style={{ ['--lunge' as string]: player.id === HUMAN ? '-22px' : '22px' }}
     >
-      <button
-        type="button"
-        className={styles.portrait}
-        data-target={key}
-        onClick={onClick}
-        onPointerDown={onPointerDown}
-        aria-label={t('battle.heroLabel', { name: hero.name, hp: player.health, armor: player.armor })}
-        title={canAttack ? t('battle.heroCanAttack') : undefined}
-        disabled={!onClick}
-      >
-        <CardArt
-          className={styles.art}
-          image={hero.art.image}
-          name={hero.name}
-          element={hero.element}
-          size="hero"
-        />
-        <Floaters target={{ kind: 'hero', player: player.id }} />
-      </button>
+      <div className={styles.frame}>
+        <HealthHalo health={player.health} max={player.maxHealth} />
+        <button
+          type="button"
+          className={styles.portrait}
+          data-target={key}
+          onClick={onClick}
+          onPointerDown={onPointerDown}
+          aria-label={t('battle.heroLabel', { name: hero.name, hp: player.health, armor: player.armor })}
+          title={canAttack ? t('battle.heroCanAttack') : undefined}
+          disabled={!onClick}
+        >
+          <CardArt
+            className={styles.art}
+            image={hero.art.image}
+            name={hero.name}
+            element={hero.element}
+            size="hero"
+          />
+          <Floaters target={{ kind: 'hero', player: player.id }} />
+        </button>
+      </div>
       {player.weapon && <WeaponBadge weapon={player.weapon} onHover={onHover} />}
       <div ref={hp} className={styles.hp} aria-hidden>
         {player.health}

@@ -5,7 +5,7 @@ import { Banner } from './Banner';
 import { BattleProvider, useBattleController } from './BattleContext';
 import styles from './BattleScreen.module.css';
 import { BoardLayer, boardStyle } from './board/BoardLayer';
-import { FusionTray } from './FusionTray';
+import { SeasonLayer } from './board/SeasonLayer';
 import { GameOverOverlay } from './GameOverOverlay';
 import { Hand } from './Hand';
 import { Lanes } from './Lanes';
@@ -45,13 +45,13 @@ export function BattleScreen({ battle }: { battle: Battle }) {
           onDrop={onDrop}
         >
           <BoardLayer board={board} />
+          <SeasonLayer />
           <OpponentRow />
           <Lanes />
           <PlayerRow />
           <Hand />
           <AimArrow />
           <StepPrompt />
-          <FusionTray />
           <PrismPicker />
           <Stage />
           <Banner />

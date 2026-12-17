@@ -17,9 +17,10 @@ const st = db.artStyle;
 const groups: [string, (typeof entries)[number][]][] = [
   ['Heroes', entries.filter((e) => e.kind === 'hero')],
   ['Hero powers', entries.filter((e) => e.kind === 'power')],
+  ['Wheel of the Year', entries.filter((e) => e.kind === 'season')],
   ['Battlefields (4:3)', entries.filter((e) => e.kind === 'board')],
   ['Title screens (16:9)', entries.filter((e) => e.kind === 'menu')],
-  ...(['fire', 'water', 'earth', 'air', 'nature', 'arcane'] as const).map(
+  ...(['fire', 'water', 'earth', 'air', 'nature', 'harvest', 'silk', 'arcane'] as const).map(
     (el) =>
       [
         `${el[0]!.toUpperCase()}${el.slice(1)} cards`,

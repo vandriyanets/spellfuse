@@ -152,5 +152,32 @@
       "image": "art/heroes/hero-silk.png",
       "prompt": "A single small fuzzy grey jumping spider dressed as a young seamstress, an animal character with one round furry head, two huge glossy black eyes and a tiny smile, a soft round body and eight slender hairy legs. She wears a hooded indigo cloak embroidered with silver stars and a measuring ribbon, and holds a silver needle trailing a glowing thread of moonlight. A misty moonlit hollow strung with dewy webs behind her"
     }
+  },
+  {
+    "id": "hero-harvest",
+    "name": "Hazel Acornwright",
+    "title": "Keeper of the Turning Year",
+    "element": "harvest",
+    "keepsSeasons": true,
+    "power": {
+      "name": "Turn the Page",
+      "effects": [
+        {
+          "do": "advanceSeason"
+        },
+        {
+          "do": "seasonGift"
+        }
+      ],
+      "art": {
+        "image": "art/powers/power-harvest.png",
+        "prompt": "A small red squirrel with a bushy tail peeking over an old leather almanac lying open on a mossy tree stump, its pressed-leaf pages turning by themselves, a pink petal, a golden sunbeam, a red autumn leaf and a snowflake rising from the pages in a gentle spiral"
+      }
+    },
+    "flavor": "Winter always comes. So does spring. She simply likes to be ready for both.",
+    "art": {
+      "image": "art/heroes/hero-harvest.png",
+      "prompt": "A clever red squirrel scholar with tufted ears and a big bushy tail, wearing a patchwork cloak in blossom pink, summer gold, autumn rust and frost blue, hugging a huge leather almanac bound with twine with a pressed leaf slipping out, sitting in a cozy hollow oak library with jars of acorns and dried herbs, a round window behind her showing half spring blossom and half snowy winter"
+    }
   }
 ]

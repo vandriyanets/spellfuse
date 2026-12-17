@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { canAttack, canHeroAttack } from '../../engine';
 import { HeroView } from '../components/hero/HeroView';
 import { ManaBar } from '../components/mana/ManaBar';
+import { SeasonDial } from '../components/season/SeasonDial';
 import { Button, flag } from '../kit';
 import { AI, HUMAN, useStore } from '../store';
 import { startAimDrag } from './aim/startAimDrag';
@@ -25,6 +26,7 @@ export function OpponentRow() {
         onHover={setHover}
       />
       <HeroPower player={opp} enemy />
+      {opp.season && <SeasonDial wheel={opp.season} enemy />}
       <GlyphSlots player={opp} hidden />
       <div className={styles.spacer} />
       <div className={styles.oppHand} role="img" aria-label={t('battle.enemyHand', { n: opp.hand.length })}>
@@ -69,6 +71,7 @@ export function PlayerRow() {
         onHover={setHover}
       />
       <HeroPower player={me} />
+      {me.season && <SeasonDial wheel={me.season} />}
       <GlyphSlots player={me} onHover={setHover} />
       <div className={styles.spacer} />
       {battle.aiThinking && (

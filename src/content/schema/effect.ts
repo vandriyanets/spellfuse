@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ACTIONS, AUTO_TARGETS, DURATIONS, KEYWORDS, PICK_TARGETS, TRIGGERS } from './constants';
+import { ACTIONS, AUTO_TARGETS, DURATIONS, KEYWORDS, PICK_TARGETS, SEASONS, TRIGGERS } from './constants';
 
 export const EffectSchema = z
   .object({
@@ -16,6 +16,8 @@ export const EffectSchema = z
     durability: z.number().int().optional(),
     keyword: z.enum(KEYWORDS).optional(),
     duration: z.enum(DURATIONS).optional(),
+    /** For setSeason: the season to turn the wheel to. */
+    season: z.enum(SEASONS).optional(),
     /** Limits a picked target: cost / Attack caps, frozen units only, units without a keyword. */
     filter: z
       .object({
@@ -32,6 +34,8 @@ export const EffectSchema = z
         hasWeapon: z.literal(true).optional(),
         /** An enemy unit is frozen. */
         enemyFrozen: z.literal(true).optional(),
+        /** The source's owner is in this season (always false for mages without the Wheel). */
+        season: z.enum(SEASONS).optional(),
       })
       .strict()
       .optional(),

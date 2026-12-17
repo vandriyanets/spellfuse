@@ -9,8 +9,9 @@ const db = getDB();
 
 describe('card database', () => {
   it('has the planned number of draftable cards and rarity spread per element', () => {
-    // Nature is one mage's own element, so it is half the size of the shared ones.
-    const planned = (el: string) => (el === 'nature' ? [5, 4, 2, 1] : [12, 7, 4, 1]);
+    // Nature and Harvest each belong to one mage, so they are half the size of the shared ones.
+    const own = ['nature', 'harvest'];
+    const planned = (el: string) => (own.includes(el) ? [5, 4, 2, 1] : [12, 7, 4, 1]);
     for (const el of ELEMENTS) {
       const cards = db.pool.filter((c) => c.element === el);
       const count = (r: string) => cards.filter((c) => c.rarity === r).length;
@@ -92,8 +93,13 @@ describe('card database', () => {
     expect(off.map((b) => `${b.id} ${b.delta}`)).toEqual([]);
   });
 
+  it('keeps Harvest and the Wheel of the Year for Hazel', () => {
+    expect(db.heroList.filter((h) => h.keepsSeasons).map((h) => h.element)).toEqual(['harvest']);
+    for (const d of db.decks) expect(d.secondary, d.id).not.toBe('harvest');
+  });
+
   it('ships legal starter decks', () => {
-    expect(db.decks).toHaveLength(8);
+    expect(db.decks).toHaveLength(10);
     for (const d of db.decks) expect(deckProblems(db, d.hero, d.secondary, d.cards), d.name).toEqual([]);
   });
 });

@@ -1,0 +1,97 @@
+/*
+ * The charged Altar's combinations: smoked glass edged in the Altar's element (data-el on the
+ * panel), one lit row per Reaction your hand can make, then the other pairs (OtherPairs).
+ * Kept compact: it opens over the left of the lanes.
+ */
+.panel {
+  width: 256px;
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  padding: 9px 10px 10px;
+  border: 1px solid color-mix(in srgb, var(--el) 55%, rgb(255 236 200 / 0.2));
+  border-radius: 14px;
+  background: linear-gradient(rgb(36 26 16 / 0.94), rgb(20 14 9 / 0.94));
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 0.5),
+    0 0 26px -8px var(--el);
+  color: rgb(255 248 236 / 0.92);
+  font-size: 13px;
+  scrollbar-width: thin;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+}
+.title b {
+  display: block;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 15px;
+}
+.title small,
+.lead {
+  color: rgb(255 248 236 / 0.68);
+}
+.sigil {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--el-soft), var(--el));
+  box-shadow: 0 0 12px var(--el);
+  color: #fff;
+}
+.sigil svg {
+  width: 17px;
+  height: 17px;
+}
+.close {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 248 236 / 0.7);
+  cursor: pointer;
+}
+.close:hover {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.close svg {
+  width: 14px;
+  height: 14px;
+}
+.lead {
+  margin: 6px 0 8px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.ready {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.none {
+  margin: 0;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.25);
+  color: rgb(255 248 236 / 0.65);
+  font-size: 12px;
+  font-style: italic;
+}

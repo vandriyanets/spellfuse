@@ -1,6 +1,7 @@
 import type { Ctx } from './context';
 import { drawCards } from './primitives';
 import { cleanup, runTriggers } from './resolution';
+import { blessing, tickWheel } from './seasons';
 import { other, type PlayerId } from './types';
 
 export function startTurn(ctx: Ctx, pid: PlayerId) {
@@ -16,6 +17,7 @@ export function startTurn(ctx: Ctx, pid: PlayerId) {
   p.heroPowerUsed = false;
   p.heroAttacksLeft = 1;
   p.fusionsThisTurn = 0;
+  p.altar = null;
   p.spellsThisTurn = 0;
   p.spellDiscount = 0;
   for (const q of s.players) {
@@ -25,6 +27,8 @@ export function startTurn(ctx: Ctx, pid: PlayerId) {
   ctx.ev.push({ t: 'turn', player: pid, turn: s.turn });
   if (s.turn > 1 || rules.firstTurnDraw) drawCards(ctx, pid, 1);
   cleanup(ctx);
+  tickWheel(ctx, pid);
+  cleanup(ctx);
   runTriggers(ctx, pid, 'dawn');
   cleanup(ctx);
 }
@@ -33,6 +37,11 @@ export function endTurn(ctx: Ctx) {
   const s = ctx.s;
   const pid = s.active;
   const p = s.players[pid];
+  const armor = blessing(ctx, pid)?.duskArmor ?? 0;
+  if (armor) {
+    p.armor += armor;
+    ctx.ev.push({ t: 'armor', player: pid, amount: armor });
+  }
   runTriggers(ctx, pid, 'dusk');
   cleanup(ctx);
   if (s.phase === 'over') return;
@@ -41,6 +50,7 @@ export function endTurn(ctx: Ctx) {
     for (const u of q.board) u.mods = u.mods.filter((m) => m.expires !== 'end-of-turn');
   for (const u of p.board) if (u.frozen && u.frozenTurn < s.turn) u.frozen = false;
   p.locked = 0;
+  p.altar = null; // the Altar cools down at the end of its owner's turn
   if (s.turn >= ctx.db.rules.turnCap * 2) {
     s.phase = 'over';
     s.winner = 'draw';

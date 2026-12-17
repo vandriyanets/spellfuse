@@ -1,4 +1,4 @@
-import type { Effect, Element, Keyword } from '../../content/schema';
+import type { Effect, Element, Keyword, Season } from '../../content/schema';
 
 export type PlayerId = 0 | 1;
 export const other = (p: PlayerId): PlayerId => (p === 0 ? 1 : 0);
@@ -56,6 +56,15 @@ export interface GlyphInst {
   setTurn: number;
 }
 
+/** The Wheel of the Year of a mage who keeps it (Hazel). */
+export interface SeasonState {
+  current: Season;
+  /** Dawns of its keeper until the season turns on its own. */
+  turnsLeft: number;
+  /** Perennial cards that fainted; they return to hand when Spring begins. */
+  buried: string[];
+}
+
 export interface PlayerStats {
   played: string[];
   fusions: number;
@@ -89,13 +98,22 @@ export interface PlayerState {
   fatigue: number;
   heroPowerUsed: boolean;
   weapon: Weapon | null;
+  /** Null for mages without the Wheel of the Year. */
+  season: SeasonState | null;
   /** Hero attacks left this turn (needs a weapon). */
   heroAttacksLeft: number;
   fusionsThisTurn: number;
+  /** The Fusion Altar: the last fusable spell cast this turn, waiting for a partner. */
+  altar: Altar | null;
   spellsThisTurn: number;
   spellDiscount: number;
   mulliganed: boolean;
   stats: PlayerStats;
+}
+
+export interface Altar {
+  cardId: string;
+  element: Element;
 }
 
 export interface GameState {

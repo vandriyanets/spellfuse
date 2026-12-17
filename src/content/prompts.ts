@@ -1,10 +1,10 @@
 import type { ContentDB } from './db';
-import type { BoardDef, CardDef, HeroDef } from './schema';
+import { type BoardDef, type CardDef, type HeroDef, SEASONS } from './schema';
 
 export interface ArtEntry {
   id: string;
   name: string;
-  kind: 'card' | 'token' | 'hero' | 'power' | 'board' | 'menu';
+  kind: 'card' | 'token' | 'hero' | 'power' | 'board' | 'menu' | 'season';
   element: string;
   /** Path relative to /public, e.g. art/cards/fire-ember-newt.png */
   image: string;
@@ -94,12 +94,35 @@ export function menuArtEntry(db: ContentDB, m: ContentDB['menu'][number]): ArtEn
   };
 }
 
+/** The Wheel of the Year: each season's emblem and the texture of its quarter, in their own style. */
+export function seasonArtEntries(db: ContentDB): ArtEntry[] {
+  const st = db.artStyle.seasonStyle;
+  const prompt = (subject: string, framing: string) =>
+    [st.prefix, `Subject: ${subject.trim().replace(/\.?$/, '.')}`, framing, st.suffix].join(' ');
+  return SEASONS.flatMap((s) => {
+    const { art, field } = db.seasons.seasons[s];
+    const entry = (id: string, image: string, text: string): ArtEntry => ({
+      id,
+      name: id,
+      kind: 'season',
+      element: 'harvest',
+      image,
+      prompt: text,
+    });
+    return [
+      entry(`season-${s}`, art.image, prompt(art.prompt, st.emblemSuffix)),
+      entry(`season-${s}-field`, field.image, prompt(field.prompt, st.fieldSuffix)),
+    ];
+  });
+}
+
 export function allArtEntries(db: ContentDB): ArtEntry[] {
   return [
     ...db.menu.map((m) => menuArtEntry(db, m)),
     ...db.boards.flatMap((b) => (b.art ? [boardArtEntry(db, { ...b, art: b.art })] : [])),
     ...db.heroList.map((h) => heroArtEntry(db, h)),
     ...db.heroList.map((h) => powerArtEntry(db, h)),
+    ...seasonArtEntries(db),
     ...db.pool.map((c) => cardArtEntry(db, c)),
     ...[...db.cards.values()].filter((c) => c.token).map((c) => cardArtEntry(db, c)),
   ];

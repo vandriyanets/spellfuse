@@ -1,0 +1,28 @@
+{
+  "id": "harvest-hollow-tree-bear",
+  "name": "Hollow-Tree Bear",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "epic",
+  "cost": 5,
+  "attack": 4,
+  "health": 5,
+  "keywords": ["guardian"],
+  "effects": [
+    {
+      "on": "season",
+      "if": {
+        "season": "spring"
+      },
+      "do": "buff",
+      "attack": 2,
+      "health": 2,
+      "target": "self"
+    }
+  ],
+  "flavor": "Wake him before spring and you will learn several new words.",
+  "art": {
+    "image": "art/cards/harvest-hollow-tree-bear.png",
+    "prompt": "A huge sleepy brown bear wrapped in a patchwork quilt, curled up inside a hollow oak tree, snow resting on the branches outside while the first green buds of spring appear at the doorway"
+  }
+}

@@ -1,0 +1,54 @@
+/* A new season (see SeasonSplash.tsx); --season comes from styles/elements.css. */
+.splash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.glow {
+  position: absolute;
+  width: min(70vw, 620px);
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--season) 70%, transparent),
+    color-mix(in srgb, var(--season) 25%, transparent) 45%,
+    transparent 70%
+  );
+  filter: blur(4px);
+}
+.content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--on-dark);
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.55);
+  text-align: center;
+}
+.emblem {
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  font-size: 54px;
+  box-shadow:
+    0 0 0 3px #6b4a2a,
+    0 0 0 6px var(--gold),
+    0 0 36px var(--season);
+}
+.title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 2.8rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.sub {
+  max-width: 420px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  opacity: 0.9;
+}

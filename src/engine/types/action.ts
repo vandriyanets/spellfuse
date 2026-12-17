@@ -11,7 +11,8 @@ export interface SpellPlay {
 export type Action =
   | { type: 'mulligan'; player: PlayerId; replace: number[] }
   | { type: 'playUnit'; uid: number; slot?: number; target?: TargetRef }
-  | ({ type: 'castSpell' } & SpellPlay)
+  /** fuse: cast as the second half of a fusion with the spell waiting on the Altar. */
+  | ({ type: 'castSpell'; fuse?: boolean; reactionTarget?: TargetRef; prism?: string } & SpellPlay)
   | { type: 'fuse'; a: SpellPlay; b: SpellPlay; reactionTarget?: TargetRef; prism?: string }
   | { type: 'infuse'; uid: number; unit: number; reactionTarget?: TargetRef; prism?: string }
   | { type: 'setGlyph'; uid: number }

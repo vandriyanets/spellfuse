@@ -1,0 +1,159 @@
+/*
+ * Action runes above a selected hand card: dark glass buttons with a sigil in the action's
+ * --tone, a short note and a mana gem. The Fuse rune spans the row and glows in both colors
+ * of its pair (--el-a / --el-b). ActionRune.tsx sets all three inline.
+ */
+.rune {
+  --tone: #8a7a66;
+  display: flex;
+  gap: 4px;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
+}
+.main,
+.alt {
+  border: 1px solid rgb(255 236 200 / 0.28);
+  border-radius: 14px;
+  background: linear-gradient(rgb(52 38 26 / 0.96), rgb(26 18 11 / 0.96));
+  color: var(--on-dark);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    border-color 0.12s,
+    box-shadow 0.12s;
+}
+.main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 6px 5px 5px;
+  text-align: left;
+}
+.main:hover:not(:disabled),
+.alt:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--tone) 60%, #fff);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+.main:focus-visible,
+.alt:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.main:disabled,
+.alt:disabled {
+  cursor: not-allowed;
+}
+.rune[data-off] {
+  opacity: 0.62;
+  filter: grayscale(0.75);
+}
+.rune[data-primary] .main {
+  border-color: var(--gold);
+}
+.sigil {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone) 50%, #fff), var(--tone) 70%);
+  box-shadow:
+    inset 0 -2px 4px rgb(0 0 0 / 0.35),
+    0 0 0 2px rgb(0 0 0 / 0.35);
+  color: #fff;
+}
+.sigil svg {
+  width: 16px;
+  height: 16px;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+.text b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.text small {
+  max-width: 200px;
+  font-size: 11px;
+  color: rgb(255 248 236 / 0.68);
+}
+.gem {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 26px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 13px;
+  background: radial-gradient(circle at 35% 30%, #8fb8e8, var(--mana) 70%);
+  box-shadow: inset 0 -2px 3px rgb(0 0 0 / 0.3);
+  font-size: 14px;
+  font-weight: 800;
+}
+.gem s {
+  font-size: 11px;
+  opacity: 0.7;
+}
+/* Fuse: the whole row, a border in both elements' colors and a slow glow. */
+.rune[data-kind="fuse"] {
+  flex: 1 0 100%;
+}
+.rune[data-kind="fuse"] .main {
+  flex: 1;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(rgb(40 28 18 / 0.97), rgb(22 15 9 / 0.97)) padding-box,
+    linear-gradient(100deg, var(--el-a), var(--el-b)) border-box;
+  animation: fuse-glow 1.8s ease-in-out infinite;
+}
+.rune[data-kind="fuse"][data-off] .main {
+  animation: none;
+}
+@keyframes fuse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px -2px var(--el-a);
+  }
+  50% {
+    box-shadow: 0 0 20px 0 var(--el-b);
+  }
+}
+.rune[data-kind="fuse"] .sigil {
+  width: auto;
+  gap: 2px;
+  padding: 0 7px;
+  border-radius: 15px;
+  background: linear-gradient(100deg, var(--el-a), var(--el-b));
+}
+.rune[data-kind="fuse"] .text b {
+  font-family: var(--serif);
+  font-size: 15px;
+}
+/* Its note is the Reaction's effect. */
+.rune[data-kind="fuse"] .text small {
+  max-width: none;
+}
+/* The ⚡ part of the Fuse rune: the same fusion with Overcharge. */
+.alt {
+  --tone: #d99a2b;
+  flex: none;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: #ffd36b;
+}
+.alt svg {
+  width: 18px;
+  height: 18px;
+}

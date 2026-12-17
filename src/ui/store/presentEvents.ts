@@ -3,7 +3,7 @@ import type { GameEvent, GameState, PlayerId, TargetRef } from '../../engine/typ
 import { tu } from '../../i18n/core';
 import { buildHistory } from './history/build';
 import { reactionName } from './history/context';
-import { type Pacing, stageFor } from './history/stage';
+import { type Pacing, STAGE_MS, stageFor } from './history/stage';
 import type { Banner, Floater, HistoryEntry, StageItem } from './types';
 
 export interface Presentation {
@@ -91,6 +91,17 @@ export function presentEvents(
   }
   out.history = buildHistory(db, before, after, events, human, nextId);
   out.stage = stageFor(out.history, human, pacing, out.banner, nextId);
+  // The wheel turning gets its own splash: one per action, for the season it ended on.
+  const turned = events.findLast((e) => e.t === 'season');
+  const entry = out.history.findLast((h) => h.player === turned?.player) ?? out.history.at(-1);
+  if (turned?.t === 'season' && entry)
+    out.stage.push({
+      id: nextId(),
+      type: 'season',
+      season: turned.season,
+      entry,
+      ms: STAGE_MS.season[pacing],
+    });
   // A banner raised by a spotlighted card is stamped onto that card instead.
   if (out.stage.some((x) => x.stamp)) out.banner = null;
   return out;

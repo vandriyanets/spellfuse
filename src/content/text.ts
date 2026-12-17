@@ -1,35 +1,8 @@
 import { tr } from '../i18n/core';
 import type { ContentDB } from './db';
 import { type CardDef, type Effect, isPickTarget, type Keyword, type ReactionDef } from './schema';
+import { conditionText, countWord, seasonTriggerLines, statsText, targetText } from './textParts';
 import { weaponEffectText } from './weaponText';
-
-const countWord = (n: number) => tr(`num.${n}`, { defaultValue: String(n) });
-
-function statsText(attack: number, health: number) {
-  if (health === 0 && attack !== 0) return tr('stats.attack', { sign: attack > 0 ? '+' : '', n: attack });
-  if (attack === 0 && health !== 0) return tr('stats.health', { n: health });
-  const s = (n: number) => (n >= 0 ? `+${n}` : String(n));
-  return tr('stats.both', { a: s(attack), h: s(health) });
-}
-
-/** Effects whose target is a direct object. Languages with cases translate `target.<x>_acc` for them. */
-const ACCUSATIVE = new Set(['freeze', 'hush', 'bounce', 'destroy', 'transform']);
-
-function targetText(e: Effect, pronoun?: 'it' | 'them') {
-  const t = e.target;
-  if (!t) return '';
-  const context = ACCUSATIVE.has(e.do) ? 'acc' : undefined;
-  if (pronoun) return tr(`target.${pronoun}`, { context });
-  let base =
-    t === 'random-enemy-unit'
-      ? tr('target.random-enemy-unit', { context, count: e.count ?? 1, countWord: countWord(e.count ?? 1) })
-      : e.filter?.frozen
-        ? tr(`target.frozen-${t}`, { context })
-        : tr(`target.${t}`, { context });
-  if (e.filter?.maxCost !== undefined) base = tr('target.maxCost', { base, n: e.filter.maxCost });
-  if (e.filter?.maxAttack !== undefined) base = tr('target.maxAttack', { base, n: e.filter.maxAttack });
-  return base;
-}
 
 const MANY = new Set(['all-enemy-units', 'all-units', 'all-friendly-units', 'all-other-friendly-units']);
 
@@ -88,12 +61,17 @@ export function effectText(db: ContentDB, e: Effect, pronoun?: 'it' | 'them'): s
     case 'buffWeapon':
       text = weaponEffectText(e, tokenDef);
       break;
+    case 'advanceSeason':
+    case 'holdSeason':
+      text = tr(`do.${e.do}`, { count: e.amount || 1 });
+      break;
+    case 'setSeason':
+      text = tr(`setSeason.${e.season}`);
+      break;
     default:
       text = tr(`do.${e.do}`, { target });
   }
-  for (const c of ['spellsThisTurn', 'hasWeapon', 'enemyFrozen'] as const)
-    if (e.if?.[c]) text = tr(`cond.${c}`, { text: text.charAt(0).toLowerCase() + text.slice(1) });
-  return text;
+  return conditionText(e, text);
 }
 
 const GROUPS = new Set(['all-enemy-units', 'all-friendly-units', 'all-other-friendly-units', 'all-units']);
@@ -130,6 +108,7 @@ export function cardRulesText(db: ContentDB, def: CardDef): string[] {
       const list = def.effects.filter((e) => e.on === on);
       if (list.length) lines.push(`${tr(`trigger.${on}`)}: ${effectsText(db, list)}`);
     }
+    lines.push(...seasonTriggerLines(def.effects, (list) => effectsText(db, list)));
   } else if (def.type === 'glyph') {
     lines.push(`${tr(`glyph.${def.glyph!.when}`)} ${effectsText(db, def.effects)}`);
   } else if (def.type === 'weapon') {

@@ -10,7 +10,8 @@
     "air": "Color accents of pale sky blue, cloud white and dandelion silver.",
     "arcane": "Color accents of lavender, twilight violet and starlight silver.",
     "nature": "Color accents of wild rose pink, fresh spring green and honey gold.",
-    "silk": "Color accents of cold moonlit silver, deep indigo and misty slate grey, with the pale glow of dew on spider silk and a few small warm points of lantern or firefly light."
+    "silk": "Color accents of cold moonlit silver, deep indigo and misty slate grey, with the pale glow of dew on spider silk and a few small warm points of lantern or firefly light.",
+    "harvest": "Color accents of wheat gold, apple red and autumn rust, with a touch of blossom pink and frost blue for the turning seasons."
   },
   "elementStyles": {
     "silk": {
@@ -22,5 +23,11 @@
   "heroSuffix": "Character portrait, head and shoulders, facing slightly to the side, framed by a soft vignette.",
   "menuSuffix": "Wide cinematic title-screen illustration: the characters stay small, near the edges or the bottom, and the middle of the picture is calm open space for a game logo and menu buttons.",
   "boardSuffix": "Wide game table background seen from above: an open, uncluttered middle with a soft even texture where cards will lie, details only along the edges, an empty scene with no figures, gentle low contrast.",
-  "powerSuffix": "Ability emblem for a small round button: one bold magical object or spell effect, centered and large, filling most of the frame on a soft glowing round background, simple shapes that read clearly at a tiny size."
+  "powerSuffix": "Ability emblem for a small round button: one bold magical object or spell effect, centered and large, filling most of the frame on a soft glowing round background, simple shapes that read clearly at a tiny size.",
+  "seasonStyle": {
+    "prefix": "Hand-painted storybook watercolor and gouache illustration with delicate ink linework, soft warm light and gentle glowing magic, for a cozy woodland fantasy card game. A still life of plants, flowers, leaves and weather only: no people, no figures, no animals anywhere in the picture.",
+    "emblemSuffix": "Emblem for a small round badge: one big bold object, centered and large, filling most of the frame, painted in rich saturated colors with thick simple shapes, glowing softly against a background in the season's color that fills the whole canvas, so it reads clearly at a tiny size.",
+    "fieldSuffix": "Close-up texture seen from directly above, looking straight down at the ground: an even, dense, all-over scatter that fills the canvas with no focal point, no horizon, no sky, no trees, no path.",
+    "suffix": "A full-bleed painting that fills the whole canvas edge to edge. No text, no letters, no numbers, no frame, no border, no rounded corners, no white margin, no watermark."
+  }
 }

@@ -134,7 +134,7 @@
     "turn4": "Zakończ turę. Działają efekty Zmierzchu, a kopie z Echem znikają.",
     "second": "Gracz, który zaczyna jako drugi, dostaje dodatkową kartę i kartę „{{card}}”.",
     "fusionTitle": "Fuzja czarów",
-    "fusion": "Raz na turę możesz rzucić dwa czary naraz. Fuzja kosztuje sumę ich kosztów minus {{discount}}. Działają oba czary, a potem Reakcja tej pary.",
+    "fusion": "Raz na turę: rzucony czar ładuje Ołtarz fuzji. Następny czar w tej turze możesz z nim połączyć: kosztuje {{discount}} mniej, a gdy zadziała, działa też Reakcja pary. Czar rzucony bez fuzji sam zajmuje miejsce na Ołtarzu.",
     "pair": "Żywioły",
     "reaction": "Reakcja",
     "effect": "Efekt",
@@ -192,14 +192,12 @@
     "play": "Zagraj ({{n}})",
     "cast": "Rzuć ({{n}})",
     "overcharge": "Przeciążenie ({{n}}, blokuje {{lock}})",
-    "overchargeShort": "Przeciążenie (blokuje {{n}})",
-    "fuse": "Fuzja…",
+    "fuse": "Połącz → {{reaction}} ({{n}})",
     "infuse": "Nasyć ({{n}})",
     "setGlyph": "Połóż glif ({{n}})",
     "noMana": "Za mało many",
     "noTarget": "Brak prawidłowego celu",
     "boardFull": "Twoja plansza jest pełna",
-    "fusedAlready": "W tej turze była już fuzja",
     "glyphsFull": "Wszystkie miejsca na glify są zajęte",
     "glyphDup": "Ten glif już leży",
     "equip": "Wyposaż ({{n}})",
@@ -208,8 +206,6 @@
   "step": {
     "arriveTarget": "Wybierz cel efektu Przybycia",
     "spellTarget": "wybierz cel",
-    "secondSpell": "Wybierz drugi czar do fuzji",
-    "confirmFusion": "Połączyć te czary?",
     "prism": "Pryzmat: wybierz dowolną Reakcję",
     "reactionTarget": "wybierz cel Reakcji",
     "infuseUnit": "Wybierz swoją jednostkę do nasycenia",
@@ -218,15 +214,48 @@
     "attackTarget": "Wybierz, co zaatakować",
     "skip": "Pomiń",
     "cancel": "Anuluj",
-    "noPartner": "Brak innego czaru, na którego fuzję cię stać",
     "noUnit": "Nie masz jednostki, którą można nasycić",
     "equipTarget": "Wybierz cel efektu Wyposażenia"
   },
   "fusion": {
-    "reaction": "Reakcja: {{name}}",
-    "pickSecond": "Wybierz drugi czar z ręki.",
-    "cost": "Koszt fuzji: {{n}}",
-    "go": "Połącz!"
+    "reaction": "Reakcja: {{name}}"
+  },
+  "altar": {
+    "name": "Ołtarz fuzji",
+    "label": "Ołtarz",
+    "labelSpent": "Zużyty",
+    "idle": "Rzuć czar, aby naładować Ołtarz. Następny czar w tej turze możesz z nim połączyć: kosztuje {{n}} mniej, a potem działa Reakcja pary. Raz na turę.",
+    "charged": "{{element}} na Ołtarzu",
+    "lead": "Połącz z nim następny czar: −{{n}} many, potem Reakcja pary.",
+    "show": "Kliknij Ołtarz, aby zobaczyć połączenia.",
+    "hide": "Ukryj",
+    "noneReady": "Żaden czar w ręce nie dopełni teraz Reakcji.",
+    "others": "Inne pary",
+    "hint": "Wskaż parę, aby przeczytać jej Reakcję.",
+    "prism": "Pryzmat",
+    "prismText": "Wybierz dowolną Reakcję.",
+    "fuses": "połączy się z Ołtarzem: {{reaction}}",
+    "spent": "Fuzja w tej turze już była",
+    "fused": "Fuzja: {{reaction}}",
+    "recharge": "Ołtarz będzie znów gotowy w następnej turze.",
+    "enemyIdle": "Ołtarz wroga jest pusty.",
+    "enemyCharged": "{{element}} na Ołtarzu wroga",
+    "enemyLead": "Jego następny czar w tej turze może się z nim połączyć.",
+    "enemyFused": "Wróg połączył czary: {{reaction}}"
+  },
+  "rune": {
+    "play": "Zagraj",
+    "cast": "Rzuć",
+    "overcharge": "Przeciążenie",
+    "fuse": "Połącz → {{reaction}}",
+    "infuse": "Nasyć",
+    "equip": "Wyposaż",
+    "setGlyph": "Połóż glif",
+    "charges": "ładuje Ołtarz fuzji",
+    "recharges": "zajmie miejsce na Ołtarzu",
+    "fuseOver": "Połącz z Przeciążeniem (blokuje {{n}})",
+    "locks": "blokuje {{n}} many w nast. turze",
+    "infuseNote": "daje: {{trait}}"
   },
   "banner": {
     "fusion": "Fuzja! {{reaction}}",
@@ -333,7 +362,8 @@
       "fatigueTheirs": "Przeciwnikowi skończyły się karty: obrażenia {{n}}",
       "equip": "Wyposażono: „{{card}}”",
       "weaponBreak": "„{{card}}” pęka",
-      "weaponBuff": "Broń {{a}}/{{d}}"
+      "weaponBuff": "Broń {{a}}/{{d}}",
+      "season": "Nastała pora roku: {{season}}"
     },
     "stage": {
       "you": "Ty",
@@ -346,5 +376,16 @@
       "attack": "atak",
       "infuse": "nasycenie"
     }
+  },
+  "season": {
+    "title": "Koło Roku",
+    "turnsLeft_one": "Zmieni się o następnym świcie",
+    "turnsLeft_few": "Zmieni się za {{count}} świty",
+    "turnsLeft_many": "Zmieni się za {{count}} świtów",
+    "turnsLeft_other": "Zmieni się za {{count}} świtu",
+    "gift": "Dar",
+    "nextGift": "Dalej: {{season}} —",
+    "theirWheel": "{{name}} obraca Koło Roku",
+    "live": "Premia pory roku działa teraz"
   }
 }

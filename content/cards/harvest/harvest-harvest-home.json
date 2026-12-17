@@ -1,0 +1,28 @@
+{
+  "id": "harvest-harvest-home",
+  "name": "Harvest Home",
+  "element": "harvest",
+  "type": "spell",
+  "rarity": "epic",
+  "cost": 4,
+  "effects": [
+    {
+      "do": "buff",
+      "attack": 1,
+      "health": 1,
+      "target": "all-friendly-units"
+    },
+    {
+      "do": "advanceSeason"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "Bring in the sheaves, light the lanterns, and nobody goes home hungry.",
+  "art": {
+    "image": "art/cards/harvest-harvest-home.png",
+    "prompt": "A cozy harvest feast of woodland animals around a long wooden table under an old oak tree: a badger, a hedgehog, a rabbit and a family of field mice in aprons, the table piled with pumpkins, loaves of bread, apples and pies, paper lanterns glowing in the dusk and sheaves of wheat stacked around, no humans"
+  }
+}

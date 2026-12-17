@@ -1,0 +1,28 @@
+{
+  "id": "token-seedling",
+  "name": "Seedling",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "effects": [
+    {
+      "on": "season",
+      "if": {
+        "season": "spring"
+      },
+      "do": "buff",
+      "attack": 1,
+      "health": 1,
+      "target": "self"
+    }
+  ],
+  "token": true,
+  "flavor": "Every spring it remembers it was meant to be a tree.",
+  "art": {
+    "image": "art/tokens/token-seedling.png",
+    "prompt": "A tiny cheerful seedling with two round leaves sprouting from a small clay pot of dark soil, a little field mouse gardener in an apron watering it with a tiny tin watering can, soft morning light and drifting blossom petals"
+  }
+}

@@ -575,6 +575,10 @@
     "name": "Wietrzyk",
     "flavor": "Trochę bryzy, trochę chichotu."
   },
+  "token-seedling": {
+    "name": "Sadzonka",
+    "flavor": "Każdej wiosny przypomina sobie, że miała zostać drzewem."
+  },
   "hero-fire": {
     "name": "Marigold Żarowąs",
     "title": "Strażniczka Latarni przy Piecu",
@@ -826,5 +830,93 @@
   "silk-and-frost": {
     "name": "Jedwab i szron",
     "description": "Moira tka sieć: zamroź wrogów, owiń swoje jednostki Kokonami i ucztuj na zamrożonych."
+  },
+  "harvest-snowdrop-vole": {
+    "name": "Przebiśniegowy nornik",
+    "flavor": "Pierwszy kwiat spod śniegu, ostatni nornik do norki."
+  },
+  "harvest-crocus-beetle": {
+    "name": "Krokusowy chrząszcz",
+    "flavor": "Zgnieć go jesienią, a wiosną wróci, lekko obrażony."
+  },
+  "harvest-chipmunk-hoarder": {
+    "name": "Zapobiegliwy pręgowiec",
+    "flavor": "Zakopał czterysta żołędzi i pamięta, gdzie leży dziewięć z nich."
+  },
+  "harvest-preserve-jar": {
+    "name": "Słoik konfitury",
+    "flavor": "Łyżka lata odłożona na zimowy dzień."
+  },
+  "harvest-midsummer-flare": {
+    "name": "Błysk przesilenia",
+    "flavor": "W najdłuższy dzień roku gryzą nawet słoneczniki."
+  },
+  "harvest-seed-sower-mouse": {
+    "name": "Mysz Siewca",
+    "flavor": "Każda pora roku to pora siewu, jeśli zapytasz właściwą mysz."
+  },
+  "harvest-apple-picker-dormouse": {
+    "name": "Jabłkowa popielica",
+    "flavor": "Jedno do koszyka, jedno dla popielicy, jedno do koszyka…"
+  },
+  "harvest-first-frost-glyph": {
+    "name": "Glif pierwszego przymrozku",
+    "flavor": "W jedną noc cała łąka zmieniła się w koronkę."
+  },
+  "harvest-geese-flying-south": {
+    "name": "Gęsi lecą na południe",
+    "flavor": "Co roku wygęgują drogę na południe, na wypadek gdyby ktoś zapomniał."
+  },
+  "harvest-hollow-tree-bear": {
+    "name": "Niedźwiedź z dziupli",
+    "flavor": "Obudź go przed wiosną, a nauczysz się kilku nowych słów."
+  },
+  "harvest-harvest-home": {
+    "name": "Dożynki",
+    "flavor": "Zwieźcie snopy, zapalcie latarnie, nikt nie wróci do domu głodny."
+  },
+  "harvest-year-stag": {
+    "name": "Jeleń Roku",
+    "flavor": "Gdzie stąpa, wiosna kwitnie, lato dojrzewa, liście opadają i sypie śnieg — w jednym kroku."
+  },
+  "token-buried-acorn": {
+    "name": "Zakopany żołądź",
+    "flavor": "Zapomniany przez pręgowca. Zapamiętany przez ziemię."
+  },
+  "token-goose": {
+    "name": "Gęś",
+    "flavor": "Gę-gę."
+  },
+  "hero-harvest": {
+    "name": "Hazel Żołędziówna",
+    "title": "Strażniczka Koła Roku",
+    "power": "Odwróć kartkę",
+    "flavor": "Zima zawsze przychodzi. Wiosna też. Ona po prostu lubi być gotowa na obie."
+  },
+  "harvest-bonfire": {
+    "name": "Dożynkowe ognisko"
+  },
+  "rain-barrel": {
+    "name": "Beczka deszczówki"
+  },
+  "root-cellar": {
+    "name": "Piwniczka"
+  },
+  "seeds-on-the-wind": {
+    "name": "Nasiona na wietrze"
+  },
+  "hedgerow": {
+    "name": "Żywopłot"
+  },
+  "winter-larder": {
+    "name": "Zimowa spiżarnia"
+  },
+  "turning-year": {
+    "name": "Koło Roku",
+    "description": "Hazel czeka na swoją porę: Byliny i Strażnicy przetrwają zimę, a wiosną wrócą."
+  },
+  "bonfire-night": {
+    "name": "Noc ognisk",
+    "description": "Hazel ściga się z porami roku: błyski przesilenia latem, gęsi jesienią, a pomiędzy nimi tajemne sztuczki."
   }
 }

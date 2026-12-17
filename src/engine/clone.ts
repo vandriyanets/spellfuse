@@ -16,6 +16,7 @@ const clonePlayer = (p: PlayerState): PlayerState => ({
   glyphs: p.glyphs.slice(),
   graveyard: p.graveyard.slice(),
   weapon: p.weapon && { ...p.weapon, keywords: p.weapon.keywords.slice() },
+  season: p.season && { ...p.season, buried: p.season.buried.slice() },
   stats: {
     ...p.stats,
     played: p.stats.played.slice(),

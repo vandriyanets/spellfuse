@@ -1,0 +1,22 @@
+{
+  "id": "harvest-year-stag",
+  "name": "The Year-Stag",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "legendary",
+  "cost": 7,
+  "attack": 5,
+  "health": 6,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "advanceSeason",
+      "amount": 4
+    }
+  ],
+  "flavor": "Where it walks, spring blooms, summer ripens, leaves fall and snow settles, all in a single step.",
+  "art": {
+    "image": "art/cards/harvest-year-stag.png",
+    "prompt": "A majestic white stag with enormous branching antlers, each tine bearing a different season: pink blossoms, green summer leaves, red autumn leaves and icicles, walking through a forest that turns from spring to winter behind it, a tiny wide-eyed rabbit in a scarf watching in awe from the ferns"
+  }
+}

@@ -86,6 +86,22 @@ const specs: {
     description:
       'Moira spins her web: freeze the enemy, wrap your units in Cocoons, feast on what is frozen.',
   },
+  {
+    id: 'turning-year',
+    name: 'Turning Year',
+    main: 'harvest',
+    secondary: 'earth',
+    description:
+      'Hazel waits for her season: Perennials and Guardians outlast the winter and come back in spring.',
+  },
+  {
+    id: 'bonfire-night',
+    name: 'Bonfire Night',
+    main: 'harvest',
+    secondary: 'fire',
+    description:
+      'Hazel races the seasons: Midsummer Flares in Summer, Geese in Autumn, and Arcane tricks in between.',
+  },
 ];
 
 const decks: DeckDef[] = specs.map((s) => ({

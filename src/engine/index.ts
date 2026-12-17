@@ -7,7 +7,15 @@ import { viewFor } from './view';
 
 export { applyAction } from './apply';
 export { RuleError, type SourceKind } from './context';
-export { costOf, fusionCost, reactionFor, reactionKeyFor, spellCost } from './queries/costs';
+export {
+  canFuse,
+  costOf,
+  fusionCost,
+  reactionFor,
+  reactionKeyFor,
+  spellCost,
+  spellFusionCost,
+} from './queries/costs';
 export { alive, atk, attunementOf, findUnit, has, heroRef, isOver, sameRef, unitRef } from './queries/refs';
 export {
   attackTargets,

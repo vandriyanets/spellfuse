@@ -15,6 +15,8 @@ export function useBattleController(battle: Battle) {
   /** A mana cost the player is pointing at (hand card, hero power), previewed on the mana bar. */
   const [costPreview, setCostPreview] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  /** The Reaction key of the Fusion Altar combination being pointed at (lights its hand spells). */
+  const [altarHover, setAltarHover] = useState<string | null>(null);
   const game = battle.game;
   const me = game.players[HUMAN];
   const opp = game.players[AI];
@@ -22,7 +24,6 @@ export function useBattleController(battle: Battle) {
   const step: Step | null = draft && myTurn ? nextStep(db, game, HUMAN, draft, t) : null;
   const targets: TargetRef[] = step?.t === 'target' ? step.candidates : [];
   const unitCands = step?.t === 'unit' ? step.candidates : [];
-  const spellCands = step?.t === 'secondSpell' ? step.candidates : [];
   const isCand = (r: TargetRef) => targets.some((c) => sameRef(c, r));
 
   const clickUnit = (uid: number, mine: boolean) => {
@@ -41,10 +42,6 @@ export function useBattleController(battle: Battle) {
       beginDraft({ kind: 'heroAttack' });
   };
   const clickHand = (uid: number) => {
-    if (step?.t === 'secondSpell') {
-      if (spellCands.includes(uid)) fillDraft('b', uid);
-      return;
-    }
     if (!draft && myTurn) selectCard(selected === uid ? null : uid);
   };
   /** Dropping a hand card on the table plays it like its main action. */
@@ -72,13 +69,14 @@ export function useBattleController(battle: Battle) {
     step,
     isCand,
     unitCands,
-    spellCands,
     hover,
     setHover,
     costPreview,
     setCostPreview,
     dragOver,
     setDragOver,
+    altarHover,
+    setAltarHover,
     clickUnit,
     clickHero,
     clickHand,

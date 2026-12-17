@@ -1,6 +1,6 @@
 import type { StateCreator } from 'zustand';
 import type { Difficulty } from '../../ai';
-import type { SecondaryElement } from '../../content/schema';
+import type { Season, SecondaryElement } from '../../content/schema';
 import type { GameState, PlayerId, TargetRef } from '../../engine/types';
 import type { ArenaSlice } from './arenaSlice';
 import type { BattleSlice } from './battleSlice';
@@ -81,6 +81,7 @@ export type EffectKind =
   | 'glyph'
   | 'countered'
   | 'weapon'
+  | 'season'
   | 'gameOver';
 
 /** One consequence of an action, for the history popover. */
@@ -124,11 +125,14 @@ export interface HistoryEntry {
   effects: HistoryEffect[];
 }
 
-/** What the table spotlights next: a turn splash or a played card. */
+/** What the table spotlights next: a turn splash, a played card or a new season. */
 export interface StageItem {
   id: number;
-  type: 'turn' | 'card';
+  type: 'turn' | 'card' | 'season';
+  /** For a season item: the action it happened in. */
   entry: HistoryEntry;
+  /** For a season item: the season that began (the last one, if the wheel turned several times). */
+  season?: Season;
   /** Big stamp across the card (Countered!, Ascended!). */
   stamp?: string;
   ms: number;

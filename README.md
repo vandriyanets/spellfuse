@@ -3,7 +3,7 @@
 A cozy, turn-based card battler of elemental magic, played in the browser against AI opponents.
 Mages of the woodland vale of Hollowmere combine their cards in two ways:
 
-- **Spell Fusion:** cast two spells as one, and their elements set off a Reaction.
+- **Spell Fusion:** a spell charges the Fusion Altar; fuse your next spell with it, and their elements set off a Reaction.
 - **Unit Infusion:** pour a spell into a unit. Infusing two different elements makes it **Ascend**.
 
 - **Modes:** Quick Match (7 starter decks) and **Arena Draft** (draft 30 cards, play until 7 wins or 3 losses).
@@ -14,9 +14,10 @@ Mages of the woodland vale of Hollowmere combine their cards in two ways:
 - **Title screens:** the main menu opens on a random painting of the heroes (campfire, lantern path,
   millpond, briar gate, starfall), slowly drifting with motes of light.
 - **AI opponents:** Easy / Normal / Hard. The AI runs in a Web Worker and only sees what a player could see.
-- **Cards:** 156 cards across Fire, Water, Earth, Air, Arcane, Nature and Silk, plus heroes and tokens, all in a JSON database (`content/`).
+- **Cards:** 168 cards across Fire, Water, Earth, Air, Arcane, Nature, Silk and Harvest, plus heroes and tokens, all in a JSON database (`content/`).
 - **Weapons:** Bramwell, the Nature mage, equips weapons and attacks with his hero; units hit back.
 - **Silk:** Moira, the Silk mage, wraps units in Cocoons (a 1/1 Web Spiderling takes a fallen unit's place) and freezes with Web.
+- **Harvest:** Hazel, the Harvest mage, keeps the Wheel of the Year: each season helps her in its own way, and Perennials come back every Spring.
 - **Art:** every card has an image prompt. Until you add an image, a styled text placeholder is shown.
 
 ## Getting started
@@ -41,6 +42,7 @@ pnpm dev            # → http://localhost:5173
 | `pnpm cards:prompts`                       | Write `content/PROMPTS.md` + `prompts.csv` for missing images (`--all` for every image)                                                |
 | `pnpm cards:images`                        | Generate the next 5 missing images with `imagegen` (`--limit N`, `--only id,id`, `--model`, `--provider mflux` for local, `--dry-run`) |
 | `pnpm sfx:import <packs>`                  | Rebuild `public/sfx/` from the unzipped Kenney audio packs (sources in `scripts/sfx-sources.ts`)                                       |
+| `pnpm sfx:synth`                           | Re-render the synthesized sounds (the Wheel of the Year turning; recipes in `scripts/sfx-synth/`)                                      |
 | `pnpm sim`                                 | AI-vs-AI balance report → `reports/` (`--mode decks\|arena\|ladder`, `--games N`, `--set rule=value`)                                  |
 | `pnpm tsx scripts/build-decks.ts --tune`   | Rebuild the starter decks, choosing the most balanced build by simulation                                                              |
 | `pnpm smoke`                               | After `pnpm build`: drives the real UI in your installed Chrome (headless) and saves screenshots                                       |
@@ -86,7 +88,7 @@ scripts/            cards-check, cards-prompts, patch-cards, sim, build-decks, s
 
 ## Playing
 
-- **Your turn:** click a card in your hand to see what you can do with it: Play / Cast / Overcharge / Fuse… / Infuse / Set Glyph. You can also drag a card onto the table.
+- **Your turn:** click a card in your hand to see what you can do with it: Play / Cast / Overcharge / Fuse / Infuse / Set Glyph. After you cast a spell, the Fusion Altar on the left lights up and shows which spells in your hand complete a Reaction. You can also drag a card onto the table.
 - **Attacking:** drag a glowing unit (or your hero, while it holds a weapon) onto its target, or click it, then the target. A Hero Power that needs a target drags the same way. Releasing a drag anywhere else cancels it.
 - **Controls:** right-click or **Esc** cancels, **E** ends the turn, keys **1–9** select hand cards, **− / +** resize the board's cards.
 - **Sizes:** the two toggles at the bottom of the battle sidebar set the board card size and the hero size (portrait, weapon and Hero Power); both are also in Settings.

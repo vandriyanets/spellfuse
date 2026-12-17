@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { infusionText } from '../../content/text';
+import { reactionFor } from '../../engine';
 import { Button } from '../kit';
-import { db, useStore } from '../store';
+import { db, HUMAN, useStore } from '../store';
 import { useAim } from './aim/aimStore';
 import { useBattle } from './BattleContext';
-import type { Step } from './drafts';
+import { reactionKeyOfDraft, type Step } from './drafts';
 import styles from './PromptBar.module.css';
 
 /** "Choose a target" bar with Skip (for optional steps) and Cancel. */
@@ -31,20 +32,24 @@ export function PromptBar({ step, prefix, suffix }: { step: Step; prefix?: React
   );
 }
 
-/** The prompt for the current step of a non-fusion action (fusions show their own tray). */
+/** The prompt for the current step of an action (a fused spell's names its Reaction first). */
 export function StepPrompt() {
   const { t } = useTranslation();
-  const { step, draft, me } = useBattle();
+  const { step, draft, me, game } = useBattle();
   // Mid-drag the arrow already says "pick a target"; the bar would sit on top of it.
   const aiming = useAim((s) => s.from !== null);
-  if (!step || draft?.kind === 'fuse' || aiming) return null;
-  if (step.t !== 'target' && step.t !== 'unit' && step.t !== 'secondSpell') return null;
+  if (!step || aiming) return null;
+  if (step.t !== 'target' && step.t !== 'unit') return null;
+  const fused = draft?.kind === 'castSpell' && draft.fuse && step.t === 'target' && step.field === 'target';
+  const key = fused ? reactionKeyOfDraft(db, game, HUMAN, draft) : null;
+  const reaction = key ? reactionFor(db, key, draft?.kind === 'castSpell' ? draft.prism : undefined) : null;
   const infusing =
     draft?.kind === 'infuse' && step.t === 'unit' ? me.hand.find((c) => c.uid === draft.uid) : null;
   const def = infusing && db.cards.get(infusing.cardId);
   return (
     <PromptBar
       step={step}
+      prefix={reaction ? `${t('fusion.reaction', { name: reaction.name })} · ` : undefined}
       suffix={
         def && (
           <span className={styles.hint}>

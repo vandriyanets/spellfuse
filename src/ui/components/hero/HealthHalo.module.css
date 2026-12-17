@@ -1,0 +1,127 @@
+/*
+ * Health halo around the hero portrait (HeroView): a soft dark band just outside the portrait's border
+ * holding one glossy pastille per Health. Colors follow the game palette: moss (--good), honey (--gold),
+ * brick (--bad, like the Health badge). Sits under the portrait, so target / aim rings stay on top.
+ */
+.halo {
+  --bead: calc(var(--portrait) * 0.072);
+  /* Bead centers: just outside the 4px border and the 5px target ring. */
+  --orbit: calc(var(--portrait) / 2 + 3px + var(--bead) / 2);
+  --reach: calc(3px + var(--bead) + 1.5px);
+  --hi: #eef5d8;
+  --mid: #9cc46c;
+  --lo: #4f7f3a;
+  --glow: rgb(170 214 120 / 0.55);
+  position: absolute;
+  inset: calc(-1 * var(--reach));
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--bead) - 4px),
+    rgb(36 24 14 / 0.42) calc(100% - var(--bead) - 3px) calc(100% - 1px),
+    transparent
+  );
+}
+.halo[data-level="low"] {
+  --hi: #fff4d6;
+  --mid: #ecc067;
+  --lo: #b07e26;
+  --glow: rgb(240 196 104 / 0.55);
+}
+.halo[data-level="critical"] {
+  --hi: #ffe1d8;
+  --mid: #ec8a78;
+  --lo: #b2463a;
+  --glow: rgb(240 138 124 / 0.8);
+}
+.bead {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--bead);
+  height: var(--bead);
+  border-radius: 50%;
+  translate: calc(var(--x) * var(--orbit) - 50%) calc(var(--y) * var(--orbit) - 50%);
+  /* Empty socket. */
+  background: rgb(20 12 6 / 0.55);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(255 248 236 / 0.18);
+}
+.bead[data-on] {
+  background: radial-gradient(circle at 35% 30%, var(--hi) 0 18%, var(--mid) 48%, var(--lo) 88%);
+  box-shadow:
+    0 0 0 1px rgb(255 248 236 / 0.75),
+    0 0 5px var(--glow),
+    0 1px 2px rgb(30 15 5 / 0.5);
+}
+/* A glint runs around the lit pastilles every few seconds. */
+.bead[data-on]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffdf4 0 30%, transparent 75%);
+  opacity: 0;
+  animation: glint 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 55ms);
+}
+@keyframes glint {
+  4% {
+    opacity: 0.95;
+  }
+  12% {
+    opacity: 0;
+  }
+}
+/* Under 10: the pastilles beat like a heart and the band throbs red. */
+.halo[data-level="critical"] .bead[data-on] {
+  animation: beat 1.1s ease-in-out infinite;
+}
+.halo[data-level="critical"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--bead) - 5px),
+    rgb(214 84 66 / 0.55) calc(100% - var(--bead) - 3px) calc(100% - 1px),
+    transparent
+  );
+  opacity: 0;
+  animation: throb 1.1s ease-in-out infinite;
+}
+@keyframes beat {
+  0%,
+  45%,
+  100% {
+    scale: 1;
+  }
+  12% {
+    scale: 1.3;
+    filter: drop-shadow(0 0 4px var(--glow));
+  }
+  28% {
+    scale: 1.15;
+  }
+}
+@keyframes throb {
+  12% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bead[data-on]::after,
+  .halo[data-level="critical"] .bead[data-on] {
+    animation: none;
+  }
+  .halo[data-level="critical"]::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}

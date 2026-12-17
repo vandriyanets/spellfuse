@@ -1,0 +1,22 @@
+{
+  "id": "harvest-preserve-jar",
+  "name": "Preserve Jar",
+  "element": "harvest",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 1,
+  "effects": [
+    {
+      "do": "holdSeason"
+    },
+    {
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "A spoonful of summer, saved for a winter's day.",
+  "art": {
+    "image": "art/cards/harvest-preserve-jar.png",
+    "prompt": "A glass jar of golden apricot preserves with a red gingham cloth lid tied with twine, glowing warmly with a trapped summer sunbeam on a wooden pantry shelf beside dried herbs, a small field mouse in an apron standing on tiptoe to reach it"
+  }
+}

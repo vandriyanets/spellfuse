@@ -65,6 +65,33 @@
     rotate(calc(var(--k) * var(--fan))) scale(var(--s));
   transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.face[data-season] {
+  animation: season-live 2.2s ease-in-out infinite;
+}
+@keyframes season-live {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px var(--season)) drop-shadow(0 0 6px var(--season));
+  }
+  50% {
+    filter: drop-shadow(0 0 3px var(--season)) drop-shadow(0 0 16px var(--season));
+  }
+}
+/* Its season bonus applies now: a season medallion on top of the card (the hand is drawn at --s scale). */
+.seasonMark {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  translate: -50% 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 26px;
+  box-shadow:
+    0 0 0 2px #6b4a2a,
+    0 0 0 4px var(--gold, #e9c46a),
+    0 0 14px var(--season);
+}
 .face [data-card][data-size] {
   --w: var(--zoom-w);
 }

@@ -1,0 +1,144 @@
+/*
+ * Each element moves the charged Altar its own way: a layer between the stone ring and the
+ * heart (the orb's fx span, ::before / ::after), picked by the orb's data-el. The span carries
+ * the .fx class of both files (class names are per file).
+ * Colors come from --el / --el-soft. Fire, Water, Earth and Air here; the rest in AltarFxMore.
+ */
+.fx {
+  position: absolute;
+  inset: -6px;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.fx::before,
+.fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+/* A ring-shaped window over the stone, for the gradient effects. */
+.fx::before {
+  mask: radial-gradient(circle, transparent 52%, #000 56% 68%, transparent 74%);
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Fire: flame tongues licking around the ring, embers rising. */
+[data-el="fire"] > .fx::before {
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--el) 70%, #ffcf6b) 0 9deg,
+    transparent 9deg 30deg
+  );
+  filter: blur(1.5px);
+  animation:
+    spin 7s linear infinite,
+    flicker 0.32s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from {
+    scale: 0.95;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.07;
+    opacity: 1;
+  }
+}
+[data-el="fire"] > .fx::after {
+  inset: 18%;
+  background:
+    radial-gradient(circle at 30% 70%, #ffd27a 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 62%, #ffae55 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 50% 85%, #fff0c0 0 1.5px, transparent 2.5px);
+  animation: rise 1.4s ease-out infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 30%;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -110%;
+  }
+}
+
+/* Water: ripples spreading from the heart. */
+[data-el="water"] > .fx::before,
+[data-el="water"] > .fx::after {
+  mask: none;
+  border: 2px solid var(--el-soft);
+  animation: ripple 2.4s ease-out infinite;
+}
+[data-el="water"] > .fx::after {
+  animation-delay: 1.2s;
+}
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+    scale: 0.75;
+  }
+  to {
+    opacity: 0;
+    scale: 1.55;
+  }
+}
+
+/* Earth: a heavy stone ring turning slowly, with a thud every few seconds. */
+[data-el="earth"] > .fx::before {
+  mask: none;
+  inset: 3px;
+  border: 4px dashed color-mix(in srgb, var(--el) 65%, #d8c39a);
+  animation:
+    spin 26s linear infinite,
+    quake 2.6s ease-in-out infinite;
+}
+[data-el="earth"] > .fx::after {
+  animation: thud 2.6s ease-out infinite;
+}
+@keyframes quake {
+  0%,
+  70%,
+  100% {
+    translate: 0 0;
+  }
+  74% {
+    translate: -2px 1px;
+  }
+  78% {
+    translate: 2px 0;
+  }
+  82% {
+    translate: -1px 0;
+  }
+}
+@keyframes thud {
+  0%,
+  72% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--el) 80%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+/* Air: two gusts whirling in opposite directions. */
+[data-el="air"] > .fx::before,
+[data-el="air"] > .fx::after {
+  background: conic-gradient(transparent 0 50%, var(--el-soft) 72%, transparent 78% 100%);
+  animation: spin 1.3s linear infinite;
+}
+[data-el="air"] > .fx::after {
+  inset: 7px;
+  mask: radial-gradient(circle, transparent 58%, #000 62% 70%, transparent 74%);
+  animation-duration: 2s;
+  animation-direction: reverse;
+}

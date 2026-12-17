@@ -26,6 +26,24 @@
   gap: 12px;
   justify-items: center;
 }
+.heroGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+/* Hero tiles stand upright: big portrait on top, name and power below. */
+.heroGrid > [data-pick] {
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: center;
+  min-width: 0;
+  padding: 16px 12px 14px;
+}
+.heroGrid > [data-pick] > div:last-child {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
 .cell {
   position: relative;
   animation: sf-rise 0.35s ease-out backwards;

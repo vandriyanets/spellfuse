@@ -1,9 +1,12 @@
 import type { ContentDB } from '../../content/db';
 import type { CardDef } from '../../content/schema';
-import { fusionCost, reactionFor, reactionKeyFor } from '../../engine';
+import { fusionCost, reactionFor, reactionKeyFor, spellFusionCost } from '../../engine';
 import type { Action, GameState } from '../../engine/types';
 import type { CandidateOptions } from '.';
 import { targetsFor } from './targets';
+
+/** A few strong Reactions to try for Arcane + Arcane (Prism). */
+const PRISMS = ['fire+fire', 'water+water', 'earth+earth', 'fire+earth'];
 
 /** Every affordable pair of fusable spells, with a few ranked targets for each part and the Reaction. */
 export function fusionActions(
@@ -26,9 +29,7 @@ export function fusionActions(
       const tB = targetsFor(db, s, pid, B.def.effects, 'spell', opts.fusionTargetLimit);
       if (!tA || !tB) continue;
       const key = reactionKeyFor(A.def.element, B.def.element);
-      const prisms =
-        key === 'prism' ? ['fire+fire', 'water+water', 'earth+earth', 'fire+earth'] : [undefined];
-      for (const prism of prisms) {
+      for (const prism of key === 'prism' ? PRISMS : [undefined]) {
         const r = reactionFor(db, key, prism);
         if (!r) continue;
         const tR = targetsFor(db, s, pid, r.effects, 'reaction', 2) ?? [undefined];
@@ -44,6 +45,37 @@ export function fusionActions(
               });
             }
           }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Spells that can fuse with the one waiting on the Altar (the second half of a two-step fusion). */
+export function altarActions(
+  db: ContentDB,
+  s: GameState,
+  spells: { uid: number; def: CardDef }[],
+  opts: CandidateOptions,
+): Action[] {
+  const out: Action[] = [];
+  const pid = s.active;
+  const p = s.players[pid];
+  if (!p.altar) return out;
+  for (const B of spells) {
+    const inst = p.hand.find((c) => c.uid === B.uid)!;
+    if (spellFusionCost(db, p, inst) > p.mana) continue;
+    const tB = targetsFor(db, s, pid, B.def.effects, 'spell', opts.fusionTargetLimit);
+    if (!tB) continue;
+    const key = reactionKeyFor(p.altar.element, B.def.element);
+    for (const prism of key === 'prism' ? PRISMS : [undefined]) {
+      const r = reactionFor(db, key, prism);
+      if (!r) continue;
+      const tR = targetsFor(db, s, pid, r.effects, 'reaction', 2) ?? [undefined];
+      for (const target of tB) {
+        for (const reactionTarget of tR) {
+          out.push({ type: 'castSpell', uid: B.uid, target, fuse: true, reactionTarget, prism });
         }
       }
     }

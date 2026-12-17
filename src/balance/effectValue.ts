@@ -117,6 +117,19 @@ export function effectValue(db: ContentDB, e: Effect): number {
     case 'buffWeapon':
       v = 1.2 * ((e.attack ?? 0) + (e.durability ?? 0));
       break;
+    // Season effects: first guesses, to be checked by simulation once Harvest cards exist.
+    case 'advanceSeason':
+      v = 1.5 * (n || 1);
+      break;
+    case 'setSeason':
+      v = 1.5;
+      break;
+    case 'holdSeason':
+      v = 1 * (n || 1);
+      break;
+    case 'seasonGift':
+      v = 1.5;
+      break;
   }
   return e.if ? v * 0.6 : v;
 }

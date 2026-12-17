@@ -1,4 +1,14 @@
-import { Droplet, Flame, Flower2, type LucideProps, Sparkles, Spool, Sprout, Wind } from 'lucide-react';
+import {
+  Droplet,
+  Flame,
+  Flower2,
+  type LucideProps,
+  Sparkles,
+  Spool,
+  Sprout,
+  Wheat,
+  Wind,
+} from 'lucide-react';
 import type { Element } from '../../../content/schema';
 
 const ICONS = {
@@ -9,6 +19,7 @@ const ICONS = {
   arcane: Sparkles,
   nature: Flower2,
   silk: Spool,
+  harvest: Wheat,
 } as const;
 
 export function ElementIcon({ element, ...props }: { element: Element } & LucideProps) {

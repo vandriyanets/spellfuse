@@ -8,14 +8,12 @@ export function toAction(d: Draft): Action {
     case 'playUnit':
       return { type: 'playUnit', uid: d.uid, slot: d.slot, target: opt(d.target) };
     case 'castSpell':
-      return { type: 'castSpell', uid: d.uid, overcharge: d.overcharge || undefined, target: opt(d.target) };
-    case 'fuse':
       return {
-        type: 'fuse',
-        a: { uid: d.a, target: opt(d.ta), overcharge: d.overA || undefined },
-        b: { uid: d.b!, target: opt(d.tb), overcharge: d.overB || undefined },
-        reactionTarget: opt(d.tr),
-        prism: d.prism,
+        type: 'castSpell',
+        uid: d.uid,
+        overcharge: d.overcharge || undefined,
+        target: opt(d.target),
+        ...(d.fuse ? { fuse: true, prism: d.prism, reactionTarget: opt(d.tr) } : {}),
       };
     case 'infuse':
       return { type: 'infuse', uid: d.uid, unit: d.unit!, reactionTarget: opt(d.tr), prism: d.prism };

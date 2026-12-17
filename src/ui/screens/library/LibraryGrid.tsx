@@ -23,7 +23,7 @@ export function LibraryGrid({
 }) {
   const { t } = useTranslation();
   return (
-    <div className={styles.grid} data-stagger>
+    <div className={heroes ? styles.heroGrid : styles.grid} data-stagger>
       {heroes
         ? db.heroList.map((h) => (
             <PickButton
@@ -32,7 +32,7 @@ export function LibraryGrid({
               sub={h.power.name}
               element={h.element}
               pressed={selected === h.id}
-              icon={<MiniPortrait hero={h} />}
+              icon={<MiniPortrait hero={h} size={104} large />}
               onClick={() => onSelect(h.id)}
             />
           ))

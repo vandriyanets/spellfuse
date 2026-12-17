@@ -132,7 +132,7 @@
     "turn4": "End your turn. Dusk effects happen and Echo copies fade away.",
     "second": "The player who goes second starts with an extra card and a {{card}}.",
     "fusionTitle": "Spell Fusion",
-    "fusion": "Once per turn, cast two spells together. The fusion costs both costs added up, minus {{discount}}. Both spells resolve, then the pair's Reaction fires.",
+    "fusion": "Once per turn: a spell you cast charges the Fusion Altar. Your next spell that turn can fuse with it: it costs {{discount}} less, and after it resolves the pair's Reaction fires. A spell cast without fusing takes the Altar's place instead.",
     "pair": "Elements",
     "reaction": "Reaction",
     "effect": "Effect",
@@ -190,14 +190,12 @@
     "play": "Play ({{n}})",
     "cast": "Cast ({{n}})",
     "overcharge": "Overcharge ({{n}}, locks {{lock}})",
-    "overchargeShort": "Overcharge (locks {{n}})",
-    "fuse": "Fuse…",
+    "fuse": "Fuse → {{reaction}} ({{n}})",
     "infuse": "Infuse ({{n}})",
     "setGlyph": "Set Glyph ({{n}})",
     "noMana": "Not enough mana",
     "noTarget": "No valid target",
     "boardFull": "Your board is full",
-    "fusedAlready": "You already fused this turn",
     "glyphsFull": "All glyph slots are used",
     "glyphDup": "That glyph is already set",
     "equip": "Equip ({{n}})",
@@ -206,8 +204,6 @@
   "step": {
     "arriveTarget": "Choose a target for its Arrive effect",
     "spellTarget": "choose a target",
-    "secondSpell": "Choose a second spell to fuse with",
-    "confirmFusion": "Fuse these spells?",
     "prism": "Prism: choose any Reaction",
     "reactionTarget": "choose a target for the Reaction",
     "infuseUnit": "Choose one of your units to infuse",
@@ -216,15 +212,48 @@
     "attackTarget": "Choose what to attack",
     "skip": "Skip",
     "cancel": "Cancel",
-    "noPartner": "No other spell you can afford to fuse with",
     "noUnit": "You have no unit that can be infused",
     "equipTarget": "Choose a target for its Equip effect"
   },
   "fusion": {
-    "reaction": "Reaction: {{name}}",
-    "pickSecond": "Pick a second spell from your hand.",
-    "cost": "Fusion cost: {{n}}",
-    "go": "Fuse!"
+    "reaction": "Reaction: {{name}}"
+  },
+  "altar": {
+    "name": "Fusion Altar",
+    "label": "Altar",
+    "labelSpent": "Used",
+    "idle": "Cast a spell to charge the Altar. Your next spell this turn can then fuse with it: it costs {{n}} less, and the pair's Reaction fires. Once per turn.",
+    "charged": "{{element}} on the Altar",
+    "lead": "Fuse your next spell with it: −{{n}} mana, then the pair's Reaction.",
+    "show": "Click the Altar to see what it combines with.",
+    "hide": "Hide",
+    "noneReady": "No spell in your hand completes a Reaction right now.",
+    "others": "Other pairs",
+    "hint": "Point at a pair to read its Reaction.",
+    "prism": "Prism",
+    "prismText": "Choose any Reaction.",
+    "fuses": "fuses with the Altar: {{reaction}}",
+    "spent": "Fused this turn",
+    "fused": "Fused: {{reaction}}",
+    "recharge": "The Altar is ready again next turn.",
+    "enemyIdle": "The enemy's Altar is empty.",
+    "enemyCharged": "{{element}} on the enemy's Altar",
+    "enemyLead": "Their next spell this turn can fuse with it.",
+    "enemyFused": "The enemy fused: {{reaction}}"
+  },
+  "rune": {
+    "play": "Play",
+    "cast": "Cast",
+    "overcharge": "Overcharge",
+    "fuse": "Fuse → {{reaction}}",
+    "infuse": "Infuse",
+    "equip": "Equip",
+    "setGlyph": "Set Glyph",
+    "charges": "charges the Fusion Altar",
+    "recharges": "takes the Altar's place",
+    "fuseOver": "Fuse with Overcharge (locks {{n}})",
+    "locks": "locks {{n}} mana next turn",
+    "infuseNote": "gives {{trait}}"
   },
   "banner": {
     "fusion": "Fusion! {{reaction}}",
@@ -329,7 +358,8 @@
       "fatigueTheirs": "Opponent is out of cards: {{n}} damage",
       "equip": "{{card}} was equipped",
       "weaponBreak": "{{card}} broke",
-      "weaponBuff": "Weapon {{a}}/{{d}}"
+      "weaponBuff": "Weapon {{a}}/{{d}}",
+      "season": "{{season}} began"
     },
     "stage": {
       "you": "You",
@@ -342,5 +372,14 @@
       "attack": "attacked",
       "infuse": "infused"
     }
+  },
+  "season": {
+    "title": "Wheel of the Year",
+    "turnsLeft_one": "Changes at the next Dawn",
+    "turnsLeft_other": "Changes in {{count}} Dawns",
+    "gift": "Gift",
+    "nextGift": "Next: {{season}} —",
+    "theirWheel": "{{name}} turns the Wheel of the Year",
+    "live": "Its season bonus applies now"
   }
 }

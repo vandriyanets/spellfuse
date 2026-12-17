@@ -18,6 +18,8 @@ import {
   MenuSceneSchema,
   type Rules,
   RulesSchema,
+  type SeasonsDef,
+  SeasonsSchema,
 } from './schema';
 
 export interface ContentDB {
@@ -34,11 +36,13 @@ export interface ContentDB {
   boards: BoardDef[];
   /** Title-screen paintings; the main menu shows one at random. */
   menu: MenuScene[];
+  /** The Wheel of the Year, for mages who keep it. */
+  seasons: SeasonsDef;
 }
 
 export type { RawContent } from './raw';
 
-const ELEMENT_ORDER = ['fire', 'water', 'earth', 'air', 'nature', 'arcane'];
+const ELEMENT_ORDER = ['fire', 'water', 'earth', 'air', 'nature', 'harvest', 'arcane'];
 const fileName = (path: string) => path.replace(/^.*\//, '').replace(/\.json$/, '');
 const folderName = (path: string) => path.split('/').slice(-2, -1)[0];
 
@@ -88,10 +92,11 @@ export function buildDB(raw: RawContent, ruleOverrides: Partial<Rules> = {}): Co
   const artStyle = parse(ArtStyleSchema, raw.artStyle, 'art-style.json');
   const boards = parse(z.array(BoardSchema), raw.boards, 'boards.json');
   const menu = parse(z.array(MenuSceneSchema), raw.menu, 'menu.json');
+  const seasons = parse(SeasonsSchema, raw.seasons, 'seasons.json');
   for (const m of menu)
     for (const h of m.heroes)
       if (!heroes.has(h)) throw new ContentError(`menu.json: ${m.id} names unknown hero "${h}"`);
-  return { cards, pool, heroes, heroList, elements, rules, decks, artStyle, boards, menu };
+  return { cards, pool, heroes, heroList, elements, rules, decks, artStyle, boards, menu, seasons };
 }
 
 export const rawContent: RawContent = loadRawContent();

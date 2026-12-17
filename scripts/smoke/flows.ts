@@ -32,6 +32,8 @@ export async function playMatch(s: Session) {
       const playable = page.locator(S.playableHandCard).first();
       if (!(await playable.count())) break;
       await playable.click();
+      // A selected card always shows its runes; a missing bar means the UI broke, not "nothing to play".
+      await page.locator(S.cardActions).waitFor({ timeout: 5000 });
       const chip = page.locator(S.primaryChip).first();
       if (!(await chip.count())) break;
       await chip.click();
@@ -80,15 +82,16 @@ export async function mechanics(s: Session) {
     'earth-barkskin-balm',
   ]);
   const before = (await debugCall(page, 'health', 1)) as number;
-  // Fusion: Cinder Flick + Kettle Boil (Fire + Fire = Blaze)
+  // Fusion: Cinder Flick charges the Fusion Altar, then Kettle Boil fuses with it (Fire + Fire = Blaze)
   await page.locator(S.handCard, { hasText: 'Cinder Flick' }).click();
-  await page.getByRole('button', { name: 'Fuse…' }).click();
-  await page.locator(S.handCandidate, { hasText: 'Kettle Boil' }).click();
-  await page.getByText('Reaction: Blaze').waitFor();
-  await shot('mech-1-fusion-tray');
-  await page.getByRole('button', { name: 'Fuse!' }).click();
+  await page.getByRole('button', { name: /^Cast/ }).click();
   await page.locator(S.enemyHeroCandidate).click(); // Cinder Flick → enemy hero
+  await page.locator(S.altarCharged).waitFor();
+  await page.locator(S.handFusable, { hasText: 'Kettle Boil' }).click();
+  await shot('mech-1-altar-charged');
+  await page.getByRole('button', { name: /^Fuse → Blaze/ }).click();
   await page.locator(S.enemyUnitCandidate).first().click(); // Kettle Boil → golem
+  await page.locator(S.altarSpent).waitFor();
   await page.waitForTimeout(300);
   const dealt = before - ((await debugCall(page, 'health', 1)) as number);
   if (dealt !== 2 + 3) throw new Error(`Fusion: expected 5 damage to the enemy hero, got ${dealt}`);

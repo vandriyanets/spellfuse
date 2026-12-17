@@ -11,6 +11,7 @@ import {
   Hexagon,
   Hourglass,
   Layers,
+  Leaf,
   type LucideIcon,
   Shield,
   ShieldCheck,
@@ -67,5 +68,6 @@ export const EFFECT_ICON: Record<EffectKind, LucideIcon> = {
   glyph: Hexagon,
   countered: Ban,
   weapon: Sword,
+  season: Leaf,
   gameOver: Trophy,
 };

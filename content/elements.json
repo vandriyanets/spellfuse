@@ -69,6 +69,16 @@
         "keywords": ["cocoon"],
         "attunement": 0
       }
+    },
+    "harvest": {
+      "name": "Harvest",
+      "color": "#b5802a",
+      "infusion": {
+        "attack": 1,
+        "health": 1,
+        "keywords": ["perennial"],
+        "attunement": 0
+      }
     }
   },
   "reactions": {
@@ -331,6 +341,113 @@
           "do": "summon",
           "token": "token-spiderling",
           "count": 2
+        }
+      ]
+    },
+    "fire+harvest": {
+      "id": "harvest-bonfire",
+      "name": "Harvest Bonfire",
+      "effects": [
+        {
+          "do": "damage",
+          "amount": 2,
+          "target": "enemy-unit"
+        },
+        {
+          "do": "damage",
+          "amount": 1,
+          "target": "all-enemy-units",
+          "if": {
+            "season": "autumn"
+          }
+        }
+      ]
+    },
+    "water+harvest": {
+      "id": "rain-barrel",
+      "name": "Rain Barrel",
+      "effects": [
+        {
+          "do": "heal",
+          "amount": 4,
+          "target": "friendly-hero"
+        },
+        {
+          "do": "buff",
+          "attack": 0,
+          "health": 2,
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "earth+harvest": {
+      "id": "root-cellar",
+      "name": "Root Cellar",
+      "effects": [
+        {
+          "do": "buff",
+          "attack": 2,
+          "health": 2,
+          "target": "friendly-unit"
+        },
+        {
+          "do": "giveKeyword",
+          "keyword": "perennial",
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "air+harvest": {
+      "id": "seeds-on-the-wind",
+      "name": "Seeds on the Wind",
+      "effects": [
+        {
+          "do": "summon",
+          "token": "token-seedling",
+          "count": 2
+        }
+      ]
+    },
+    "nature+harvest": {
+      "id": "hedgerow",
+      "name": "Hedgerow",
+      "effects": [
+        {
+          "do": "buff",
+          "attack": 1,
+          "health": 1,
+          "target": "friendly-unit"
+        },
+        {
+          "do": "giveKeyword",
+          "keyword": "barrier",
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "silk+harvest": {
+      "id": "winter-larder",
+      "name": "Winter Larder",
+      "effects": [
+        {
+          "do": "giveKeyword",
+          "keyword": "cocoon",
+          "target": "friendly-unit"
+        },
+        {
+          "do": "giveKeyword",
+          "keyword": "perennial",
+          "target": "friendly-unit"
+        }
+      ]
+    },
+    "harvest+harvest": {
+      "id": "turning-year",
+      "name": "Turning Year",
+      "effects": [
+        {
+          "do": "advanceSeason",
+          "amount": 2
         }
       ]
     }

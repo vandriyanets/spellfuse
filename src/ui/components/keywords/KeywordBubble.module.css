@@ -75,6 +75,12 @@
   --bottom: #4f5670;
   --ring: #d8deec;
 }
+/* Harvest: a spring flower that comes back every year. */
+.bubble[data-kw="perennial"] {
+  --top: #e4f7c4;
+  --bottom: #5f8f2a;
+  --ring: #f1ffd6;
+}
 .bubble[data-kw="ascended"] {
   --top: #fff0b8;
   --bottom: #c98612;

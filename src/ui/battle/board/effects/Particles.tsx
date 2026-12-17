@@ -11,6 +11,8 @@ const MOTION: Partial<Record<Sprite, { move: string; secs: [number, number] }>> 
   ember: { move: 'rise', secs: [4, 9] },
   smoke: { move: 'billow', secs: [7, 12] },
   leaf: { move: 'fall', secs: [9, 16] },
+  petal: { move: 'fall', secs: [11, 19] },
+  snow: { move: 'fall', secs: [8, 14] },
   seed: { move: 'waft', secs: [14, 24] },
   firefly: { move: 'wander', secs: [7, 14] },
   mote: { move: 'wander', secs: [12, 22] },

@@ -2,6 +2,7 @@ import type { Effect } from '../content/schema';
 import { type Ctx, cardDef, type Source } from './context';
 import { addCardToHand, dealDamage, drawCards, freezeUnit, heal, summon } from './primitives';
 import { attunementOf, enemyHasFrozen, findUnit, isOver } from './queries/refs';
+import { advanceSeason, blessing, holdSeason, runGift, seasonOf, setSeason } from './seasons';
 import { resolveTargets } from './targeting';
 import { HIDDEN, type PlayerId, type TargetRef, type Unit } from './types';
 import { addKeyword, bounceUnit, hushUnit, transformUnit } from './unitOps';
@@ -11,7 +12,9 @@ export function applyEffect(ctx: Ctx, e: Effect, src: Source, targets: TargetRef
   const s = ctx.s;
   const me = s.players[src.player];
   const amount = e.amount ?? 0;
-  const bonus = src.kind === 'spell' || src.kind === 'glyph' ? attunementOf(s, src.player) : 0;
+  const isSpell = src.kind === 'spell' || src.kind === 'glyph';
+  const bonus = isSpell ? attunementOf(s, src.player) : 0;
+  const sun = isSpell ? (blessing(ctx, src.player)?.spellDamage ?? 0) : 0;
   const units = () =>
     targets
       .map((t) => (t.kind === 'unit' ? findUnit(s, t.uid)?.unit : undefined))
@@ -19,7 +22,7 @@ export function applyEffect(ctx: Ctx, e: Effect, src: Source, targets: TargetRef
   const sourceUnit = src.kind === 'unit' ? findUnit(s, src.unitUid)?.unit : undefined;
   switch (e.do) {
     case 'damage':
-      for (const t of targets) dealDamage(ctx, t, amount + bonus, sourceUnit);
+      for (const t of targets) dealDamage(ctx, t, amount + bonus + sun, sourceUnit);
       break;
     case 'heal':
       for (const t of targets) heal(ctx, t, amount + bonus);
@@ -99,6 +102,18 @@ export function applyEffect(ctx: Ctx, e: Effect, src: Source, targets: TargetRef
     case 'buffWeapon':
       buffWeapon(ctx, src.player, e.attack ?? 0, e.durability ?? 0);
       break;
+    case 'advanceSeason':
+      advanceSeason(ctx, src.player, amount || 1);
+      break;
+    case 'setSeason':
+      if (e.season) setSeason(ctx, src.player, e.season);
+      break;
+    case 'holdSeason':
+      holdSeason(ctx, src.player, amount || 1);
+      break;
+    case 'seasonGift':
+      runGift(ctx, src.player);
+      break;
   }
 }
 
@@ -116,6 +131,7 @@ export function runEffects(ctx: Ctx, effects: Effect[], src: Source, picked?: Ta
     if (e.if?.spellsThisTurn && ctx.s.players[src.player].spellsThisTurn < e.if.spellsThisTurn) continue;
     if (e.if?.hasWeapon && !ctx.s.players[src.player].weapon) continue;
     if (e.if?.enemyFrozen && !enemyHasFrozen(ctx.s, src.player)) continue;
+    if (e.if?.season && seasonOf(ctx.s, src.player) !== e.if.season) continue;
     applyEffect(ctx, e, src, resolveTargets(ctx, e, src, picked, pickedPos));
   }
   ctx.depth--;

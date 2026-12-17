@@ -1,0 +1,30 @@
+{
+  "id": "harvest-apple-picker-dormouse",
+  "name": "Apple-Picker Dormouse",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "do": "draw",
+      "amount": 1
+    },
+    {
+      "on": "arrive",
+      "if": {
+        "season": "autumn"
+      },
+      "do": "draw",
+      "amount": 1
+    }
+  ],
+  "flavor": "One for the basket, one for the dormouse, one for the basket...",
+  "art": {
+    "image": "art/cards/harvest-apple-picker-dormouse.png",
+    "prompt": "A plump sleepy dormouse with a fluffy tail and a green apron, sitting in a wicker basket full of shiny red apples high in the branches of an apple tree in golden autumn light"
+  }
+}

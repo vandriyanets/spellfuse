@@ -12,6 +12,8 @@ const TRIGGER_WEIGHT: Record<string, number> = {
   dawn: 1.5,
   dusk: 1.5,
   spellsong: 1.5,
+  // About every other turn on its own, more with Turn the Page.
+  season: 1,
 };
 
 const sumEffects = (db: ContentDB, list: Effect[]) =>

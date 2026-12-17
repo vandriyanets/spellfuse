@@ -13,7 +13,8 @@
     "hushed": "Uciszona",
     "ascended": "Wzniesiona",
     "cocoon": "Kokon",
-    "web": "Pajęczynka"
+    "web": "Pajęczynka",
+    "perennial": "Bylina"
   },
   "kwHelp": {
     "guardian": "Wrogowie muszą najpierw atakować Strażników (jednostki z Dystansem mogą to zignorować).",
@@ -37,7 +38,9 @@
     "equip": "Działa, gdy wyposażasz się w tę broń.",
     "weapon": "Trzyma ją twój bohater i może atakować raz na turę. Każdy atak kosztuje 1 pkt. wytrzymałości; jednostki oddają cios.",
     "cocoon": "Gdy ta jednostka zginie, na jej miejscu pojawia się Pajączek 1/1. Nie kumuluje się.",
-    "web": "Zamraża każdą jednostkę, której zada obrażenia."
+    "web": "Zamraża każdą jednostkę, której zada obrażenia.",
+    "perennial": "Gdy ta jednostka zginie, wraca do twojej ręki, gdy tylko nadejdzie twoja wiosna.",
+    "season": "Działa, gdy zmienia się twoja pora roku. Pory roku ma tylko strażnik Koła Roku."
   },
   "trigger": {
     "arrive": "Przybycie",
@@ -45,7 +48,8 @@
     "dawn": "Świt",
     "dusk": "Zmierzch",
     "spellsong": "Pieśń czarów",
-    "equip": "Wyposażenie"
+    "equip": "Wyposażenie",
+    "season": "Zmiana pory roku"
   },
   "glyph": {
     "enemy-unit-played": "Gdy przeciwnik zagra jednostkę:",
@@ -144,7 +148,16 @@
     "counter": "Anuluj go.",
     "gainMana": "Zyskaj {{amount}} pkt. many w tej turze.",
     "equip": "Wyposaż się w broń „{{name}}” {{stats}}.",
-    "buffWeapon": "Daj swojej broni {{stats}}."
+    "buffWeapon": "Daj swojej broni {{stats}}.",
+    "advanceSeason_one": "Zmień porę roku.",
+    "advanceSeason_few": "Zmień porę roku {{count}} razy.",
+    "advanceSeason_many": "Zmień porę roku {{count}} razy.",
+    "advanceSeason_other": "Zmień porę roku {{count}} razy.",
+    "holdSeason_one": "Twoja pora roku nie zmieni się o następnym świcie.",
+    "holdSeason_few": "Twoja pora roku nie zmieni się przez następne {{count}} świty.",
+    "holdSeason_many": "Twoja pora roku nie zmieni się przez następne {{count}} świtów.",
+    "holdSeason_other": "Twoja pora roku nie zmieni się przez następne {{count}} świtu.",
+    "seasonGift": "Zyskaj dar obecnej pory roku."
   },
   "duration": {
     "turn": " do końca tury",
@@ -159,7 +172,8 @@
   "cond": {
     "spellsThisTurn": "Jeśli w tej turze rzucono już inny twój czar, {{text}}",
     "hasWeapon": "Jeśli masz broń, {{text}}",
-    "enemyFrozen": "Jeśli wroga jednostka jest zamrożona, {{text}}"
+    "enemyFrozen": "Jeśli wroga jednostka jest zamrożona, {{text}}",
+    "season": "{{when}} {{text}}"
   },
   "overchargeLine": "Przeciążenie ({{n}}): {{text}}",
   "type": {
@@ -181,6 +195,46 @@
     "air": "Powietrze",
     "arcane": "Arkana",
     "nature": "Natura",
-    "silk": "Jedwab"
+    "silk": "Jedwab",
+    "harvest": "Żniwa"
+  },
+  "season": {
+    "spring": "Wiosna",
+    "summer": "Lato",
+    "autumn": "Jesień",
+    "winter": "Zima"
+  },
+  "seasonBegins": {
+    "spring": "Gdy nadchodzi wiosna",
+    "summer": "Gdy nadchodzi lato",
+    "autumn": "Gdy nadchodzi jesień",
+    "winter": "Gdy nadchodzi zima"
+  },
+  "seasonIn": {
+    "spring": "Wiosną",
+    "summer": "Latem",
+    "autumn": "Jesienią",
+    "winter": "Zimą"
+  },
+  "setSeason": {
+    "spring": "Nadchodzi wiosna.",
+    "summer": "Nadchodzi lato.",
+    "autumn": "Nadchodzi jesień.",
+    "winter": "Nadchodzi zima."
+  },
+  "seasonBlessing": {
+    "unitHealth": "Jednostki, które zagrywasz, dostają +0/+{{n}}.",
+    "spellDamage": "Twoje czary zadają o {{n}} pkt. obrażeń więcej.",
+    "farewellRepeats_one": "Twoje efekty Pożegnania działają dwa razy.",
+    "farewellRepeats_few": "Twoje efekty Pożegnania działają {{times}} razy.",
+    "farewellRepeats_many": "Twoje efekty Pożegnania działają {{times}} razy.",
+    "farewellRepeats_other": "Twoje efekty Pożegnania działają {{times}} razy.",
+    "duskArmor": "O zmierzchu zyskaj {{n}} pkt. pancerza."
+  },
+  "seasonGift": {
+    "spring": "Siew",
+    "summer": "Promień słońca",
+    "autumn": "Zbiory",
+    "winter": "Pierwszy przymrozek"
   }
 }

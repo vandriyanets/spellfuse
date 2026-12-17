@@ -8,6 +8,13 @@
   align-items: center;
   gap: 10px;
 }
+/* Portrait + its Health halo (HealthHalo); lunges and lifts as one. */
+.frame {
+  position: relative;
+  flex: none;
+  display: flex;
+  transition: scale 0.15s ease-out;
+}
 .portrait {
   width: var(--portrait);
   height: var(--portrait);
@@ -16,12 +23,9 @@
   box-shadow: var(--shadow);
   overflow: hidden;
   position: relative;
-  flex: none;
   font-size: calc(var(--portrait) * 0.12);
   padding: 0;
-  transition:
-    box-shadow 0.2s,
-    scale 0.15s ease-out;
+  transition: box-shadow 0.2s;
 }
 .art {
   width: 100%;
@@ -58,9 +62,11 @@
   touch-action: none;
 }
 /* Under the aiming arrow: a lock-on ring (red attack, blue hero power) and a small lift. */
+.hero[data-aimed] .frame {
+  scale: 1.06;
+}
 .hero[data-aimed] .portrait {
   --lock: #ff5a43;
-  scale: 1.06;
   box-shadow:
     0 0 0 5px var(--lock),
     0 0 26px 8px var(--lock);
@@ -68,7 +74,7 @@
 .hero[data-aimed="cast"] .portrait {
   --lock: #5fd0ff;
 }
-.hero[data-lunge] .portrait {
+.hero[data-lunge] .frame {
   animation: lunge 0.35s ease;
 }
 @keyframes lunge {
@@ -77,11 +83,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero[data-lunge] .portrait {
+  .hero[data-lunge] .frame {
     animation: none;
   }
 }
-:global(:root[data-motion="off"]) .hero[data-lunge] .portrait {
+:global(:root[data-motion="off"]) .hero[data-lunge] .frame {
   animation: none;
 }
 .hp {

@@ -6,7 +6,9 @@
   justify-content: center;
   /* Room between units for their keyword auras (KeywordAura). */
   gap: 18px;
-  padding: 8px 12px;
+  /* Both sides keep a gutter for the Fusion Altar, so the units stay centered. */
+  --altar-gutter: 90px;
+  padding: 8px var(--altar-gutter);
   min-height: 150px;
   position: relative;
 }
@@ -47,6 +49,7 @@
 }
 @media (max-width: 700px) {
   .lane {
+    --altar-gutter: 60px;
     min-height: 104px;
     gap: 6px;
   }

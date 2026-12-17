@@ -4,6 +4,7 @@ import { runEffects } from '../effects';
 import { fusionCost, reactionFor, reactionKeyFor } from '../queries/costs';
 import { cleanup, fireGlyphs } from '../resolution';
 import { type Action, other } from '../types';
+import { resolveReaction } from './reaction';
 
 export function doFuse(ctx: Ctx, act: Extract<Action, { type: 'fuse' }>) {
   const s = ctx.s;
@@ -35,6 +36,7 @@ export function doFuse(ctx: Ctx, act: Extract<Action, { type: 'fuse' }>) {
   if (act.a.overcharge) p.lockNext += A.def.overcharge!.lock;
   if (act.b.overcharge) p.lockNext += B.def.overcharge!.lock;
   p.fusionsThisTurn++;
+  p.altar = null;
   p.stats.fusions++;
   p.stats.played.push(A.def.id, B.def.id);
   p.graveyard.push(A.def.id, B.def.id);
@@ -55,9 +57,6 @@ export function doFuse(ctx: Ctx, act: Extract<Action, { type: 'fuse' }>) {
   p.spellsThisTurn++;
   cleanup(ctx);
   if (s.phase !== 'main') return;
-  ctx.ev.push({ t: 'reaction', player: pid, reaction: reaction.id });
-  p.stats.reactions.push(reaction.id);
-  runEffects(ctx, reaction.effects, { kind: 'reaction', player: pid }, tR);
-  cleanup(ctx);
+  resolveReaction(ctx, pid, reaction, tR);
   afterSpells(ctx, pid, [A, B]);
 }

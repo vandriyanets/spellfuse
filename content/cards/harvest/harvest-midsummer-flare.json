@@ -1,0 +1,28 @@
+{
+  "id": "harvest-midsummer-flare",
+  "name": "Midsummer Flare",
+  "element": "harvest",
+  "type": "spell",
+  "rarity": "common",
+  "cost": 2,
+  "effects": [
+    {
+      "do": "damage",
+      "amount": 3,
+      "target": "enemy-unit"
+    },
+    {
+      "do": "damage",
+      "amount": 1,
+      "target": "neighbours",
+      "if": {
+        "season": "summer"
+      }
+    }
+  ],
+  "flavor": "On the longest day of the year, even the sunflowers bite.",
+  "art": {
+    "image": "art/cards/harvest-midsummer-flare.png",
+    "prompt": "A blazing ray of midsummer sunlight bursting through a field of tall golden sunflowers, scattering bright sparks of light and dandelion fluff across a hot blue sky, only a small startled field mouse in a straw hat shielding its eyes among the stalks, no people"
+  }
+}

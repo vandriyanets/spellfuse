@@ -14,7 +14,7 @@ export const ArtSchema = z
   .object({
     image: z
       .string()
-      .regex(/^art\/(cards|heroes|tokens|powers|boards|menu)\/[a-z0-9-]+\.(png|webp|jpg|jpeg)$/),
+      .regex(/^art\/(cards|heroes|tokens|powers|boards|menu|seasons)\/[a-z0-9-]+\.(png|webp|jpg|jpeg)$/),
     prompt: z.string().min(20),
   })
   .strict();

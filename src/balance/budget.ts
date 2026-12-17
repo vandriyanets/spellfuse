@@ -36,6 +36,9 @@ export function keywordValue(k: Keyword, attack: number) {
       return COCOON_VALUE;
     case 'web':
       return attack > 0 ? 0.4 : 0;
+    // The card comes back to hand next Spring (up to 8 turns later), and only for the keeper of the Wheel.
+    case 'perennial':
+      return PERENNIAL_VALUE;
   }
 }
 
@@ -44,6 +47,9 @@ export function keywordValue(k: Keyword, attack: number) {
  * simulation (docs/BALANCE.md) put it at about half that: the Spiderling rarely trades up.
  */
 export const COCOON_VALUE = 1.2;
+
+/** First guess, to be checked by simulation once Harvest cards exist. */
+export const PERENNIAL_VALUE = 1.5;
 
 /**
  * Points for a weapon: every swing is worth ~0.6 of its Attack, because units hit back.

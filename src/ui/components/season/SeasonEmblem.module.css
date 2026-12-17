@@ -1,0 +1,24 @@
+/* Fills its parent; --season comes from styles/elements.css via data-season. */
+.emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--season) 45%, white), var(--season));
+}
+.emblem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The paintings sit on a soft round glow: crop in a little so the emblem fills the circle. */
+  scale: 1.12;
+}
+.icon {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.4));
+}

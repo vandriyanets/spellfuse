@@ -48,7 +48,17 @@ export function LibraryScreen() {
         <Segmented
           label={t('library.title')}
           value={tab}
-          onChange={setTab}
+          onChange={(x) => {
+            setTab(x);
+            // Show something from the new tab right away instead of the last pick.
+            const first =
+              x === 'heroes'
+                ? db.heroList[0]
+                : x === 'tokens'
+                  ? [...db.cards.values()].find((c) => c.token)
+                  : db.pool[0];
+            if (first) setSel(first.id);
+          }}
           options={(['cards', 'tokens', 'heroes'] as const).map((x) => ({
             value: x,
             label: t(`library.${x}`),

@@ -3,7 +3,7 @@ import type { CardDef } from '../../content/schema';
 import { attackTargets, canAttack, canHeroAttack, heroAttackTargets } from '../../engine';
 import { type Action, type GameState, HIDDEN } from '../../engine/types';
 import { cardActions } from './card';
-import { fusionActions } from './fusion';
+import { altarActions, fusionActions } from './fusion';
 import { targetsFor } from './targets';
 
 export interface CandidateOptions {
@@ -30,7 +30,10 @@ export function candidateActions(db: ContentDB, s: GameState, opts: CandidateOpt
     out.push(...cardActions(db, s, inst, def, opts));
   }
 
-  if (p.fusionsThisTurn < rules.fusionsPerTurn) out.push(...fusionActions(db, s, spells, opts));
+  if (p.fusionsThisTurn < rules.fusionsPerTurn) {
+    out.push(...fusionActions(db, s, spells, opts));
+    out.push(...altarActions(db, s, spells, opts));
+  }
 
   // Hero power
   const hero = db.heroes.get(p.heroId);

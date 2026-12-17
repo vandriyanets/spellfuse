@@ -1,0 +1,18 @@
+{
+  "id": "token-goose",
+  "name": "Goose",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 1,
+  "keywords": ["swift"],
+  "effects": [],
+  "token": true,
+  "flavor": "Honk.",
+  "art": {
+    "image": "art/tokens/token-goose.png",
+    "prompt": "A determined grey goose with a long neck, an orange beak and wide feathered wings, honking in mid-flight, wearing a tiny red knitted scarf, a little hedgehog waving at it from the autumn grass below"
+  }
+}

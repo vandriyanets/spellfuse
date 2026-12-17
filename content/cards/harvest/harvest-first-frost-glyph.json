@@ -1,0 +1,26 @@
+{
+  "id": "harvest-first-frost-glyph",
+  "name": "First Frost Glyph",
+  "element": "harvest",
+  "type": "glyph",
+  "rarity": "rare",
+  "cost": 2,
+  "glyph": {
+    "when": "enemy-attacks"
+  },
+  "effects": [
+    {
+      "do": "freeze",
+      "target": "trigger-unit"
+    },
+    {
+      "do": "setSeason",
+      "season": "winter"
+    }
+  ],
+  "flavor": "Overnight, the whole meadow turned to lace.",
+  "art": {
+    "image": "art/cards/harvest-first-frost-glyph.png",
+    "prompt": "A small grey field mouse in a knitted blue scarf stepping back in surprise from a glowing circle of pale blue frost runes etched into a frozen puddle among fallen autumn leaves, delicate ice crystals spreading outward like lace in the early morning light"
+  }
+}

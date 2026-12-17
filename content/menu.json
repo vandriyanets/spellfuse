@@ -53,5 +53,14 @@
       "image": "art/menu/menu-moonweb.png",
       "prompt": "Moira Moonspinner, a small fuzzy grey jumping spider with two huge glossy black eyes and eight slender hairy legs, wearing a hooded indigo cloak embroidered with silver stars, sits on a mossy black branch near the right edge stitching a glowing thread of moonlight that drifts across a misty forest hollow strung with dewy webs; the left side and the middle are calm, open, misty space under a pale full moon"
     }
+  },
+  {
+    "id": "menu-almanac",
+    "heroes": ["hero-harvest"],
+    "focus": "left",
+    "art": {
+      "image": "art/menu/menu-almanac.png",
+      "prompt": "Hazel Acornwright, a red squirrel scholar with tufted ears and a bushy tail in a patchwork cloak of four season colours, sits near the left edge on the root of a huge old oak reading a big leather almanac; behind her a wide valley turns through all four seasons from left to right, blossoming orchards, golden wheat fields, red autumn woods and snowy hills, the middle and right side calm and open under a soft sky, no text, no icons, no buttons and no interface elements"
+    }
   }
 ]

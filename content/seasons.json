@@ -1,0 +1,87 @@
+{
+  "start": "winter",
+  "length": 2,
+  "seasons": {
+    "spring": {
+      "unitHealth": 1,
+      "gift": {
+        "name": "Sow",
+        "effects": [
+          {
+            "do": "summon",
+            "token": "token-seedling"
+          }
+        ]
+      },
+      "art": {
+        "image": "art/seasons/season-spring.png",
+        "prompt": "One big open pink cherry blossom flower with five round petals and a golden center, with two fresh green leaves and a tiny green sprout, on a glowing rose-pink background. Color accents of blossom pink and fresh leaf green."
+      },
+      "field": {
+        "image": "art/seasons/season-spring-field.png",
+        "prompt": "Top-down close-up of a thick carpet of fallen pink cherry blossom petals and whole pink blossoms covering fresh green grass and clover all over, with a few little white daisies. Color accents of blossom pink and fresh leaf green."
+      }
+    },
+    "summer": {
+      "spellDamage": 1,
+      "gift": {
+        "name": "Sunbeam",
+        "effects": [
+          {
+            "do": "damage",
+            "amount": 2,
+            "target": "random-enemy-character"
+          }
+        ]
+      },
+      "art": {
+        "image": "art/seasons/season-summer.png",
+        "prompt": "One big round golden sun disc with short soft flame-like rays all around it, exactly in the middle of the canvas, on a glowing deep amber and gold background. Color accents of sunny gold, warm amber and orange."
+      },
+      "field": {
+        "image": "art/seasons/season-summer-field.png",
+        "prompt": "Top-down close-up of a thick golden carpet of ripe wheat ears, scattered bright yellow sunflower petals and dry golden straw in warm summer sunlight. Color accents of sunny gold and warm amber."
+      }
+    },
+    "autumn": {
+      "farewellRepeats": 1,
+      "gift": {
+        "name": "Gather",
+        "effects": [
+          {
+            "do": "armor",
+            "amount": 4
+          }
+        ]
+      },
+      "art": {
+        "image": "art/seasons/season-autumn.png",
+        "prompt": "One big red and orange maple leaf with a glossy brown acorn resting on its stem, on a glowing warm rust-orange background. Color accents of autumn rust, apple red and pumpkin orange."
+      },
+      "field": {
+        "image": "art/seasons/season-autumn-field.png",
+        "prompt": "Top-down close-up of the forest floor thickly covered in fallen red, orange and rust maple and oak leaves with a few acorns scattered between them. Color accents of autumn rust, pumpkin orange and apple red."
+      }
+    },
+    "winter": {
+      "duskArmor": 2,
+      "gift": {
+        "name": "First Frost",
+        "effects": [
+          {
+            "do": "freeze",
+            "target": "random-enemy-unit"
+          }
+        ]
+      },
+      "art": {
+        "image": "art/seasons/season-winter.png",
+        "prompt": "One big glittering six-pointed snowflake made of pale blue and white ice crystals, on a glowing deep frost-blue background. Color accents of frost blue, snow white and silver."
+      },
+      "field": {
+        "image": "art/seasons/season-winter-field.png",
+        "prompt": "Top-down close-up of soft snow drifts with cool blue shadows, covered all over in sparkling frost crystals and many small pale blue and white snowflakes in an even pattern, with a few tiny sprigs of pine. Color accents of frost blue, snow white and silver."
+      }
+    }
+  }
+}

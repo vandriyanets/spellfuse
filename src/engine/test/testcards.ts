@@ -4,7 +4,7 @@ const art = (id: string) => ({
   prompt: 'Test card art prompt, not used in the game.',
 });
 type Raw = Record<string, unknown>;
-const unit = (
+export const unit = (
   id: string,
   element: string,
   cost: number,
@@ -25,7 +25,7 @@ const unit = (
   art: art(id),
   ...extra,
 });
-const spell = (id: string, element: string, cost: number, effects: Raw[], extra: Raw = {}): Raw => ({
+export const spell = (id: string, element: string, cost: number, effects: Raw[], extra: Raw = {}): Raw => ({
   id,
   name: id,
   element,

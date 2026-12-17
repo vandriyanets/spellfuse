@@ -1,0 +1,98 @@
+/* The charged Altar's motion for Nature, Silk, Harvest and Arcane (see AltarFx.module.css). */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Nature: petals opening and closing as they turn. */
+[data-el="nature"] > .fx::before {
+  filter: blur(1.4px);
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--el) 70%, #fff) 0 16deg,
+    transparent 16deg 60deg
+  );
+  animation: bloom 3s ease-in-out infinite;
+}
+@keyframes bloom {
+  0%,
+  100% {
+    scale: 0.9;
+    rotate: 0deg;
+  }
+  50% {
+    scale: 1.1;
+    rotate: 40deg;
+  }
+}
+
+/* Silk: threads spun around the heart. */
+[data-el="silk"] > .fx::before {
+  mask: none;
+  border: 1.5px dashed color-mix(in srgb, var(--el) 35%, #fff);
+  animation: spin 6s linear infinite;
+}
+[data-el="silk"] > .fx::after {
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-inline-color: transparent;
+  animation: spin 2.2s linear infinite reverse;
+}
+
+/* Harvest: a warm sway, and seeds drifting down. */
+[data-el="harvest"] > .fx::before {
+  background: conic-gradient(
+    from 200deg,
+    transparent,
+    color-mix(in srgb, var(--el) 80%, #ffe08a),
+    transparent 40%
+  );
+  animation: sway 2.4s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    rotate: -35deg;
+  }
+  50% {
+    rotate: 35deg;
+  }
+}
+[data-el="harvest"] > .fx::after {
+  inset: 14%;
+  background:
+    radial-gradient(ellipse 2px 3px at 35% 30%, #ffe08a 90%, transparent),
+    radial-gradient(ellipse 2px 3px at 65% 20%, #f2c35b 90%, transparent);
+  animation: fall 2.6s linear infinite;
+}
+@keyframes fall {
+  from {
+    opacity: 0;
+    translate: 0 -40%;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 70%;
+  }
+}
+
+/* Arcane: a prism ring shimmering through every color. */
+[data-el="arcane"] > .fx::before {
+  background: conic-gradient(#ff7a7a, #ffd36b, #8ef08e, #6bd3ff, #b48cff, #ff7ad6, #ff7a7a);
+  animation:
+    spin 4s linear infinite,
+    shimmer 1.6s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from {
+    opacity: 0.55;
+    filter: hue-rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    filter: hue-rotate(120deg);
+  }
+}

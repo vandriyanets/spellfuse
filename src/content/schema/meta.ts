@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ArtSchema } from './card';
-import { CORE_ELEMENTS, ELEMENTS, KEYWORDS, SECONDARY_ELEMENTS } from './constants';
+import { CORE_ELEMENTS, ELEMENTS, KEYWORDS, SEASONS, SECONDARY_ELEMENTS } from './constants';
 import { EffectSchema } from './effect';
 
 export const HeroSchema = z
@@ -11,6 +11,8 @@ export const HeroSchema = z
     element: z.enum(CORE_ELEMENTS),
     /** Only a mage with this flag can equip weapons. */
     wieldsWeapons: z.boolean().optional(),
+    /** A mage with this flag keeps the Wheel of the Year (seasons.json). */
+    keepsSeasons: z.boolean().optional(),
     /** `art` is the emblem on the hero power button (art/powers/power-<element>). */
     power: z.object({ name: z.string(), effects: z.array(EffectSchema), art: ArtSchema }).strict(),
     flavor: z.string(),
@@ -70,6 +72,37 @@ export const RulesSchema = z
   .strict();
 export type Rules = z.infer<typeof RulesSchema>;
 
+/** What a season does for the mage whose wheel it is. Every field is optional and additive. */
+const SeasonSchema = z
+  .object({
+    /** Units you play from hand get +0/+N. */
+    unitHealth: z.number().int().optional(),
+    /** Your spells and glyphs deal +N damage. */
+    spellDamage: z.number().int().optional(),
+    /** Your Farewell effects resolve N extra times. */
+    farewellRepeats: z.number().int().optional(),
+    /** Gain N Armor at your Dusk. */
+    duskArmor: z.number().int().optional(),
+    /** What the `seasonGift` effect (the hero power) does in this season. */
+    gift: z.object({ name: z.string(), effects: z.array(EffectSchema) }).strict(),
+    /** The season's emblem (the dial's hub, the splash, the hover card). */
+    art: ArtSchema,
+    /** A painted texture for the season's quarter of the wheel. */
+    field: ArtSchema,
+  })
+  .strict();
+
+export const SeasonsSchema = z
+  .object({
+    /** The season the wheel shows before its keeper's first Dawn. */
+    start: z.enum(SEASONS),
+    /** How many of its keeper's turns a season lasts. */
+    length: z.number().int().min(1),
+    seasons: z.record(z.enum(SEASONS), SeasonSchema),
+  })
+  .strict();
+export type SeasonsDef = z.infer<typeof SeasonsSchema>;
+
 export const DeckSchema = z
   .object({
     id: z.string(),
@@ -103,6 +136,10 @@ export const ArtStyleSchema = z
     powerSuffix: z.string(),
     boardSuffix: z.string(),
     menuSuffix: z.string(),
+    /** The Wheel of the Year's emblems and quarter textures: plants and weather only, no figures. */
+    seasonStyle: z
+      .object({ prefix: z.string(), emblemSuffix: z.string(), fieldSuffix: z.string(), suffix: z.string() })
+      .strict(),
   })
   .strict();
 export type ArtStyle = z.infer<typeof ArtStyleSchema>;

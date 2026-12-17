@@ -1,0 +1,22 @@
+{
+  "id": "harvest-chipmunk-hoarder",
+  "name": "Chipmunk Hoarder",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 2,
+  "attack": 2,
+  "health": 2,
+  "effects": [
+    {
+      "on": "farewell",
+      "do": "summon",
+      "token": "token-buried-acorn"
+    }
+  ],
+  "flavor": "She has buried four hundred acorns and remembers where nine of them are.",
+  "art": {
+    "image": "art/cards/harvest-chipmunk-hoarder.png",
+    "prompt": "A busy striped chipmunk with bulging cheeks and a tiny satchel overflowing with acorns, digging a little hole under an old oak tree among red and gold autumn leaves"
+  }
+}

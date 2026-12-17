@@ -1,0 +1,36 @@
+{
+  "id": "harvest-snowdrop-vole",
+  "name": "Snowdrop Vole",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "common",
+  "cost": 1,
+  "attack": 1,
+  "health": 2,
+  "effects": [
+    {
+      "on": "arrive",
+      "if": {
+        "season": "winter"
+      },
+      "do": "giveKeyword",
+      "keyword": "guardian",
+      "target": "self"
+    },
+    {
+      "on": "arrive",
+      "if": {
+        "season": "winter"
+      },
+      "do": "buff",
+      "attack": 0,
+      "health": 1,
+      "target": "self"
+    }
+  ],
+  "flavor": "First flower up, last vole to leave the snow.",
+  "art": {
+    "image": "art/cards/harvest-snowdrop-vole.png",
+    "prompt": "A tiny round field vole with soft brown fur and a white snowdrop flower tucked behind one ear, wrapped in a knitted cream scarf, standing guard among white snowdrops poking through fresh snow in a quiet meadow"
+  }
+}

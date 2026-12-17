@@ -17,6 +17,27 @@ export const Seed = ({ color = '#fffaf0' }: P) => (
   </svg>
 );
 
+/** A blossom petal: a soft rounded teardrop. */
+export const Petal = ({ color = '#f6c1d4' }: P) => (
+  <svg viewBox="-6 -5 12 10" width="12" height="10" aria-hidden>
+    <path d="M-5 0 Q-2 -5 5 -1 Q2 1 5 1 Q-2 5 -5 0 Z" fill={color} opacity="0.9" />
+  </svg>
+);
+
+/** A snowflake: a small white dot with a soft halo. */
+export const Snow = ({ color = '#ffffff' }: P) => (
+  <span
+    style={{
+      display: 'block',
+      width: 5,
+      height: 5,
+      borderRadius: '50%',
+      background: color,
+      boxShadow: `0 0 4px 1px rgb(255 255 255 / 0.6)`,
+    }}
+  />
+);
+
 /** A soft round dot; `glow` gives it a halo (embers, fireflies). */
 export const Dot = ({ color = '#fff7e0', size = 4, glow = 0 }: P & { size?: number; glow?: number }) => (
   <span

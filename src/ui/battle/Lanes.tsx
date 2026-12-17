@@ -5,10 +5,11 @@ import { UnitView } from '../components/unit/UnitView';
 import { flag } from '../kit';
 import { useStore } from '../store';
 import { startAimDrag } from './aim/startAimDrag';
+import { FusionAltar } from './altar/FusionAltar';
 import { useBattle } from './BattleContext';
 import styles from './Lanes.module.css';
 
-/** Both boards: the opponent's units above, yours below. */
+/** Both boards: the opponent's units above, yours below, and the Fusion Altar on the seam. */
 export function Lanes() {
   const { t } = useTranslation();
   const { game, me, opp, draft, myTurn, isCand, unitCands, dragOver, clickUnit, setHover } = useBattle();
@@ -37,6 +38,7 @@ export function Lanes() {
         data-testid="lane-mine"
         data-drop={flag(dragOver)}
       >
+        <FusionAltar />
         <AnimatePresence mode="popLayout">
           {me.board.map((u) => {
             const ready = !draft && myTurn && canAttack(game, u);

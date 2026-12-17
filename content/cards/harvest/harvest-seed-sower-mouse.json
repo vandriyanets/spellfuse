@@ -1,0 +1,22 @@
+{
+  "id": "harvest-seed-sower-mouse",
+  "name": "Seed-Sower Mouse",
+  "element": "harvest",
+  "type": "unit",
+  "rarity": "rare",
+  "cost": 3,
+  "attack": 2,
+  "health": 3,
+  "effects": [
+    {
+      "on": "season",
+      "do": "summon",
+      "token": "token-seedling"
+    }
+  ],
+  "flavor": "Every season is planting season if you ask the right mouse.",
+  "art": {
+    "image": "art/cards/harvest-seed-sower-mouse.png",
+    "prompt": "A cheerful field mouse farmer in a wide straw hat and patched overalls, scattering glowing seeds from a cloth bag over freshly tilled soil, tiny green sprouts popping up in the furrows behind him"
+  }
+}

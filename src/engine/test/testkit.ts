@@ -2,9 +2,16 @@ import { buildDB, rawContent } from '../../content/db';
 import { applyAction, findUnit, newGame } from '..';
 import type { Action, CardInst, GameEvent, GameState, PlayerId, TargetRef, Unit } from '../types';
 import { TEST_CARDS } from './testcards';
+import { SEASON_TEST_CARDS, TEST_SEASON_HERO } from './testseasons';
 
-const testFiles = Object.fromEntries(TEST_CARDS.map((c) => [`/content/cards/${c.element}/${c.id}.json`, c]));
-export const db = buildDB({ ...rawContent, cards: { ...rawContent.cards, ...testFiles } });
+const testFiles = Object.fromEntries(
+  [...TEST_CARDS, ...SEASON_TEST_CARDS].map((c) => [`/content/cards/${c.element}/${c.id}.json`, c]),
+);
+export const db = buildDB({
+  ...rawContent,
+  cards: { ...rawContent.cards, ...testFiles },
+  heroes: [...(rawContent.heroes as unknown[]), TEST_SEASON_HERO],
+});
 
 export const filler = (n = 30, id = 'test-filler') => Array.from({ length: n }, () => id);
 

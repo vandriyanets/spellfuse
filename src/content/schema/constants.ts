@@ -1,12 +1,13 @@
 /** The vocabulary of the card database: every allowed enum value. */
-export const ELEMENTS = ['fire', 'water', 'earth', 'air', 'arcane', 'nature', 'silk'] as const;
+export const ELEMENTS = ['fire', 'water', 'earth', 'air', 'arcane', 'nature', 'silk', 'harvest'] as const;
 /** Elements a mage can have as main element; every pair of them has a Reaction. */
-export const CORE_ELEMENTS = ['fire', 'water', 'earth', 'air', 'nature', 'silk'] as const;
-/** Elements a deck can take as its secondary. Nature belongs to its own mage only. */
+export const CORE_ELEMENTS = ['fire', 'water', 'earth', 'air', 'nature', 'silk', 'harvest'] as const;
+/** Elements a deck can take as its secondary. Nature and Harvest belong to their own mages only. */
 export const SECONDARY_ELEMENTS = ['fire', 'water', 'earth', 'air', 'silk'] as const;
 /**
  * cocoon: when the unit faints, a Spiderling takes its place (Silk).
  * web: freezes any unit it deals damage to (Silk).
+ * perennial: when the unit faints, it returns to its owner's hand the next time their Spring begins (Harvest).
  */
 export const KEYWORDS = [
   'guardian',
@@ -17,6 +18,7 @@ export const KEYWORDS = [
   'elusive',
   'cocoon',
   'web',
+  'perennial',
 ] as const;
 /** The unit a Cocoon turns into. */
 export const SPIDERLING = 'token-spiderling';
@@ -24,7 +26,10 @@ export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
 export const CARD_TYPES = ['unit', 'spell', 'glyph', 'weapon'] as const;
 /** Keywords a weapon may carry. */
 export const WEAPON_KEYWORDS = ['lifebond', 'ranged'] as const;
-export const TRIGGERS = ['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'] as const;
+/** `season`: when the owner's season turns (only mages who keep the Wheel of the Year have one). */
+export const TRIGGERS = ['arrive', 'farewell', 'dawn', 'dusk', 'spellsong', 'season'] as const;
+/** The Wheel of the Year, in order. */
+export const SEASONS = ['spring', 'summer', 'autumn', 'winter'] as const;
 export const GLYPH_WHEN = [
   'enemy-unit-played',
   'enemy-attacks',
@@ -80,6 +85,10 @@ export const ACTIONS = [
   'gainMana',
   'equip',
   'buffWeapon',
+  'advanceSeason',
+  'setSeason',
+  'holdSeason',
+  'seasonGift',
 ] as const;
 
 export type Element = (typeof ELEMENTS)[number];
@@ -89,6 +98,7 @@ export type Keyword = (typeof KEYWORDS)[number];
 export type Rarity = (typeof RARITIES)[number];
 export type CardType = (typeof CARD_TYPES)[number];
 export type Trigger = (typeof TRIGGERS)[number];
+export type Season = (typeof SEASONS)[number];
 export type GlyphWhen = (typeof GLYPH_WHEN)[number];
 export type PickTarget = (typeof PICK_TARGETS)[number];
 export type AutoTarget = (typeof AUTO_TARGETS)[number];
