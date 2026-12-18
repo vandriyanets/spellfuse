@@ -20,21 +20,34 @@ export const trackFile = (track: string) => `music/${track}.mp3`;
 const MIX = 0.5;
 const FADE_IN_S = 3;
 const RESUME_FADE_S = 0.8;
-const GAP_MS = [2500, 7000] as const;
+/** Quiet between two tracks, in milliseconds (random in this range). */
+const GAP_MS = { min: 2500, max: 7000 } as const;
+/** Pause before trying the next track after one fails to load. */
+const RETRY_DELAY_MS = 500;
 
 /** Every track once, shuffled, never starting with the one that just played. */
+function swap(items: string[], first: number, second: number): void {
+  const held = items[first];
+  const other = items[second];
+  if (held !== undefined && other !== undefined) {
+    items[first] = other;
+    items[second] = held;
+  }
+}
+
 export function shuffleBag(tracks: readonly string[], last?: string, rand = Math.random): string[] {
   const bag = [...tracks];
-  for (let i = bag.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [bag[i], bag[j]] = [bag[j]!, bag[i]!];
+  for (let index = bag.length - 1; index > 0; index--) {
+    swap(bag, index, Math.floor(rand() * (index + 1)));
   }
-  if (bag.length > 1 && bag[0] === last) [bag[0], bag[1]] = [bag[1]!, bag[0]!];
+  if (bag.length > 1 && bag[0] === last) {
+    swap(bag, 0, 1);
+  }
   return bag;
 }
 
-const base = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
-let el: HTMLAudioElement | null = null;
+const baseUrl = (import.meta.env?.BASE_URL as string | undefined) ?? '/';
+let player: HTMLAudioElement | null = null;
 let fade: GainNode | null = null;
 let bus: GainNode | null = null;
 let queue: string[] = [];
@@ -43,77 +56,104 @@ let between = false;
 let failures = 0;
 let level = { volume: 0.5, muted: false };
 
-function rampIn(seconds: number) {
-  if (!fade) return;
-  const t = fade.context.currentTime;
-  fade.gain.cancelScheduledValues(t);
-  fade.gain.setValueAtTime(0, t);
-  fade.gain.linearRampToValueAtTime(1, t + seconds);
+function rampIn(seconds: number): void {
+  if (!fade) {
+    return;
+  }
+  const startsAt = fade.context.currentTime;
+  fade.gain.cancelScheduledValues(startsAt);
+  fade.gain.setValueAtTime(0, startsAt);
+  fade.gain.linearRampToValueAtTime(1, startsAt + seconds);
 }
 
-function applyBus() {
-  if (bus) bus.gain.value = MIX * level.volume;
+function applyBus(): void {
+  if (bus) {
+    bus.gain.value = MIX * level.volume;
+  }
 }
 
-function audible() {
+function audible(): boolean {
   return !level.muted && level.volume > 0 && !document.hidden;
 }
 
 /** Play or pause to match the volume, mute and tab visibility. */
-function sync() {
-  if (!el || between || !el.src) return;
-  if (audible() && el.paused) {
-    rampIn(el.currentTime > 0 ? RESUME_FADE_S : FADE_IN_S);
-    void el.play().catch(() => {});
-  } else if (!audible() && !el.paused) el.pause();
+function sync(): void {
+  if (!player || between || !player.src) {
+    return;
+  }
+  if (audible() && player.paused) {
+    rampIn(player.currentTime > 0 ? RESUME_FADE_S : FADE_IN_S);
+    void player.play().catch(() => undefined);
+  } else if (!audible() && !player.paused) {
+    player.pause();
+  }
 }
 
-function next() {
+function next(): void {
   between = false;
-  if (!el) return;
-  if (queue.length === 0) queue = shuffleBag(TRACKS, current);
-  current = queue.shift()!;
-  el.src = `${base}${trackFile(current)}`;
+  if (!player) {
+    return;
+  }
+  if (queue.length === 0) {
+    queue = shuffleBag(TRACKS, current);
+  }
+  current = queue.shift();
+  if (current !== undefined) {
+    player.src = `${baseUrl}${trackFile(current)}`;
+  }
   sync();
 }
 
 /** A few seconds of quiet, then the next track. */
-function rest(ms: number) {
+function rest(ms: number): void {
   between = true;
   window.setTimeout(next, ms);
 }
 
 function setup(): boolean {
-  if (el) return true;
+  if (player) {
+    return true;
+  }
   const out = audioOut();
-  if (!out || typeof Audio === 'undefined') return false;
-  el = new Audio();
-  el.preload = 'auto';
+  if (!out || typeof Audio === 'undefined') {
+    return false;
+  }
+  const created = new Audio();
+  player = created;
+  created.preload = 'auto';
   fade = out.ctx.createGain();
   bus = out.ctx.createGain();
-  out.ctx.createMediaElementSource(el).connect(fade).connect(bus).connect(out.master);
+  out.ctx.createMediaElementSource(created).connect(fade).connect(bus).connect(out.master);
   applyBus();
-  el.addEventListener('playing', () => {
+  created.addEventListener('playing', () => {
     failures = 0;
   });
-  el.addEventListener('ended', () => rest(GAP_MS[0] + Math.random() * (GAP_MS[1] - GAP_MS[0])));
+  created.addEventListener('ended', () => rest(GAP_MS.min + Math.random() * (GAP_MS.max - GAP_MS.min)));
   // A track that won't load is skipped; once every track has failed in a row, the music stops.
-  el.addEventListener('error', () => {
-    if (++failures < TRACKS.length) rest(500);
+  created.addEventListener('error', () => {
+    failures++;
+    if (failures < TRACKS.length) {
+      rest(RETRY_DELAY_MS);
+    }
   });
   document.addEventListener('visibilitychange', sync);
   return true;
 }
 
 /** Call from a user gesture (safe to call on every one): starts the music on the first. */
-export function startMusic() {
-  if (!setup()) return;
-  if (current === undefined) next();
-  else sync();
+export function startMusic(): void {
+  if (!setup()) {
+    return;
+  }
+  if (current === undefined) {
+    next();
+  } else {
+    sync();
+  }
 }
 
 /** Music volume (0..1) and mute; pausing at zero saves decoding a track nobody hears. */
-export function setMusicLevel(volume: number, muted: boolean) {
+export function setMusicLevel(volume: number, muted: boolean): void {
   level = { volume, muted };
   applyBus();
   sync();

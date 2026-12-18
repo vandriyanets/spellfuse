@@ -1,135 +1,132 @@
 import type { ContentDB } from '../content/db';
-import type { Effect } from '../content/schema';
-import { ENEMY_BOARD, FRIENDLY_BOARD, keywordValue, unitStatsValue, weaponStatsValue } from './budget';
+import { type Effect, type EffectAction, TRIGGER_CARD } from '../content/schema';
+import { keywordValue, unitStatsValue, weaponStatsValue } from './budget';
+import { bounceValue, freezeValue, hushValue } from './controlValue';
+import {
+  BOARD_ESTIMATE,
+  BUFF_WEIGHT,
+  CARD_WEIGHT,
+  CONDITIONAL_FACTOR,
+  CONTROL_WEIGHT,
+  DAMAGE_WEIGHT,
+  SEASON_WEIGHT,
+  SUPPORT_WEIGHT,
+} from './weights';
+
+/** What an effect's value depends on, read once from the effect. */
+interface Valued {
+  db: ContentDB;
+  effect: Effect;
+  /** The effect's amount (0 when absent). */
+  amount: number;
+  target: string;
+  count: number;
+}
+
+type Valuer = (valued: Valued) => number;
+
+function damagePerPoint(target: string, count: number): number {
+  const { chosen, enemyHero, randomUnit, randomCharacter, allUnitsShare, neighbourCount } = DAMAGE_WEIGHT;
+  const perTarget: Record<string, number> = {
+    'any-character': chosen,
+    'enemy-character': chosen,
+    'enemy-unit': chosen,
+    'any-unit': chosen,
+    'trigger-unit': chosen,
+    'enemy-hero': enemyHero,
+    'all-enemy-units': chosen * BOARD_ESTIMATE.enemy,
+    'all-enemy-characters': chosen * BOARD_ESTIMATE.enemy + enemyHero,
+    'all-units': chosen * BOARD_ESTIMATE.enemy * allUnitsShare,
+    'random-enemy-unit': randomUnit * count,
+    'random-enemy-character': randomCharacter * count,
+    'random-other-enemy-unit': randomUnit,
+    neighbours: chosen * neighbourCount,
+  };
+  return perTarget[target] ?? DAMAGE_WEIGHT.fallback;
+}
+
+function buffValue({ effect, target }: Valued): number {
+  const attack = effect.attack ?? 0;
+  const health = effect.health ?? 0;
+  const { friendly, enemy, othersLess } = BOARD_ESTIMATE;
+  const reachByTarget: Record<string, number> = {
+    self: 1,
+    'friendly-unit': BUFF_WEIGHT.chosenReach,
+    'all-friendly-units': BUFF_WEIGHT.chosenReach * friendly,
+    'all-other-friendly-units': BUFF_WEIGHT.chosenReach * (friendly - othersLess),
+    'all-enemy-units': enemy,
+  };
+  const reach = reachByTarget[target] ?? BUFF_WEIGHT.chosenReach;
+  if (attack < 0) {
+    return Math.abs(attack) * BUFF_WEIGHT.debuffPerAttack * reach;
+  }
+  if (effect.duration && effect.duration !== 'permanent') {
+    return attack * BUFF_WEIGHT.temporaryPerAttack * reach;
+  }
+  return (attack + health) * reach;
+}
+
+function giveKeywordValue({ effect, target }: Valued): number {
+  if (!effect.keyword) {
+    return 0;
+  }
+  const { friendly, othersLess } = BOARD_ESTIMATE;
+  const reachByTarget: Record<string, number> = {
+    'all-friendly-units': friendly,
+    'all-other-friendly-units': friendly - othersLess,
+  };
+  const keyword = keywordValue(effect.keyword, BUFF_WEIGHT.keywordAttack);
+  return keyword * BUFF_WEIGHT.chosenReach * (reachByTarget[target] ?? 1);
+}
+
+const tokenDef = ({ db, effect }: Valued) => (effect.token ? db.cards.get(effect.token) : undefined);
+
+const VALUERS: Record<EffectAction, Valuer> = {
+  damage: ({ amount, target, count }) => damagePerPoint(target, count) * amount,
+  heal: ({ amount, target }) => {
+    const reach = target === 'all-friendly-characters' ? SUPPORT_WEIGHT.healEveryoneFactor : 1;
+    return SUPPORT_WEIGHT.healPerPoint * amount * reach;
+  },
+  armor: ({ amount }) => SUPPORT_WEIGHT.armorPerPoint * amount,
+  draw: ({ amount }) => SUPPORT_WEIGHT.cardDrawn * (amount || 1),
+  summon: (valued) => {
+    const token = tokenDef(valued);
+    return (token ? unitStatsValue(token) : SUPPORT_WEIGHT.unknownToken) * valued.count;
+  },
+  buff: buffValue,
+  giveKeyword: giveKeywordValue,
+  freeze: freezeValue,
+  hush: hushValue,
+  bounce: bounceValue,
+  destroy: ({ effect }) =>
+    CONTROL_WEIGHT.destroy * (effect.filter ? CONTROL_WEIGHT.filteredDestroyFactor : 1),
+  transform: () => CONTROL_WEIGHT.transform,
+  addToHand: ({ effect, count }) =>
+    (effect.token === TRIGGER_CARD ? CARD_WEIGHT.copyTriggerCard : CARD_WEIGHT.addTokenCard) * count,
+  costModify: ({ amount }) => SUPPORT_WEIGHT.discountPerMana * amount,
+  counter: () => CONTROL_WEIGHT.counter,
+  gainMana: ({ amount }) => SUPPORT_WEIGHT.manaGained * amount,
+  equip: (valued) => {
+    const weapon = tokenDef(valued);
+    return weapon ? weaponStatsValue(weapon) : CARD_WEIGHT.unknownWeapon;
+  },
+  buffWeapon: ({ effect }) =>
+    CARD_WEIGHT.weaponBuffPerPoint * ((effect.attack ?? 0) + (effect.durability ?? 0)),
+  advanceSeason: ({ amount }) => SEASON_WEIGHT.advancePerStep * (amount || 1),
+  setSeason: () => SEASON_WEIGHT.setSeason,
+  holdSeason: ({ amount }) => SEASON_WEIGHT.holdPerTurn * (amount || 1),
+  seasonGift: () => SEASON_WEIGHT.gift,
+};
 
 /** Points for one effect (before trigger weights). */
-export function effectValue(db: ContentDB, e: Effect): number {
-  const n = e.amount ?? 0;
-  const t = e.target ?? '';
-  const count = e.count ?? 1;
-  let v = 0;
-  switch (e.do) {
-    case 'damage': {
-      const per: Record<string, number> = {
-        'any-character': 1.5,
-        'enemy-character': 1.5,
-        'enemy-unit': 1.5,
-        'any-unit': 1.5,
-        'trigger-unit': 1.5,
-        'enemy-hero': 0.8,
-        'all-enemy-units': 1.5 * ENEMY_BOARD,
-        'all-enemy-characters': 1.5 * ENEMY_BOARD + 0.8,
-        'all-units': 1.5 * ENEMY_BOARD * 0.9,
-        'random-enemy-unit': 1.2 * count,
-        'random-enemy-character': 1.0 * count,
-        'random-other-enemy-unit': 1.2,
-        neighbours: 1.5 * 1.2,
-      };
-      v = (per[t] ?? 1) * n;
-      break;
-    }
-    case 'heal':
-      v = 0.5 * n * (t === 'all-friendly-characters' ? 2 : 1);
-      break;
-    case 'armor':
-      v = 0.7 * n;
-      break;
-    case 'draw':
-      v = 3 * (n || 1);
-      break;
-    case 'summon': {
-      const tok = e.token ? db.cards.get(e.token) : undefined;
-      v = (tok ? unitStatsValue(tok) : 2) * count;
-      break;
-    }
-    case 'buff': {
-      const a = e.attack ?? 0;
-      const h = e.health ?? 0;
-      const reach: Record<string, number> = {
-        self: 1,
-        'friendly-unit': 0.9,
-        'all-friendly-units': 0.9 * FRIENDLY_BOARD,
-        'all-other-friendly-units': 0.9 * (FRIENDLY_BOARD - 0.5),
-        'all-enemy-units': ENEMY_BOARD,
-      };
-      const r = reach[t] ?? 0.9;
-      if (a < 0) v = Math.abs(a) * 0.6 * r;
-      else if (e.duration && e.duration !== 'permanent') v = a * 0.4 * r;
-      else v = (a + h) * r;
-      break;
-    }
-    case 'giveKeyword': {
-      const reach: Record<string, number> = {
-        'all-friendly-units': FRIENDLY_BOARD,
-        'all-other-friendly-units': FRIENDLY_BOARD - 0.5,
-      };
-      v = keywordValue(e.keyword!, 3) * 0.9 * (reach[t] ?? 1);
-      break;
-    }
-    case 'freeze':
-      v =
-        t === 'trigger-unit'
-          ? 3.5
-          : t === 'all-enemy-units'
-            ? 1.5 * ENEMY_BOARD * 0.9
-            : t.startsWith('random')
-              ? 1.2 * count
-              : 1.5;
-      break;
-    case 'hush':
-      v = t === 'all-enemy-units' ? 2 * ENEMY_BOARD * 0.8 : 2;
-      break;
-    case 'bounce':
-      v =
-        t === 'all-enemy-units'
-          ? 3 * ENEMY_BOARD
-          : t === 'trigger-unit'
-            ? 4.5
-            : t === 'friendly-unit'
-              ? 1
-              : e.filter?.maxCost !== undefined
-                ? 1.5
-                : 2.5;
-      break;
-    case 'destroy':
-      v = 8 * (e.filter ? 0.6 : 1);
-      break;
-    case 'transform':
-      v = 7.5;
-      break;
-    case 'addToHand':
-      v = (e.token === 'trigger-card' ? 5 : 2) * count;
-      break;
-    case 'costModify':
-      v = 1.5 * n;
-      break;
-    case 'counter':
-      v = 8;
-      break;
-    case 'gainMana':
-      v = 2 * n;
-      break;
-    case 'equip': {
-      const tok = e.token ? db.cards.get(e.token) : undefined;
-      v = tok ? weaponStatsValue(tok) : 3;
-      break;
-    }
-    case 'buffWeapon':
-      v = 1.2 * ((e.attack ?? 0) + (e.durability ?? 0));
-      break;
-    // Season effects: first guesses, to be checked by simulation once Harvest cards exist.
-    case 'advanceSeason':
-      v = 1.5 * (n || 1);
-      break;
-    case 'setSeason':
-      v = 1.5;
-      break;
-    case 'holdSeason':
-      v = 1 * (n || 1);
-      break;
-    case 'seasonGift':
-      v = 1.5;
-      break;
-  }
-  return e.if ? v * 0.6 : v;
+export function effectValue(db: ContentDB, effect: Effect): number {
+  const valued: Valued = {
+    db,
+    effect,
+    amount: effect.amount ?? 0,
+    target: effect.target ?? '',
+    count: effect.count ?? 1,
+  };
+  const value = VALUERS[effect.do](valued);
+  return effect.if ? value * CONDITIONAL_FACTOR : value;
 }

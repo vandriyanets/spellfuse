@@ -22,6 +22,14 @@ export interface CardViewProps {
   onMouseLeave?: () => void;
 }
 
+/** Whether the shown cost is above or below the printed one (Echo, discounts). */
+function costDelta(shown: number, printed: number): 'up' | 'down' | undefined {
+  if (shown === printed) {
+    return undefined;
+  }
+  return shown > printed ? 'up' : 'down';
+}
+
 /** A full card face: cost, art (or text placeholder), name, type line, rules text and stats. */
 export function CardView({
   def,
@@ -50,12 +58,9 @@ export function CardView({
       onClick={onClick}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      aria-label={`${def.name}, ${t('card.cost', { n: shown })}`}
+      aria-label={`${def.name}, ${t('card.cost', { value: shown })}`}
     >
-      <div
-        className={styles.cost}
-        data-delta={shown > def.cost ? 'up' : shown < def.cost ? 'down' : undefined}
-      >
+      <div className={styles.cost} data-delta={costDelta(shown, def.cost)}>
         {shown}
       </div>
       <CardArt
@@ -67,8 +72,8 @@ export function CardView({
       />
       {!!def.keywords?.length && (
         <div className={styles.keywords}>
-          {def.keywords.map((k) => (
-            <KeywordBubble key={k} mark={k} title={t(`rules:kw.${k}`)} />
+          {def.keywords.map((keyword) => (
+            <KeywordBubble key={keyword} mark={keyword} title={t(`rules:kw.${keyword}`)} />
           ))}
         </div>
       )}

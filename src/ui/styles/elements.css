@@ -45,3 +45,8 @@
 [data-season="winter"] {
   --season: #7fb6de;
 }
+
+/* Summer fireflies on the battlefield glow honey yellow. */
+:root {
+  --season-summer-glow: #ffd35a;
+}

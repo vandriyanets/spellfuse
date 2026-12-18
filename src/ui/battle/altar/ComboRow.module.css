@@ -9,10 +9,10 @@
   background: linear-gradient(
     100deg,
     color-mix(in srgb, var(--el) 30%, transparent),
-    rgb(255 255 255 / 0.03)
+    rgb(var(--white-rgb) / 0.03)
   );
-  animation: sf-slide 0.3s ease-out backwards;
-  animation-delay: calc(var(--i) * 0.05s);
+  animation: var(--anim-slide) 0.3s ease-out backwards;
+  animation-delay: calc(var(--index) * 0.05s);
   transition: translate 0.15s;
 }
 .row:hover {
@@ -29,8 +29,8 @@
   height: 22px;
   border-radius: 50%;
   background: var(--el);
-  box-shadow: 0 0 0 2px rgb(20 14 9 / 0.9);
-  color: #fff;
+  box-shadow: 0 0 0 2px rgb(var(--brown-6a-rgb) / 0.9);
+  color: var(--white);
 }
 .pair > span + span {
   margin-left: -6px;
@@ -52,14 +52,14 @@
   gap: 4px 6px;
 }
 .line b {
-  color: #fff;
+  color: var(--white);
   font-family: var(--serif);
   font-size: 14px;
 }
 .what small {
   display: block;
   margin-top: 2px;
-  color: rgb(255 248 236 / 0.75);
+  color: rgb(var(--on-dark-rgb) / 0.75);
   font-size: 12px;
   line-height: 1.3;
 }
@@ -68,10 +68,10 @@
   align-items: center;
   gap: 4px;
   padding: 1px 2px 1px 6px;
-  border: 1px solid rgb(255 236 200 / 0.35);
+  border: 1px solid rgb(var(--cream-89a-rgb) / 0.35);
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.32);
-  color: #fff;
+  background: rgb(var(--black-rgb) / 0.32);
+  color: var(--white);
   font: inherit;
   font-size: 11px;
   font-weight: 800;
@@ -83,7 +83,7 @@
 .card:hover,
 .card:focus-visible {
   border-color: var(--el-soft);
-  background: color-mix(in srgb, var(--el) 60%, #000);
+  background: color-mix(in srgb, var(--el) 60%, var(--black));
 }
 .gem {
   display: grid;
@@ -91,5 +91,5 @@
   min-width: 17px;
   height: 17px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #8fb8e8, var(--mana) 70%);
+  background: radial-gradient(circle at 35% 30%, var(--sky-74-soft), var(--mana) 70%);
 }

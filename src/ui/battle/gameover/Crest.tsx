@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { CSSProperties } from 'react';
 import type { HeroDef } from '../../../content/schema';
 import { CardArt } from '../../components/card/CardArt';
+import { spread } from '../../components/motes';
 import crest from './Crest.module.css';
 import motes from './Motes.module.css';
 
@@ -38,20 +39,28 @@ export function Crest({ hero, result }: { hero: HeroDef; result: Result }) {
   );
 }
 
-/** Fixed pseudo-random motes, so they look the same on every render. */
-const MOTES = Array.from({ length: 22 }, (_, i) => ({
-  left: `${(i * 41 + 7) % 100}%`,
-  width: `${4 + ((i * 3) % 5)}px`,
-  animationDuration: `${5 + ((i * 7) % 6)}s`,
-  animationDelay: `${0.5 + ((i * 1.7) % 5)}s`,
+/** Fixed pseudo-random motes (see `spread`), so they look the same on every render. */
+const MOTE = {
+  count: 22,
+  leftPercent: { stride: 41, phase: 7, span: 100 },
+  sizePx: { base: 4, stride: 3, span: 5 },
+  seconds: { base: 5, stride: 7, span: 6 },
+  delaySeconds: { base: 0.5, stride: 1.7, span: 5 },
+} as const;
+
+const MOTES = Array.from({ length: MOTE.count }, (_, mote) => ({
+  left: `${spread(MOTE.leftPercent, mote)}%`,
+  width: `${spread(MOTE.sizePx, mote)}px`,
+  animationDuration: `${spread(MOTE.seconds, mote)}s`,
+  animationDelay: `${spread(MOTE.delaySeconds, mote)}s`,
 })) satisfies CSSProperties[];
 
 /** Gold sparks rising after a win, grey petals drifting down after a loss (none for a draw). */
 export function Motes({ result }: { result: Result }) {
   return (
     <div className={motes.motes} data-result={result} aria-hidden>
-      {MOTES.map((style, i) => (
-        <span key={i} style={style} />
+      {MOTES.map((style, mote) => (
+        <span key={mote} style={style} />
       ))}
     </div>
   );

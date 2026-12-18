@@ -21,8 +21,8 @@ export function UnitEffects({ unit, sleepy }: { unit: Unit; sleepy: boolean }) {
       )}
       {unit.infusions.length > 0 && (
         <div className={styles.pips}>
-          {unit.infusions.map((el, i) => (
-            <span key={i} className={styles.pip} data-el={el} />
+          {unit.infusions.map((element, index) => (
+            <span key={index} className={styles.pip} data-element={element} />
           ))}
         </div>
       )}

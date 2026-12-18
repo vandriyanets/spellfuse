@@ -10,8 +10,8 @@ import { MenuBackdrop, useMenuScene } from './MenuBackdrop';
 
 export function MainMenu() {
   const { t } = useTranslation();
-  const go = useStore((s) => s.go);
-  const arena = useStore((s) => s.arena);
+  const goTo = useStore((state) => state.goTo);
+  const arena = useStore((state) => state.arena);
   const scene = useMenuScene();
   return (
     <div className={styles.menu} data-focus={scene?.focus}>
@@ -20,27 +20,27 @@ export function MainMenu() {
         <h1 className={styles.logo}>Spellfuse</h1>
         <p className={styles.tag}>{t('menu.tagline')}</p>
         <div className={styles.buttons} data-stagger>
-          <Button variant="primary" size="lg" onClick={() => go('quick')}>
+          <Button variant="primary" size="lg" onClick={() => goTo('quick')}>
             <Swords size={18} /> {t('menu.quick')}
           </Button>
-          <Button size="lg" onClick={() => go('arena')}>
+          <Button size="lg" onClick={() => goTo('arena')}>
             <Trophy size={18} />{' '}
             {arena && arena.status !== 'done' ? t('menu.arenaContinue') : t('menu.arena')}
           </Button>
-          <Button size="lg" onClick={() => go('library')}>
+          <Button size="lg" onClick={() => goTo('library')}>
             <Layers size={18} /> {t('menu.library')}
           </Button>
-          <Button size="lg" onClick={() => go('howto')}>
+          <Button size="lg" onClick={() => goTo('howto')}>
             <BookOpen size={18} /> {t('menu.howto')}
           </Button>
-          <Button size="lg" variant="ghost" onClick={() => go('settings')}>
+          <Button size="lg" variant="ghost" onClick={() => goTo('settings')}>
             <Settings size={18} /> {t('menu.settings')}
           </Button>
         </div>
         <div className={styles.elements} aria-hidden>
-          {ELEMENTS.map((e, n) => (
-            <span key={e} data-el={e} style={{ '--i': n } as CSSProperties}>
-              <ElementIcon element={e} size={22} />
+          {ELEMENTS.map((element, index) => (
+            <span key={element} data-el={element} style={{ '--index': index } as CSSProperties}>
+              <ElementIcon element={element} size={22} />
             </span>
           ))}
         </div>

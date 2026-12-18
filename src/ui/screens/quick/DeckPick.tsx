@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { heroOf } from '../../../content/db';
 import type { DeckDef } from '../../../content/schema';
 import { MiniPortrait } from '../../components/MiniPortrait';
 import { PickButton } from '../../components/PickButton';
@@ -15,7 +16,7 @@ export function DeckPick({
   onClick: () => void;
 }) {
   const { t } = useTranslation();
-  const hero = db.heroes.get(deck.hero)!;
+  const hero = heroOf(db, deck.hero);
   return (
     <PickButton
       title={deck.name}

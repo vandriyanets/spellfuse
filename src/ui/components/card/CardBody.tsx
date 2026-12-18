@@ -5,12 +5,25 @@ import { db } from '../../store';
 import styles from './CardBody.module.css';
 import { RulesText } from './RulesText';
 
+/** Flavor text is smaller, so it counts for less of the card's room. */
+const FLAVOR_WEIGHT = 0.8;
+/** Text longer than this many characters is set smaller (`long`), or smaller still (`xlong`). */
+const LONG_TEXT = 75;
+const EXTRA_LONG_TEXT = 120;
+
+function textFit(length: number): 'long' | 'xlong' | undefined {
+  if (length > EXTRA_LONG_TEXT) {
+    return 'xlong';
+  }
+  return length > LONG_TEXT ? 'long' : undefined;
+}
+
 /** Name, rarity + type line, and the rules text (shrunk to fit long texts). */
 export function CardBody({ def, flavor }: { def: CardDef; flavor?: boolean }) {
   const { t } = useTranslation();
   const lines = cardRulesText(db, def);
-  const length = lines.join(' ').length + (flavor ? def.flavor.length * 0.8 : 0);
-  const fit = length > 120 ? 'xlong' : length > 75 ? 'long' : undefined;
+  const length = lines.join(' ').length + (flavor ? def.flavor.length * FLAVOR_WEIGHT : 0);
+  const fit = textFit(length);
   return (
     <>
       <div className={styles.name}>{def.name}</div>

@@ -2,14 +2,24 @@ import { ArrowLeft } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Element } from '../../../../content/schema';
+import { spread } from '../../../components/motes';
 import styles from './ArenaStage.module.css';
 
-/** Fixed pseudo-random embers, so the backdrop looks the same on every render. */
-const MOTES = Array.from({ length: 18 }, (_, i) => ({
-  left: `${(i * 37 + 11) % 100}%`,
-  width: `${3 + ((i * 5) % 4)}px`,
-  animationDuration: `${11 + ((i * 7) % 9)}s`,
-  animationDelay: `${-((i * 2.3) % 14)}s`,
+/** Fixed pseudo-random embers (see `spread`), so the backdrop looks the same on every render. */
+const EMBER = {
+  count: 18,
+  leftPercent: { stride: 37, phase: 11, span: 100 },
+  sizePx: { base: 3, stride: 5, span: 4 },
+  seconds: { base: 11, stride: 7, span: 9 },
+  /** Already partway through their drift when the stage opens. */
+  headStartSeconds: { stride: 2.3, span: 14 },
+} as const;
+
+const MOTES = Array.from({ length: EMBER.count }, (_, mote) => ({
+  left: `${spread(EMBER.leftPercent, mote)}%`,
+  width: `${spread(EMBER.sizePx, mote)}px`,
+  animationDuration: `${spread(EMBER.seconds, mote)}s`,
+  animationDelay: `${-spread(EMBER.headStartSeconds, mote)}s`,
 })) satisfies CSSProperties[];
 
 /**
@@ -35,8 +45,8 @@ export function ArenaStage({
   return (
     <div className={styles.stage}>
       <div className={styles.backdrop} data-el={aura} aria-hidden>
-        {MOTES.map((style, i) => (
-          <span key={i} className={styles.mote} style={style} />
+        {MOTES.map((style, mote) => (
+          <span key={mote} className={styles.mote} style={style} />
         ))}
       </div>
       <header className={styles.hud}>

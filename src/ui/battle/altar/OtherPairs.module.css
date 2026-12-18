@@ -1,7 +1,7 @@
 /* The pairs your hand can't fuse right now: small chips, and a line reading out the one pointed at. */
 .subhead {
   margin: 12px 0 6px;
-  color: rgb(255 248 236 / 0.5);
+  color: rgb(var(--on-dark-rgb) / 0.5);
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -16,10 +16,10 @@
   align-items: center;
   gap: 5px;
   padding: 2px 8px 2px 5px;
-  border: 1px solid rgb(255 236 200 / 0.14);
+  border: 1px solid rgb(var(--cream-89a-rgb) / 0.14);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 248 236 / 0.62);
+  background: rgb(var(--white-rgb) / 0.04);
+  color: rgb(var(--on-dark-rgb) / 0.62);
   font: inherit;
   font-size: 11.5px;
   cursor: pointer;
@@ -33,12 +33,12 @@
 .chip:focus-visible,
 .chip[data-on] {
   border-color: color-mix(in srgb, var(--el) 75%, transparent);
-  color: #fff;
+  color: var(--white);
 }
 .info {
   min-height: 2.6em;
   margin: 8px 0 0;
-  color: rgb(255 248 236 / 0.68);
+  color: rgb(var(--on-dark-rgb) / 0.68);
   font-size: 12px;
   line-height: 1.3;
 }

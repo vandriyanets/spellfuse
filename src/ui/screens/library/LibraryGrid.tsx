@@ -25,21 +25,26 @@ export function LibraryGrid({
   return (
     <div className={heroes ? styles.heroGrid : styles.grid} data-stagger>
       {heroes
-        ? db.heroList.map((h) => (
+        ? db.heroList.map((hero) => (
             <PickButton
-              key={h.id}
-              title={h.name}
-              sub={h.power.name}
-              element={h.element}
-              pressed={selected === h.id}
-              icon={<MiniPortrait hero={h} size={104} large />}
-              onClick={() => onSelect(h.id)}
+              key={hero.id}
+              title={hero.name}
+              sub={hero.power.name}
+              element={hero.element}
+              pressed={selected === hero.id}
+              icon={<MiniPortrait hero={hero} size={104} large />}
+              onClick={() => onSelect(hero.id)}
             />
           ))
-        : cards.map((c) => (
-            <div key={c.id} className={styles.cell}>
-              <CardView def={c} size="sm" selected={selected === c.id} onClick={() => onSelect(c.id)} />
-              {hasArt(c.art.image) === false && (
+        : cards.map((card) => (
+            <div key={card.id} className={styles.cell}>
+              <CardView
+                def={card}
+                size="sm"
+                selected={selected === card.id}
+                onClick={() => onSelect(card.id)}
+              />
+              {hasArt(card.art.image) === false && (
                 <span className={styles.noArt} title={t('library.noArt')}>
                   <ImageOff size={10} />
                 </span>

@@ -2,75 +2,106 @@ import { type Effect, isPickTarget } from '../content/schema';
 import type { Ctx, Source } from './context';
 import { alive, findUnit, heroRef, unitRef } from './queries/refs';
 import { randInt } from './rng';
-import { other, type PlayerId, type PlayerState, type TargetRef, type Unit } from './types';
+import { type GameState, other, type PlayerId, type PlayerState, type TargetRef, type Unit } from './types';
 
-export function resolveTargets(
-  ctx: Ctx,
-  e: Effect,
-  src: Source,
-  picked: TargetRef | undefined,
-  pickedPos: { player: PlayerId; index: number } | undefined,
-): TargetRef[] {
-  const s = ctx.s;
-  const me = s.players[src.player];
-  const op = s.players[other(src.player)];
-  const aliveRefs = (p: PlayerState, except?: number) =>
-    p.board.filter((u) => alive(u) && u.uid !== except).map(unitRef);
-  const chooseRandom = (pool: TargetRef[], n: number) => {
-    const out: TargetRef[] = [];
-    const rest = pool.slice();
-    while (out.length < n && rest.length) out.push(rest.splice(randInt(s, rest.length), 1)[0]!);
-    return out;
-  };
-  const t = e.target;
-  if (!t) return [];
-  if (isPickTarget(t)) {
-    if (!picked) return [];
-    if (picked.kind === 'unit') {
-      const f = findUnit(s, picked.uid);
-      return f && alive(f.unit) ? [picked] : [];
-    }
+/** Where the picked unit stood when the card was played (its neighbours are found from there). */
+export interface BoardPosition {
+  player: PlayerId;
+  index: number;
+}
+
+export interface Pick {
+  picked: TargetRef | undefined;
+  pickedPos: BoardPosition | undefined;
+}
+
+const livingRefs = (player: PlayerState, exceptUid?: number): TargetRef[] =>
+  player.board.filter((unit) => alive(unit) && unit.uid !== exceptUid).map(unitRef);
+
+function chooseRandom(state: GameState, pool: TargetRef[], count: number): TargetRef[] {
+  const chosen: TargetRef[] = [];
+  const rest = pool.slice();
+  while (chosen.length < count && rest.length) {
+    chosen.push(...rest.splice(randInt(state, rest.length), 1));
+  }
+  return chosen;
+}
+
+const livingUnitRef = (state: GameState, uid: number | undefined): TargetRef[] => {
+  const unit = findUnit(state, uid)?.unit;
+  return unit && alive(unit) ? [unitRef(unit)] : [];
+};
+
+/**
+ * The units beside the picked one. If it is still on the board they sit on either side of it;
+ * if it is gone, the units that closed the gap sit at its old index and just before it.
+ */
+function neighbours(state: GameState, { picked, pickedPos }: Pick): TargetRef[] {
+  if (!pickedPos) {
+    return [];
+  }
+  const board = state.players[pickedPos.player].board;
+  const pickedUid = picked?.kind === 'unit' ? picked.uid : undefined;
+  const currentIndex = pickedUid === undefined ? -1 : board.findIndex((unit) => unit.uid === pickedUid);
+  const stillThere = currentIndex >= 0;
+  const index = stillThere ? currentIndex : pickedPos.index;
+  const sides = [board[index - 1], board[stillThere ? index + 1 : index]];
+  return sides.filter((unit): unit is Unit => !!unit && alive(unit) && unit.uid !== pickedUid).map(unitRef);
+}
+
+function pickedTargets(state: GameState, picked: TargetRef | undefined): TargetRef[] {
+  if (!picked) {
+    return [];
+  }
+  if (picked.kind === 'hero') {
     return [picked];
   }
-  switch (t) {
-    case 'self': {
-      const f = findUnit(s, src.unitUid);
-      return f && alive(f.unit) ? [unitRef(f.unit)] : [];
-    }
+  const unit = findUnit(state, picked.uid)?.unit;
+  return unit && alive(unit) ? [picked] : [];
+}
+
+export function resolveTargets(ctx: Ctx, effect: Effect, source: Source, pick: Pick): TargetRef[] {
+  const { state } = ctx;
+  const spec = effect.target;
+  if (!spec) {
+    return [];
+  }
+  if (isPickTarget(spec)) {
+    return pickedTargets(state, pick.picked);
+  }
+  const mine = state.players[source.player];
+  const theirs = state.players[other(source.player)];
+  const count = effect.count ?? 1;
+  switch (spec) {
+    case 'self':
+      return livingUnitRef(state, source.unitUid);
     case 'enemy-hero':
-      return [heroRef(op.id)];
+      return [heroRef(theirs.id)];
     case 'friendly-hero':
-      return [heroRef(me.id)];
+      return [heroRef(mine.id)];
     case 'all-enemy-units':
-      return aliveRefs(op);
+      return livingRefs(theirs);
     case 'all-friendly-units':
-      return aliveRefs(me);
+      return livingRefs(mine);
     case 'all-other-friendly-units':
-      return aliveRefs(me, src.unitUid);
+      return livingRefs(mine, source.unitUid);
     case 'all-units':
-      return [...aliveRefs(me), ...aliveRefs(op)];
+      return [...livingRefs(mine), ...livingRefs(theirs)];
     case 'all-enemy-characters':
-      return [...aliveRefs(op), heroRef(op.id)];
+      return [...livingRefs(theirs), heroRef(theirs.id)];
     case 'all-friendly-characters':
-      return [heroRef(me.id), ...aliveRefs(me)];
+      return [heroRef(mine.id), ...livingRefs(mine)];
     case 'random-enemy-unit':
-      return chooseRandom(aliveRefs(op), e.count ?? 1);
+      return chooseRandom(state, livingRefs(theirs), count);
     case 'random-enemy-character':
-      return chooseRandom([heroRef(op.id), ...aliveRefs(op)], e.count ?? 1);
-    case 'random-other-enemy-unit':
-      return chooseRandom(aliveRefs(op, picked?.kind === 'unit' ? picked.uid : undefined), e.count ?? 1);
-    case 'neighbours': {
-      if (!pickedPos) return [];
-      const board = s.players[pickedPos.player].board;
-      const cur = picked?.kind === 'unit' ? board.findIndex((u) => u.uid === picked.uid) : -1;
-      const i = cur >= 0 ? cur : pickedPos.index;
-      return [board[i - 1], board[cur >= 0 ? i + 1 : i]]
-        .filter((u): u is Unit => !!u && alive(u) && (picked?.kind !== 'unit' || u.uid !== picked.uid))
-        .map(unitRef);
+      return chooseRandom(state, [heroRef(theirs.id), ...livingRefs(theirs)], count);
+    case 'random-other-enemy-unit': {
+      const pickedUid = pick.picked?.kind === 'unit' ? pick.picked.uid : undefined;
+      return chooseRandom(state, livingRefs(theirs, pickedUid), count);
     }
-    case 'trigger-unit': {
-      const f = findUnit(s, src.triggerUnit);
-      return f && alive(f.unit) ? [unitRef(f.unit)] : [];
-    }
+    case 'neighbours':
+      return neighbours(state, pick);
+    case 'trigger-unit':
+      return livingUnitRef(state, source.triggerUnit);
   }
 }

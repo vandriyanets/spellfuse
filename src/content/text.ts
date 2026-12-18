@@ -1,138 +1,98 @@
-import { tr } from '../i18n/core';
+import { tRules } from '../i18n/core';
 import type { ContentDB } from './db';
-import { type CardDef, type Effect, isPickTarget, type Keyword, type ReactionDef } from './schema';
-import { conditionText, countWord, seasonTriggerLines, statsText, targetText } from './textParts';
-import { weaponEffectText } from './weaponText';
+import { GROUP_TARGETS, SENTENCES } from './effectSentences';
+import { type CardDef, type Effect, isPickTarget, type ReactionDef, TRIGGER_CARD } from './schema';
+import { conditionText, type Pronoun, seasonTriggerLines, statsText, targetText } from './textParts';
 
-const MANY = new Set(['all-enemy-units', 'all-units', 'all-friendly-units', 'all-other-friendly-units']);
+/** Unit triggers in the order their lines appear on the card. */
+const UNIT_TRIGGER_ORDER = ['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'] as const;
 
-export function effectText(db: ContentDB, e: Effect, pronoun?: 'it' | 'them'): string {
-  const target = targetText(e, pronoun);
-  const tokenDef = e.token && e.token !== 'trigger-card' ? db.cards.get(e.token) : undefined;
-  const tokenStats = tokenDef?.type === 'unit' ? `${tokenDef.attack}/${tokenDef.health}` : '';
-  let text: string;
-  switch (e.do) {
-    case 'damage':
-    case 'heal':
-    case 'armor':
-    case 'costModify':
-    case 'gainMana':
-      text = tr(`do.${e.do}`, { amount: e.amount ?? 0, target });
-      break;
-    case 'draw':
-      text = tr('do.draw', { count: e.amount ?? 1 });
-      break;
-    case 'summon':
-      text = tr('do.summon', {
-        count: e.count ?? 1,
-        countWord: countWord(e.count ?? 1),
-        stats: tokenStats,
-        name: tokenDef?.name ?? e.token,
-      });
-      break;
-    case 'buff': {
-      const stats = statsText(e.attack ?? 0, e.health ?? 0);
-      const duration = e.duration && e.duration !== 'permanent' ? tr(`duration.${e.duration}`) : '';
-      text =
-        e.target === 'self'
-          ? tr('do.buff_self', { stats, duration })
-          : tr('do.buff', { target, stats, duration });
-      break;
-    }
-    case 'giveKeyword':
-      text = tr('do.giveKeyword', { target, keyword: tr(`kw.${e.keyword}`) });
-      break;
-    case 'bounce':
-      text =
-        e.target === 'friendly-unit'
-          ? tr('do.bounce_friendly', { target })
-          : tr(MANY.has(e.target ?? '') ? 'do.bounce_many' : 'do.bounce', { target });
-      break;
-    case 'transform':
-      text = tr('do.transform', { target, stats: tokenStats, name: tokenDef?.name ?? e.token });
-      break;
-    case 'addToHand':
-      text =
-        e.token === 'trigger-card'
-          ? tr('do.addToHand_trigger')
-          : tr('do.addToHand', { name: tokenDef?.name ?? e.token });
-      break;
-    case 'equip':
-    case 'buffWeapon':
-      text = weaponEffectText(e, tokenDef);
-      break;
-    case 'advanceSeason':
-    case 'holdSeason':
-      text = tr(`do.${e.do}`, { count: e.amount || 1 });
-      break;
-    case 'setSeason':
-      text = tr(`setSeason.${e.season}`);
-      break;
-    default:
-      text = tr(`do.${e.do}`, { target });
-  }
-  return conditionText(e, text);
+export function effectText(db: ContentDB, effect: Effect, pronoun?: Pronoun): string {
+  const target = targetText(effect, pronoun);
+  const token = effect.token && effect.token !== TRIGGER_CARD ? db.cards.get(effect.token) : undefined;
+  const sentence = SENTENCES[effect.do];
+  const text = sentence ? sentence({ db, effect, target, token }) : tRules(`do.${effect.do}`, { target });
+  return conditionText(effect, text);
 }
-
-const GROUPS = new Set(['all-enemy-units', 'all-friendly-units', 'all-other-friendly-units', 'all-units']);
 
 /** Joins effect sentences; a repeated picked/group target becomes "it"/"them". */
 export function effectsText(db: ContentDB, effects: Effect[]): string {
   const seen = new Set<string>();
   return effects
-    .map((e) => {
-      const t = e.target;
-      let pronoun: 'it' | 'them' | undefined;
-      if (t && seen.has(t) && (isPickTarget(t) || GROUPS.has(t))) pronoun = isPickTarget(t) ? 'it' : 'them';
-      if (t) seen.add(t);
-      return effectText(db, e, pronoun);
+    .map((effect) => {
+      const target = effect.target;
+      let pronoun: Pronoun | undefined;
+      if (target && seen.has(target) && (isPickTarget(target) || GROUP_TARGETS.has(target))) {
+        pronoun = isPickTarget(target) ? 'it' : 'them';
+      }
+      if (target) {
+        seen.add(target);
+      }
+      return effectText(db, effect, pronoun);
     })
     .join(' ');
 }
 
-export function keywordLabel(k: Keyword | 'attunement' | 'echo', n = 0) {
-  return tr(`kw.${k}`, { n });
+function keywordLine(def: CardDef): string | null {
+  const keywords: string[] = (def.keywords ?? []).map((keyword) => tRules(`kw.${keyword}`));
+  if (def.attunement) {
+    keywords.push(tRules('kw.attunement', { value: def.attunement }));
+  }
+  if (def.echo) {
+    keywords.push(tRules('kw.echo'));
+  }
+  return keywords.length ? `${keywords.join('. ')}.` : null;
+}
+
+function effectLines(db: ContentDB, def: CardDef): string[] {
+  const text = (effects: Effect[]) => effectsText(db, effects);
+  switch (def.type) {
+    case 'unit':
+      return [
+        ...UNIT_TRIGGER_ORDER.flatMap((trigger) => {
+          const triggered = def.effects.filter((effect) => effect.on === trigger);
+          return triggered.length ? [`${tRules(`trigger.${trigger}`)}: ${text(triggered)}`] : [];
+        }),
+        ...seasonTriggerLines(def.effects, text),
+      ];
+    case 'glyph':
+      return [`${tRules(`glyph.${def.glyph?.when}`)} ${text(def.effects)}`];
+    case 'weapon':
+      return def.effects.length ? [`${tRules('trigger.equip')}: ${text(def.effects)}`] : [];
+    default:
+      return def.effects.length ? [text(def.effects)] : [];
+  }
 }
 
 /** Rules text of a card as lines, generated from its data (or `textOverride`). */
 export function cardRulesText(db: ContentDB, def: CardDef): string[] {
-  if (def.textOverride) return [def.textOverride];
-  const lines: string[] = [];
-  const kws: string[] = (def.keywords ?? []).map((k) => tr(`kw.${k}`));
-  if (def.attunement) kws.push(tr('kw.attunement', { n: def.attunement }));
-  if (def.echo) kws.push(tr('kw.echo'));
-  if (kws.length) lines.push(`${kws.join('. ')}.`);
-  if (def.type === 'unit') {
-    const order = ['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'] as const;
-    for (const on of order) {
-      const list = def.effects.filter((e) => e.on === on);
-      if (list.length) lines.push(`${tr(`trigger.${on}`)}: ${effectsText(db, list)}`);
-    }
-    lines.push(...seasonTriggerLines(def.effects, (list) => effectsText(db, list)));
-  } else if (def.type === 'glyph') {
-    lines.push(`${tr(`glyph.${def.glyph!.when}`)} ${effectsText(db, def.effects)}`);
-  } else if (def.type === 'weapon') {
-    if (def.effects.length) lines.push(`${tr('trigger.equip')}: ${effectsText(db, def.effects)}`);
-  } else if (def.effects.length) {
-    lines.push(effectsText(db, def.effects));
+  if (def.textOverride) {
+    return [def.textOverride];
   }
+  const keywords = keywordLine(def);
+  const lines = [...(keywords ? [keywords] : []), ...effectLines(db, def)];
   if (def.overcharge) {
-    lines.push(
-      tr('overchargeLine', { n: def.overcharge.lock, text: effectsText(db, def.overcharge.effects) }),
-    );
+    const overcharged = effectsText(db, def.overcharge.effects);
+    lines.push(tRules('overchargeLine', { value: def.overcharge.lock, text: overcharged }));
   }
   return lines;
 }
 
-export function reactionText(db: ContentDB, r: ReactionDef) {
-  return effectsText(db, r.effects);
+export function reactionText(db: ContentDB, reaction: ReactionDef): string {
+  return effectsText(db, reaction.effects);
 }
 
-export function infusionText(db: ContentDB, element: keyof ContentDB['elements']['elements']) {
-  const t = db.elements.elements[element].infusion;
+export function infusionText(db: ContentDB, element: keyof ContentDB['elements']['elements']): string {
+  const trait = db.elements.elements[element].infusion;
   const parts: string[] = [];
-  if (t.attack || t.health) parts.push(statsText(t.attack, t.health));
-  for (const k of t.keywords) parts.push(tr(`kw.${k}`));
-  if (t.attunement) parts.push(tr('kw.attunement', { n: t.attunement }));
+  if (trait.attack || trait.health) {
+    parts.push(statsText(trait.attack, trait.health));
+  }
+  for (const keyword of trait.keywords) {
+    parts.push(tRules(`kw.${keyword}`));
+  }
+  if (trait.attunement) {
+    parts.push(tRules('kw.attunement', { value: trait.attunement }));
+  }
   return parts.join(', ');
 }

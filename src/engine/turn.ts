@@ -1,31 +1,44 @@
 import type { Ctx } from './context';
 import { drawCards } from './primitives';
+import { isOver } from './queries/refs';
+import { lastTurn } from './queries/rounds';
 import { cleanup, runTriggers } from './resolution';
 import { blessing, tickWheel } from './seasons';
-import { other, type PlayerId } from './types';
+import { type AttackMod, type GameState, other, type PlayerId } from './types';
 
-export function startTurn(ctx: Ctx, pid: PlayerId) {
-  const s = ctx.s;
-  const rules = ctx.db.rules;
-  s.turn++;
-  s.active = pid;
-  const p = s.players[pid];
-  p.maxMana = Math.min(rules.maxMana, p.maxMana + 1);
-  p.locked = p.lockNext;
-  p.lockNext = 0;
-  p.mana = Math.max(0, p.maxMana - p.locked);
-  p.heroPowerUsed = false;
-  p.heroAttacksLeft = 1;
-  p.fusionsThisTurn = 0;
-  p.altar = null;
-  p.spellsThisTurn = 0;
-  p.spellDiscount = 0;
-  for (const q of s.players) {
-    for (const u of q.board) u.mods = u.mods.filter((m) => !(m.expires === 'start-of' && m.player === pid));
+/** Removes the temporary Attack modifiers that `expired` says are over, from every unit on the table. */
+function expireMods(state: GameState, expired: (mod: AttackMod) => boolean): void {
+  for (const player of state.players) {
+    for (const unit of player.board) {
+      unit.mods = unit.mods.filter((mod) => !expired(mod));
+    }
   }
-  for (const u of p.board) u.attacksLeft = 1;
-  ctx.ev.push({ t: 'turn', player: pid, turn: s.turn });
-  if (s.turn > 1 || rules.firstTurnDraw) drawCards(ctx, pid, 1);
+}
+
+export function startTurn(ctx: Ctx, pid: PlayerId): void {
+  const { state } = ctx;
+  const { rules } = ctx.db;
+  state.turn++;
+  state.active = pid;
+  const player = state.players[pid];
+  player.maxMana = Math.min(rules.maxMana, player.maxMana + 1);
+  player.locked = player.lockNext;
+  player.lockNext = 0;
+  player.mana = Math.max(0, player.maxMana - player.locked);
+  player.heroPowerUsed = false;
+  player.heroAttacksLeft = 1;
+  player.fusionsThisTurn = 0;
+  player.altar = null;
+  player.spellsThisTurn = 0;
+  player.spellDiscount = 0;
+  expireMods(state, (mod) => mod.expires === 'start-of' && mod.player === pid);
+  for (const unit of player.board) {
+    unit.attacksLeft = 1;
+  }
+  ctx.events.push({ type: 'turn', player: pid, turn: state.turn });
+  if (state.turn > 1 || rules.firstTurnDraw) {
+    drawCards(ctx, pid, 1);
+  }
   cleanup(ctx);
   tickWheel(ctx, pid);
   cleanup(ctx);
@@ -33,28 +46,33 @@ export function startTurn(ctx: Ctx, pid: PlayerId) {
   cleanup(ctx);
 }
 
-export function endTurn(ctx: Ctx) {
-  const s = ctx.s;
-  const pid = s.active;
-  const p = s.players[pid];
-  const armor = blessing(ctx, pid)?.duskArmor ?? 0;
-  if (armor) {
-    p.armor += armor;
-    ctx.ev.push({ t: 'armor', player: pid, amount: armor });
+export function endTurn(ctx: Ctx): void {
+  const { state } = ctx;
+  const pid = state.active;
+  const player = state.players[pid];
+  const duskArmor = blessing(ctx, pid)?.duskArmor ?? 0;
+  if (duskArmor) {
+    player.armor += duskArmor;
+    ctx.events.push({ type: 'armor', player: pid, amount: duskArmor });
   }
   runTriggers(ctx, pid, 'dusk');
   cleanup(ctx);
-  if (s.phase === 'over') return;
-  p.hand = p.hand.filter((c) => !c.echo);
-  for (const q of s.players)
-    for (const u of q.board) u.mods = u.mods.filter((m) => m.expires !== 'end-of-turn');
-  for (const u of p.board) if (u.frozen && u.frozenTurn < s.turn) u.frozen = false;
-  p.locked = 0;
-  p.altar = null; // the Altar cools down at the end of its owner's turn
-  if (s.turn >= ctx.db.rules.turnCap * 2) {
-    s.phase = 'over';
-    s.winner = 'draw';
-    ctx.ev.push({ t: 'gameOver', winner: 'draw' });
+  if (isOver(state)) {
+    return;
+  }
+  player.hand = player.hand.filter((card) => !card.echo);
+  expireMods(state, (mod) => mod.expires === 'end-of-turn');
+  for (const unit of player.board) {
+    if (unit.frozen && unit.frozenTurn < state.turn) {
+      unit.frozen = false;
+    }
+  }
+  player.locked = 0;
+  player.altar = null; // the Altar cools down at the end of its owner's turn
+  if (state.turn >= lastTurn(ctx.db.rules)) {
+    state.phase = 'over';
+    state.winner = 'draw';
+    ctx.events.push({ type: 'gameOver', winner: 'draw' });
     return;
   }
   startTurn(ctx, other(pid));

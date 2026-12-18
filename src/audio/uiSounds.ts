@@ -1,4 +1,4 @@
-import type { CueId } from './cues';
+import { type CueId, isCueId } from './cues';
 import { playCue, unlockAudio } from './engine';
 import { startMusic } from './music';
 
@@ -10,8 +10,23 @@ import { startMusic } from './music';
  * - the first pointer or key press starts audio and the music (browsers block sound before a gesture);
  * - M toggles mute (outside text fields).
  */
-export function installUiSounds(toggleMute: () => void) {
-  const unlock = () => {
+/** The sound a click on `control` makes, if any. */
+function clickCue(control: Element): CueId | null {
+  if (control.matches(':disabled, [aria-disabled="true"]')) {
+    return null;
+  }
+  const named = control.getAttribute('data-sound');
+  if (named) {
+    return isCueId(named) ? named : null;
+  }
+  if (control.matches('[role="group"] > button[aria-pressed], [data-pick]')) {
+    return 'ui.toggle';
+  }
+  return control.matches('button[data-variant]') ? 'ui.click' : null;
+}
+
+export function installUiSounds(toggleMute: () => void): void {
+  const unlock = (): void => {
     unlockAudio();
     startMusic();
   };
@@ -20,30 +35,36 @@ export function installUiSounds(toggleMute: () => void) {
 
   document.addEventListener(
     'click',
-    (e) => {
-      const el = (e.target as Element | null)?.closest?.('[data-sound], button');
-      if (!el || el.matches(':disabled, [aria-disabled="true"]')) return;
-      const named = el.getAttribute('data-sound');
-      if (named === 'none') return;
-      if (named) return playCue(named as CueId);
-      if (el.matches('[role="group"] > button[aria-pressed]')) return playCue('ui.toggle');
-      if (el.matches('[data-pick]')) return playCue('ui.toggle');
-      if (el.matches('button[data-variant]')) playCue('ui.click');
+    (event) => {
+      const control = (event.target as Element | null)?.closest?.('[data-sound], button');
+      const cue = control ? clickCue(control) : null;
+      if (cue) {
+        playCue(cue);
+      }
     },
     true,
   );
 
   let hovered: Element | null = null;
-  document.addEventListener('pointerover', (e) => {
-    const el = (e.target as Element | null)?.closest?.('[data-hand-card], [data-pick], [data-tilt]') ?? null;
-    if (el && el !== hovered) playCue('ui.hover');
-    hovered = el;
+  document.addEventListener('pointerover', (event) => {
+    const pointed =
+      (event.target as Element | null)?.closest?.('[data-hand-card], [data-pick], [data-tilt]') ?? null;
+    if (pointed && pointed !== hovered) {
+      playCue('ui.hover');
+    }
+    hovered = pointed;
   });
 
-  window.addEventListener('keydown', (e) => {
-    const t = e.target as HTMLElement | null;
-    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (t?.closest('input, textarea, select, [contenteditable="true"]')) return;
-    if (e.key === 'm' || e.key === 'M' || e.code === 'KeyM') toggleMute();
+  window.addEventListener('keydown', (event) => {
+    const focused = event.target as HTMLElement | null;
+    if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) {
+      return;
+    }
+    if (focused?.closest('input, textarea, select, [contenteditable="true"]')) {
+      return;
+    }
+    if (event.key.toLowerCase() === 'm' || event.code === 'KeyM') {
+      toggleMute();
+    }
   });
 }

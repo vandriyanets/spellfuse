@@ -4,92 +4,156 @@ import type { Action, GameState, PlayerId, PlayerState } from '../engine/types';
 import { candidateActions } from './candidates';
 import { END } from './end';
 import { evaluate, type Persona } from './evaluate';
+import { SEARCH } from './weights';
 
-const weaponSig = (p: PlayerState) =>
-  p.weapon ? `${p.weapon.cardId}:${p.weapon.attack}:${p.weapon.durability}:${p.heroAttacksLeft}` : '-';
+const weaponSignature = (player: PlayerState): string => {
+  const weapon = player.weapon;
+  return weapon ? `${weapon.cardId}:${weapon.attack}:${weapon.durability}:${player.heroAttacksLeft}` : '-';
+};
 
-const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const now = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
-function signature(s: GameState) {
-  return s.players
-    .map(
-      (p) =>
-        `${p.health}.${p.armor}.${p.mana}.${p.hand.length}.${weaponSig(p)}|${p.board.map((u) => `${u.uid}:${u.health}:${u.attacksLeft}`).join(',')}`,
-    )
+/** Two states with the same signature play out the same for the search, so only one is kept. */
+function signature(state: GameState): string {
+  return state.players
+    .map((player) => {
+      const board = player.board.map((unit) => `${unit.uid}:${unit.health}:${unit.attacksLeft}`).join(',');
+      return `${player.health}.${player.armor}.${player.mana}.${player.hand.length}.${weaponSignature(player)}|${board}`;
+    })
     .join('/');
 }
 
-interface Node {
-  s: GameState;
+interface SearchNode {
+  state: GameState;
+  /** The first action of the sequence that led here (what the AI would play now). */
   first?: Action;
   score: number;
+}
+
+/** The enemy's best visible attack from `state`, or null when none improves their position. */
+function bestEnemyAttack(db: ContentDB, state: GameState): GameState | null {
+  const enemy = state.active;
+  let best: GameState | null = null;
+  let bestScore = evaluate(db, state, enemy) + SEARCH.minimumGain;
+  for (const action of candidateActions(db, state)) {
+    if (action.type !== 'attack' && action.type !== 'heroAttack') {
+      continue;
+    }
+    const result = applyAction(db, state, action);
+    if (result.error) {
+      continue;
+    }
+    const score = evaluate(db, result.state, enemy);
+    if (score > bestScore) {
+      bestScore = score;
+      best = result.state;
+    }
+  }
+  return best;
 }
 
 /**
  * 2-ply estimate: end the turn, let the opponent make its best visible attacks
  * (their hand is hidden, so only board actions), then evaluate for `me`.
  */
-function replyScore(db: ContentDB, s: GameState, me: PlayerId, persona: Persona): number {
-  let r = applyAction(db, s, END);
-  if (r.error) return evaluate(db, s, me, persona);
-  let cur = r.state;
-  for (let step = 0; step < 8 && cur.phase === 'main' && cur.active !== me; step++) {
-    const opp = cur.active;
-    let best: GameState | null = null;
-    let bestScore = evaluate(db, cur, opp) + 0.05;
-    for (const a of candidateActions(db, cur)) {
-      if (a.type !== 'attack' && a.type !== 'heroAttack') continue;
-      r = applyAction(db, cur, a);
-      if (r.error) continue;
-      const sc = evaluate(db, r.state, opp);
-      if (sc > bestScore) {
-        bestScore = sc;
-        best = r.state;
+function replyScore(db: ContentDB, state: GameState, me: PlayerId, persona: Persona): number {
+  const ended = applyAction(db, state, END);
+  if (ended.error) {
+    return evaluate(db, state, me, persona);
+  }
+  let current = ended.state;
+  for (
+    let step = 0;
+    step < SEARCH.replyAttacks && current.phase === 'main' && current.active !== me;
+    step++
+  ) {
+    const next = bestEnemyAttack(db, current);
+    if (!next) {
+      break;
+    }
+    current = next;
+  }
+  return evaluate(db, current, me, persona);
+}
+
+const byScore = (left: SearchNode, right: SearchNode): number => right.score - left.score;
+
+/** The best few children of a node, scored for `me`. */
+function expand(db: ContentDB, node: SearchNode, me: PlayerId, persona: Persona): SearchNode[] {
+  const children: SearchNode[] = [];
+  for (const action of candidateActions(db, node.state)) {
+    const result = applyAction(db, node.state, action);
+    if (!result.error) {
+      const score = evaluate(db, result.state, me, persona);
+      children.push({ state: result.state, first: node.first ?? action, score });
+    }
+  }
+  return children.sort(byScore).slice(0, SEARCH.beamExpand);
+}
+
+/** The best distinct states, at most the beam width. */
+function prune(candidates: SearchNode[]): SearchNode[] {
+  const seen = new Set<string>();
+  const kept: SearchNode[] = [];
+  for (const node of candidates.sort(byScore)) {
+    const key = signature(node.state);
+    if (!seen.has(key)) {
+      seen.add(key);
+      kept.push(node);
+      if (kept.length >= SEARCH.beamWidth) {
+        break;
       }
     }
-    if (!best) break;
-    cur = best;
   }
-  return evaluate(db, cur, me, persona);
+  return kept;
+}
+
+interface Best {
+  first: Action;
+  score: number;
+}
+
+interface Search {
+  db: ContentDB;
+  me: PlayerId;
+  persona: Persona;
+}
+
+/** The frontier's best first action once the enemy has replied, if it beats `best`. */
+function improve({ db, me, persona }: Search, frontier: SearchNode[], best: Best): Best {
+  let improved = best;
+  for (const node of frontier) {
+    if (!node.first) {
+      continue;
+    }
+    const final = node.state.phase === 'over' ? node.score : replyScore(db, node.state, me, persona);
+    if (final > improved.score) {
+      improved = { first: node.first, score: final };
+    }
+  }
+  return improved;
 }
 
 /** Beam search over sequences of actions within the current turn. */
-export function beam(db: ContentDB, s: GameState, persona: Persona, budgetMs: number): Action {
-  const me = s.active;
-  const t0 = now();
-  const WIDTH = 8;
-  const EXPAND = 12;
-  let best: { first: Action; score: number } = { first: END, score: replyScore(db, s, me, persona) + 0.05 };
-  let frontier: Node[] = [{ s, score: evaluate(db, s, me, persona) }];
-  for (let depth = 0; depth < 10 && frontier.length; depth++) {
-    const next: Node[] = [];
-    for (const n of frontier) {
-      const kids: Node[] = [];
-      for (const a of candidateActions(db, n.s)) {
-        const r = applyAction(db, n.s, a);
-        if (r.error) continue;
-        kids.push({ s: r.state, first: n.first ?? a, score: evaluate(db, r.state, me, persona) });
+export function beam(db: ContentDB, state: GameState, persona: Persona, budgetMs: number): Action {
+  const me = state.active;
+  const startedAt = now();
+  const outOfTime = () => now() - startedAt > budgetMs;
+  let best: Best = { first: END, score: replyScore(db, state, me, persona) + SEARCH.minimumGain };
+  let frontier: SearchNode[] = [{ state, score: evaluate(db, state, me, persona) }];
+  for (let depth = 0; depth < SEARCH.beamMaxDepth && frontier.length; depth++) {
+    const next: SearchNode[] = [];
+    for (const node of frontier) {
+      next.push(...expand(db, node, me, persona));
+      if (outOfTime()) {
+        break;
       }
-      kids.sort((x, y) => y.score - x.score);
-      next.push(...kids.slice(0, EXPAND));
-      if (now() - t0 > budgetMs) break;
     }
-    next.sort((x, y) => y.score - x.score);
-    const seen = new Set<string>();
-    frontier = [];
-    for (const n of next) {
-      const sig = signature(n.s);
-      if (seen.has(sig)) continue;
-      seen.add(sig);
-      frontier.push(n);
-      if (frontier.length >= WIDTH) break;
+    frontier = prune(next);
+    best = improve({ db, me, persona }, frontier, best);
+    if (outOfTime()) {
+      break;
     }
-    for (const n of frontier) {
-      if (!n.first) continue;
-      const final = n.s.phase === 'over' ? n.score : replyScore(db, n.s, me, persona);
-      if (final > best.score) best = { first: n.first, score: final };
-    }
-    if (now() - t0 > budgetMs) break;
   }
   return best.first;
 }

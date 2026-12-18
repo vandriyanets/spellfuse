@@ -3,6 +3,13 @@
 @import "@fontsource/nunito/400.css";
 @import "@fontsource/nunito/700.css";
 @import "@fontsource/nunito/800.css";
+@import "./palette/neutrals.css";
+@import "./palette/browns.css";
+@import "./palette/reds.css";
+@import "./palette/golds.css";
+@import "./palette/greens.css";
+@import "./palette/blues.css";
+@import "./palette/violets.css";
 
 /* Design tokens. Component styles live next to each component as *.module.css. */
 :root {
@@ -18,6 +25,7 @@
   --table-1: #b99466;
   --table-2: #a07a4c;
   --gold: #c99a3d;
+  --gold-rgb: 201 154 61;
   --accent: #a2522c;
   --good: #4f7f3a;
   --bad: #b2463a;
@@ -26,6 +34,7 @@
   --card-bg: #fbf5e8;
   --cream: #f3e7cf;
   --on-dark: #fff8ec;
+  --on-dark-rgb: 255 248 236;
   --candidate: #4fb3e6;
   --ready: #7bd16a;
   --shadow: 0 2px 8px rgb(60 40 20 / 0.25);
@@ -36,6 +45,27 @@
   --epic: #8a4fc4;
   --legendary: #d98a1e;
   --serif: Fraunces, Georgia, serif;
+
+  /* Stacking inside one component (its own stacking context): a few steps under or over its content. */
+  --z-under-far: -2;
+  --z-under: -1;
+  --z-flat: 0;
+  --z-lift-1: 1;
+  --z-lift-2: 2;
+  --z-lift-3: 3;
+  --z-lift-4: 4;
+  --z-lift-5: 5;
+  --z-lift-6: 6;
+  /* Screen layers, lowest to highest. */
+  --z-hand: 10;
+  --z-prompt: 15;
+  --z-aim: 17;
+  --z-stage: 18;
+  --z-float: 20;
+  --z-overlay: 30;
+  --z-board-caption: 35;
+  --z-toast: 100;
+  --z-popover: 1000;
   color-scheme: light;
 }
 

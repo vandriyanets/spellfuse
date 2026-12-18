@@ -11,9 +11,12 @@ import styles from './SeasonSplash.module.css';
  */
 export function SeasonSplash({ item }: { item: StageItem }) {
   const { t } = useTranslation();
-  const season = item.season!;
+  const season = item.season;
   const mine = item.entry.player === HUMAN;
-  const hero = db.heroes.get(item.entry.heroId ?? '') ?? db.heroList.find((h) => h.keepsSeasons);
+  const hero = db.heroes.get(item.entry.heroId ?? '') ?? db.heroList.find((keeper) => keeper.keepsSeasons);
+  if (!season) {
+    return null;
+  }
   return (
     <div className={styles.splash} data-stage="season" data-season={season}>
       <motion.div

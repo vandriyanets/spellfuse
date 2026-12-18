@@ -4,7 +4,7 @@ import styles from './Banner.module.css';
 
 /** Big announcement for fusions, ascensions, glyphs and counters. */
 export function Banner() {
-  const banner = useStore((s) => s.banner);
+  const banner = useStore((state) => state.banner);
   return (
     <AnimatePresence>
       {banner && (

@@ -34,8 +34,8 @@ export function ManaBar({
       data-compact={flag(compact)}
       data-empty={flag(player.mana === 0)}
       role="img"
-      aria-label={`${t('battle.mana', { n: player.mana, max: player.maxMana })}${
-        player.lockNext ? `, ${t('battle.lockNext', { n: player.lockNext })}` : ''
+      aria-label={`${t('battle.mana', { value: player.mana, max: player.maxMana })}${
+        player.lockNext ? `, ${t('battle.lockNext', { value: player.lockNext })}` : ''
       }`}
     >
       <div className={styles.orb}>
@@ -51,13 +51,13 @@ export function ManaBar({
         <span className={styles.max}>/{player.maxMana}</span>
       </div>
       <div className={gems.crystals}>
-        {crystals.map((c, i) => (
+        {crystals.map((crystal, index) => (
           <span
-            key={i}
+            key={index}
             className={gems.slot}
-            data-state={c.state}
-            data-warn={flag(c.warn)}
-            style={{ '--i': i } as CSSProperties}
+            data-state={crystal.state}
+            data-warn={flag(crystal.warn)}
+            style={{ '--index': index } as CSSProperties}
           >
             <span className={gems.shape}>
               <span className={gems.gem} />
@@ -77,18 +77,18 @@ export function ManaBar({
             transition={{ type: 'spring', stiffness: 520, damping: 30 }}
           >
             {short ? (
-              t('battle.manaNeed', { n: preview - player.mana })
+              t('battle.manaNeed', { value: preview - player.mana })
             ) : (
               <>
                 −{preview}
-                <span className={styles.left}>{t('battle.manaLeft', { n: player.mana - preview })}</span>
+                <span className={styles.left}>{t('battle.manaLeft', { value: player.mana - preview })}</span>
               </>
             )}
           </motion.span>
         )}
       </AnimatePresence>
       {player.lockNext > 0 && !compact && (
-        <span className={styles.lock} title={t('battle.lockNext', { n: player.lockNext })}>
+        <span className={styles.lock} title={t('battle.lockNext', { value: player.lockNext })}>
           <Lock size={13} /> {player.lockNext}
         </span>
       )}

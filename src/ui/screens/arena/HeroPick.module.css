@@ -7,8 +7,8 @@
 }
 .row {
   /* Card width: as large as fits the viewport height (cards are 3:5) and width. */
-  --hw: clamp(210px, min(27vw, calc((100dvh - 250px) * 0.6)), 330px);
-  --tilt-radius: calc(var(--hw) * 0.06);
+  --hero-card-w: clamp(210px, min(27vw, calc((100dvh - 250px) * 0.6)), 330px);
+  --tilt-radius: calc(var(--hero-card-w) * 0.06);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -16,14 +16,14 @@
 }
 @media (max-width: 760px) {
   .row {
-    --hw: min(70vw, 300px);
+    --hero-card-w: min(70vw, 300px);
     justify-self: stretch;
     justify-content: flex-start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     gap: 16px;
-    padding: 28px calc(50% - var(--hw) / 2) 16px;
+    padding: 28px calc(50% - var(--hero-card-w) / 2) 16px;
   }
   .row > * {
     flex: none;

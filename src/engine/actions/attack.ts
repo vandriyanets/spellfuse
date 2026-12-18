@@ -1,42 +1,47 @@
 import { type Ctx, fail } from '../context';
 import { dealDamage } from '../primitives';
-import { atk, findUnit, has, sameRef, unitRef } from '../queries/refs';
+import { attackOf, findUnit, sameRef, unitRef } from '../queries/refs';
 import { attackTargets, canAttack } from '../queries/targets';
 import { cleanup, fireGlyphs } from '../resolution';
 import { type Action, other } from '../types';
+import { failBlockedAttack } from './common';
 
-export function doAttack(ctx: Ctx, act: Extract<Action, { type: 'attack' }>) {
-  const s = ctx.s;
-  const pid = s.active;
-  const f = findUnit(s, act.attacker);
-  if (!f || f.player !== pid) fail('Choose one of your units to attack with');
-  const u = f!.unit;
-  if (!canAttack(s, u)) fail(u.frozen ? 'That unit is frozen' : 'That unit cannot attack right now');
-  if (!attackTargets(s, u).some((t) => sameRef(t, act.target))) {
-    fail(
-      s.players[other(pid)].board.some((x) => has(x, 'guardian'))
-        ? 'You must attack a Guardian first'
-        : 'Invalid target',
-    );
+export function doAttack(ctx: Ctx, action: Extract<Action, { type: 'attack' }>): void {
+  const { state } = ctx;
+  const pid = state.active;
+  const found = findUnit(state, action.attacker);
+  if (!found || found.player !== pid) {
+    fail('chooseAttacker');
   }
-  u.attacksLeft--;
-  ctx.ev.push({ t: 'attack', player: pid, attacker: u.uid, target: act.target });
-  fireGlyphs(ctx, other(pid), 'enemy-attacks', { triggerUnit: u.uid, triggerCard: u.cardId });
+  const unit = found.unit;
+  if (!canAttack(state, unit)) {
+    fail(unit.frozen ? 'unitFrozen' : 'cannotAttackYet');
+  }
+  if (!attackTargets(state, unit).some((target) => sameRef(target, action.target))) {
+    failBlockedAttack(ctx, pid);
+  }
+  unit.attacksLeft--;
+  ctx.events.push({ type: 'attack', player: pid, attacker: unit.uid, target: action.target });
+  fireGlyphs(ctx, other(pid), 'enemy-attacks', { triggerUnit: unit.uid, triggerCard: unit.cardId });
   cleanup(ctx);
-  if (s.phase !== 'main') return;
-  const a = findUnit(s, u.uid);
-  if (!a || a.unit.frozen) return; // attack cancelled
-  const attacker = a.unit;
-  if (act.target.kind === 'hero') {
-    dealDamage(ctx, act.target, atk(attacker), attacker);
+  if (state.phase !== 'main') {
+    return;
+  }
+  const attacker = findUnit(state, unit.uid)?.unit;
+  if (!attacker || attacker.frozen) {
+    return; // attack cancelled
+  }
+  if (action.target.kind === 'hero') {
+    dealDamage(ctx, action.target, attackOf(attacker), attacker);
   } else {
-    const d = findUnit(s, act.target.uid);
-    if (!d) return;
-    const defender = d.unit;
-    const dmgToDefender = atk(attacker);
-    const dmgToAttacker = atk(defender);
-    dealDamage(ctx, unitRef(defender), dmgToDefender, attacker);
-    dealDamage(ctx, unitRef(attacker), dmgToAttacker, defender);
+    const defender = findUnit(state, action.target.uid)?.unit;
+    if (!defender) {
+      return;
+    }
+    const damageToDefender = attackOf(attacker);
+    const damageToAttacker = attackOf(defender);
+    dealDamage(ctx, unitRef(defender), damageToDefender, attacker);
+    dealDamage(ctx, unitRef(attacker), damageToAttacker, defender);
   }
   cleanup(ctx);
 }

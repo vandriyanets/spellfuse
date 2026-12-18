@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { infusionText } from '../../content/text';
-import { reactionFor } from '../../engine';
+import { handCardOf, reactionFor } from '../../engine';
 import { Button } from '../kit';
 import { db, HUMAN, useStore } from '../store';
 import { useAim } from './aim/aimStore';
@@ -20,7 +20,7 @@ export function PromptBar({ step, prefix, suffix }: { step: Step; prefix?: React
         {step.prompt}
         {suffix}
       </span>
-      {step.t === 'target' && step.optional && (
+      {step.kind === 'target' && step.optional && (
         <Button size="sm" onClick={() => fillDraft(step.field, null)}>
           {t('step.skip')}
         </Button>
@@ -37,14 +37,19 @@ export function StepPrompt() {
   const { t } = useTranslation();
   const { step, draft, me, game } = useBattle();
   // Mid-drag the arrow already says "pick a target"; the bar would sit on top of it.
-  const aiming = useAim((s) => s.from !== null);
-  if (!step || aiming) return null;
-  if (step.t !== 'target' && step.t !== 'unit') return null;
-  const fused = draft?.kind === 'castSpell' && draft.fuse && step.t === 'target' && step.field === 'target';
+  const aiming = useAim((state) => state.from !== null);
+  if (!step || aiming) {
+    return null;
+  }
+  if (step.kind !== 'target' && step.kind !== 'unit') {
+    return null;
+  }
+  const fused =
+    draft?.kind === 'castSpell' && draft.fuse && step.kind === 'target' && step.field === 'target';
   const key = fused ? reactionKeyOfDraft(db, game, HUMAN, draft) : null;
   const reaction = key ? reactionFor(db, key, draft?.kind === 'castSpell' ? draft.prism : undefined) : null;
   const infusing =
-    draft?.kind === 'infuse' && step.t === 'unit' ? me.hand.find((c) => c.uid === draft.uid) : null;
+    draft?.kind === 'infuse' && step.kind === 'unit' ? (handCardOf(me, draft.uid) ?? null) : null;
   const def = infusing && db.cards.get(infusing.cardId);
   return (
     <PromptBar

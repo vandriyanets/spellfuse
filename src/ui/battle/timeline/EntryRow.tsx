@@ -8,35 +8,38 @@ import { summarize } from './group';
 import { ENTRY_ICON } from './icons';
 import { EntryThumbs } from './Thumb';
 
-export type HoverFn = (entry: HistoryEntry | null, el?: HTMLElement) => void;
+/** A new row slides in from its side and grows to full size. */
+const ROW_ENTER = { slidePx: 46, scale: 0.85 } as const;
+
+export type HoverFn = (entry: HistoryEntry | null, anchor?: HTMLElement) => void;
 
 /** Small totals: damage dealt / taken, healing, units that fainted. */
 function Chips({ entry }: { entry: HistoryEntry }) {
-  const s = summarize(entry);
+  const totals = summarize(entry);
   return (
     <span className={styles.chips}>
-      {s.dealt > 0 && (
+      {totals.dealt > 0 && (
         <span className={styles.chip} data-kind="dealt">
           <Zap size={10} />
-          {s.dealt}
+          {totals.dealt}
         </span>
       )}
-      {s.taken > 0 && (
+      {totals.taken > 0 && (
         <span className={styles.chip} data-kind="taken">
           <Zap size={10} />
-          {s.taken}
+          {totals.taken}
         </span>
       )}
-      {s.healed > 0 && (
+      {totals.healed > 0 && (
         <span className={styles.chip} data-kind="heal">
           <Heart size={10} />
-          {s.healed}
+          {totals.healed}
         </span>
       )}
-      {s.theirDeaths + s.ownDeaths > 0 && (
+      {totals.theirDeaths + totals.ownDeaths > 0 && (
         <span className={styles.chip} data-kind="death">
           <Skull size={10} />
-          {s.theirDeaths + s.ownDeaths}
+          {totals.theirDeaths + totals.ownDeaths}
         </span>
       )}
     </span>
@@ -67,12 +70,12 @@ export function EntryRow({
       data-kind={entry.kind}
       data-fresh={fresh ? '' : undefined}
       data-el={entryElement(entry)}
-      initial={{ opacity: 0, x: mine ? 46 : -46, scale: 0.85 }}
+      initial={{ opacity: 0, x: mine ? ROW_ENTER.slidePx : -ROW_ENTER.slidePx, scale: ROW_ENTER.scale }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-      onMouseEnter={(e) => onHover(entry, e.currentTarget)}
+      onMouseEnter={(event) => onHover(entry, event.currentTarget)}
       onMouseLeave={() => onHover(null)}
-      onFocus={(e) => onHover(entry, e.currentTarget)}
+      onFocus={(event) => onHover(entry, event.currentTarget)}
       onBlur={() => onHover(null)}
     >
       <EntryThumbs entry={entry} />

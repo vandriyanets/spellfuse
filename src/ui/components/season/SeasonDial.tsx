@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SEASONS, type Season } from '../../../content/schema';
 import type { SeasonState } from '../../../engine/types';
@@ -9,21 +9,30 @@ import { SeasonEmblem } from './SeasonEmblem';
 import { SeasonTip } from './SeasonTip';
 import { seasonArt, seasonField, seasonName } from './seasonInfo';
 
+/** Each season is a quarter of the wheel. */
+const QUARTER_TURN_DEG = 90;
+
 /** Turns the wheel always forward: returns the angle (deg) that puts `season` at the top. */
-function useWheelAngle(season: Season) {
-  const last = useRef({ season, angle: -90 * SEASONS.indexOf(season) });
-  if (last.current.season !== season) {
-    const steps = (SEASONS.indexOf(season) - SEASONS.indexOf(last.current.season) + 4) % 4;
-    last.current = { season, angle: last.current.angle - 90 * steps };
+function useWheelAngle(season: Season): number {
+  const [wheel, setWheel] = useState({ season, angle: -QUARTER_TURN_DEG * SEASONS.indexOf(season) });
+  if (wheel.season === season) {
+    return wheel.angle;
   }
-  return last.current.angle;
+  // Adjusting state while rendering (React's documented pattern for state derived from props).
+  const steps = (SEASONS.indexOf(season) - SEASONS.indexOf(wheel.season) + SEASONS.length) % SEASONS.length;
+  const next = { season, angle: wheel.angle - QUARTER_TURN_DEG * steps };
+  setWheel(next);
+  return next.angle;
 }
 
 /** Loads every season's paintings up front, so the splash and the hub never wait for them. */
 function usePreloadSeasonArt() {
   useEffect(() => {
-    for (const s of SEASONS)
-      for (const img of [seasonArt(db, s), seasonField(db, s)]) new Image().src = artUrl(img);
+    for (const season of SEASONS) {
+      for (const img of [seasonArt(db, season), seasonField(db, season)]) {
+        new Image().src = artUrl(img);
+      }
+    }
   }, []);
 }
 
@@ -48,12 +57,15 @@ export function SeasonDial({ wheel, enemy }: { wheel: SeasonState; enemy?: boole
         aria-describedby={tipId}
       >
         <div className={styles.wheel} style={{ rotate: `${angle}deg` }}>
-          {SEASONS.map((s, i) => (
+          {SEASONS.map((season, index) => (
             <span
-              key={s}
+              key={season}
               className={styles.quarter}
-              data-season={s}
-              style={{ rotate: `${90 * i}deg`, backgroundImage: `url("${artUrl(seasonField(db, s))}")` }}
+              data-season={season}
+              style={{
+                rotate: `${QUARTER_TURN_DEG * index}deg`,
+                backgroundImage: `url("${artUrl(seasonField(db, season))}")`,
+              }}
             />
           ))}
         </div>
@@ -62,8 +74,8 @@ export function SeasonDial({ wheel, enemy }: { wheel: SeasonState; enemy?: boole
         <SeasonEmblem season={wheel.current} className={styles.hub} />
       </button>
       <span className={styles.pips} aria-hidden>
-        {Array.from({ length: db.seasons.length }, (_, i) => (
-          <i key={i} data-on={i < wheel.turnsLeft ? '' : undefined} />
+        {Array.from({ length: db.seasons.length }, (_, index) => (
+          <i key={index} data-on={index < wheel.turnsLeft ? '' : undefined} />
         ))}
       </span>
       <span className={styles.name}>{seasonName(wheel.current)}</span>

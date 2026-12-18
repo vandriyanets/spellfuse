@@ -7,36 +7,46 @@ import { PickButton, PickGrid } from '../../components/PickButton';
 import { Button, Muted, Page, Row, Segmented } from '../../kit';
 import { type DeckChoice, db, useStore } from '../../store';
 import { DeckPick } from './DeckPick';
+import styles from './QuickMatch.module.css';
 
-const choice = (d: DeckDef): DeckChoice => ({
-  heroId: d.hero,
-  secondary: d.secondary,
-  cards: d.cards,
-  name: d.name,
+const choice = (deck: DeckDef): DeckChoice => ({
+  heroId: deck.hero,
+  secondary: deck.secondary,
+  cards: deck.cards,
+  name: deck.name,
 });
+
+const RANDOM = 'random';
+
+/** The opponent's deck: the one picked, or any deck but yours. */
+function opponentDeck(mine: string, theirs: string): DeckDef | undefined {
+  if (theirs !== RANDOM) {
+    return db.decks.find((deck) => deck.id === theirs);
+  }
+  const pool = db.decks.filter((deck) => deck.id !== mine);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 
 /** Pick your starter deck, the opponent and the difficulty. */
 export function QuickMatch() {
   const { t } = useTranslation();
-  const { go, startBattle } = useStore.getState();
-  const [mine, setMine] = useState(db.decks[0]!.id);
-  const [theirs, setTheirs] = useState<string>('random');
+  const { goTo, startBattle } = useStore.getState();
+  const [mine, setMine] = useState(db.decks[0]?.id ?? '');
+  const [theirs, setTheirs] = useState<string>(RANDOM);
   const [difficulty, setDifficulty] = useState<Difficulty>('normal');
   const play = () => {
-    const me = db.decks.find((d) => d.id === mine)!;
-    const pool = db.decks.filter((d) => d.id !== mine);
-    const opp =
-      theirs === 'random'
-        ? pool[Math.floor(Math.random() * pool.length)]!
-        : db.decks.find((d) => d.id === theirs)!;
-    startBattle({ mode: 'quick', difficulty, player: choice(me), opponent: choice(opp) });
+    const ownDeck = db.decks.find((deck) => deck.id === mine);
+    const foeDeck = opponentDeck(mine, theirs);
+    if (ownDeck && foeDeck) {
+      startBattle({ mode: 'quick', difficulty, player: choice(ownDeck), opponent: choice(foeDeck) });
+    }
   };
   return (
-    <Page title={t('quick.title')} onBack={() => go('menu')}>
+    <Page title={t('quick.title')} onBack={() => goTo('menu')}>
       <h2>{t('quick.yourDeck')}</h2>
       <PickGrid>
-        {db.decks.map((d) => (
-          <DeckPick key={d.id} deck={d} pressed={mine === d.id} onClick={() => setMine(d.id)} />
+        {db.decks.map((deck) => (
+          <DeckPick key={deck.id} deck={deck} pressed={mine === deck.id} onClick={() => setMine(deck.id)} />
         ))}
       </PickGrid>
       <h2>{t('quick.opponent')}</h2>
@@ -45,11 +55,16 @@ export function QuickMatch() {
           title={t('quick.random')}
           sub={t('quick.randomHelp')}
           icon={<Shuffle size={28} />}
-          pressed={theirs === 'random'}
-          onClick={() => setTheirs('random')}
+          pressed={theirs === RANDOM}
+          onClick={() => setTheirs(RANDOM)}
         />
-        {db.decks.map((d) => (
-          <DeckPick key={d.id} deck={d} pressed={theirs === d.id} onClick={() => setTheirs(d.id)} />
+        {db.decks.map((deck) => (
+          <DeckPick
+            key={deck.id}
+            deck={deck}
+            pressed={theirs === deck.id}
+            onClick={() => setTheirs(deck.id)}
+          />
         ))}
       </PickGrid>
       <h2>{t('quick.difficulty')}</h2>
@@ -58,11 +73,14 @@ export function QuickMatch() {
           label={t('quick.difficulty')}
           value={difficulty}
           onChange={setDifficulty}
-          options={DIFFICULTIES.map((d) => ({ value: d, label: t(`difficulty.${d}`) }))}
+          options={DIFFICULTIES.map((level) => ({
+            value: level,
+            label: t(`difficulty.${level}`),
+          }))}
         />
-        <Muted style={{ margin: 0 }}>{t(`difficulty.${difficulty}Help`)}</Muted>
+        <Muted className={styles.help}>{t(`difficulty.${difficulty}Help`)}</Muted>
       </Row>
-      <div style={{ marginTop: 24 }}>
+      <div className={styles.play}>
         <Button variant="primary" size="lg" onClick={play}>
           {t('quick.play')}
         </Button>

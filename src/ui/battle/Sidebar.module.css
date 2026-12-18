@@ -4,14 +4,14 @@
  * --side-ink / --side-line are the text and line colors on it (the history uses them too).
  */
 .sidebar {
-  --side-ink: rgb(255 248 236 / 0.75);
-  --side-line: rgb(255 248 236 / 0.16);
+  --side-ink: rgb(var(--on-dark-rgb) / 0.75);
+  --side-line: rgb(var(--on-dark-rgb) / 0.16);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: color-mix(in srgb, var(--board-table, var(--wood)) 55%, #120c07);
-  border-left: 1px solid rgb(255 248 236 / 0.14);
-  box-shadow: inset 12px 0 24px -14px rgb(0 0 0 / 0.7);
+  background: color-mix(in srgb, var(--board-table, var(--wood)) 55%, var(--brown-5c));
+  border-left: 1px solid rgb(var(--on-dark-rgb) / 0.14);
+  box-shadow: inset 12px 0 24px -14px rgb(var(--black-rgb) / 0.7);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -20,7 +20,7 @@
   content: "";
   position: absolute;
   inset: -48px;
-  z-index: -2;
+  z-index: var(--z-under-far);
   background: var(--board-art, none) center / cover;
   filter: blur(24px) saturate(1.15) brightness(0.42);
 }
@@ -28,12 +28,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-under);
   pointer-events: none;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 120% 45% at 50% 0%, rgb(255 236 200 / 0.1), transparent 70%),
-    linear-gradient(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.32));
+    radial-gradient(ellipse 120% 45% at 50% 0%, rgb(var(--cream-89a-rgb) / 0.1), transparent 70%),
+    linear-gradient(rgb(var(--black-rgb) / 0.08), rgb(var(--black-rgb) / 0.32));
 }
 /* Exactly one medium card (160 × 320) plus padding, whether or not a card is shown. */
 .preview {

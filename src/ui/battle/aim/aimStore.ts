@@ -26,7 +26,8 @@ interface AimState {
 export const useAim = create<AimState>(() => ({ from: null, to: null, aim: null, mode: 'attack' }));
 
 /** The `data-target` value of a unit or hero: "unit:12", "hero:1". */
-export const targetKey = (r: TargetRef) => (r.kind === 'unit' ? `unit:${r.uid}` : `hero:${r.player}`);
+export const targetKey = (ref: TargetRef): string =>
+  ref.kind === 'unit' ? `unit:${ref.uid}` : `hero:${ref.player}`;
 
 /** How a unit or hero with this key is being aimed at right now ("attack" / "cast"), if at all. */
-export const useAimedAt = (key: string) => useAim((s) => (s.aim === key ? s.mode : undefined));
+export const useAimedAt = (key: string) => useAim((state) => (state.aim === key ? state.mode : undefined));

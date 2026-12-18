@@ -13,14 +13,14 @@
 .motes[data-result="win"] span {
   bottom: -10px;
   border-radius: 50%;
-  background: #ffe7a8;
-  box-shadow: 0 0 8px 2px rgb(255 200 90 / 0.8);
+  background: var(--gold-83);
+  box-shadow: 0 0 8px 2px rgb(var(--gold-68b-rgb) / 0.8);
   animation-name: rise;
 }
 .motes[data-result="loss"] span {
   top: -10px;
   border-radius: 50% 0;
-  background: rgb(190 200 222 / 0.6);
+  background: rgb(var(--blue-81-rgb) / 0.6);
   animation-name: fall;
 }
 .motes[data-result="draw"] {

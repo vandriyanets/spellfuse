@@ -1,5 +1,6 @@
-import { buffer, glide, note, type Partial, pad, pluck, rng, tone, wind } from './dsp';
-import { fadeOut, reverb } from './room';
+import { note, tone } from './dsp';
+import { arpeggio, BELL, GLINT, KALIMBA, seasonSound, spreadValue } from './seasonKit';
+import { glide, pad, pluck, wind } from './voices';
 
 /**
  * The Wheel of the Year turning (cues season.spring … season.winter). Each one starts with the
@@ -8,126 +9,127 @@ import { fadeOut, reverb } from './room';
  *   summer: a warm swelling chord with sunlit glints
  *   autumn: a gust of wind, falling harp notes and rustling leaves
  *   winter: icy celesta bells, frosty sparkle and a cold breath of air
+ * Every number is sound design: seconds, hertz, or a 0..1 level, as its field name says.
  */
 
-const KALIMBA: Partial[] = [
-  [1, 1, 0.55],
-  [2, 0.12, 0.18],
-  [4.2, 0.18, 0.04],
-];
-const BELL: Partial[] = [
-  [1, 1, 1.1],
-  [2, 0.35, 0.55],
-  [2.76, 0.3, 0.35],
-  [5.4, 0.15, 0.12],
-  [8.93, 0.08, 0.06],
-];
-const GLINT: Partial[] = [
-  [1, 1, 0.9],
-  [2, 0.2, 0.4],
-  [3, 0.08, 0.2],
-];
-const KNOCK: Partial[] = [
-  [1, 1, 0.014],
-  [2.4, 0.5, 0.007],
-];
+const SPRING = {
+  frame: { seconds: 2.6, seed: 1, wet: 0.3, fadeSeconds: 0.8 },
+  kalimba: { notes: ['G5', 'B5', 'D6', 'G6'], start: 0.3, step: 0.1, amp: 0.32 },
+  /** Birdsong: two quick chirps up, a trill down, one more chirp. */
+  chirps: [
+    { start: 0.85, duration: 0.07, from: 2600, to: 4200, amp: 0.12 },
+    { start: 0.95, duration: 0.07, from: 2800, to: 4400, amp: 0.12 },
+    { start: 1.15, duration: 0.16, from: 3400, to: 2700, amp: 0.1, vibrato: 140 },
+    { start: 1.4, duration: 0.06, from: 3000, to: 4300, amp: 0.08 },
+  ],
+};
 
-/** The wooden dial turning a quarter: five clicks, slowing down as it settles under the notch. */
-function ratchet(out: Float32Array, rand: () => number) {
-  let t = 0;
-  for (let i = 0; i < 5; i++) {
-    tone(out, t, 820 + rand() * 60, 0.22 - i * 0.025, KNOCK, 0.001);
-    wind(
-      out,
-      t,
-      0.012,
-      () => 2400,
-      () => 0.35,
-      2,
-      rand,
+const SUMMER = {
+  frame: { seconds: 2.6, seed: 2, wet: 0.35, fadeSeconds: 0.9 },
+  chord: { notes: ['D3', 'A3', 'D4', 'F#4', 'A4', 'D5'], start: 0.22, duration: 1.9, amp: 0.07, swell: 0.45 },
+  glints: { notes: ['A5', 'D6', 'F#6', 'A6'], start: 0.5, step: 0.13, amp: 0.09 },
+};
+
+const AUTUMN = {
+  frame: { seconds: 2.8, seed: 3, wet: 0.3, fadeSeconds: 0.8 },
+  /** A gust that rises and falls over the whole sound. */
+  gust: { start: 0.1, duration: 1.9, baseHz: 350, swingHz: 700, level: 0.14, levelCurve: 1.5, resonance: 2 },
+  harp: { notes: ['E5', 'C5', 'A4', 'E4'], start: 0.32, step: 0.17, amp: 0.38, decay: 0.996 },
+  /** Leaves rustling at random moments. */
+  leaves: {
+    count: 16,
+    start: { from: 0.3, spread: 1.1 },
+    duration: { from: 0.03, spread: 0.03 },
+    centerHz: { from: 3500, spread: 2500 },
+    level: 0.07,
+    resonance: 3,
+  },
+};
+
+const WINTER = {
+  frame: { seconds: 3, seed: 4, wet: 0.5, roomSize: 1.3, fadeSeconds: 1 },
+  /** A cold breath that brightens as it goes. */
+  breath: { start: 0.1, duration: 1.9, baseHz: 2500, riseHz: 2000, level: 0.045, resonance: 2 },
+  bells: { notes: ['B5', 'E6', 'G#6', 'B6', 'E7'], start: 0.3, step: 0.12, amp: 0.18 },
+  /** Frosty sparkles, each a short upward glint. */
+  sparkles: {
+    count: 12,
+    fromHz: { from: 5000, spread: 3000 },
+    start: { from: 0.6, spread: 1.1 },
+    duration: 0.04,
+    rise: 1.15,
+    amp: 0.04,
+  },
+};
+
+const spring = (): Float32Array =>
+  seasonSound(SPRING.frame, (sound) => {
+    arpeggio(SPRING.kalimba, (start, freq) =>
+      tone(sound, { start, freq, amp: SPRING.kalimba.amp, partials: KALIMBA }),
     );
-    t += 0.045 + i * 0.02;
-  }
-}
-
-function spring() {
-  const out = buffer(2.6);
-  const rand = rng(1);
-  ratchet(out, rand);
-  ['G5', 'B5', 'D6', 'G6'].forEach((n, i) => {
-    tone(out, 0.3 + i * 0.1, note(n), 0.32, KALIMBA);
+    for (const chirp of SPRING.chirps) {
+      glide(sound, chirp);
+    }
   });
-  glide(out, 0.85, 0.07, 2600, 4200, 0.12);
-  glide(out, 0.95, 0.07, 2800, 4400, 0.12);
-  glide(out, 1.15, 0.16, 3400, 2700, 0.1, 140);
-  glide(out, 1.4, 0.06, 3000, 4300, 0.08);
-  return fadeOut(reverb(out, 0.3), 0.8);
-}
 
-function summer() {
-  const out = buffer(2.6);
-  const rand = rng(2);
-  ratchet(out, rand);
-  for (const n of ['D3', 'A3', 'D4', 'F#4', 'A4', 'D5']) pad(out, 0.22, 1.9, note(n), 0.07, 0.45);
-  ['A5', 'D6', 'F#6', 'A6'].forEach((n, i) => {
-    tone(out, 0.5 + i * 0.13, note(n), 0.09, GLINT);
+const summer = (): Float32Array =>
+  seasonSound(SUMMER.frame, (sound) => {
+    const { chord, glints } = SUMMER;
+    for (const name of chord.notes) {
+      pad(sound, {
+        start: chord.start,
+        duration: chord.duration,
+        freq: note(name),
+        amp: chord.amp,
+        swell: chord.swell,
+      });
+    }
+    arpeggio(glints, (start, freq) => tone(sound, { start, freq, amp: glints.amp, partials: GLINT }));
   });
-  return fadeOut(reverb(out, 0.35), 0.9);
-}
 
-function autumn() {
-  const out = buffer(2.8);
-  const rand = rng(3);
-  ratchet(out, rand);
-  wind(
-    out,
-    0.1,
-    1.9,
-    (k) => 350 + 700 * Math.sin(Math.PI * k),
-    (k) => 0.14 * Math.sin(Math.PI * k) ** 1.5,
-    2,
-    rand,
-  );
-  ['E5', 'C5', 'A4', 'E4'].forEach((n, i) => {
-    pluck(out, 0.32 + i * 0.17, note(n), 0.38, 0.996, rand);
-  });
-  for (let i = 0; i < 16; i++) {
-    const t = 0.3 + rand() * 1.1;
-    wind(
-      out,
-      t,
-      0.03 + rand() * 0.03,
-      () => 3500 + rand() * 2500,
-      () => 0.07,
-      3,
+const autumn = (): Float32Array =>
+  seasonSound(AUTUMN.frame, (sound, rand) => {
+    const { gust, harp, leaves } = AUTUMN;
+    wind(sound, {
+      start: gust.start,
+      duration: gust.duration,
+      center: (progress) => gust.baseHz + gust.swingHz * Math.sin(Math.PI * progress),
+      level: (progress) => gust.level * Math.sin(Math.PI * progress) ** gust.levelCurve,
+      resonance: gust.resonance,
       rand,
-    );
-  }
-  return fadeOut(reverb(out, 0.3), 0.8);
-}
-
-function winter() {
-  const out = buffer(3);
-  const rand = rng(4);
-  ratchet(out, rand);
-  wind(
-    out,
-    0.1,
-    1.9,
-    (k) => 2500 + 2000 * k,
-    (k) => 0.045 * Math.sin(Math.PI * k),
-    2,
-    rand,
-  );
-  ['B5', 'E6', 'G#6', 'B6', 'E7'].forEach((n, i) => {
-    tone(out, 0.3 + i * 0.12, note(n), 0.18, BELL);
+    });
+    arpeggio(harp, (start, freq) => pluck(sound, { start, freq, amp: harp.amp, decay: harp.decay, rand }));
+    for (let leaf = 0; leaf < leaves.count; leaf++) {
+      const start = spreadValue(leaves.start, rand);
+      wind(sound, {
+        start,
+        duration: spreadValue(leaves.duration, rand),
+        center: () => spreadValue(leaves.centerHz, rand),
+        level: () => leaves.level,
+        resonance: leaves.resonance,
+        rand,
+      });
+    }
   });
-  for (let i = 0; i < 12; i++) {
-    const f = 5000 + rand() * 3000;
-    glide(out, 0.6 + rand() * 1.1, 0.04, f, f * 1.15, 0.04);
-  }
-  return fadeOut(reverb(out, 0.5, 1.3), 1);
-}
+
+const winter = (): Float32Array =>
+  seasonSound(WINTER.frame, (sound, rand) => {
+    const { breath, bells, sparkles } = WINTER;
+    wind(sound, {
+      start: breath.start,
+      duration: breath.duration,
+      center: (progress) => breath.baseHz + breath.riseHz * progress,
+      level: (progress) => breath.level * Math.sin(Math.PI * progress),
+      resonance: breath.resonance,
+      rand,
+    });
+    arpeggio(bells, (start, freq) => tone(sound, { start, freq, amp: bells.amp, partials: BELL }));
+    for (let sparkle = 0; sparkle < sparkles.count; sparkle++) {
+      const from = spreadValue(sparkles.fromHz, rand);
+      const start = spreadValue(sparkles.start, rand);
+      glide(sound, { start, duration: sparkles.duration, from, to: from * sparkles.rise, amp: sparkles.amp });
+    }
+  });
 
 export const SEASON_SOUNDS = {
   'season.spring': spring,

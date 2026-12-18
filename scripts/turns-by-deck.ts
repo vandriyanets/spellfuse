@@ -1,36 +1,54 @@
+/**
+ * How long games last per starter deck (turns per player), including mirror matches.
+ *
+ *   pnpm tsx scripts/turns-by-deck.ts [games per pairing, default 40]
+ */
 import { getDB } from '../src/content/db';
+import { playerConfigOf, turnsPerPlayer } from '../src/engine';
 import { hashSeed } from '../src/engine/rng';
-import type { PlayerId } from '../src/engine/types';
+import { alternatingPlayer, type GameConfig } from '../src/engine/types';
 import { runGame } from '../src/sim/runGame';
+import { positional } from './lib/args';
+
+const DEFAULT_GAMES = 40;
+const NAME_COLUMN = 16;
 
 const db = getDB();
-const n = Number(process.argv[2] ?? 40);
-const per = new Map<string, number[]>();
-for (let i = 0; i < db.decks.length; i++)
-  for (let j = i; j < db.decks.length; j++) {
-    let t = 0;
-    for (let g = 0; g < n; g++) {
-      const a = db.decks[i]!,
-        b = db.decks[j]!;
-      const r = runGame(
-        db,
-        {
-          seed: hashSeed(i, j, g),
-          firstPlayer: (g % 2) as PlayerId,
-          players: [
-            { heroId: a.hero, secondary: a.secondary, deck: a.cards },
-            { heroId: b.hero, secondary: b.secondary, deck: b.cards },
-          ],
-        },
-        [{ difficulty: 'normal' }, { difficulty: 'normal' }],
-      );
-      t += r.state.turn / 2;
-    }
-    for (const k of new Set([i, j])) {
-      const l = per.get(db.decks[k]!.name) ?? [];
-      l.push(t / n);
-      per.set(db.decks[k]!.name, l);
-    }
-    if (i === j) console.log(`mirror ${db.decks[i]!.name}: ${(t / n).toFixed(1)}`);
+const games = Number(positional(0) ?? DEFAULT_GAMES);
+const lengthsByDeck = new Map<string, number[]>();
+
+/** Average turns per player over `games` Normal-vs-Normal games of two starter decks. */
+function averageTurns(firstIndex: number, secondIndex: number): number {
+  const [first, second] = [db.decks[firstIndex], db.decks[secondIndex]];
+  if (!first || !second) {
+    throw new Error('Missing starter deck');
   }
-for (const [k, v] of per) console.log(k.padEnd(16), (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1));
+  let total = 0;
+  for (let game = 0; game < games; game++) {
+    const config = {
+      seed: hashSeed(firstIndex, secondIndex, game),
+      firstPlayer: alternatingPlayer(game),
+      players: [playerConfigOf(first), playerConfigOf(second)] satisfies GameConfig['players'],
+    };
+    total += turnsPerPlayer(
+      runGame(db, config, [{ difficulty: 'normal' }, { difficulty: 'normal' }]).state.turn,
+    );
+  }
+  return total / games;
+}
+
+db.decks.forEach((first, firstIndex) => {
+  db.decks.slice(firstIndex).forEach((second, offset) => {
+    const average = averageTurns(firstIndex, firstIndex + offset);
+    for (const deck of new Set([first, second])) {
+      lengthsByDeck.set(deck.name, [...(lengthsByDeck.get(deck.name) ?? []), average]);
+    }
+    if (offset === 0) {
+      console.log(`mirror ${first.name}: ${average.toFixed(1)}`);
+    }
+  });
+});
+for (const [name, lengths] of lengthsByDeck) {
+  const mean = lengths.reduce((sum, length) => sum + length, 0) / lengths.length;
+  console.log(name.padEnd(NAME_COLUMN), mean.toFixed(1));
+}

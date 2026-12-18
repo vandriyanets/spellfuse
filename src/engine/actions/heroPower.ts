@@ -4,22 +4,27 @@ import { runEffects } from '../effects';
 import { cleanup } from '../resolution';
 import type { Action } from '../types';
 
-export function doHeroPower(ctx: Ctx, act: Extract<Action, { type: 'heroPower' }>) {
-  const s = ctx.s;
-  const db = ctx.db;
-  const pid = s.active;
-  const p = s.players[pid];
-  const hero = db.heroes.get(p.heroId) ?? fail('Unknown hero');
-  if (p.heroPowerUsed) fail('Hero power already used this turn');
-  if (p.mana < db.rules.heroPowerCost) fail('Not enough mana');
-  if (hero.power.effects.some((e) => e.do === 'summon') && p.board.length >= db.rules.boardSize) {
-    fail('Your board is full');
+export function doHeroPower(ctx: Ctx, action: Extract<Action, { type: 'heroPower' }>): void {
+  const { state, db } = ctx;
+  const pid = state.active;
+  const player = state.players[pid];
+  const hero = db.heroes.get(player.heroId) ?? fail('unknownHero');
+  if (player.heroPowerUsed) {
+    fail('powerUsed');
   }
-  const target = validatePick(ctx, pid, hero.power.effects, act.target, 'power', true);
-  p.mana -= db.rules.heroPowerCost;
-  p.heroPowerUsed = true;
-  p.stats.heroPowers++;
-  ctx.ev.push({ t: 'power', player: pid, heroId: hero.id });
-  runEffects(ctx, hero.power.effects, { kind: 'power', player: pid }, target);
+  if (player.mana < db.rules.heroPowerCost) {
+    fail('notEnoughMana');
+  }
+  const summons = hero.power.effects.some((effect) => effect.do === 'summon');
+  if (summons && player.board.length >= db.rules.boardSize) {
+    fail('boardFull');
+  }
+  const effects = hero.power.effects;
+  const target = validatePick(ctx, { pid, effects, target: action.target, kind: 'power', required: true });
+  player.mana -= db.rules.heroPowerCost;
+  player.heroPowerUsed = true;
+  player.stats.heroPowers++;
+  ctx.events.push({ type: 'power', player: pid, heroId: hero.id });
+  runEffects(ctx, effects, { kind: 'power', player: pid }, target);
   cleanup(ctx);
 }

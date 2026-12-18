@@ -9,18 +9,20 @@ import { useBattle } from './BattleContext';
 export function PrismPicker() {
   const { t } = useTranslation();
   const { step } = useBattle();
-  if (step?.t !== 'prism') return null;
+  if (step?.kind !== 'prism') {
+    return null;
+  }
   const { fillDraft, cancelDraft } = useStore.getState();
   return (
     <Overlay>
       <h2>{t('step.prism')}</h2>
       <PickGrid>
-        {Object.entries(db.elements.reactions).map(([k, r]) => (
+        {Object.entries(db.elements.reactions).map(([key, reaction]) => (
           <PickButton
-            key={k}
-            title={r.name}
-            sub={reactionText(db, r)}
-            onClick={() => fillDraft('prism', k)}
+            key={key}
+            title={reaction.name}
+            sub={reactionText(db, reaction)}
+            onClick={() => fillDraft('prism', key)}
           />
         ))}
       </PickGrid>

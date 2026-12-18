@@ -1,12 +1,12 @@
 /*
- * Sized by --hw from the parent; everything inside scales with it. Heights are explicit:
+ * Sized by --hero-card-w from the parent; everything inside scales with it. Heights are explicit:
  * a <button> centers overflowing content and percentage heights don't resolve in it,
  * which pushed the portrait down and left a paper-colored band under the top border.
  */
 .card {
-  width: var(--hw, 300px);
-  height: calc(var(--hw, 300px) * 5 / 3);
-  font-size: calc(var(--hw, 300px) * 0.047);
+  width: var(--hero-card-w, 300px);
+  height: calc(var(--hero-card-w, 300px) * 5 / 3);
+  font-size: calc(var(--hero-card-w, 300px) * 0.047);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -14,18 +14,18 @@
   text-align: center;
   cursor: pointer;
   border-radius: var(--tilt-radius);
-  border: calc(var(--hw, 300px) * 0.022) solid var(--el);
+  border: calc(var(--hero-card-w, 300px) * 0.022) solid var(--el);
   background: var(--card-bg);
-  color: #3a2a1c;
+  color: var(--brown-17);
   overflow: hidden;
   box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.5),
-    0 14px 30px -8px rgb(0 0 0 / 0.6);
+    inset 0 0 0 2px rgb(var(--white-rgb) / 0.5),
+    0 14px 30px -8px rgb(var(--black-rgb) / 0.6);
 }
 .art {
   position: relative;
   flex: none;
-  height: calc(var(--hw, 300px) * 0.95);
+  height: calc(var(--hero-card-w, 300px) * 0.95);
   overflow: hidden;
 }
 .img {
@@ -49,7 +49,7 @@
   position: absolute;
   top: 0.6em;
   left: 0.6em;
-  z-index: 1;
+  z-index: var(--z-lift-1);
   display: flex;
   gap: 0.3em;
 }
@@ -59,10 +59,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--white);
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--el) 55%, white), var(--el) 70%);
   border: 2px solid var(--cream);
-  box-shadow: 0 2px 5px rgb(0 0 0 / 0.4);
+  box-shadow: 0 2px 5px rgb(var(--black-rgb) / 0.4);
 }
 .gem + .gem {
   width: 1.6em;
@@ -87,7 +87,7 @@
 }
 .title {
   font-style: italic;
-  color: #6d5843;
+  color: var(--taupe-35);
   font-size: 0.9em;
 }
 .pair {
@@ -118,8 +118,8 @@
   place-items: center;
   font-family: var(--serif);
   font-weight: 700;
-  color: #fff;
-  background: radial-gradient(circle at 35% 30%, #7fb0e8, var(--mana) 70%);
+  color: var(--white);
+  background: radial-gradient(circle at 35% 30%, var(--sky-70), var(--mana) 70%);
   border: 2px solid var(--cream);
 }
 .powerName {
@@ -128,7 +128,7 @@
 .powerName small {
   font-weight: 700;
   font-size: 0.75em;
-  color: #8a7660;
+  color: var(--taupe-46);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-left: 0.3em;
@@ -142,7 +142,7 @@
   font-style: italic;
   font-size: 0.8em;
   line-height: 1.25;
-  color: #7d6a52;
+  color: var(--taupe-41);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

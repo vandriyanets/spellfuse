@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { heroOf } from '../../content/db';
 import { pickSpecOf } from '../../engine';
 import type { PlayerState } from '../../engine/types';
 import { CardArt } from '../components/card/CardArt';
@@ -13,11 +14,19 @@ import { type PowerStatus, PowerTip } from './PowerTip';
 /** Why your hero power can or can't be used right now. */
 function usePowerStatus(): PowerStatus {
   const { game, me, myTurn } = useBattle();
-  const hero = db.heroes.get(me.heroId)!;
-  if (me.heroPowerUsed) return 'used';
-  if (!myTurn) return 'wait';
-  if (me.mana < db.rules.heroPowerCost) return 'noMana';
-  if (!hasTargets(game, hero.power.effects, 'power')) return 'noTarget';
+  const hero = heroOf(db, me.heroId);
+  if (me.heroPowerUsed) {
+    return 'used';
+  }
+  if (!myTurn) {
+    return 'wait';
+  }
+  if (me.mana < db.rules.heroPowerCost) {
+    return 'noMana';
+  }
+  if (!hasTargets(game, hero.power.effects, 'power')) {
+    return 'noTarget';
+  }
   return 'ready';
 }
 
@@ -32,13 +41,14 @@ export function HeroPower({ player, enemy }: { player: PlayerState; enemy?: bool
   const { draft, setCostPreview } = useBattle();
   const mine = usePowerStatus();
   const tipId = useId();
-  const hero = db.heroes.get(player.heroId)!;
+  const hero = heroOf(db, player.heroId);
   const cost = db.rules.heroPowerCost;
-  const status: PowerStatus | null = enemy ? (player.heroPowerUsed ? 'used' : null) : mine;
+  const enemyStatus: PowerStatus | null = player.heroPowerUsed ? 'used' : null;
+  const status = enemy ? enemyStatus : mine;
   const usable = !enemy && status === 'ready' && !draft;
   // A targeted power can also be dragged straight onto its target.
   const aimable = (usable || (!enemy && draft?.kind === 'heroPower')) && !!pickSpecOf(hero.power.effects);
-  const preview = (on: boolean) => !enemy && setCostPreview(on ? cost : null);
+  const preview = (shown: boolean) => !enemy && setCostPreview(shown ? cost : null);
   return (
     <div className={styles.wrap} data-el={hero.element} data-side={enemy ? 'top' : 'bottom'}>
       <button
@@ -53,7 +63,7 @@ export function HeroPower({ player, enemy }: { player: PlayerState; enemy?: bool
         aria-label={`${hero.power.name} (${cost})`}
         aria-describedby={tipId}
         onClick={() => usable && useStore.getState().beginDraft({ kind: 'heroPower' })}
-        onPointerDown={aimable ? (e) => startAimDrag(e, { kind: 'heroPower' }) : undefined}
+        onPointerDown={aimable ? (event) => startAimDrag(event, { kind: 'heroPower' }) : undefined}
         onPointerEnter={() => preview(true)}
         onPointerLeave={() => preview(false)}
         onFocus={() => preview(true)}

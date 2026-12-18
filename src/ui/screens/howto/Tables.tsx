@@ -18,19 +18,19 @@ export function ReactionTable() {
         </tr>
       </thead>
       <tbody>
-        {Object.entries(db.elements.reactions).map(([k, rx]) => (
-          <tr key={k}>
+        {Object.entries(db.elements.reactions).map(([key, reaction]) => (
+          <tr key={key}>
             <td>
-              {k.split('+').map((e, i) => (
-                <span key={i} data-el={e} className={styles.element}>
-                  <ElementIcon element={e as Element} size={16} /> {t(`rules:element.${e}`)}
+              {key.split('+').map((element, index) => (
+                <span key={index} data-el={element} className={styles.element}>
+                  <ElementIcon element={element as Element} size={16} /> {t(`rules:element.${element}`)}
                 </span>
               ))}
             </td>
             <td>
-              <b>{rx.name}</b>
+              <b>{reaction.name}</b>
             </td>
-            <td>{reactionText(db, rx)}</td>
+            <td>{reactionText(db, reaction)}</td>
           </tr>
         ))}
       </tbody>
@@ -44,12 +44,12 @@ export function InfusionTable() {
   return (
     <table className={styles.table}>
       <tbody>
-        {ELEMENTS.map((e) => (
-          <tr key={e}>
-            <td data-el={e} className={styles.strongElement}>
-              <ElementIcon element={e as Element} size={16} /> {t(`rules:element.${e}`)}
+        {ELEMENTS.map((element) => (
+          <tr key={element}>
+            <td data-el={element} className={styles.strongElement}>
+              <ElementIcon element={element as Element} size={16} /> {t(`rules:element.${element}`)}
             </td>
-            <td>{infusionText(db, e)}</td>
+            <td>{infusionText(db, element)}</td>
           </tr>
         ))}
       </tbody>
@@ -61,12 +61,15 @@ export function InfusionTable() {
 export function KeywordTable() {
   const { t } = useTranslation();
   const rows: [string, string][] = [
-    ...KEYWORDS.map((k): [string, string] => [`rules:kw.${k}`, `rules:kwHelp.${k}`]),
-    ...['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'].map((k): [string, string] => [
-      `rules:trigger.${k}`,
-      `rules:kwHelp.${k}`,
+    ...KEYWORDS.map((keyword): [string, string] => [`rules:kw.${keyword}`, `rules:kwHelp.${keyword}`]),
+    ...['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'].map((trigger): [string, string] => [
+      `rules:trigger.${trigger}`,
+      `rules:kwHelp.${trigger}`,
     ]),
-    ...['frozen', 'hushed'].map((k): [string, string] => [`rules:kw.${k}`, `rules:kwHelp.${k}`]),
+    ...['frozen', 'hushed'].map((status): [string, string] => [
+      `rules:kw.${status}`,
+      `rules:kwHelp.${status}`,
+    ]),
   ];
   return (
     <table className={styles.table}>
@@ -89,13 +92,13 @@ export function HeroTable() {
   return (
     <table className={styles.table}>
       <tbody>
-        {db.heroList.map((h) => (
-          <tr key={h.id}>
-            <td data-el={h.element} className={styles.strongElement}>
-              {h.name}
+        {db.heroList.map((hero) => (
+          <tr key={hero.id}>
+            <td data-el={hero.element} className={styles.strongElement}>
+              {hero.name}
             </td>
             <td>
-              <b>{h.power.name}</b> ({db.rules.heroPowerCost}): {effectsText(db, h.power.effects)}
+              <b>{hero.power.name}</b> ({db.rules.heroPowerCost}): {effectsText(db, hero.power.effects)}
             </td>
           </tr>
         ))}

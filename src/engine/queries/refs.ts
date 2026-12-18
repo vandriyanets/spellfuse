@@ -1,36 +1,65 @@
 import type { Keyword } from '../../content/schema';
-import type { GameState, PlayerId, TargetRef, Unit } from '../types';
+import {
+  type CardInst,
+  type GameState,
+  other,
+  type PlayerId,
+  type PlayerState,
+  type TargetRef,
+  type Unit,
+} from '../types';
 
 export const heroRef = (player: PlayerId): TargetRef => ({ kind: 'hero', player });
 
-export const unitRef = (u: Unit): TargetRef => ({ kind: 'unit', uid: u.uid });
+export const unitRef = (unit: Unit): TargetRef => ({ kind: 'unit', uid: unit.uid });
 
-export const sameRef = (a: TargetRef, b: TargetRef) =>
-  a.kind === b.kind &&
-  (a.kind === 'hero' ? a.player === (b as typeof a).player : a.uid === (b as typeof a).uid);
+export function sameRef(left: TargetRef, right: TargetRef): boolean {
+  if (left.kind === 'hero') {
+    return right.kind === 'hero' && left.player === right.player;
+  }
+  return right.kind === 'unit' && left.uid === right.uid;
+}
 
-export const has = (u: Unit, k: Keyword) => u.keywords.includes(k);
+export const has = (unit: Unit, keyword: Keyword): boolean => unit.keywords.includes(keyword);
 
-export const atk = (u: Unit) => Math.max(0, u.attack + u.mods.reduce((n, m) => n + m.attack, 0));
+/** A unit's current Attack: its printed Attack plus temporary modifiers, never below 0. */
+export const attackOf = (unit: Unit): number =>
+  Math.max(0, unit.attack + unit.mods.reduce((total, mod) => total + mod.attack, 0));
 
-export const alive = (u: Unit) => u.health > 0;
+export const alive = (unit: Unit): boolean => unit.health > 0;
 
 /** Function form avoids TypeScript narrowing `phase` across calls that may end the game. */
-export const isOver = (s: GameState) => s.phase === 'over';
+export const isOver = (state: GameState): boolean => state.phase === 'over';
 
 /** Does `pid`'s opponent have a frozen unit (the Silk condition "if an enemy unit is frozen")? */
-export const enemyHasFrozen = (s: GameState, pid: PlayerId) =>
-  s.players[pid === 0 ? 1 : 0].board.some((u) => alive(u) && u.frozen);
+export const enemyHasFrozen = (state: GameState, pid: PlayerId): boolean =>
+  state.players[other(pid)].board.some((unit) => alive(unit) && unit.frozen);
 
-export function findUnit(s: GameState, uid: number | undefined) {
-  if (uid === undefined) return null;
-  for (const p of s.players) {
-    const index = p.board.findIndex((u) => u.uid === uid);
-    if (index >= 0) return { unit: p.board[index]!, player: p.id, index };
+export interface FoundUnit {
+  unit: Unit;
+  player: PlayerId;
+  index: number;
+}
+
+export function findUnit(state: GameState, uid: number | undefined): FoundUnit | null {
+  if (uid === undefined) {
+    return null;
+  }
+  for (const player of state.players) {
+    const index = player.board.findIndex((boardUnit) => boardUnit.uid === uid);
+    const unit = player.board[index];
+    if (unit) {
+      return { unit, player: player.id, index };
+    }
   }
   return null;
 }
 
-export function attunementOf(s: GameState, pid: PlayerId) {
-  return s.players[pid].board.reduce((n, u) => n + (alive(u) ? u.attunement : 0), 0);
+export function attunementOf(state: GameState, pid: PlayerId): number {
+  return state.players[pid].board.reduce((total, unit) => total + (alive(unit) ? unit.attunement : 0), 0);
+}
+
+/** A card in a player's hand by uid (none for a missing or unknown uid). */
+export function handCardOf(player: PlayerState, uid: number | null | undefined): CardInst | undefined {
+  return uid === null || uid === undefined ? undefined : player.hand.find((card) => card.uid === uid);
 }

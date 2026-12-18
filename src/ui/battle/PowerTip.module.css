@@ -2,15 +2,15 @@
 .tip {
   position: absolute;
   left: 50%;
-  z-index: 20;
+  z-index: var(--z-float);
   width: 240px;
   padding: 10px 12px;
   border-radius: 12px;
   color: var(--on-dark);
-  background: linear-gradient(rgb(22 15 9 / 0.95), rgb(22 15 9 / 0.88));
-  border: 1px solid rgb(255 255 255 / 0.14);
+  background: linear-gradient(rgb(var(--brown-6b-rgb) / 0.95), rgb(var(--brown-6b-rgb) / 0.88));
+  border: 1px solid rgb(var(--white-rgb) / 0.14);
   border-top: 3px solid var(--el);
-  box-shadow: 0 16px 34px -8px rgb(0 0 0 / 0.7);
+  box-shadow: 0 16px 34px -8px rgb(var(--black-rgb) / 0.7);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 6px);
@@ -55,7 +55,7 @@
   display: grid;
   place-items: center;
   font-size: 0.85rem;
-  background: radial-gradient(circle at 35% 30%, #8fc6ff, var(--mana) 70%);
+  background: radial-gradient(circle at 35% 30%, var(--sky-78), var(--mana) 70%);
 }
 .kind {
   font-size: 0.7rem;
@@ -72,7 +72,7 @@
 .status {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #f0a07a;
+  color: var(--orange-71-vivid);
 }
 .status[data-status="ready"] {
   color: var(--ready);

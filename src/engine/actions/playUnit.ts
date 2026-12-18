@@ -8,32 +8,46 @@ import { cleanup, fireGlyphs } from '../resolution';
 import { blessing } from '../seasons';
 import { type Action, other } from '../types';
 
-export function doPlayUnit(ctx: Ctx, act: Extract<Action, { type: 'playUnit' }>) {
-  const s = ctx.s;
-  const pid = s.active;
-  const p = s.players[pid];
-  const { inst, def } = handCard(ctx, p, act.uid);
-  if (def.type !== 'unit') fail('That is not a unit');
-  if (p.board.length >= ctx.db.rules.boardSize) fail('Your board is full');
+export function doPlayUnit(ctx: Ctx, action: Extract<Action, { type: 'playUnit' }>): void {
+  const { state } = ctx;
+  const pid = state.active;
+  const player = state.players[pid];
+  const { inst, def } = handCard(ctx, player, action.uid);
+  if (def.type !== 'unit') {
+    fail('notUnit');
+  }
+  if (player.board.length >= ctx.db.rules.boardSize) {
+    fail('boardFull');
+  }
   const cost = costOf(ctx.db, inst);
-  if (p.mana < cost) fail('Not enough mana');
-  const arrive = def.effects.filter((e) => e.on === 'arrive');
-  const target = validatePick(ctx, pid, arrive, act.target, 'unit', false);
-  p.mana -= cost;
-  removeFromHand(p, inst.uid);
-  const u = makeUnit(ctx, def, pid);
-  const spring = blessing(ctx, pid)?.unitHealth ?? 0;
-  u.health += spring;
-  u.maxHealth += spring;
-  const slot = Math.max(0, Math.min(act.slot ?? p.board.length, p.board.length));
-  p.board.splice(slot, 0, u);
-  p.stats.played.push(def.id);
-  ctx.ev.push({ t: 'play', player: pid, cardId: def.id, uid: u.uid });
-  if (spring) ctx.ev.push({ t: 'buff', unit: u.uid, attack: 0, health: spring });
-  runEffects(ctx, arrive, unitSource(u), target);
+  if (player.mana < cost) {
+    fail('notEnoughMana');
+  }
+  const arrive = def.effects.filter((effect) => effect.on === 'arrive');
+  const target = validatePick(ctx, {
+    pid,
+    effects: arrive,
+    target: action.target,
+    kind: 'unit',
+    required: false,
+  });
+  player.mana -= cost;
+  removeFromHand(player, inst.uid);
+  const unit = makeUnit(ctx, def, pid);
+  const springHealth = blessing(ctx, pid)?.unitHealth ?? 0;
+  unit.health += springHealth;
+  unit.maxHealth += springHealth;
+  const slot = Math.max(0, Math.min(action.slot ?? player.board.length, player.board.length));
+  player.board.splice(slot, 0, unit);
+  player.stats.played.push(def.id);
+  ctx.events.push({ type: 'play', player: pid, cardId: def.id, uid: unit.uid });
+  if (springHealth) {
+    ctx.events.push({ type: 'buff', unit: unit.uid, attack: 0, health: springHealth });
+  }
+  runEffects(ctx, arrive, unitSource(unit), target);
   cleanup(ctx);
-  if (findUnit(s, u.uid)) {
-    fireGlyphs(ctx, other(pid), 'enemy-unit-played', { triggerUnit: u.uid, triggerCard: def.id });
+  if (findUnit(state, unit.uid)) {
+    fireGlyphs(ctx, other(pid), 'enemy-unit-played', { triggerUnit: unit.uid, triggerCard: def.id });
     cleanup(ctx);
   }
 }

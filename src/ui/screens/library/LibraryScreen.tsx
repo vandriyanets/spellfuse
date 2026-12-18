@@ -11,60 +11,74 @@ import { type Filters, LibraryFilters, NO_FILTERS } from './LibraryFilters';
 import { LibraryGrid } from './LibraryGrid';
 import { useArtStatus } from './useArtStatus';
 
-type Tab = 'cards' | 'tokens' | 'heroes';
+const TABS = ['cards', 'tokens', 'heroes'] as const;
+type Tab = (typeof TABS)[number];
+
+const tokens = (): CardDef[] => [...db.cards.values()].filter((card) => card.token);
+
+/** What to show first on a tab, instead of the last pick from another tab. */
+function firstIdOf(tab: Tab): string | undefined {
+  switch (tab) {
+    case 'heroes':
+      return db.heroList[0]?.id;
+    case 'tokens':
+      return tokens()[0]?.id;
+    case 'cards':
+      return db.pool[0]?.id;
+  }
+}
+
+/** Whether a card passes the filters (`hasArt` is undefined while the image check runs). */
+function matches(card: CardDef, filters: Filters, hasArt: (image: string) => boolean | undefined): boolean {
+  const query = filters.query.toLowerCase();
+  return (
+    (filters.element === 'all' || card.element === filters.element) &&
+    (filters.type === 'all' || card.type === filters.type) &&
+    (filters.rarity === 'all' || card.rarity === filters.rarity) &&
+    (!query || card.name.toLowerCase().includes(query)) &&
+    (!filters.missingOnly || hasArt(card.art.image) === false)
+  );
+}
 
 /** Browse every card, hero and token, see which images are missing and copy their prompts. */
 export function LibraryScreen() {
   const { t } = useTranslation();
-  const go = useStore((s) => s.go);
+  const goTo = useStore((state) => state.goTo);
   const entries = useMemo(() => allArtEntries(db), []);
   const hasArt = useArtStatus(entries);
   const [tab, setTab] = useState<Tab>('cards');
-  const [f, setFilters] = useState<Filters>(NO_FILTERS);
-  const [sel, setSel] = useState<string>(db.pool[0]!.id);
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
+  const [selected, setSelected] = useState<string>(firstIdOf('cards') ?? '');
 
-  const source: CardDef[] = tab === 'tokens' ? [...db.cards.values()].filter((c) => c.token) : db.pool;
-  const list = source.filter(
-    (c) =>
-      (f.element === 'all' || c.element === f.element) &&
-      (f.type === 'all' || c.type === f.type) &&
-      (f.rarity === 'all' || c.rarity === f.rarity) &&
-      (!f.query || c.name.toLowerCase().includes(f.query.toLowerCase())) &&
-      (!f.missingOnly || hasArt(c.art.image) === false),
-  );
-  const present = entries.filter((e) => hasArt(e.image)).length;
-  const entry = entries.find((e) => e.id === sel);
-  const def = db.cards.get(sel);
-  const hero = db.heroes.get(sel);
+  const source = tab === 'tokens' ? tokens() : db.pool;
+  const list = source.filter((card) => matches(card, filters, hasArt));
+  const present = entries.filter((artEntry) => hasArt(artEntry.image)).length;
+  const entry = entries.find((artEntry) => artEntry.id === selected);
+  const def = db.cards.get(selected);
+  const hero = db.heroes.get(selected);
+  const switchTab = (next: Tab) => {
+    setTab(next);
+    const first = firstIdOf(next);
+    if (first) {
+      setSelected(first);
+    }
+  };
 
   return (
     <Page
       title={t('library.title')}
-      onBack={() => go('menu')}
+      onBack={() => goTo('menu')}
       maxWidth={1300}
-      extra={<Chip>{t('library.artStatus', { n: present, total: entries.length })}</Chip>}
+      extra={<Chip>{t('library.artStatus', { value: present, total: entries.length })}</Chip>}
     >
       <div className={styles.filters}>
         <Segmented
           label={t('library.title')}
           value={tab}
-          onChange={(x) => {
-            setTab(x);
-            // Show something from the new tab right away instead of the last pick.
-            const first =
-              x === 'heroes'
-                ? db.heroList[0]
-                : x === 'tokens'
-                  ? [...db.cards.values()].find((c) => c.token)
-                  : db.pool[0];
-            if (first) setSel(first.id);
-          }}
-          options={(['cards', 'tokens', 'heroes'] as const).map((x) => ({
-            value: x,
-            label: t(`library.${x}`),
-          }))}
+          onChange={switchTab}
+          options={TABS.map((option) => ({ value: option, label: t(`library.${option}`) }))}
         />
-        {tab !== 'heroes' && <LibraryFilters value={f} onChange={setFilters} count={list.length} />}
+        {tab !== 'heroes' && <LibraryFilters value={filters} onChange={setFilters} count={list.length} />}
       </div>
       <div className={styles.layout}>
         {/* Keyed by tab: switching tabs deals the grid in again. */}
@@ -72,12 +86,12 @@ export function LibraryScreen() {
           key={tab}
           heroes={tab === 'heroes'}
           cards={list}
-          selected={sel}
-          onSelect={setSel}
+          selected={selected}
+          onSelect={setSelected}
           hasArt={hasArt}
         />
         <Panel className={styles.detail}>
-          <div key={sel} className={styles.detailBody}>
+          <div key={selected} className={styles.detailBody}>
             {def && <CardDetail def={def} />}
             {hero && <HeroDetail hero={hero} />}
             {entry && <ArtInfo entry={entry} present={hasArt(entry.image)} />}

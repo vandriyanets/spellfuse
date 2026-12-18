@@ -13,7 +13,7 @@ import './ui/styles/elements.css';
 import './ui/styles/motion.css';
 
 function Root() {
-  const settings = useStore((s) => s.settings);
+  const settings = useStore((state) => state.settings);
   return (
     <MotionConfig reducedMotion={reducedMotion(settings) ? 'always' : 'never'}>
       <App />
@@ -26,12 +26,17 @@ applyCardLocale(db, settings.language);
 void i18n.changeLanguage(settings.language);
 applySound(settings);
 installUiSounds(() => {
-  const { settings: s, setSettings } = useStore.getState();
-  setSettings({ sound: s.sound === 'on' ? 'off' : 'on' });
+  const { settings: current, setSettings } = useStore.getState();
+  setSettings({ sound: current.sound === 'on' ? 'off' : 'on' });
 });
 installDebug();
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root');
+if (!root) {
+  throw new Error('index.html has no #root element');
+}
+
+createRoot(root).render(
   <StrictMode>
     <I18nextProvider i18n={i18n} defaultNS="ui">
       <Root />

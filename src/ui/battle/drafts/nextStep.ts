@@ -1,113 +1,115 @@
-import type { ContentDB } from '../../../content/db';
-import type { Effect } from '../../../content/schema';
-import {
-  attackTargets,
-  findUnit,
-  heroAttackTargets,
-  pickCandidates,
-  pickSpecOf,
-  reactionFor,
-  type SourceKind,
-} from '../../../engine';
-import type { GameState, PlayerId, TargetRef } from '../../../engine/types';
-import { card, reactionKeyOfDraft } from './queries';
+import { attackTargets, findUnit, heroAttackTargets, reactionFor } from '../../../engine';
+import { PRISM_KEY } from '../../../engine/queries/costs';
+import { findHandCard, reactionKeyOfDraft } from './queries';
+import { attackStep, type StepContext, targetStep } from './targetStep';
 import type { Draft, Step } from './types';
 
-function targetStep(
-  db: ContentDB,
-  s: GameState,
-  pid: PlayerId,
-  effects: Effect[],
-  kind: SourceKind,
-  field: string,
-  prompt: string,
-  value: TargetRef | null | undefined,
-): Step | null {
-  if (value !== undefined) return null;
-  const spec = pickSpecOf(effects);
-  if (!spec) return null;
-  const candidates = pickCandidates(db, s, pid, spec.target, { kind, filter: spec.filter });
-  if (!candidates.length) return null;
-  return { t: 'target', field, prompt, candidates, optional: kind === 'reaction' };
+export type { StepContext } from './targetStep';
+
+/** The Prism choice, then the Reaction's target (when it picks one). */
+function reactionStep(
+  context: StepContext,
+  key: string,
+  draft: Extract<Draft, { kind: 'castSpell' | 'infuse' }>,
+) {
+  const { db, t } = context;
+  if (key === PRISM_KEY && !draft.prism) {
+    return { kind: 'prism', prompt: t('step.prism') } satisfies Step;
+  }
+  const reaction = reactionFor(db, key, draft.prism);
+  if (!reaction) {
+    return null;
+  }
+  return targetStep(context, {
+    effects: reaction.effects,
+    kind: 'reaction',
+    field: 'reactionTarget',
+    prompt: `${reaction.name}: ${t('step.reactionTarget')}`,
+    value: draft.reactionTarget,
+  });
 }
 
-const attackStep = (candidates: TargetRef[], t: (k: string) => string): Step => ({
-  t: 'target',
-  field: 'target',
-  prompt: t('step.attackTarget'),
-  candidates,
-  optional: false,
-});
+function castStep(context: StepContext, draft: Extract<Draft, { kind: 'castSpell' }>): Step | null {
+  const { db, state, pid, t } = context;
+  const card = findHandCard(db, state, pid, draft.uid);
+  if (!card) {
+    return null;
+  }
+  const key = draft.fuse ? reactionKeyOfDraft(db, state, pid, draft) : null;
+  if (key === PRISM_KEY && !draft.prism) {
+    return { kind: 'prism', prompt: t('step.prism') };
+  }
+  const effects = draft.overcharge && card.def.overcharge ? card.def.overcharge.effects : card.def.effects;
+  const prompt = t('step.spellTarget');
+  const spell = targetStep(context, { effects, kind: 'spell', field: 'target', prompt, value: draft.target });
+  if (spell || !key) {
+    return spell;
+  }
+  return reactionStep(context, key, draft);
+}
+
+function infuseStep(context: StepContext, draft: Extract<Draft, { kind: 'infuse' }>): Step | null {
+  const { db, state, pid, t } = context;
+  if (draft.unit === undefined) {
+    const units = state.players[pid].board
+      .filter((unit) => unit.infusions.length < db.rules.maxInfusions)
+      .map((unit) => unit.uid);
+    return { kind: 'unit', prompt: t('step.infuseUnit'), candidates: units };
+  }
+  const key = reactionKeyOfDraft(db, state, pid, draft);
+  return key ? reactionStep(context, key, draft) : null;
+}
+
+/** Playing a unit, using the hero power, or equipping: one optional or required target. */
+function simpleTargetStep(
+  context: StepContext,
+  draft: Extract<Draft, { kind: 'playUnit' | 'heroPower' | 'equip' }>,
+) {
+  const { db, state, pid, t } = context;
+  if (draft.kind === 'heroPower') {
+    const hero = db.heroes.get(state.players[pid].heroId);
+    const prompt = t('step.powerTarget');
+    return hero
+      ? targetStep(context, {
+          effects: hero.power.effects,
+          kind: 'power',
+          field: 'target',
+          prompt,
+          value: draft.target,
+        })
+      : null;
+  }
+  const card = findHandCard(db, state, pid, draft.uid);
+  if (!card) {
+    return null;
+  }
+  const playing = draft.kind === 'playUnit';
+  return targetStep(context, {
+    effects: playing ? card.def.effects.filter((effect) => effect.on === 'arrive') : card.def.effects,
+    kind: playing ? 'unit' : 'weapon',
+    field: 'target',
+    prompt: t(playing ? 'step.arriveTarget' : 'step.equipTarget'),
+    value: draft.target,
+  });
+}
 
 /** The next choice the player must make, or null when the action is complete. */
-export function nextStep(
-  db: ContentDB,
-  s: GameState,
-  pid: PlayerId,
-  d: Draft,
-  t: (k: string) => string,
-): Step | null {
-  switch (d.kind) {
-    case 'playUnit': {
-      const C = card(db, s, pid, d.uid);
-      if (!C) return null;
-      return targetStep(
-        db,
-        s,
-        pid,
-        C.def.effects.filter((e) => e.on === 'arrive'),
-        'unit',
-        'target',
-        t('step.arriveTarget'),
-        d.target,
-      );
-    }
-    case 'castSpell': {
-      const C = card(db, s, pid, d.uid);
-      if (!C) return null;
-      const key = d.fuse ? reactionKeyOfDraft(db, s, pid, d) : null;
-      if (key === 'prism' && !d.prism) return { t: 'prism', prompt: t('step.prism') };
-      const effects = d.overcharge && C.def.overcharge ? C.def.overcharge.effects : C.def.effects;
-      const spell = targetStep(db, s, pid, effects, 'spell', 'target', t('step.spellTarget'), d.target);
-      if (spell || !key) return spell;
-      const r = reactionFor(db, key, d.prism);
-      return r
-        ? targetStep(db, s, pid, r.effects, 'reaction', 'tr', `${r.name}: ${t('step.reactionTarget')}`, d.tr)
-        : null;
-    }
-    case 'infuse': {
-      if (d.unit === undefined) {
-        const units = s.players[pid].board
-          .filter((u) => u.infusions.length < db.rules.maxInfusions)
-          .map((u) => u.uid);
-        return { t: 'unit', prompt: t('step.infuseUnit'), candidates: units };
-      }
-      const key = reactionKeyOfDraft(db, s, pid, d);
-      if (!key) return null;
-      if (key === 'prism' && !d.prism) return { t: 'prism', prompt: t('step.prism') };
-      const r = reactionFor(db, key, d.prism);
-      return r
-        ? targetStep(db, s, pid, r.effects, 'reaction', 'tr', `${r.name}: ${t('step.reactionTarget')}`, d.tr)
-        : null;
-    }
-    case 'heroPower': {
-      const hero = db.heroes.get(s.players[pid].heroId);
-      return hero
-        ? targetStep(db, s, pid, hero.power.effects, 'power', 'target', t('step.powerTarget'), d.target)
-        : null;
-    }
+export function nextStep(context: StepContext, draft: Draft): Step | null {
+  const { state, pid, t } = context;
+  switch (draft.kind) {
+    case 'playUnit':
+    case 'heroPower':
+    case 'equip':
+      return simpleTargetStep(context, draft);
+    case 'castSpell':
+      return castStep(context, draft);
+    case 'infuse':
+      return infuseStep(context, draft);
     case 'attack': {
-      if (d.target !== undefined) return null;
-      const u = findUnit(s, d.attacker)?.unit;
-      return u ? attackStep(attackTargets(s, u), t) : null;
+      const attacker = draft.target === undefined ? findUnit(state, draft.attacker)?.unit : undefined;
+      return attacker ? attackStep(attackTargets(state, attacker), t) : null;
     }
     case 'heroAttack':
-      return d.target !== undefined ? null : attackStep(heroAttackTargets(s, pid), t);
-    case 'equip': {
-      const C = card(db, s, pid, d.uid);
-      return C
-        ? targetStep(db, s, pid, C.def.effects, 'weapon', 'target', t('step.equipTarget'), d.target)
-        : null;
-    }
+      return draft.target === undefined ? attackStep(heroAttackTargets(state, pid), t) : null;
   }
 }

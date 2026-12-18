@@ -8,12 +8,14 @@ import { useSpawner } from './useSpawner';
 function EventEffect({ spec }: { spec: AmbientSpec }) {
   const entry = EFFECTS[spec.effect];
   const { alive, done } = useSpawner(spec, entry.kind === 'event' ? entry.maxAlive : 1);
-  if (entry.kind !== 'event') return null;
+  if (entry.kind !== 'event') {
+    return null;
+  }
   const { Instance } = entry;
   return (
     <>
-      {alive.map((s) => (
-        <Instance key={s.id} spec={spec} onDone={() => done(s.id)} />
+      {alive.map((spawn) => (
+        <Instance key={spawn.id} spec={spec} onDone={() => done(spawn.id)} />
       ))}
     </>
   );
@@ -21,16 +23,18 @@ function EventEffect({ spec }: { spec: AmbientSpec }) {
 
 /** The living part of a battlefield: everything in its `ambient` list. Off with Reduce motion. */
 export function AmbientLayer({ board }: { board: BoardDef }) {
-  const still = useStore((s) => reducedMotion(s.settings));
-  if (still) return null;
+  const still = useStore((state) => reducedMotion(state.settings));
+  if (still) {
+    return null;
+  }
   return (
     <div className={styles.ambient} aria-hidden>
-      {board.ambient.map((spec, i) => {
+      {board.ambient.map((spec, index) => {
         const entry = EFFECTS[spec.effect];
         return entry.kind === 'steady' ? (
-          <entry.Component key={i} spec={spec} light={board.palette.light} />
+          <entry.Component key={index} spec={spec} light={board.palette.light} />
         ) : (
-          <EventEffect key={i} spec={spec} />
+          <EventEffect key={index} spec={spec} />
         );
       })}
     </div>

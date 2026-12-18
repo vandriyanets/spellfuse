@@ -1,9 +1,17 @@
 import { type CSSProperties, type RefObject, useEffect, useRef } from 'react';
+import { EASE_OUT_BACK } from '../../motion';
+import { HALO_SPARK_RGB } from '../../styles/palette';
 import styles from './HealthHalo.module.css';
 import { haloBeads, healthLevel } from './healthLevel';
 
-const LIT = 'radial-gradient(circle at 35% 30%, var(--hi) 0 18%, var(--mid) 48%, var(--lo) 88%)';
-const SPARK = 'rgb(255 244 220';
+const LIT =
+  'radial-gradient(circle at 35% 30%, var(--bead-light) 0 18%, var(--bead-mid) 48%, var(--bead-dark) 88%)';
+const SPARK = `rgb(${HALO_SPARK_RGB}`;
+/** Each changed pastille animates 45 ms after the last, over 560 ms. */
+const BEAD_ANIMATION = { durationMs: 560, staggerMs: 45 } as const;
+const EASING = `cubic-bezier(${EASE_OUT_BACK.join(', ')})`;
+/** Pastille positions are written with four decimals. */
+const POSITION_DECIMALS = 4;
 /** A lost pastille swells, bursts in a ring of light and shrinks back into its empty socket. */
 const LOSE: Keyframe[] = [
   { scale: 1, background: LIT, boxShadow: `0 0 0 0 ${SPARK} / 0.9)` },
@@ -25,15 +33,17 @@ function useBeadChanges(ref: RefObject<HTMLDivElement | null>, lit: number) {
     const before = prev.current;
     prev.current = lit;
     const beads = ref.current?.children;
-    if (!beads || before === lit || document.documentElement.dataset.motion === 'off') return;
+    if (!beads || before === lit || document.documentElement.dataset.motion === 'off') {
+      return;
+    }
     const lost = lit < before;
     const [from, to] = lost ? [lit, before] : [before, lit];
-    for (let i = from; i < to; i++) {
-      const step = lost ? to - 1 - i : i - from;
-      (beads[i] as HTMLElement | undefined)?.animate?.(lost ? LOSE : GAIN, {
-        duration: 560,
-        delay: step * 45,
-        easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)',
+    for (let bead = from; bead < to; bead++) {
+      const step = lost ? to - 1 - bead : bead - from;
+      (beads[bead] as HTMLElement | undefined)?.animate?.(lost ? LOSE : GAIN, {
+        duration: BEAD_ANIMATION.durationMs,
+        delay: step * BEAD_ANIMATION.staggerMs,
+        easing: EASING,
         fill: 'backwards',
       });
     }
@@ -50,14 +60,14 @@ export function HealthHalo({ health, max }: { health: number; max: number }) {
   useBeadChanges(ref, lit);
   return (
     <div ref={ref} className={styles.halo} data-level={healthLevel(health)} aria-hidden>
-      {Array.from({ length: count }, (_, i) => {
-        const a = (-2 * Math.PI * i) / count;
+      {Array.from({ length: count }, (_, bead) => {
+        const angle = (-2 * Math.PI * bead) / count;
         const style = {
-          '--x': Math.sin(a).toFixed(4),
-          '--y': (-Math.cos(a)).toFixed(4),
-          '--i': i,
+          '--x': Math.sin(angle).toFixed(POSITION_DECIMALS),
+          '--y': (-Math.cos(angle)).toFixed(POSITION_DECIMALS),
+          '--index': bead,
         } as CSSProperties;
-        return <i key={i} className={styles.bead} data-on={i < lit ? '' : undefined} style={style} />;
+        return <i key={bead} className={styles.bead} data-on={bead < lit ? '' : undefined} style={style} />;
       })}
     </div>
   );

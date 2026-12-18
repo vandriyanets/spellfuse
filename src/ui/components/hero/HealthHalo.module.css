@@ -8,10 +8,10 @@
   /* Bead centers: just outside the 4px border and the 5px target ring. */
   --orbit: calc(var(--portrait) / 2 + 3px + var(--bead) / 2);
   --reach: calc(3px + var(--bead) + 1.5px);
-  --hi: #eef5d8;
-  --mid: #9cc46c;
-  --lo: #4f7f3a;
-  --glow: rgb(170 214 120 / 0.55);
+  --bead-light: var(--lime-90);
+  --bead-mid: var(--lime-60);
+  --bead-dark: var(--good);
+  --glow: rgb(var(--lime-65-rgb) / 0.55);
   position: absolute;
   inset: calc(-1 * var(--reach));
   border-radius: 50%;
@@ -19,21 +19,21 @@
   background: radial-gradient(
     closest-side,
     transparent calc(100% - var(--bead) - 4px),
-    rgb(36 24 14 / 0.42) calc(100% - var(--bead) - 3px) calc(100% - 1px),
+    rgb(var(--brown-10a-rgb) / 0.42) calc(100% - var(--bead) - 3px) calc(100% - 1px),
     transparent
   );
 }
 .halo[data-level="low"] {
-  --hi: #fff4d6;
-  --mid: #ecc067;
-  --lo: #b07e26;
-  --glow: rgb(240 196 104 / 0.55);
+  --bead-light: var(--cream-92a);
+  --bead-mid: var(--gold-66a);
+  --bead-dark: var(--gold-42);
+  --glow: rgb(var(--gold-67-rgb) / 0.55);
 }
 .halo[data-level="critical"] {
-  --hi: #ffe1d8;
-  --mid: #ec8a78;
-  --lo: #b2463a;
-  --glow: rgb(240 138 124 / 0.8);
+  --bead-light: var(--red-92);
+  --bead-mid: var(--red-70);
+  --bead-dark: var(--bad);
+  --glow: rgb(var(--red-71-soft-rgb) / 0.8);
 }
 .bead {
   position: absolute;
@@ -44,17 +44,22 @@
   border-radius: 50%;
   translate: calc(var(--x) * var(--orbit) - 50%) calc(var(--y) * var(--orbit) - 50%);
   /* Empty socket. */
-  background: rgb(20 12 6 / 0.55);
+  background: rgb(var(--brown-5a-rgb) / 0.55);
   box-shadow:
-    inset 0 1px 2px rgb(0 0 0 / 0.6),
-    0 0 0 1px rgb(255 248 236 / 0.18);
+    inset 0 1px 2px rgb(var(--black-rgb) / 0.6),
+    0 0 0 1px rgb(var(--on-dark-rgb) / 0.18);
 }
 .bead[data-on] {
-  background: radial-gradient(circle at 35% 30%, var(--hi) 0 18%, var(--mid) 48%, var(--lo) 88%);
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--bead-light) 0 18%,
+    var(--bead-mid) 48%,
+    var(--bead-dark) 88%
+  );
   box-shadow:
-    0 0 0 1px rgb(255 248 236 / 0.75),
+    0 0 0 1px rgb(var(--on-dark-rgb) / 0.75),
     0 0 5px var(--glow),
-    0 1px 2px rgb(30 15 5 / 0.5);
+    0 1px 2px rgb(var(--brown-7a-rgb) / 0.5);
 }
 /* A glint runs around the lit pastilles every few seconds. */
 .bead[data-on]::after {
@@ -62,10 +67,10 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #fffdf4 0 30%, transparent 75%);
+  background: radial-gradient(circle at 40% 35%, var(--cream-98) 0 30%, transparent 75%);
   opacity: 0;
   animation: glint 4.5s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 55ms);
+  animation-delay: calc(var(--index) * 55ms);
 }
 @keyframes glint {
   4% {
@@ -87,7 +92,7 @@
   background: radial-gradient(
     closest-side,
     transparent calc(100% - var(--bead) - 5px),
-    rgb(214 84 66 / 0.55) calc(100% - var(--bead) - 3px) calc(100% - 1px),
+    rgb(var(--red-55-rgb) / 0.55) calc(100% - var(--bead) - 3px) calc(100% - 1px),
     transparent
   );
   opacity: 0;

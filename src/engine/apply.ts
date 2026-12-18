@@ -11,63 +11,66 @@ import { doPlayUnit } from './actions/playUnit';
 import { doSetGlyph } from './actions/setGlyph';
 import { cloneState } from './clone';
 import { type Ctx, fail, RuleError } from './context';
+import { isOver } from './queries/refs';
 import { endTurn } from './turn';
 import { type Action, type ApplyResult, type GameState, other } from './types';
 
+type MainAction = Exclude<Action, { type: 'mulligan' } | { type: 'concede' }>;
+type Handlers = { [Type in MainAction['type']]: (ctx: Ctx, action: Extract<Action, { type: Type }>) => void };
+
+const HANDLERS: Handlers = {
+  playUnit: doPlayUnit,
+  castSpell: doCastSpell,
+  fuse: doFuse,
+  infuse: doInfuse,
+  setGlyph: doSetGlyph,
+  heroPower: doHeroPower,
+  attack: doAttack,
+  equip: doEquip,
+  heroAttack: doHeroAttack,
+  endTurn: (ctx) => endTurn(ctx),
+};
+
+function dispatch(ctx: Ctx, action: MainAction): void {
+  // TypeScript can't correlate a table entry with the action's own type, so the handler is widened here once.
+  const handler = HANDLERS[action.type] as (ctx: Ctx, action: MainAction) => void;
+  handler(ctx, action);
+}
+
+function resolve(ctx: Ctx, action: Action): void {
+  const { state } = ctx;
+  if (isOver(state)) {
+    fail('gameOver');
+  }
+  if (action.type === 'concede') {
+    state.phase = 'over';
+    state.winner = other(action.player);
+    ctx.events.push({ type: 'gameOver', winner: state.winner });
+    return;
+  }
+  if (state.phase === 'mulligan') {
+    if (action.type !== 'mulligan') {
+      fail('mulliganFirst');
+    }
+    doMulligan(ctx, action);
+    return;
+  }
+  if (action.type === 'mulligan') {
+    fail('mulliganOver');
+  }
+  dispatch(ctx, action);
+}
+
+/** Applies an action to a copy of `state`. An illegal action returns the unchanged state and an error. */
 export function applyAction(db: ContentDB, state: GameState, action: Action): ApplyResult {
-  const s = cloneState(state);
-  const ctx: Ctx = { db, s, ev: [], depth: 0 };
+  const ctx: Ctx = { db, state: cloneState(state), events: [], depth: 0 };
   try {
-    if (s.phase === 'over') fail('The game is over');
-    if (action.type === 'concede') {
-      s.phase = 'over';
-      s.winner = other(action.player);
-      ctx.ev.push({ t: 'gameOver', winner: s.winner });
-      return { state: s, events: ctx.ev };
+    resolve(ctx, action);
+    return { state: ctx.state, events: ctx.events };
+  } catch (error) {
+    if (error instanceof RuleError) {
+      return { state, events: [], error: error.info };
     }
-    if (s.phase === 'mulligan') {
-      if (action.type !== 'mulligan') fail('Choose your mulligan first');
-      doMulligan(ctx, action as Extract<Action, { type: 'mulligan' }>);
-      return { state: s, events: ctx.ev };
-    }
-    switch (action.type) {
-      case 'mulligan':
-        fail('The mulligan is over');
-        break;
-      case 'playUnit':
-        doPlayUnit(ctx, action);
-        break;
-      case 'castSpell':
-        doCastSpell(ctx, action);
-        break;
-      case 'fuse':
-        doFuse(ctx, action);
-        break;
-      case 'infuse':
-        doInfuse(ctx, action);
-        break;
-      case 'setGlyph':
-        doSetGlyph(ctx, action);
-        break;
-      case 'heroPower':
-        doHeroPower(ctx, action);
-        break;
-      case 'attack':
-        doAttack(ctx, action);
-        break;
-      case 'equip':
-        doEquip(ctx, action);
-        break;
-      case 'heroAttack':
-        doHeroAttack(ctx, action);
-        break;
-      case 'endTurn':
-        endTurn(ctx);
-        break;
-    }
-    return { state: s, events: ctx.ev };
-  } catch (e) {
-    if (e instanceof RuleError) return { state, events: [], error: e.message };
-    throw e;
+    throw error;
   }
 }

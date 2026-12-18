@@ -17,13 +17,17 @@ const SHOWN: Record<'mine' | 'theirs', EntryKind[]> = {
   theirs: ['play', 'cast', 'fusion', 'infuse', 'power', 'glyphSet', 'equip'],
 };
 
+export interface StageViewer {
+  human: PlayerId;
+  pacing: Pacing;
+  nextId: () => number;
+}
+
 /** Pure: pick the entries of one action that the table should spotlight, in order. */
 export function stageFor(
   entries: HistoryEntry[],
-  human: PlayerId,
-  pacing: Pacing,
+  { human, pacing, nextId }: StageViewer,
   banner: Banner | null,
-  nextId: () => number,
 ): StageItem[] {
   const out: StageItem[] = [];
   for (const entry of entries) {
@@ -32,10 +36,13 @@ export function stageFor(
       continue;
     }
     const side = entry.player === human ? 'mine' : 'theirs';
-    if (SHOWN[side].includes(entry.kind))
+    if (SHOWN[side].includes(entry.kind)) {
       out.push({ id: nextId(), type: 'card', entry, ms: STAGE_MS[side][pacing] });
+    }
   }
-  const lastCard = out.findLast((x) => x.type === 'card');
-  if (banner && lastCard) lastCard.stamp = banner.title;
+  const lastCard = out.findLast((item) => item.type === 'card');
+  if (banner && lastCard) {
+    lastCard.stamp = banner.title;
+  }
   return out;
 }

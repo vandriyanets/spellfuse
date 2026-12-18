@@ -12,7 +12,24 @@ interface Props {
   /** Whether the combinations list is open (only when it can open). */
   expanded?: boolean;
   onClick: () => void;
-  onPeek: (on: boolean) => void;
+  onPeek: (peeking: boolean) => void;
+}
+
+/** The orb's heart: the waiting element, the fused pair, or the plain Altar sigil. */
+function OrbCore({ view }: { view: AltarView }) {
+  const { charge, fused } = view;
+  if (charge) {
+    return <ElementIcon element={charge.element} />;
+  }
+  if (fused) {
+    return (
+      <>
+        <ElementIcon element={fused.first} style={{ color: elementColor(fused.first) }} />
+        <ElementIcon element={fused.second} style={{ color: elementColor(fused.second) }} />
+      </>
+    );
+  }
+  return <Combine aria-hidden />;
 }
 
 /**
@@ -39,18 +56,12 @@ export function AltarOrb({ view, label, expanded, onClick, onPeek }: Props) {
       <span className={`${fx.fx} ${fxMore.fx}`} />
       {/* Keyed by the waiting card, so a new charge pops in again. */}
       <span className={styles.core} key={charge?.cardId ?? state} data-pair={fused ? '' : undefined}>
-        {charge ? (
-          <ElementIcon element={charge.element} />
-        ) : fused ? (
-          <>
-            <ElementIcon element={fused.a} style={{ color: elementColor(fused.a) }} />
-            <ElementIcon element={fused.b} style={{ color: elementColor(fused.b) }} />
-          </>
-        ) : (
-          <Combine aria-hidden />
-        )}
+        <OrbCore view={view} />
       </span>
-      {fused && [fused.a, fused.b].map((el, i) => <span key={i} className={styles.burst} data-el={el} />)}
+      {fused &&
+        [fused.first, fused.second].map((element, index) => (
+          <span key={index} className={styles.burst} data-el={element} />
+        ))}
     </button>
   );
 }

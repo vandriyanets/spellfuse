@@ -1,5 +1,6 @@
 import { Flag, Home } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { handCardOf } from '../../engine';
 import { CardView } from '../components/card/CardView';
 import { Button, Muted } from '../kit';
 import { db, useStore } from '../store';
@@ -13,7 +14,7 @@ export function Sidebar() {
   const { t } = useTranslation();
   const { battle, me, hover, selected } = useBattle();
   const { concede, leaveBattle } = useStore.getState();
-  const previewId = hover ?? (selected ? me.hand.find((c) => c.uid === selected)?.cardId : null);
+  const previewId = hover ?? handCardOf(me, selected)?.cardId ?? null;
   const preview = previewId ? db.cards.get(previewId) : null;
   return (
     <aside className={styles.sidebar}>

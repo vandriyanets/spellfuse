@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ArtEntry } from '../../../content/prompts';
 import { Button, Chip, Row } from '../../kit';
+import { FEEDBACK_MS } from '../../motion';
 import styles from './Library.module.css';
 
 /** Image file path, whether it exists, and the generator prompt with a Copy button. */
@@ -13,7 +14,7 @@ export function ArtInfo({ entry, present }: { entry: ArtEntry; present: boolean 
     try {
       await navigator.clipboard.writeText(entry.prompt);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      setTimeout(() => setCopied(false), FEEDBACK_MS.copied);
     } catch {
       /* clipboard blocked */
     }

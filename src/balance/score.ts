@@ -2,31 +2,38 @@ import type { ContentDB } from '../content/db';
 import type { CardDef, Effect } from '../content/schema';
 import { budgetFor, TOLERANCE, unitStatsValue, weaponStatsValue } from './budget';
 import { effectValue } from './effectValue';
+import { SCORE_PRECISION, SPELL_WEIGHT, TRIGGER_WEIGHT } from './weights';
 
 export { budgetFor, keywordValue, RARITY_ALLOWANCE, TOLERANCE } from './budget';
 export { effectValue } from './effectValue';
 
-const TRIGGER_WEIGHT: Record<string, number> = {
-  arrive: 1,
-  farewell: 0.8,
-  dawn: 1.5,
-  dusk: 1.5,
-  spellsong: 1.5,
-  // About every other turn on its own, more with Turn the Page.
-  season: 1,
-};
+const sumEffects = (db: ContentDB, effects: Effect[]): number =>
+  effects.reduce((total, effect) => {
+    const triggerWeight = effect.on ? (TRIGGER_WEIGHT[effect.on] ?? 1) : 1;
+    return total + effectValue(db, effect) * triggerWeight;
+  }, 0);
 
-const sumEffects = (db: ContentDB, list: Effect[]) =>
-  list.reduce((n, e) => n + effectValue(db, e) * (e.on ? (TRIGGER_WEIGHT[e.on] ?? 1) : 1), 0);
+function spellScore(db: ContentDB, def: CardDef): number {
+  let score = sumEffects(db, def.effects);
+  if (def.overcharge) {
+    const overcharged =
+      sumEffects(db, def.overcharge.effects) - SPELL_WEIGHT.overchargeLockPerMana * def.overcharge.lock;
+    score = Math.max(score, overcharged) + SPELL_WEIGHT.overchargeChoice;
+  }
+  if (def.echo) {
+    score += SPELL_WEIGHT.echo;
+  }
+  return score;
+}
 
 export function cardScore(db: ContentDB, def: CardDef): number {
-  if (def.type === 'unit') return unitStatsValue(def) + sumEffects(db, def.effects);
-  if (def.type === 'weapon') return weaponStatsValue(def) + sumEffects(db, def.effects);
-  let v = sumEffects(db, def.effects);
-  if (def.overcharge)
-    v = Math.max(v, sumEffects(db, def.overcharge.effects) - 1.6 * def.overcharge.lock) + 0.5;
-  if (def.echo) v += 1.5;
-  return v;
+  if (def.type === 'unit') {
+    return unitStatsValue(def) + sumEffects(db, def.effects);
+  }
+  if (def.type === 'weapon') {
+    return weaponStatsValue(def) + sumEffects(db, def.effects);
+  }
+  return spellScore(db, def);
 }
 
 export interface CardBalance {
@@ -38,10 +45,12 @@ export interface CardBalance {
   note?: string;
 }
 
+const rounded = (value: number): number => Math.round(value * SCORE_PRECISION) / SCORE_PRECISION;
+
 export function cardBalance(db: ContentDB, def: CardDef): CardBalance {
-  const score = Math.round(cardScore(db, def) * 100) / 100;
+  const score = rounded(cardScore(db, def));
   const budget = budgetFor(def.cost, def.rarity);
-  const delta = Math.round((score - budget) * 100) / 100;
+  const delta = rounded(score - budget);
   return {
     id: def.id,
     score,

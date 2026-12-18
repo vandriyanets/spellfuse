@@ -7,34 +7,36 @@ import styles from './OtherPairs.module.css';
 
 interface Props {
   combos: AltarCombo[];
-  name: (c: AltarCombo) => string;
-  text: (c: AltarCombo) => string;
+  name: (altarCombo: AltarCombo) => string;
+  text: (altarCombo: AltarCombo) => string;
 }
 
 /** The Altar's other pairs (none in your hand now): point at one to read its Reaction. */
 export function OtherPairs({ combos, name, text }: Props) {
   const { t } = useTranslation();
   const [info, setInfo] = useState<AltarCombo | null>(null);
-  if (!combos.length) return null;
+  if (!combos.length) {
+    return null;
+  }
   return (
     <>
       <h4 className={styles.subhead}>{t('altar.others')}</h4>
       <div className={styles.rest}>
-        {combos.map((c) => (
+        {combos.map((combo) => (
           <button
-            key={c.partner}
+            key={combo.partner}
             type="button"
             className={styles.chip}
-            data-el={c.partner}
-            data-on={flag(info?.partner === c.partner)}
-            onPointerEnter={() => setInfo(c)}
+            data-el={combo.partner}
+            data-on={flag(info?.partner === combo.partner)}
+            onPointerEnter={() => setInfo(combo)}
             onPointerLeave={() => setInfo(null)}
-            onFocus={() => setInfo(c)}
+            onFocus={() => setInfo(combo)}
             onBlur={() => setInfo(null)}
-            onClick={() => setInfo(c)}
+            onClick={() => setInfo(combo)}
           >
-            <ElementIcon element={c.partner} />
-            {name(c)}
+            <ElementIcon element={combo.partner} />
+            {name(combo)}
           </button>
         ))}
       </div>

@@ -1,0 +1,28 @@
+/*
+ * Indigos, violets and plums (arcane, silk, night).
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --indigo-98-rgb: 246 243 255;
+  --indigo-95: #ece6ff;
+  --indigo-94-rgb: 230 226 255;
+  --indigo-93: #e6dbff;
+  --indigo-88-rgb: 214 196 255;
+  --indigo-87: #d9c8f2;
+  --indigo-77: #b48cff;
+  --indigo-69-rgb: 150 120 230;
+  --indigo-50: #6c4fae;
+  --indigo-25: #3c2b54;
+  --violet-99: #fbf8ff;
+  --violet-93: #f1dcff;
+  --violet-92: #ecd6ff;
+  --violet-90: #e6dcf1;
+  --violet-74: #b9a1d8;
+  --violet-64: #a35ee8;
+  --violet-55: #8a67b4;
+  --violet-48: #7d3fb8;
+  --violet-30: #4a3566;
+  --violet-14: #23182f;
+  --plum-74: #ff7ad6;
+}

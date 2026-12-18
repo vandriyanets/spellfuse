@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { heroOf } from '../../content/db';
 import { effectsText } from '../../content/text';
 import type { PlayerState } from '../../engine/types';
 import { CardArt } from '../components/card/CardArt';
@@ -21,7 +22,7 @@ export function PowerTip({
   status: PowerStatus | null;
 }) {
   const { t } = useTranslation();
-  const hero = db.heroes.get(player.heroId)!;
+  const hero = heroOf(db, player.heroId);
   const cost = db.rules.heroPowerCost;
   return (
     <div className={styles.tip} role="tooltip" id={id}>
@@ -43,7 +44,7 @@ export function PowerTip({
       {player.season && <NextGift season={nextSeason(player.season.current)} />}
       {status && (
         <div className={styles.status} data-status={status}>
-          {t(`battle.power_${status}`, { n: cost })}
+          {t(`battle.power_${status}`, { value: cost })}
         </div>
       )}
     </div>

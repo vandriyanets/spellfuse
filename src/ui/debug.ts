@@ -1,82 +1,91 @@
 import { CUE_IDS } from '../audio/cues';
 import { playCue } from '../audio/engine';
+import { cardOf } from '../content/db';
 import type { BoardSignal } from '../content/schema';
-import type { PlayerId, Unit } from '../engine/types';
+import { makeUnit } from '../engine/primitives';
+import type { GameState, PlayerId } from '../engine/types';
 import { boardBus } from './battle/board/signals';
 import { db, useStore } from './store';
 
+declare global {
+  interface Window {
+    /** Test hooks (see installDebug). */
+    spellfuse?: Record<string, unknown>;
+  }
+}
+
+/** Gap between sounds in playAll(), unless one is given. */
+const CUE_GAP_MS = 900;
+
+/** Changes a copy of the running battle's state and puts it back in the store. */
+function editGame(change: (game: GameState) => void): void {
+  const battle = useStore.getState().battle;
+  if (!battle) {
+    return;
+  }
+  const game = structuredClone(battle.game);
+  change(game);
+  useStore.setState({ battle: { ...battle, game } });
+}
+
+/** Sound check: spellfuse.playCue('hit') or spellfuse.playAll() to hear every sound in turn. */
+const soundHooks = {
+  playCue,
+  cues: CUE_IDS,
+  playAll: (gapMs = CUE_GAP_MS) => {
+    for (const [index, id] of CUE_IDS.entries()) {
+      setTimeout(() => playCue(id), index * gapMs);
+    }
+  },
+  /** Battlefield check: open with ?debug&board=dungeon, then spellfuse.boardSignal('impact'). */
+  boardSignal: (signal: BoardSignal) => boardBus.emit([signal]),
+};
+
+const playerHooks = {
+  setHand: (pid: PlayerId, ids: string[]) =>
+    editGame((game) => {
+      game.players[pid].hand = ids.map((cardId) => ({ uid: game.nextUid++, cardId }));
+    }),
+  setMana: (pid: PlayerId, mana: number) =>
+    editGame((game) => {
+      game.players[pid].mana = mana;
+      game.players[pid].maxMana = Math.max(game.players[pid].maxMana, mana);
+    }),
+  /** Overcharge state: crystals locked this turn and next turn. */
+  setLocks: (pid: PlayerId, locked: number, lockNext: number) =>
+    editGame((game) => {
+      const player = game.players[pid];
+      player.locked = locked;
+      player.lockNext = lockNext;
+      player.mana = Math.min(player.mana, player.maxMana - locked);
+    }),
+  health: (pid: PlayerId) => useStore.getState().battle?.game.players[pid].health,
+  clearGlyphs: (pid: PlayerId) =>
+    editGame((game) => {
+      game.players[pid].glyphs = [];
+    }),
+};
+
+const boardHooks = {
+  /** A unit that can attack at once (as if it had been on the board since turn 0). */
+  addUnit: (pid: PlayerId, cardId: string) =>
+    editGame((game) => {
+      const unit = makeUnit({ db, state: game, events: [], depth: 0 }, cardOf(db, cardId), pid);
+      game.players[pid].board.push({ ...unit, summonedTurn: 0 });
+    }),
+  clearBoard: (pid: PlayerId) =>
+    editGame((game) => {
+      game.players[pid].board = [];
+    }),
+};
+
 /**
  * Test hooks, exposed as window.spellfuse only when the URL contains ?debug.
- * Used by scripts/smoke.ts to set up exact situations.
+ * Used by scripts/smoke/index.ts to set up exact situations.
  */
-export function installDebug() {
-  if (!new URLSearchParams(location.search).has('debug')) return;
-  const edit = (fn: (g: NonNullable<ReturnType<typeof useStore.getState>['battle']>['game']) => void) => {
-    const b = useStore.getState().battle;
-    if (!b) return;
-    const g = structuredClone(b.game);
-    fn(g);
-    useStore.setState({ battle: { ...b, game: g } });
-  };
-  (window as unknown as Record<string, unknown>).spellfuse = {
-    useStore,
-    /** Sound check: spellfuse.playCue('hit') or spellfuse.playAll() to hear every sound in turn. */
-    playCue,
-    cues: CUE_IDS,
-    playAll: (gapMs = 900) => {
-      for (const [i, id] of CUE_IDS.entries()) setTimeout(() => playCue(id), i * gapMs);
-    },
-    /** Battlefield check: open with ?debug&board=dungeon, then spellfuse.boardSignal('impact'). */
-    boardSignal: (s: BoardSignal) => boardBus.emit([s]),
-    setHand: (pid: PlayerId, ids: string[]) =>
-      edit((g) => {
-        g.players[pid].hand = ids.map((cardId) => ({ uid: g.nextUid++, cardId }));
-      }),
-    setMana: (pid: PlayerId, n: number) =>
-      edit((g) => {
-        g.players[pid].mana = n;
-        g.players[pid].maxMana = Math.max(g.players[pid].maxMana, n);
-      }),
-    /** Overcharge state: crystals locked this turn and next turn. */
-    setLocks: (pid: PlayerId, locked: number, lockNext: number) =>
-      edit((g) => {
-        const p = g.players[pid];
-        p.locked = locked;
-        p.lockNext = lockNext;
-        p.mana = Math.min(p.mana, p.maxMana - locked);
-      }),
-    addUnit: (pid: PlayerId, cardId: string) =>
-      edit((g) => {
-        const def = db.cards.get(cardId)!;
-        const u: Unit = {
-          uid: g.nextUid++,
-          cardId,
-          owner: pid,
-          attack: def.attack ?? 0,
-          health: def.health ?? 1,
-          maxHealth: def.health ?? 1,
-          keywords: [...(def.keywords ?? [])],
-          attunement: def.attunement ?? 0,
-          effects: def.effects,
-          infusions: [],
-          ascended: false,
-          hushed: false,
-          frozen: false,
-          frozenTurn: 0,
-          attacksLeft: 1,
-          summonedTurn: 0,
-          mods: [],
-        };
-        g.players[pid].board.push(u);
-      }),
-    clearBoard: (pid: PlayerId) =>
-      edit((g) => {
-        g.players[pid].board = [];
-      }),
-    health: (pid: PlayerId) => useStore.getState().battle?.game.players[pid].health,
-    clearGlyphs: (pid: PlayerId) =>
-      edit((g) => {
-        g.players[pid].glyphs = [];
-      }),
-  };
+export function installDebug(): void {
+  if (!new URLSearchParams(location.search).has('debug')) {
+    return;
+  }
+  window.spellfuse = { useStore, ...soundHooks, ...playerHooks, ...boardHooks };
 }

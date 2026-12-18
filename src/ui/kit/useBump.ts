@@ -9,10 +9,12 @@ export function useBump<T extends HTMLElement>(ref: RefObject<T | null>, value: 
   useEffect(() => {
     const before = prev.current;
     prev.current = value;
-    const el = ref.current;
-    if (before === value || !el?.animate || document.documentElement.dataset.motion === 'off') return;
+    const element = ref.current;
+    if (before === value || !element?.animate || document.documentElement.dataset.motion === 'off') {
+      return;
+    }
     const flash = value < before ? 'brightness(0.7)' : 'brightness(1.5)';
-    el.animate(
+    element.animate(
       [
         { scale: 1, filter: 'none' },
         { scale: 1.45, filter: flash, offset: 0.35 },

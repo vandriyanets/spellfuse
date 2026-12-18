@@ -1,10 +1,10 @@
 /* Detail card that floats beside the timeline while a row is hovered. */
 .pop {
-  --me: #3d8f6a;
-  --foe: #b84a3c;
+  --my-color: var(--teal-40);
+  --foe: var(--red-48);
   --side: var(--foe);
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-popover);
   width: max-content;
   max-width: min(400px, calc(100vw - 320px));
   padding: 14px 16px 12px;
@@ -25,7 +25,7 @@
   transform-origin: right center;
 }
 .pop[data-side="me"] {
-  --side: var(--me);
+  --side: var(--my-color);
 }
 .pop::before {
   content: "";
@@ -74,9 +74,9 @@
   display: grid;
   place-items: center;
   border-radius: 12px;
-  border: 3px solid #b9a1d8;
-  background: repeating-linear-gradient(45deg, #4a3566 0 10px, #3c2b54 10px 20px);
-  color: #e6dcf1;
+  border: 3px solid var(--violet-74);
+  background: repeating-linear-gradient(45deg, var(--violet-30) 0 10px, var(--indigo-25) 10px 20px);
+  color: var(--violet-90);
 }
 .power {
   display: flex;
@@ -97,7 +97,7 @@
   background: linear-gradient(
     90deg,
     var(--el, var(--side)),
-    color-mix(in srgb, var(--el, var(--side)) 50%, #1b1208)
+    color-mix(in srgb, var(--el, var(--side)) 50%, var(--brown-7d))
   );
   color: var(--on-dark);
   font-family: var(--serif);
@@ -121,7 +121,7 @@
   border-left: 3px solid transparent;
 }
 .effects li[data-side="me"] {
-  border-left-color: var(--me);
+  border-left-color: var(--my-color);
 }
 .effects li[data-side="foe"] {
   border-left-color: var(--foe);
@@ -133,10 +133,10 @@
 .effects li[data-kind="damage"] svg,
 .effects li[data-kind="fatigue"] svg,
 .effects li[data-kind="burn"] svg {
-  color: #d9452f;
+  color: var(--red-52c);
 }
 .effects li[data-kind="heal"] svg {
-  color: #3f9a35;
+  color: var(--green-41);
 }
 .effects li[data-kind="death"] svg,
 .effects li[data-kind="countered"] svg {
@@ -145,12 +145,12 @@
 .effects li[data-kind="glyph"] svg,
 .effects li[data-kind="reaction"] svg,
 .effects li[data-kind="ascend"] svg {
-  color: #8a67b4;
+  color: var(--violet-55);
 }
 .effects li[data-kind="freeze"] svg,
 .effects li[data-kind="armor"] svg,
 .effects li[data-kind="barrier"] svg {
-  color: #3489a8;
+  color: var(--sky-43);
 }
 .effects .none {
   color: var(--ink-soft);

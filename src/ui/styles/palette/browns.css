@@ -1,0 +1,66 @@
+/*
+ * Browns (dark inks, wood, leather) and creams (parchment, highlights).
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --cream-98: #fffdf4;
+  --cream-96: #fffbe9;
+  --cream-95c: #fffbe8;
+  --cream-95a: #fff1e6;
+  --cream-95b: #fff4e6;
+  --cream-93a: #fff6dc;
+  --cream-93b-rgb: 255 250 220;
+  --cream-92b: #fff6d8;
+  --cream-92a: #fff4d6;
+  --cream-91: #f3ecdc;
+  --cream-89b: #fff1c9;
+  --cream-89b-rgb: 255 241 201;
+  --cream-89a-rgb: 255 236 200;
+  --cream-89c-rgb: 255 245 200;
+  --cream-88b: #fff3c4;
+  --cream-88c: #fff6c4;
+  --cream-88a: #fff0c0;
+  --cream-86: #fff0b8;
+  --brown-37: #9c6a22;
+  --brown-33: #8a6420;
+  --brown-30b: #6b4f30;
+  --brown-30c: #6b5530;
+  --brown-30a: #6e4a2c;
+  --brown-29a: #7a3a1c;
+  --brown-29b: #6b4a2a;
+  --brown-29c: #5d4a36;
+  --brown-25-soft: #5c3d24;
+  --brown-25-vivid-rgb: 110 64 18;
+  --brown-24: #5a3b1f;
+  --brown-20-rgb: 90 30 10;
+  --brown-17: #3a2a1c;
+  --brown-15-soft-rgb: 52 38 26;
+  --brown-15-vivid: #3a2410;
+  --brown-13: #3a2508;
+  --brown-12: #2b1d10;
+  --brown-11a-rgb: 40 28 18;
+  --brown-11b: #2a1c10;
+  --brown-11c: #2a1f0c;
+  --brown-10b: #241a11;
+  --brown-10c-rgb: 36 26 16;
+  --brown-10a-rgb: 36 24 14;
+  --brown-8a: #1d140c;
+  --brown-8b-rgb: 30 20 10;
+  --brown-7b-rgb: 30 18 8;
+  --brown-7c-rgb: 26 18 11;
+  --brown-7a-rgb: 30 15 5;
+  --brown-7d: #1b1208;
+  --brown-6c-rgb: 26 16 6;
+  --brown-6b-rgb: 22 15 9;
+  --brown-6d-rgb: 20 16 10;
+  --brown-6a-rgb: 20 14 9;
+  --brown-5e-rgb: 20 14 8;
+  --brown-5b-rgb: 25 12 2;
+  --brown-5a-rgb: 20 12 6;
+  --brown-5c: #120c07;
+  --brown-5d: #140c05;
+  --brown-5f-rgb: 20 12 4;
+  --brown-4: #120a04;
+  --brown-2-rgb: 10 6 2;
+}

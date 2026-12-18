@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { cardOf } from '../../content/db';
 import { CardView } from '../components/card/CardView';
 import { Button, Chip, Muted, Overlay } from '../kit';
 import { db, HUMAN, useStore } from '../store';
@@ -11,7 +12,9 @@ export function MulliganOverlay() {
   const { t } = useTranslation();
   const { game, me } = useBattle();
   const [replace, setReplace] = useState<number[]>([]);
-  if (game.phase !== 'mulligan' || me.mulliganed) return null;
+  if (game.phase !== 'mulligan' || me.mulliganed) {
+    return null;
+  }
   const toggle = (uid: number) =>
     setReplace(replace.includes(uid) ? replace.filter((x) => x !== uid) : [...replace, uid]);
   return (
@@ -21,11 +24,11 @@ export function MulliganOverlay() {
       </h2>
       <Muted>{t('mulligan.help')}</Muted>
       <div className={styles.cards} data-stagger>
-        {me.hand.map((c) => {
-          const out = replace.includes(c.uid);
+        {me.hand.map((card) => {
+          const out = replace.includes(card.uid);
           return (
-            <div key={c.uid} className={styles.cardWrap}>
-              <CardView def={db.cards.get(c.cardId)!} size="md" dim={out} onClick={() => toggle(c.uid)} />
+            <div key={card.uid} className={styles.cardWrap}>
+              <CardView def={cardOf(db, card.cardId)} size="md" dim={out} onClick={() => toggle(card.uid)} />
               {out && (
                 <Chip tone="bad" className={styles.replace}>
                   {t('mulligan.replace')}

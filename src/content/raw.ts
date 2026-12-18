@@ -38,27 +38,31 @@ function viteFiles(): Pick<RawContent, 'cards' | 'tokens'> | null {
 /** Node scripts: read the folders directly (no static node:fs import, so browser bundles stay clean). */
 function nodeFiles(): Pick<RawContent, 'cards' | 'tokens'> {
   const proc = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process;
-  const fs = proc?.getBuiltinModule?.('node:fs') as typeof import('node:fs') | undefined;
-  if (!fs) throw new Error('Cannot load content/: no bundler and no Node file system');
+  const fileSystem = proc?.getBuiltinModule?.('node:fs') as typeof import('node:fs') | undefined;
+  if (!fileSystem) {
+    throw new Error('Cannot load content/: no bundler and no Node file system');
+  }
   const root = new URL('../../content/', import.meta.url);
-  const readDir = (rel: string): ContentFiles => {
-    const dir = new URL(`${rel}/`, root);
-    const out: ContentFiles = {};
-    for (const name of fs
+  const readDir = (relativeDir: string): ContentFiles => {
+    const dir = new URL(`${relativeDir}/`, root);
+    const files: ContentFiles = {};
+    const jsonNames = fileSystem
       .readdirSync(dir)
-      .filter((n) => n.endsWith('.json'))
-      .sort()) {
-      out[`/content/${rel}/${name}`] = JSON.parse(fs.readFileSync(new URL(name, dir), 'utf8'));
+      .filter((fileName) => fileName.endsWith('.json'))
+      .sort();
+    for (const fileName of jsonNames) {
+      const text = fileSystem.readFileSync(new URL(fileName, dir), 'utf8');
+      files[`/content/${relativeDir}/${fileName}`] = JSON.parse(text);
     }
-    return out;
+    return files;
   };
-  const cardDirs = fs
+  const cardDirs = fileSystem
     .readdirSync(new URL('cards/', root), { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name)
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
     .sort();
   return {
-    cards: Object.assign({}, ...cardDirs.map((d) => readDir(`cards/${d}`))),
+    cards: Object.assign({}, ...cardDirs.map((dir) => readDir(`cards/${dir}`))),
     tokens: readDir('tokens'),
   };
 }

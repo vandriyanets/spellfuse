@@ -23,9 +23,9 @@
   cursor: not-allowed;
 }
 .btn[data-variant="primary"] {
-  background: linear-gradient(#c9763f, #a2522c);
+  background: linear-gradient(var(--orange-52), var(--accent));
   color: var(--on-dark);
-  border-color: #7a3a1c;
+  border-color: var(--brown-29a);
 }
 .btn[data-variant="ghost"] {
   background: transparent;

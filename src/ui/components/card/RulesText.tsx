@@ -1,16 +1,18 @@
-import { tr } from '../../../i18n/core';
+import { tRules } from '../../../i18n/core';
 
 /** Words rendered in bold inside rules text. */
 function keywordPattern() {
   const words = [
-    ...['guardian', 'swift', 'ranged', 'barrier', 'lifebond', 'elusive', 'echo'].map((k) => tr(`kw.${k}`)),
-    ...['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'].map((k) => tr(`trigger.${k}`)),
+    ...['guardian', 'swift', 'ranged', 'barrier', 'lifebond', 'elusive', 'echo'].map((key) =>
+      tRules(`kw.${key}`),
+    ),
+    ...['arrive', 'farewell', 'dawn', 'dusk', 'spellsong'].map((key) => tRules(`trigger.${key}`)),
     'Attunement',
     'Overcharge',
     'Freeze',
     'Hush',
   ];
-  return new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+  return new RegExp(`(${words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
 }
 let cached: { split: RegExp; test: RegExp } | null = null;
 
@@ -19,15 +21,15 @@ export function RulesText({ lines }: { lines: string[] }) {
     const split = keywordPattern();
     cached = { split, test: new RegExp(`^${split.source}$`) };
   }
-  const { split: re, test } = cached;
+  const { split: splitter, test } = cached;
   return (
     <>
-      {lines.map((line, i) => (
-        <div key={i}>
+      {lines.map((line, lineIndex) => (
+        <div key={lineIndex}>
           {line
-            .split(re)
-            .map((part, j) =>
-              test.test(part) ? <strong key={j}>{part}</strong> : <span key={j}>{part}</span>,
+            .split(splitter)
+            .map((part, partIndex) =>
+              test.test(part) ? <strong key={partIndex}>{part}</strong> : <span key={partIndex}>{part}</span>,
             )}
         </div>
       ))}

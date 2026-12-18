@@ -13,15 +13,20 @@ export function SeasonTip({ id, wheel }: { id: string; wheel: SeasonState }) {
     <div className={styles.tip} role="tooltip" id={id}>
       <b className={styles.title}>{t('season.title')}</b>
       <div className={styles.left}>{t('season.turnsLeft', { count: wheel.turnsLeft })}</div>
-      {SEASONS.map((s) => {
-        const gift = giftText(db, s);
+      {SEASONS.map((season) => {
+        const gift = giftText(db, season);
         return (
-          <div key={s} className={styles.row} data-season={s} data-now={s === wheel.current ? '' : undefined}>
+          <div
+            key={season}
+            className={styles.row}
+            data-season={season}
+            data-now={season === wheel.current ? '' : undefined}
+          >
             <span className={styles.rowIcon}>
-              <SeasonEmblem season={s} />
+              <SeasonEmblem season={season} />
             </span>
             <div>
-              <b>{seasonName(s)}</b> {blessingText(db, s)}
+              <b>{seasonName(season)}</b> {blessingText(db, season)}
               <div className={styles.gift}>
                 {t('season.gift')} <b>{gift.name}</b>: {gift.text}
               </div>

@@ -27,26 +27,26 @@ export function LibraryFilters({
   count,
 }: {
   value: Filters;
-  onChange: (f: Filters) => void;
+  onChange: (filters: Filters) => void;
   count: number;
 }) {
   const { t } = useTranslation();
-  const set = (p: Partial<Filters>) => onChange({ ...value, ...p });
+  const update = (patch: Partial<Filters>) => onChange({ ...value, ...patch });
   const select = (
     key: 'element' | 'type' | 'rarity',
     all: string,
     options: readonly string[],
-    ns: string,
+    labelGroup: string,
   ) => (
     <select
       value={value[key]}
-      onChange={(e) => set({ [key]: e.target.value })}
+      onChange={(event) => update({ [key]: event.target.value })}
       aria-label={t(`library.${key}`)}
     >
       <option value="all">{t(all)}</option>
-      {options.map((x) => (
-        <option key={x} value={x}>
-          {t(`rules:${ns}.${x}`)}
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {t(`rules:${labelGroup}.${option}`)}
         </option>
       ))}
     </select>
@@ -56,7 +56,7 @@ export function LibraryFilters({
       <input
         placeholder={t('library.search')}
         value={value.query}
-        onChange={(e) => set({ query: e.target.value })}
+        onChange={(event) => update({ query: event.target.value })}
         aria-label={t('library.search')}
       />
       {select('element', 'library.allElements', ELEMENTS, 'element')}
@@ -66,7 +66,7 @@ export function LibraryFilters({
         <input
           type="checkbox"
           checked={value.missingOnly}
-          onChange={(e) => set({ missingOnly: e.target.checked })}
+          onChange={(event) => update({ missingOnly: event.target.checked })}
         />{' '}
         <ImageOff size={14} /> {t('library.missingOnly')}
       </Chip>

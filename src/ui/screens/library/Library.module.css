@@ -46,19 +46,19 @@
 }
 .cell {
   position: relative;
-  animation: sf-rise 0.35s ease-out backwards;
-  animation-delay: calc(var(--i) * 0.025s);
+  animation: var(--anim-rise) 0.35s ease-out backwards;
+  animation-delay: calc(var(--index) * 0.025s);
 }
 .noArt {
   position: absolute;
   top: 4px;
   right: 4px;
-  z-index: 3;
+  z-index: var(--z-lift-3);
   font-size: 10px;
   padding: 1px 5px;
   border-radius: 6px;
-  background: rgb(0 0 0 / 0.55);
-  color: #fff;
+  background: rgb(var(--black-rgb) / 0.55);
+  color: var(--white);
 }
 .detail {
   position: sticky;
@@ -74,7 +74,7 @@
   gap: 10px;
   justify-items: center;
   width: 100%;
-  animation: sf-slide 0.3s ease-out;
+  animation: var(--anim-slide) 0.3s ease-out;
 }
 .field {
   width: 100%;

@@ -1,70 +1,64 @@
-import { aiMulligan, chooseAction, type Difficulty } from '../src/ai';
+/**
+ * Plays one AI-vs-AI game and prints it turn by turn, as the battle history tells it.
+ *
+ *   pnpm tsx scripts/debug-game.ts [first deck index] [second deck index] [difficulty] [seed]
+ */
+import { aiMulligan, chooseAction, DIFFICULTIES } from '../src/ai';
 import { getDB } from '../src/content/db';
-import { applyAction, newGame, viewFor } from '../src/engine';
-import type { GameEvent, PlayerId } from '../src/engine/types';
+import { applyAction, newGame, playerConfigOf, viewFor } from '../src/engine';
+import { type GameState, other, PLAYER_IDS } from '../src/engine/types';
+import { buildHistory } from '../src/ui/store/history/build';
+import { positional } from './lib/args';
+
+/** Where each argument sits on the command line, and its default. */
+const ARG = { firstDeck: 0, secondDeck: 1, difficulty: 2, seed: 3 } as const;
+const DEFAULTS = { firstDeck: 0, secondDeck: 4, seed: 7 };
+const MAX_ACTIONS = 2000;
 
 const db = getDB();
-const [ai, bi] = [Number(process.argv[2] ?? 0), Number(process.argv[3] ?? 4)];
-const diff = (process.argv[4] ?? 'normal') as Difficulty;
-const A = db.decks[ai]!;
-const B = db.decks[bi]!;
-let s = newGame(db, {
-  seed: Number(process.argv[5] ?? 7),
-  players: [
-    { heroId: A.hero, secondary: A.secondary, deck: A.cards },
-    { heroId: B.hero, secondary: B.secondary, deck: B.cards },
-  ],
+const first = db.decks[Number(positional(ARG.firstDeck) ?? DEFAULTS.firstDeck)];
+const second = db.decks[Number(positional(ARG.secondDeck) ?? DEFAULTS.secondDeck)];
+const difficulty = DIFFICULTIES.find((each) => each === positional(ARG.difficulty)) ?? 'normal';
+if (!first || !second) {
+  throw new Error(`Deck indexes must be below ${db.decks.length}`);
+}
+
+let lastId = 0;
+const nextId = (): number => ++lastId;
+const cardName = (cardId: string): string => db.cards.get(cardId)?.name ?? cardId;
+
+function describeTurn(current: GameState, pid: 0 | 1, turn: number): string {
+  const player = current.players[pid];
+  const opponent = current.players[other(pid)];
+  const mine = `hp ${player.health}+${player.armor} mana ${player.maxMana} hand ${player.hand.length} board ${player.board.length}`;
+  return `T${turn} P${pid} ${mine} | opp hp ${opponent.health}+${opponent.armor} board ${opponent.board.length}`;
+}
+
+let state = newGame(db, {
+  seed: Number(positional(ARG.seed) ?? DEFAULTS.seed),
+  players: [playerConfigOf(first), playerConfigOf(second)],
 });
-for (const pid of [0, 1] as PlayerId[]) s = applyAction(db, s, aiMulligan(db, viewFor(s, pid), pid)).state;
-const name = (id: string) => db.cards.get(id)?.name ?? id;
-const fmtEv = (e: GameEvent) => {
-  switch (e.t) {
-    case 'play':
-      return `  P${e.player} plays ${name(e.cardId)}`;
-    case 'cast':
-      return `  P${e.player} casts ${name(e.cardId)}${e.overcharge ? ' (OVERCHARGED)' : ''}`;
-    case 'fusion':
-      return `  P${e.player} FUSES ${name(e.a)} + ${name(e.b)} -> ${e.reaction}`;
-    case 'infuse':
-      return `  P${e.player} infuses ${name(e.cardId)} (${e.element})`;
-    case 'ascend':
-      return `  ASCEND -> ${e.reaction}`;
-    case 'glyphSet':
-      return `  P${e.player} sets a glyph`;
-    case 'glyph':
-      return `  GLYPH ${name(e.cardId)} fires`;
-    case 'attack':
-      return `  P${e.player} attack ${e.attacker} -> ${e.target.kind === 'hero' ? `hero${e.target.player}` : e.target.uid}`;
-    case 'power':
-      return `  P${e.player} hero power`;
-    case 'death':
-      return `    dies: ${name(e.cardId)}`;
-    case 'gameOver':
-      return `GAME OVER winner ${e.winner}`;
-    default:
-      return null;
-  }
-};
-let n = 0;
-while (s.phase === 'main' && n++ < 2000) {
-  const pid = s.active;
-  const a = chooseAction(db, viewFor(s, pid), { difficulty: diff });
-  const r = applyAction(db, s, a);
-  if (r.error) {
-    console.log('ILLEGAL', a, r.error);
+for (const pid of PLAYER_IDS) {
+  state = applyAction(db, state, aiMulligan(db, viewFor(state, pid), pid)).state;
+}
+for (let actions = 0; state.phase === 'main' && actions < MAX_ACTIONS; actions++) {
+  const action = chooseAction(db, viewFor(state, state.active), { difficulty });
+  const result = applyAction(db, state, action);
+  if (result.error) {
+    console.log('ILLEGAL', action, result.error);
     break;
   }
-  s = r.state;
-  for (const e of r.events) {
-    if (e.t === 'turn') {
-      const p = s.players[e.player];
-      const o = s.players[1 - e.player]!;
-      console.log(
-        `T${e.turn} P${e.player} hp ${p.health}+${p.armor} mana ${p.maxMana} hand ${p.hand.length} board ${p.board.length} | opp hp ${o.health}+${o.armor} board ${o.board.length}`,
-      );
+  const record = { before: state, after: result.state, events: result.events };
+  state = result.state;
+  for (const entry of buildHistory(db, record, { human: 0, nextId })) {
+    console.log(
+      entry.kind === 'turn'
+        ? describeTurn(state, entry.player, entry.turn)
+        : `  P${entry.player} ${entry.kind} ${entry.cards.map(cardName).join(' + ')}`,
+    );
+    for (const effect of entry.effects) {
+      console.log(`    ${effect.text}`);
     }
-    const line = fmtEv(e);
-    if (line) console.log(line);
   }
 }
-console.log(`${A.name} vs ${B.name}: winner`, s.winner, 'turns', s.turn);
+console.log(`${first.name} vs ${second.name}: winner`, state.winner, 'turns', state.turn);

@@ -1,7 +1,9 @@
 import type { AIConfig } from '../ai';
 import type { ContentDB } from '../content/db';
 import type { SecondaryElement } from '../content/schema';
-import type { PlayerId } from '../engine/types';
+import { lastTurn, turnsPerPlayer } from '../engine';
+import { type GameState, other, PLAYER_IDS, type PlayerId } from '../engine/types';
+import { EVEN_WIN_SHARE, PERCENT } from './reportTargets';
 import type { GameResult } from './runGame';
 
 /** A deck taking part in a simulation. */
@@ -17,13 +19,13 @@ export interface Tally {
   wins: number;
 }
 export const tally = (): Tally => ({ games: 0, wins: 0 });
-export const pct = (t: Tally) => (t.games ? (100 * t.wins) / t.games : 0);
+export const pct = (counted: Tally): number => (counted.games ? (PERCENT * counted.wins) / counted.games : 0);
 
-const bump = <K>(map: Map<K, Tally>, key: K, won: number) => {
-  const t = map.get(key) ?? tally();
-  t.games++;
-  t.wins += won;
-  map.set(key, t);
+const bump = <Key>(tallies: Map<Key, Tally>, key: Key, won: number): void => {
+  const counted = tallies.get(key) ?? tally();
+  counted.games++;
+  counted.wins += won;
+  tallies.set(key, counted);
 };
 
 /** Aggregates AI-vs-AI results for the balance report. */
@@ -46,43 +48,63 @@ export class SimStats {
   ascensions = 0;
   glyphs = 0;
   illegal = 0;
+  private readonly db: ContentDB;
 
-  constructor(private readonly db: ContentDB) {}
+  constructor(db: ContentDB) {
+    this.db = db;
+  }
 
-  record(r: GameResult, entries: [Entry, Entry], ais: [AIConfig, AIConfig]) {
-    const s = r.state;
+  record(result: GameResult, entries: [Entry, Entry], ais: [AIConfig, AIConfig]): void {
+    const state = result.state;
     this.games++;
-    this.illegal += r.illegal;
-    this.turns += s.turn / 2;
-    if (s.winner === 'draw' || s.winner === null) {
+    this.illegal += result.illegal;
+    this.turns += turnsPerPlayer(state.turn);
+    if (state.winner === 'draw' || state.winner === null) {
       this.draws++;
-      if (s.turn >= this.db.rules.turnCap * 2) this.capped++;
-    }
-    for (const pid of [0, 1] as PlayerId[]) {
-      const e = entries[pid];
-      const won = s.winner === pid ? 1 : 0;
-      bump(this.decks, e.label, won);
-      bump(this.matchups, `${e.label} vs ${entries[1 - pid]!.label}`, won);
-      const p = s.players[pid];
-      for (const id of new Set(p.stats.played)) {
-        bump(this.cardPlayed, id, won);
-        const byDeck = this.cardByDeck.get(id) ?? new Map<string, Tally>();
-        bump(byDeck, e.label, won);
-        this.cardByDeck.set(id, byDeck);
-      }
-      this.fusions += p.stats.fusions;
-      this.infusions += p.stats.infusions;
-      this.ascensions += p.stats.ascensions;
-      this.glyphs += p.stats.glyphsFired;
-      for (const rx of p.stats.reactions) this.reactions.set(rx, (this.reactions.get(rx) ?? 0) + 1);
-      if (ais[0].difficulty !== ais[1].difficulty) {
-        bump(this.ladder, `${ais[pid].difficulty} vs ${ais[1 - pid]!.difficulty}`, won);
+      if (state.turn >= lastTurn(this.db.rules)) {
+        this.capped++;
       }
     }
-    if (s.players[0].stats.fusions + s.players[1].stats.fusions > 0) this.fusionGames++;
-    if (s.winner === 0 || s.winner === 1) {
+    for (const pid of PLAYER_IDS) {
+      this.recordSide(state, pid, entries, ais);
+    }
+    if (state.players[0].stats.fusions + state.players[1].stats.fusions > 0) {
+      this.fusionGames++;
+    }
+    if (state.winner === 0 || state.winner === 1) {
       this.firstPlayer.games++;
-      if (s.winner === s.firstPlayer) this.firstPlayer.wins++;
+      if (state.winner === state.firstPlayer) {
+        this.firstPlayer.wins++;
+      }
+    }
+  }
+
+  private recordSide(
+    state: GameState,
+    pid: PlayerId,
+    entries: [Entry, Entry],
+    ais: [AIConfig, AIConfig],
+  ): void {
+    const entry = entries[pid];
+    const won = state.winner === pid ? 1 : 0;
+    bump(this.decks, entry.label, won);
+    bump(this.matchups, `${entry.label} vs ${entries[other(pid)].label}`, won);
+    const stats = state.players[pid].stats;
+    for (const cardId of new Set(stats.played)) {
+      bump(this.cardPlayed, cardId, won);
+      const byDeck = this.cardByDeck.get(cardId) ?? new Map<string, Tally>();
+      bump(byDeck, entry.label, won);
+      this.cardByDeck.set(cardId, byDeck);
+    }
+    this.fusions += stats.fusions;
+    this.infusions += stats.infusions;
+    this.ascensions += stats.ascensions;
+    this.glyphs += stats.glyphsFired;
+    for (const reaction of stats.reactions) {
+      this.reactions.set(reaction, (this.reactions.get(reaction) ?? 0) + 1);
+    }
+    if (ais[0].difficulty !== ais[1].difficulty) {
+      bump(this.ladder, `${ais[pid].difficulty} vs ${ais[other(pid)].difficulty}`, won);
     }
   }
 
@@ -90,14 +112,17 @@ export class SimStats {
    * Win % when played minus the win % of the decks it was played from (removes deck-strength bias).
    * With `vsHalf`, compare against 50% instead (arena decks are all different).
    */
-  impact(id: string, vsHalf: boolean) {
-    let n = 0;
-    let diff = 0;
-    for (const [label, t] of this.cardByDeck.get(id) ?? []) {
-      const base = this.decks.get(label);
-      n += t.games;
-      diff += !base || vsHalf ? t.wins - t.games * 0.5 : t.wins - (t.games * base.wins) / base.games;
+  impact(cardId: string, { vsHalf }: { vsHalf: boolean }): number {
+    let games = 0;
+    let difference = 0;
+    for (const [label, counted] of this.cardByDeck.get(cardId) ?? []) {
+      const deck = this.decks.get(label);
+      games += counted.games;
+      difference +=
+        !deck || vsHalf
+          ? counted.wins - counted.games * EVEN_WIN_SHARE
+          : counted.wins - (counted.games * deck.wins) / deck.games;
     }
-    return n ? (100 * diff) / n : 0;
+    return games ? (PERCENT * difference) / games : 0;
   }
 }

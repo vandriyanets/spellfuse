@@ -13,14 +13,17 @@ export interface TurnGroup {
 /** Pure: split the history into one group per turn, in order. */
 export function groupByTurn(history: HistoryEntry[]): TurnGroup[] {
   const groups: TurnGroup[] = [];
-  for (const e of history) {
-    let g = groups.at(-1);
-    if (e.kind === 'turn' || !g || g.turn !== e.turn) {
-      g = { key: e.id, turn: e.turn, player: e.player, start: null, entries: [] };
-      groups.push(g);
+  for (const entry of history) {
+    let group = groups.at(-1);
+    if (entry.kind === 'turn' || !group || group.turn !== entry.turn) {
+      group = { key: entry.id, turn: entry.turn, player: entry.player, start: null, entries: [] };
+      groups.push(group);
     }
-    if (e.kind === 'turn') g.start = e;
-    else g.entries.push(e);
+    if (entry.kind === 'turn') {
+      group.start = entry;
+    } else {
+      group.entries.push(entry);
+    }
   }
   return groups;
 }
@@ -36,20 +39,32 @@ export interface Summary {
   ownDeaths: number;
 }
 
-/** Pure: totals for the small chips on a history row. */
-export function summarize(e: HistoryEntry): Summary {
-  const s: Summary = { dealt: 0, taken: 0, healed: 0, theirDeaths: 0, ownDeaths: 0 };
-  for (const fx of e.effects) {
-    const own = fx.side === e.player;
-    if (fx.kind === 'damage' || fx.kind === 'fatigue') {
-      if (own) s.taken += fx.amount ?? 0;
-      else s.dealt += fx.amount ?? 0;
+/** Adds one effect to the totals, from the acting player's point of view. */
+function addEffect(totals: Summary, effect: HistoryEntry['effects'][number], actor: PlayerId): void {
+  const own = effect.side === actor;
+  const amount = effect.amount ?? 0;
+  if (effect.kind === 'damage' || effect.kind === 'fatigue') {
+    if (own) {
+      totals.taken += amount;
+    } else {
+      totals.dealt += amount;
     }
-    if (fx.kind === 'heal') s.healed += fx.amount ?? 0;
-    if (fx.kind === 'death') {
-      if (own) s.ownDeaths++;
-      else s.theirDeaths++;
+  } else if (effect.kind === 'heal') {
+    totals.healed += amount;
+  } else if (effect.kind === 'death') {
+    if (own) {
+      totals.ownDeaths++;
+    } else {
+      totals.theirDeaths++;
     }
   }
-  return s;
+}
+
+/** Pure: totals for the small chips on a history row. */
+export function summarize(entry: HistoryEntry): Summary {
+  const totals: Summary = { dealt: 0, taken: 0, healed: 0, theirDeaths: 0, ownDeaths: 0 };
+  for (const effect of entry.effects) {
+    addEffect(totals, effect, entry.player);
+  }
+  return totals;
 }

@@ -9,8 +9,8 @@
   background: var(--cream);
   box-shadow: var(--shadow);
   font-size: calc(var(--portrait) * 0.075);
-  z-index: 3;
-  animation: drawn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  z-index: var(--z-lift-3);
+  animation: drawn 0.45s var(--ease-pop);
 }
 .art {
   width: 100%;

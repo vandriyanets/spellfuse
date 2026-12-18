@@ -11,15 +11,20 @@ export type Draft =
       target?: TargetRef | null;
       fuse?: boolean;
       prism?: string;
-      tr?: TargetRef | null;
+      reactionTarget?: TargetRef | null;
     }
-  | { kind: 'infuse'; uid: number; unit?: number; prism?: string; tr?: TargetRef | null }
+  | { kind: 'infuse'; uid: number; unit?: number; prism?: string; reactionTarget?: TargetRef | null }
   | { kind: 'heroPower'; target?: TargetRef | null }
   | { kind: 'attack'; attacker: number; target?: TargetRef | null }
   | { kind: 'equip'; uid: number; target?: TargetRef | null }
   | { kind: 'heroAttack'; target?: TargetRef | null };
 
 export type Step =
-  | { t: 'target'; field: string; prompt: string; candidates: TargetRef[]; optional: boolean }
-  | { t: 'unit'; prompt: string; candidates: number[] }
-  | { t: 'prism'; prompt: string };
+  | { kind: 'target'; field: TargetField; prompt: string; candidates: TargetRef[]; optional: boolean }
+  | { kind: 'unit'; prompt: string; candidates: number[] }
+  | { kind: 'prism'; prompt: string };
+
+/** Draft fields a target step fills. */
+export type TargetField = 'target' | 'reactionTarget';
+/** Every field a step can fill: a target, the unit to infuse, or a Prism choice. */
+export type DraftField = TargetField | 'unit' | 'prism';

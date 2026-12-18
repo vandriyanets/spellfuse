@@ -30,25 +30,34 @@
   inset: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 30%, rgb(255 248 236 / 0.2), transparent 60%),
-    conic-gradient(from 20deg, #4a3c2e, #75614b, #3d3126, #6b5844, #4a3c2e, #75614b, #4a3c2e);
+    radial-gradient(circle at 50% 30%, rgb(var(--on-dark-rgb) / 0.2), transparent 60%),
+    conic-gradient(
+      from 20deg,
+      var(--taupe-24),
+      var(--taupe-38),
+      var(--taupe-19b),
+      var(--taupe-34),
+      var(--taupe-24),
+      var(--taupe-38),
+      var(--taupe-24)
+    );
   box-shadow:
-    inset 0 0 0 2px rgb(255 236 200 / 0.22),
-    inset 0 -6px 12px rgb(0 0 0 / 0.5),
-    0 4px 14px rgb(0 0 0 / 0.55);
+    inset 0 0 0 2px rgb(var(--cream-89a-rgb) / 0.22),
+    inset 0 -6px 12px rgb(var(--black-rgb) / 0.5),
+    0 4px 14px rgb(var(--black-rgb) / 0.55);
 }
 .core {
   position: relative;
-  z-index: 2;
+  z-index: var(--z-lift-2);
   display: flex;
   align-items: center;
   justify-content: center;
   width: 62%;
   height: 62%;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #8c7b66, #3a2f25 75%);
-  box-shadow: inset 0 0 8px rgb(0 0 0 / 0.6);
-  color: rgb(255 248 236 / 0.55);
+  background: radial-gradient(circle at 40% 35%, var(--taupe-47a), var(--taupe-19a) 75%);
+  box-shadow: inset 0 0 8px rgb(var(--black-rgb) / 0.6);
+  color: rgb(var(--on-dark-rgb) / 0.55);
 }
 .core svg {
   width: 48%;
@@ -59,7 +68,7 @@
   position: absolute;
   width: 40%;
   height: 40%;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7));
+  filter: drop-shadow(0 1px 2px rgb(var(--black-rgb) / 0.7));
 }
 .core[data-pair] svg:first-child {
   translate: -22% -18%;
@@ -73,10 +82,10 @@
 }
 @keyframes breathe {
   50% {
-    color: rgb(255 248 236 / 0.9);
+    color: rgb(var(--on-dark-rgb) / 0.9);
     box-shadow:
-      inset 0 0 8px rgb(0 0 0 / 0.6),
-      0 0 16px rgb(255 236 200 / 0.5);
+      inset 0 0 8px rgb(var(--black-rgb) / 0.6),
+      0 0 16px rgb(var(--cream-89a-rgb) / 0.5);
   }
 }
 .orb[data-state="off"] {
@@ -85,8 +94,8 @@
 /* Charged: the heart fills with the element and glows. */
 .orb[data-state="charged"] .ring {
   box-shadow:
-    inset 0 0 0 2px color-mix(in srgb, var(--el) 70%, #fff),
-    inset 0 -6px 12px rgb(0 0 0 / 0.5),
+    inset 0 0 0 2px color-mix(in srgb, var(--el) 70%, var(--white)),
+    inset 0 -6px 12px rgb(var(--black-rgb) / 0.5),
     0 0 22px color-mix(in srgb, var(--el) 75%, transparent);
 }
 .orb[data-state="charged"] .core {
@@ -94,20 +103,20 @@
     circle at 40% 35%,
     var(--el-soft),
     var(--el) 55%,
-    color-mix(in srgb, var(--el) 45%, #120c07)
+    color-mix(in srgb, var(--el) 45%, var(--brown-5c))
   );
-  color: #fff;
+  color: var(--white);
   box-shadow:
     0 0 18px var(--el),
-    inset 0 0 6px rgb(255 255 255 / 0.5);
-  animation: sf-pop 0.45s ease-out;
+    inset 0 0 6px rgb(var(--white-rgb) / 0.5);
+  animation: var(--anim-pop) 0.45s ease-out;
 }
 .orb[data-state="charged"] .core svg {
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 1px 2px rgb(var(--black-rgb) / 0.45));
 }
 /* Spent: cold stone holding the fused pair. */
 .orb[data-state="spent"] .core {
-  background: radial-gradient(circle at 40% 35%, #9a8b7a, #4a3e33 75%);
+  background: radial-gradient(circle at 40% 35%, var(--taupe-54), var(--taupe-25) 75%);
 }
 .orb[data-state="spent"] .ring {
   filter: saturate(0.4) brightness(0.85);
@@ -116,7 +125,7 @@
 .burst {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: var(--z-lift-3);
   border: 3px solid var(--el);
   border-radius: 50%;
   pointer-events: none;

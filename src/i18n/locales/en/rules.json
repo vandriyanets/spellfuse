@@ -6,9 +6,9 @@
     "barrier": "Barrier",
     "lifebond": "Lifebond",
     "elusive": "Elusive",
-    "attunement": "Attunement +{{n}}",
+    "attunement": "Attunement +{{value}}",
     "echo": "Echo",
-    "overcharge": "Overcharge ({{n}})",
+    "overcharge": "Overcharge ({{value}})",
     "frozen": "Frozen",
     "hushed": "Hushed",
     "ascended": "Ascended",
@@ -23,9 +23,9 @@
     "barrier": "Prevents the first damage this unit would take.",
     "lifebond": "Damage this unit (or weapon) deals also heals your hero.",
     "elusive": "Enemy spells, hero powers and Reactions can't target this unit.",
-    "attunement": "Your spells deal and restore +{{n}} more while this unit is on the board.",
-    "echo": "After you cast it, a copy that costs {{n}} more returns to your hand until the end of the turn.",
-    "overcharge": "You may cast the stronger version; {{n}} of your mana crystals are then locked next turn.",
+    "attunement": "Your spells deal and restore +{{value}} more while this unit is on the board.",
+    "echo": "After you cast it, a copy that costs {{value}} more returns to your hand until the end of the turn.",
+    "overcharge": "You may cast the stronger version; {{value}} of your mana crystals are then locked next turn.",
     "frozen": "Frozen units skip their next attack.",
     "hushed": "Hushed units lost their text, keywords, buffs and infusions.",
     "ascended": "Infused with two elements: it unleashed their Reaction.",
@@ -79,8 +79,8 @@
     "random-other-enemy-unit": "another random enemy unit",
     "neighbours": "its neighbours",
     "trigger-unit": "it",
-    "maxCost": "{{base}} that costs {{n}} or less",
-    "maxAttack": "{{base}} with {{n}} or less Attack",
+    "maxCost": "{{base}} that costs {{value}} or less",
+    "maxAttack": "{{base}} with {{value}} or less Attack",
     "it": "it",
     "them": "them",
     "frozen-enemy-unit": "a frozen enemy unit"
@@ -128,10 +128,10 @@
     "until-your-next-turn": " until your next turn"
   },
   "stats": {
-    "attack": "{{sign}}{{n}} Attack",
-    "health": "+{{n}} Health",
-    "both": "{{a}}/{{h}}",
-    "durability": "+{{n}} Durability"
+    "attack": "{{sign}}{{value}} Attack",
+    "health": "+{{value}} Health",
+    "both": "{{attack}}/{{health}}",
+    "durability": "+{{value}} Durability"
   },
   "cond": {
     "spellsThisTurn": "If you've cast another spell this turn, {{text}}",
@@ -139,7 +139,7 @@
     "enemyFrozen": "If an enemy unit is frozen, {{text}}",
     "season": "{{when}}, {{text}}"
   },
-  "overchargeLine": "Overcharge ({{n}}): {{text}}",
+  "overchargeLine": "Overcharge ({{value}}): {{text}}",
   "type": {
     "unit": "Unit",
     "spell": "Spell",
@@ -187,11 +187,11 @@
     "winter": "Turn the season to Winter."
   },
   "seasonBlessing": {
-    "unitHealth": "Units you play get +0/+{{n}}.",
-    "spellDamage": "Your spells deal +{{n}} damage.",
+    "unitHealth": "Units you play get +0/+{{value}}.",
+    "spellDamage": "Your spells deal +{{value}} damage.",
     "farewellRepeats_one": "Your Farewell effects happen twice.",
     "farewellRepeats_other": "Your Farewell effects happen {{times}} times.",
-    "duskArmor": "Gain {{n}} Armor at your Dusk."
+    "duskArmor": "Gain {{value}} Armor at your Dusk."
   },
   "seasonGift": {
     "spring": "Sow",

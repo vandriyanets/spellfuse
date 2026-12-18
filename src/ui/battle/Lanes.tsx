@@ -12,19 +12,20 @@ import styles from './Lanes.module.css';
 /** Both boards: the opponent's units above, yours below, and the Fusion Altar on the seam. */
 export function Lanes() {
   const { t } = useTranslation();
-  const { game, me, opp, draft, myTurn, isCand, unitCands, dragOver, clickUnit, setHover } = useBattle();
-  const size = useStore((s) => s.settings.boardSize);
+  const { game, me, opp, draft, myTurn, isCandidate, unitCandidates, dragOver, clickUnit, setHover } =
+    useBattle();
+  const size = useStore((state) => state.settings.boardSize);
   return (
     <>
       <div className={styles.lane} data-side="theirs" data-size={size} data-testid="lane-theirs">
         <AnimatePresence mode="popLayout">
-          {opp.board.map((u) => (
+          {opp.board.map((unit) => (
             <UnitView
-              key={u.uid}
-              unit={u}
+              key={unit.uid}
+              unit={unit}
               enemy
-              candidate={isCand(unitRef(u))}
-              onClick={() => clickUnit(u.uid, false)}
+              candidate={isCandidate(unitRef(unit))}
+              onClick={() => clickUnit(unit.uid, false)}
               onHover={setHover}
             />
           ))}
@@ -40,19 +41,21 @@ export function Lanes() {
       >
         <FusionAltar />
         <AnimatePresence mode="popLayout">
-          {me.board.map((u) => {
-            const ready = !draft && myTurn && canAttack(game, u);
-            const picked = draft?.kind === 'attack' && draft.attacker === u.uid;
+          {me.board.map((unit) => {
+            const ready = !draft && myTurn && canAttack(game, unit);
+            const picked = draft?.kind === 'attack' && draft.attacker === unit.uid;
             return (
               <UnitView
-                key={u.uid}
-                unit={u}
+                key={unit.uid}
+                unit={unit}
                 canAttack={ready}
-                candidate={isCand(unitRef(u)) || unitCands.includes(u.uid)}
+                candidate={isCandidate(unitRef(unit)) || unitCandidates.includes(unit.uid)}
                 selected={picked}
-                onClick={() => clickUnit(u.uid, true)}
+                onClick={() => clickUnit(unit.uid, true)}
                 onPointerDown={
-                  ready || picked ? (e) => startAimDrag(e, { kind: 'attack', attacker: u.uid }) : undefined
+                  ready || picked
+                    ? (event) => startAimDrag(event, { kind: 'attack', attacker: unit.uid })
+                    : undefined
                 }
                 onHover={setHover}
               />

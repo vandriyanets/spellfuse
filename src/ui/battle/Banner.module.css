@@ -3,15 +3,15 @@
   top: 44%;
   left: 50%;
   translate: -50% -50%;
-  z-index: 20;
+  z-index: var(--z-float);
   text-align: center;
   pointer-events: none;
   padding: 14px 34px;
   border-radius: 18px;
   background: linear-gradient(
     135deg,
-    var(--el, #8a67b4),
-    color-mix(in srgb, var(--el, #8a67b4) 50%, #1b1208)
+    var(--el, var(--violet-55)),
+    color-mix(in srgb, var(--el, var(--violet-55)) 50%, var(--brown-7d))
   );
   color: var(--on-dark);
   box-shadow: var(--shadow-lg);

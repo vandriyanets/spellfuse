@@ -1,0 +1,21 @@
+/*
+ * Limes, greens and teals (growth, healing, poison).
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --lime-92: #f1ffd6;
+  --lime-90: #eef5d8;
+  --lime-87: #e4f7c4;
+  --lime-65-rgb: 170 214 120;
+  --lime-60: #9cc46c;
+  --lime-36: #5f8f2a;
+  --green-91: #d8ffcf;
+  --green-86: #d3edcc;
+  --green-75: #8ef08e;
+  --green-74: #8cf08a;
+  --green-72: #a9e08f;
+  --green-41: #3f9a35;
+  --green-28: #2f6b25;
+  --teal-40: #3d8f6a;
+}

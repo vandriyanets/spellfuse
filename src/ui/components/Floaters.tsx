@@ -5,10 +5,14 @@ import type { TargetRef } from '../../engine/types';
 import { useStore } from '../store';
 import styles from './Floaters.module.css';
 
+/** Numbers rise from below the target and stack upward when several land at once (px). */
+const FLOAT = { startPx: 10, risePx: -28, stackPx: 18, startScale: 0.6 } as const;
 /** Damage/heal numbers floating up from a unit or hero, with an impact flash on a hit. */
 export function Floaters({ target }: { target: TargetRef }) {
-  const items = useStore(useShallow((s) => s.floaters.filter((f) => sameRef(f.ref, target))));
-  const hit = items.find((f) => f.kind === 'damage');
+  const items = useStore(
+    useShallow((state) => state.floaters.filter((floater) => sameRef(floater.ref, target))),
+  );
+  const hit = items.find((floater) => floater.kind === 'damage');
   return (
     <div className={styles.floaters} data-hit={hit ? '' : undefined}>
       <AnimatePresence>
@@ -22,17 +26,17 @@ export function Floaters({ target }: { target: TargetRef }) {
             transition={{ duration: 0.55, ease: 'easeOut' }}
           />
         )}
-        {items.map((f, i) => (
+        {items.map((floater, index) => (
           <motion.div
-            key={f.id}
+            key={floater.id}
             className={styles.floater}
-            data-kind={f.kind}
-            initial={{ opacity: 0, y: 10 + i * 18, scale: 0.6 }}
-            animate={{ opacity: 1, y: -28 + i * 18, scale: 1 }}
+            data-kind={floater.kind}
+            initial={{ opacity: 0, y: FLOAT.startPx + index * FLOAT.stackPx, scale: FLOAT.startScale }}
+            animate={{ opacity: 1, y: FLOAT.risePx + index * FLOAT.stackPx, scale: 1 }}
             exit={{ opacity: 0, y: -50 }}
             transition={{ duration: 0.45 }}
           >
-            {f.text}
+            {floater.text}
           </motion.div>
         ))}
       </AnimatePresence>

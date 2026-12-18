@@ -1,6 +1,7 @@
 import { Shield } from 'lucide-react';
 import { type PointerEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { heroOf } from '../../../content/db';
 import type { PlayerState } from '../../../engine/types';
 import { targetKey, useAimedAt } from '../../battle/aim/aimStore';
 import { flag, useBump } from '../../kit';
@@ -29,17 +30,17 @@ export function HeroView({
   selected?: boolean;
   onClick?: () => void;
   /** Press to start dragging a weapon attack (see startAimDrag). */
-  onPointerDown?: (e: PointerEvent<HTMLElement>) => void;
+  onPointerDown?: (event: PointerEvent<HTMLElement>) => void;
   onHover?: (cardId: string | null) => void;
 }) {
   const { t } = useTranslation();
-  const hero = db.heroes.get(player.heroId)!;
-  const lunge = useStore((s) => s.heroLunge === player.id);
+  const hero = heroOf(db, player.heroId);
+  const lunge = useStore((state) => state.heroLunge === player.id);
   const key = targetKey({ kind: 'hero', player: player.id });
   const aimed = useAimedAt(key);
-  const hp = useRef<HTMLDivElement>(null);
+  const healthRef = useRef<HTMLDivElement>(null);
   const armor = useRef<HTMLDivElement>(null);
-  useBump(hp, player.health);
+  useBump(healthRef, player.health);
   useBump(armor, player.armor);
   return (
     <div
@@ -61,7 +62,7 @@ export function HeroView({
           data-target={key}
           onClick={onClick}
           onPointerDown={onPointerDown}
-          aria-label={t('battle.heroLabel', { name: hero.name, hp: player.health, armor: player.armor })}
+          aria-label={t('battle.heroLabel', { name: hero.name, health: player.health, armor: player.armor })}
           title={canAttack ? t('battle.heroCanAttack') : undefined}
           disabled={!onClick}
         >
@@ -76,7 +77,7 @@ export function HeroView({
         </button>
       </div>
       {player.weapon && <WeaponBadge weapon={player.weapon} onHover={onHover} />}
-      <div ref={hp} className={styles.hp} aria-hidden>
+      <div ref={healthRef} className={styles.hp} aria-hidden>
         {player.health}
       </div>
       {player.armor > 0 && (
@@ -89,7 +90,7 @@ export function HeroView({
         <div className={styles.name}>{hero.name}</div>
         <div className={styles.sub}>
           {t(`rules:element.${hero.element}`)} + {t(`rules:element.${player.secondary}`)} ·{' '}
-          {t('battle.deck', { n: player.deck.length })}
+          {t('battle.deck', { value: player.deck.length })}
         </div>
       </div>
     </div>

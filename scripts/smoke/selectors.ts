@@ -6,7 +6,7 @@ const hand = '[data-testid="hand"]';
 const mine = '[data-testid="lane-mine"]';
 const theirs = '[data-testid="lane-theirs"]';
 
-export const S = {
+export const SELECTORS = {
   endTurnReady: '[data-testid="end-turn"]:not([disabled])',
   endTurn: '[data-testid="end-turn"]',
   gameOver: '[data-testid="game-over"] h1',

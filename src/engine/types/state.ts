@@ -1,7 +1,11 @@
 import type { Effect, Element, Keyword, Season } from '../../content/schema';
 
 export type PlayerId = 0 | 1;
-export const other = (p: PlayerId): PlayerId => (p === 0 ? 1 : 0);
+export const other = (pid: PlayerId): PlayerId => (pid === 0 ? 1 : 0);
+/** Both seats, in order. */
+export const PLAYER_IDS: readonly PlayerId[] = [0, 1];
+/** Seat 0 for even indexes, seat 1 for odd ones (who goes first in a series of games). */
+export const alternatingPlayer = (index: number): PlayerId => (index % 2 === 0 ? 0 : 1);
 
 export type TargetRef = { kind: 'hero'; player: PlayerId } | { kind: 'unit'; uid: number };
 

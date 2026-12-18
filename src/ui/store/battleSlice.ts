@@ -1,120 +1,145 @@
+import type { StoreApi } from 'zustand';
 import { aiMulligan } from '../../ai';
-import { applyAction, newGame, viewFor } from '../../engine';
+import { applyAction, newGame, playerConfigOf, viewFor } from '../../engine';
 import type { Action, GameState } from '../../engine/types';
+import { tUi } from '../../i18n/core';
 import { pickBoard } from '../battle/board/pickBoard';
 import { runAITurn } from './aiRunner';
-import { AI, db, HUMAN } from './constants';
-import type { Battle, BattleConfig, Slice } from './types';
+import { AI, db, freshSeed, HUMAN } from './constants';
+import { ruleErrorText } from './ruleErrorText';
+import type { Battle, BattleConfig, DeckChoice, Slice, State } from './types';
+
+type BattleResult = NonNullable<Battle['result']>;
 
 export interface BattleSlice {
   battle: Battle | null;
-  startBattle: (cfg: BattleConfig) => void;
+  startBattle: (config: BattleConfig) => void;
   mulligan: (replace: number[]) => void;
   /** A human action; returns false (and shows a toast) when it is illegal. */
-  dispatch: (a: Action) => boolean;
+  dispatch: (action: Action) => boolean;
   concede: () => void;
   leaveBattle: () => void;
-  /** Apply any action to the current battle; returns the rule error, if any. */
-  applyGameAction: (a: Action) => string | undefined;
+  /** Apply any action to the current battle; returns the (translated) rule error, if any. */
+  applyGameAction: (action: Action) => string | undefined;
 }
+
+type Store = Pick<StoreApi<State>, 'getState' | 'setState'>;
 
 let battleSeq = 0;
 /** The last battlefield, so the next battle gets a different one even after leaving. */
 let lastBoard: string | undefined;
 
-export const createBattleSlice: Slice<BattleSlice> = (set, get, api) => {
-  function finish(game: GameState) {
-    const b = get().battle;
-    if (!b || b.result) return;
-    const result = game.winner === HUMAN ? 'win' : game.winner === 'draw' ? 'draw' : 'loss';
-    set({ battle: { ...b, result }, draft: null, selected: null });
-    if (b.config.mode === 'arena') get().arenaRecordResult(b.config.opponent, result === 'win');
+function resultOf(game: GameState): BattleResult {
+  if (game.winner === HUMAN) {
+    return 'win';
   }
+  return game.winner === 'draw' ? 'draw' : 'loss';
+}
 
-  function afterHumanAction() {
-    const b = get().battle;
-    if (b && b.game.phase === 'main' && b.game.active === AI) void runAITurn(api);
+function finish({ getState, setState }: Store, game: GameState): void {
+  const battle = getState().battle;
+  if (!battle || battle.result) {
+    return;
   }
+  const result = resultOf(game);
+  setState({ battle: { ...battle, result }, draft: null, selected: null });
+  if (battle.config.mode === 'arena') {
+    getState().arenaRecordResult(battle.config.opponent, result === 'win');
+  }
+}
 
+function afterHumanAction(store: Store): void {
+  const battle = store.getState().battle;
+  if (battle && battle.game.phase === 'main' && battle.game.active === AI) {
+    void runAITurn(store);
+  }
+}
+
+function applyGameAction(store: Store, action: Action): string | undefined {
+  const battle = store.getState().battle;
+  if (!battle) {
+    return tUi('ruleError.noBattle');
+  }
+  const result = applyAction(db, battle.game, action);
+  if (result.error) {
+    return ruleErrorText(result.error);
+  }
+  store.setState({ battle: { ...battle, game: result.state } });
+  store.getState().present(result.events, battle.game);
+  if (result.state.phase === 'over') {
+    finish(store, result.state);
+  }
+  return undefined;
+}
+
+const deckEntry = (choice: DeckChoice) => ({
+  hero: choice.heroId,
+  secondary: choice.secondary,
+  cards: choice.cards,
+});
+
+function startBattle({ getState, setState }: Store, config: BattleConfig): void {
+  const seed = freshSeed();
+  let game = newGame(db, {
+    seed,
+    players: [playerConfigOf(deckEntry(config.player)), playerConfigOf(deckEntry(config.opponent))],
+  });
+  game = applyAction(db, game, aiMulligan(db, viewFor(game, AI), AI)).state;
+  getState().clearStage();
+  const board = pickBoard(db.boards, lastBoard);
+  lastBoard = board;
+  battleSeq++;
+  setState({
+    screen: 'battle',
+    battle: { id: battleSeq, config, game, history: [], aiThinking: false, board },
+    draft: null,
+    selected: null,
+    floaters: [],
+    banner: null,
+  });
+}
+
+function dispatch(store: Store, action: Action): boolean {
+  const battle = store.getState().battle;
+  if (!battle || battle.game.active !== HUMAN || battle.aiThinking) {
+    return false;
+  }
+  const error = applyGameAction(store, action);
+  if (error) {
+    store.getState().showToast(error);
+    return false;
+  }
+  store.setState({ draft: null, selected: null });
+  afterHumanAction(store);
+  return true;
+}
+
+export const createBattleSlice: Slice<BattleSlice> = (set, get) => {
+  const store: Store = { getState: get, setState: set };
   return {
     battle: null,
-
-    applyGameAction: (action) => {
-      const b = get().battle;
-      if (!b) return 'No battle';
-      const r = applyAction(db, b.game, action);
-      if (r.error) return r.error;
-      set({ battle: { ...b, game: r.state } });
-      get().present(r.events, b.game);
-      if (r.state.phase === 'over') finish(r.state);
-      return undefined;
-    },
-
-    startBattle: (config) => {
-      const seed = (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0;
-      let game = newGame(db, {
-        seed,
-        players: [
-          { heroId: config.player.heroId, secondary: config.player.secondary, deck: config.player.cards },
-          {
-            heroId: config.opponent.heroId,
-            secondary: config.opponent.secondary,
-            deck: config.opponent.cards,
-          },
-        ],
-      });
-      game = applyAction(db, game, aiMulligan(db, viewFor(game, AI), AI)).state;
-      get().clearStage();
-      const board = pickBoard(db.boards, lastBoard);
-      lastBoard = board;
-      set({
-        screen: 'battle',
-        battle: {
-          id: ++battleSeq,
-          config,
-          game,
-          history: [],
-          aiThinking: false,
-          board,
-        },
-        draft: null,
-        selected: null,
-        floaters: [],
-        banner: null,
-      });
-    },
-
+    applyGameAction: (action) => applyGameAction(store, action),
+    startBattle: (config) => startBattle(store, config),
     mulligan: (replace) => {
-      const err = get().applyGameAction({ type: 'mulligan', player: HUMAN, replace });
-      if (err) get().showToast(err);
-      else afterHumanAction();
-    },
-
-    dispatch: (action) => {
-      const b = get().battle;
-      if (!b || b.game.active !== HUMAN || b.aiThinking) return false;
-      const err = get().applyGameAction(action);
-      if (err) {
-        get().showToast(err);
-        return false;
+      const error = applyGameAction(store, { type: 'mulligan', player: HUMAN, replace });
+      if (error) {
+        get().showToast(error);
+      } else {
+        afterHumanAction(store);
       }
-      set({ draft: null, selected: null });
-      afterHumanAction();
-      return true;
     },
-
+    dispatch: (action) => dispatch(store, action),
     concede: () => {
-      get().applyGameAction({ type: 'concede', player: HUMAN });
+      applyGameAction(store, { type: 'concede', player: HUMAN });
     },
-
     leaveBattle: () => {
-      const b = get().battle;
+      const battle = get().battle;
       get().clearStage();
       set({
         battle: null,
         draft: null,
         selected: null,
-        screen: b?.config.mode === 'arena' ? 'arena' : 'menu',
+        screen: battle?.config.mode === 'arena' ? 'arena' : 'menu',
       });
     },
   };

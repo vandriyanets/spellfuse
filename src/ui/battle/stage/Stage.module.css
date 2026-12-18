@@ -1,12 +1,12 @@
 .stage {
   position: absolute;
   inset: 0;
-  z-index: 18;
+  z-index: var(--z-stage);
   pointer-events: none;
   overflow: hidden;
 }
 .dim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 22% 50%, transparent 10%, rgb(20 12 4 / 0.32) 75%);
+  background: radial-gradient(ellipse at 22% 50%, transparent 10%, rgb(var(--brown-5f-rgb) / 0.32) 75%);
 }

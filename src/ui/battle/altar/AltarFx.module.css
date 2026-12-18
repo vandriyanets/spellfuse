@@ -7,7 +7,7 @@
 .fx {
   position: absolute;
   inset: -6px;
-  z-index: 1;
+  z-index: var(--z-lift-1);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -20,23 +20,18 @@
 }
 /* A ring-shaped window over the stone, for the gradient effects. */
 .fx::before {
-  mask: radial-gradient(circle, transparent 52%, #000 56% 68%, transparent 74%);
-}
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
+  mask: radial-gradient(circle, transparent 52%, var(--black) 56% 68%, transparent 74%);
 }
 
 /* Fire: flame tongues licking around the ring, embers rising. */
 [data-el="fire"] > .fx::before {
   background: repeating-conic-gradient(
-    color-mix(in srgb, var(--el) 70%, #ffcf6b) 0 9deg,
+    color-mix(in srgb, var(--el) 70%, var(--gold-71a)) 0 9deg,
     transparent 9deg 30deg
   );
   filter: blur(1.5px);
   animation:
-    spin 7s linear infinite,
+    var(--anim-spin) 7s linear infinite,
     flicker 0.32s ease-in-out infinite alternate;
 }
 @keyframes flicker {
@@ -52,9 +47,9 @@
 [data-el="fire"] > .fx::after {
   inset: 18%;
   background:
-    radial-gradient(circle at 30% 70%, #ffd27a 0 2px, transparent 3px),
-    radial-gradient(circle at 68% 62%, #ffae55 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 50% 85%, #fff0c0 0 1.5px, transparent 2.5px);
+    radial-gradient(circle at 30% 70%, var(--gold-74a) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 62%, var(--orange-67) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 50% 85%, var(--cream-88a) 0 1.5px, transparent 2.5px);
   animation: rise 1.4s ease-out infinite;
 }
 @keyframes rise {
@@ -96,9 +91,9 @@
 [data-el="earth"] > .fx::before {
   mask: none;
   inset: 3px;
-  border: 4px dashed color-mix(in srgb, var(--el) 65%, #d8c39a);
+  border: 4px dashed color-mix(in srgb, var(--el) 65%, var(--gold-73));
   animation:
-    spin 26s linear infinite,
+    var(--anim-spin) 26s linear infinite,
     quake 2.6s ease-in-out infinite;
 }
 [data-el="earth"] > .fx::after {
@@ -134,11 +129,11 @@
 [data-el="air"] > .fx::before,
 [data-el="air"] > .fx::after {
   background: conic-gradient(transparent 0 50%, var(--el-soft) 72%, transparent 78% 100%);
-  animation: spin 1.3s linear infinite;
+  animation: var(--anim-spin) 1.3s linear infinite;
 }
 [data-el="air"] > .fx::after {
   inset: 7px;
-  mask: radial-gradient(circle, transparent 58%, #000 62% 70%, transparent 74%);
+  mask: radial-gradient(circle, transparent 58%, var(--black) 62% 70%, transparent 74%);
   animation-duration: 2s;
   animation-direction: reverse;
 }

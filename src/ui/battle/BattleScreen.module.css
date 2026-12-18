@@ -9,7 +9,7 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto auto;
   background:
-    radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.25)),
+    radial-gradient(ellipse at center, transparent 40%, rgb(var(--black-rgb) / 0.25)),
     repeating-linear-gradient(90deg, var(--table-1) 0 46px, var(--table-2) 46px 48px);
   /* clip, not hidden: hand cards hang below the edge, and a hidden-overflow box can still
      be scrolled (focus, scrollIntoView), which would shift the whole table up. */

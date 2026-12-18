@@ -18,8 +18,8 @@
     translate 0.16s ease-out,
     border-color 0.2s,
     box-shadow 0.2s;
-  animation: sf-rise 0.35s ease-out backwards;
-  animation-delay: calc(var(--i, 0) * 0.04s);
+  animation: var(--anim-rise) 0.35s ease-out backwards;
+  animation-delay: calc(var(--index, 0) * 0.04s);
 }
 .pick:hover {
   translate: 0 -3px;

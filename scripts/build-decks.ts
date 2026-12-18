@@ -9,140 +9,78 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildDeck } from '../src/ai/deckbuilder';
-import { getDB } from '../src/content/db';
-import type { CoreElement, DeckDef, SecondaryElement } from '../src/content/schema';
+import { getDB, heroIdFor } from '../src/content/db';
+import type { DeckDef } from '../src/content/schema';
 import { hashSeed } from '../src/engine/rng';
 import { winRate } from '../src/sim/matchups';
+import { DECK_SPECS, type DeckSpec } from './deckSpecs';
+import { flagValue, hasFlag, wholeNumberFlag } from './lib/args';
+
+/** Games per matchup when measuring a candidate build. */
+const GAMES_PER_MATCHUP = 40;
+const DEFAULT_CANDIDATES = 10;
+const DEFAULT_PASSES = 3;
+const DEFAULT_JITTER = 3;
+/** The win rate a tuned deck aims for. */
+const EVEN_WIN_RATE = 0.5;
+/** Seeds of different passes and decks never overlap: pass × this + deck index. */
+const SEED_STRIDE_PER_PASS = 100;
+const PERCENT = 100;
+const NAME_COLUMN = 14;
 
 const db = getDB();
-const tune = process.argv.includes('--tune');
-const argValue = (name: string) => {
-  const i = process.argv.indexOf(`--${name}`);
-  return i >= 0 ? process.argv[i + 1] : undefined;
-};
-const only = argValue('only');
+const only = flagValue('only');
 const existing = JSON.parse(readFileSync('content/decks.json', 'utf8')) as DeckDef[];
-const specs: {
-  id: string;
-  name: string;
-  main: CoreElement;
-  secondary: SecondaryElement;
-  description: string;
-}[] = [
-  {
-    id: 'wildfire-run',
-    name: 'Wildfire Run',
-    main: 'fire',
-    secondary: 'air',
-    description: 'Fast and fiery: Swift units, burn spells and Wildfire fusions.',
-  },
-  {
-    id: 'kiln-and-clay',
-    name: 'Kiln & Clay',
-    main: 'fire',
-    secondary: 'earth',
-    description: 'Sturdy Guardians hold the line while Magma fusions scorch the board.',
-  },
-  {
-    id: 'kettle-brew',
-    name: 'Kettle Brew',
-    main: 'water',
-    secondary: 'fire',
-    description: 'Spell-heavy control: Steam fusions, freezes and card draw.',
-  },
-  {
-    id: 'frostwind',
-    name: 'Frostwind',
-    main: 'water',
-    secondary: 'air',
-    description: 'Tempo and tricks: freeze, bounce and Frost fusions.',
-  },
-  {
-    id: 'bramble-marsh',
-    name: 'Bramble Marsh',
-    main: 'earth',
-    secondary: 'water',
-    description: 'Growing Guardians and Bloom healing. Outlast, then overwhelm.',
-  },
-  {
-    id: 'dust-devils',
-    name: 'Dust Devils',
-    main: 'air',
-    secondary: 'earth',
-    description: 'Flood the board with Wisps and Stonelings, then Sandstorm.',
-  },
-  {
-    id: 'thornwood-vanguard',
-    name: 'Thornwood Vanguard',
-    main: 'nature',
-    secondary: 'fire',
-    description: 'Bramwell takes up his blades: weapons, honeybees and Brushfire fusions.',
-  },
-  {
-    id: 'silk-and-frost',
-    name: 'Silk & Frost',
-    main: 'silk',
-    secondary: 'water',
-    description:
-      'Moira spins her web: freeze the enemy, wrap your units in Cocoons, feast on what is frozen.',
-  },
-  {
-    id: 'turning-year',
-    name: 'Turning Year',
-    main: 'harvest',
-    secondary: 'earth',
-    description:
-      'Hazel waits for her season: Perennials and Guardians outlast the winter and come back in spring.',
-  },
-  {
-    id: 'bonfire-night',
-    name: 'Bonfire Night',
-    main: 'harvest',
-    secondary: 'fire',
-    description:
-      'Hazel races the seasons: Midsummer Flares in Summer, Geese in Autumn, and Arcane tricks in between.',
-  },
-];
+const skipped = (spec: DeckSpec): boolean => !!only && only !== spec.id;
 
-const decks: DeckDef[] = specs.map((s) => ({
-  id: s.id,
-  name: s.name,
-  hero: `hero-${s.main}`,
-  secondary: s.secondary,
-  description: s.description,
+const decks: DeckDef[] = DECK_SPECS.map((spec) => ({
+  id: spec.id,
+  name: spec.name,
+  hero: heroIdFor(spec.main),
+  secondary: spec.secondary,
+  description: spec.description,
   // With --only, keep the other decks as they are.
-  cards:
-    only && only !== s.id
-      ? (existing.find((d) => d.id === s.id)?.cards ?? [])
-      : buildDeck(db, s.main, s.secondary),
+  cards: skipped(spec)
+    ? (existing.find((deck) => deck.id === spec.id)?.cards ?? [])
+    : buildDeck(db, { main: spec.main, secondary: spec.secondary }),
 }));
 
-if (tune) {
-  const CANDIDATES = Number(argValue('candidates') ?? 10);
-  const GAMES = 40;
-  const PASSES = Number(argValue('passes') ?? 3);
-  for (let pass = 0; pass < PASSES; pass++) {
-    for (let i = 0; i < decks.length; i++) {
-      const spec = specs[i]!;
-      if (only && only !== spec.id) continue;
-      const others = decks.filter((_, j) => j !== i);
-      let best = decks[i]!;
-      let bestWr = winRate(db, best, others, GAMES, pass * 100 + i);
-      for (let c = 0; c < CANDIDATES; c++) {
-        const rng = { rng: hashSeed('deck', spec.id, pass, c) };
-        const cand = {
-          ...best,
-          cards: buildDeck(db, spec.main, spec.secondary, { rng, jitter: Number(argValue('jitter') ?? 3) }),
-        };
-        const wr = winRate(db, cand, others, GAMES, pass * 100 + i);
-        if (Math.abs(wr - 0.5) < Math.abs(bestWr - 0.5)) {
-          best = cand;
-          bestWr = wr;
-        }
-      }
-      decks[i] = best;
-      console.log(`pass ${pass + 1} ${spec.name.padEnd(14)} ${(100 * bestWr).toFixed(1)}%`);
+const distanceFromEven = (rate: number): number => Math.abs(rate - EVEN_WIN_RATE);
+
+/** The build of deck `index` closest to an even win rate, among jittered candidates. */
+function tunedDeck(spec: DeckSpec, index: number, pass: number): { deck: DeckDef; rate: number } {
+  const others = decks.filter((_, otherIndex) => otherIndex !== index);
+  const options = { games: GAMES_PER_MATCHUP, salt: pass * SEED_STRIDE_PER_PASS + index };
+  const current = decks[index];
+  if (!current) {
+    throw new Error(`No starter deck at index ${index}`);
+  }
+  let best: DeckDef = current;
+  let bestRate = winRate(db, best, others, options);
+  const jitter = wholeNumberFlag('jitter', DEFAULT_JITTER);
+  for (let candidate = 0; candidate < wholeNumberFlag('candidates', DEFAULT_CANDIDATES); candidate++) {
+    const rng = { rng: hashSeed('deck', spec.id, pass, candidate) };
+    const cards = buildDeck(db, { main: spec.main, secondary: spec.secondary }, { rng, jitter });
+    const tried: DeckDef = { ...best, cards };
+    const rate = winRate(db, tried, others, options);
+    if (distanceFromEven(rate) < distanceFromEven(bestRate)) {
+      best = tried;
+      bestRate = rate;
     }
+  }
+  return { deck: best, rate: bestRate };
+}
+
+if (hasFlag('tune')) {
+  for (let pass = 0; pass < wholeNumberFlag('passes', DEFAULT_PASSES); pass++) {
+    DECK_SPECS.forEach((spec, index) => {
+      if (skipped(spec)) {
+        return;
+      }
+      const { deck, rate } = tunedDeck(spec, index, pass);
+      decks[index] = deck;
+      console.log(`pass ${pass + 1} ${spec.name.padEnd(NAME_COLUMN)} ${(PERCENT * rate).toFixed(1)}%`);
+    });
   }
 }
 

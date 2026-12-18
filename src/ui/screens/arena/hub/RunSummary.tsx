@@ -12,7 +12,7 @@ import styles from './RunSummary.module.css';
 /** The end of a run: your mage, how many wins it took home, and the whole road walked. */
 export function RunSummary({ run }: { run: ArenaRun }) {
   const { t } = useTranslation();
-  const best = useStore((s) => s.arenaBest);
+  const best = useStore((state) => state.arenaBest);
   const hero = run.hero && db.heroes.get(run.hero.heroId);
   const champion = run.wins >= ARENA_MAX_WINS;
   const newBest = run.wins > 0 && run.wins >= best;

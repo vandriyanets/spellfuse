@@ -16,24 +16,28 @@ function Hero({ id }: { id?: string }) {
 }
 
 /** The cards involved, laid out to read as the move: A + B, attacker → target, spell → unit. */
-export function EntryCards({ entry: e }: { entry: HistoryEntry }) {
-  const [a, b] = e.cards;
-  const target = e.target?.cardId ? <Card id={e.target.cardId} size="sm" /> : <Hero id={e.target?.heroId} />;
-  switch (e.kind) {
+export function EntryCards({ entry }: { entry: HistoryEntry }) {
+  const [first, second] = entry.cards;
+  const target = entry.target?.cardId ? (
+    <Card id={entry.target.cardId} size="sm" />
+  ) : (
+    <Hero id={entry.target?.heroId} />
+  );
+  switch (entry.kind) {
     case 'fusion':
       return (
         <div className={styles.cards}>
-          <Card id={a} size="sm" />
+          <Card id={first} size="sm" />
           <Plus className={styles.join} size={22} />
-          <Card id={b} size="sm" />
+          <Card id={second} size="sm" />
         </div>
       );
     case 'attack':
     case 'infuse':
       return (
         <div className={styles.cards}>
-          <Card id={a} size="sm" />
-          {e.kind === 'attack' ? (
+          <Card id={first} size="sm" />
+          {entry.kind === 'attack' ? (
             <Swords className={styles.join} size={22} />
           ) : (
             <ArrowRight className={styles.join} size={22} />
@@ -42,10 +46,10 @@ export function EntryCards({ entry: e }: { entry: HistoryEntry }) {
         </div>
       );
     case 'power': {
-      const hero = db.heroes.get(e.heroId ?? '');
+      const hero = db.heroes.get(entry.heroId ?? '');
       return (
         <div className={styles.power}>
-          <Hero id={e.heroId} />
+          <Hero id={entry.heroId} />
           <p>{hero ? effectsText(db, hero.power.effects) : ''}</p>
         </div>
       );
@@ -54,9 +58,9 @@ export function EntryCards({ entry: e }: { entry: HistoryEntry }) {
     case 'dusk':
       return null;
     default:
-      return a ? (
+      return first ? (
         <div className={styles.cards}>
-          <Card id={a} />
+          <Card id={first} />
         </div>
       ) : (
         <div className={styles.cards}>

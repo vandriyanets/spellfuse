@@ -10,11 +10,14 @@ import { TurnGroup } from './TurnGroup';
 
 const EMPTY: HistoryEntry[] = [];
 
+/** Scrolled to within this distance of the bottom, the timeline keeps following new moves. */
+const PINNED_WITHIN_PX = 40;
+
 /** The battle history: one ribbon per turn, a row per move, full details on hover. */
 export function Timeline() {
   const { t } = useTranslation();
-  const history = useStore((s) => s.battle?.history ?? EMPTY);
-  const over = useStore((s) => s.battle?.game.phase === 'over');
+  const history = useStore((state) => state.battle?.history ?? EMPTY);
+  const over = useStore((state) => state.battle?.game.phase === 'over');
   const groups = useMemo(() => groupByTurn(history), [history]);
   const [hover, setHover] = useState<{ entry: HistoryEntry; rect: DOMRect } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -23,8 +26,10 @@ export function Timeline() {
   // Follow the newest move, unless the player scrolled back to read older turns.
   const pinned = useRef(true);
   useEffect(() => {
-    const el = ref.current;
-    if (el && last && pinned.current) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    const list = ref.current;
+    if (list && last && pinned.current) {
+      list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    }
   }, [last]);
 
   return (
@@ -35,21 +40,21 @@ export function Timeline() {
       <div
         className={styles.timeline}
         ref={ref}
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          pinned.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+        onScroll={(event) => {
+          const list = event.currentTarget;
+          pinned.current = list.scrollHeight - list.scrollTop - list.clientHeight < PINNED_WITHIN_PX;
         }}
         onMouseLeave={() => setHover(null)}
       >
         {!groups.length && <div className={styles.empty}>{t('history.empty')}</div>}
-        {groups.map((g, i) => (
+        {groups.map((group, index) => (
           <TurnGroup
-            key={g.key}
-            group={g}
-            current={!over && i === groups.length - 1}
+            key={group.key}
+            group={group}
+            current={!over && index === groups.length - 1}
             freshId={last?.id ?? -1}
-            onHover={(entry, el) =>
-              setHover(entry && el ? { entry, rect: el.getBoundingClientRect() } : null)
+            onHover={(entry, anchor) =>
+              setHover(entry && anchor ? { entry, rect: anchor.getBoundingClientRect() } : null)
             }
           />
         ))}

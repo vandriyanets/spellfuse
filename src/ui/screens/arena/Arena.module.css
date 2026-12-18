@@ -8,7 +8,7 @@
   font-size: clamp(1.5rem, 3vw, 2.3rem);
   text-align: center;
   color: var(--on-dark);
-  text-shadow: 0 3px 14px rgb(0 0 0 / 0.65);
+  text-shadow: 0 3px 14px rgb(var(--black-rgb) / 0.65);
 }
 .option {
   display: grid;
@@ -34,8 +34,8 @@
     system-ui,
     sans-serif;
   color: var(--on-dark);
-  background: rgb(0 0 0 / 0.35);
-  border: 1px solid rgb(255 255 255 / 0.25);
+  background: rgb(var(--black-rgb) / 0.35);
+  border: 1px solid rgb(var(--white-rgb) / 0.25);
   border-bottom-width: 3px;
   transition:
     color 0.25s,
@@ -43,8 +43,8 @@
     transform 0.25s;
 }
 .option:has([data-active]) .key {
-  color: #f3d58a;
-  border-color: #f3d58a;
+  color: var(--gold-75);
+  border-color: var(--gold-75);
   transform: translateY(-2px);
 }
 .hint {
@@ -86,15 +86,15 @@
   padding: 0 24px 22px;
   border-radius: 24px;
   text-align: center;
-  background: linear-gradient(rgb(20 12 4 / 0.6), rgb(20 12 4 / 0.38));
-  border: 1px solid rgb(255 241 201 / 0.18);
+  background: linear-gradient(rgb(var(--brown-5f-rgb) / 0.6), rgb(var(--brown-5f-rgb) / 0.38));
+  border: 1px solid rgb(var(--cream-89b-rgb) / 0.18);
 }
 .intro p {
   margin: 0;
   line-height: 1.5;
 }
 .best {
-  color: #f3d58a;
+  color: var(--gold-75);
   font-weight: 700;
 }
 /* The segmented control is drawn for parchment; give it a parchment plate. */
@@ -103,7 +103,7 @@
   border-radius: 14px;
   color: var(--ink);
   background: var(--cream);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+  box-shadow: 0 4px 12px rgb(var(--black-rgb) / 0.35);
 }
 .medal {
   width: 84px;
@@ -112,10 +112,10 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #fff8ec;
-  background: radial-gradient(circle at 35% 30%, #f3d58a, var(--gold) 55%, #8a6420);
+  color: var(--on-dark);
+  background: radial-gradient(circle at 35% 30%, var(--gold-75), var(--gold) 55%, var(--brown-33));
   border: 3px solid var(--cream);
-  box-shadow: 0 8px 22px rgb(0 0 0 / 0.45);
+  box-shadow: 0 8px 22px rgb(var(--black-rgb) / 0.45);
 }
 .hub {
   display: grid;

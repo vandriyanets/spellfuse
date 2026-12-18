@@ -2,7 +2,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-under);
   overflow: hidden;
   background: var(--bg-2);
 }
@@ -59,7 +59,7 @@
       color-mix(in srgb, var(--bg) 45%, transparent) 55%,
       transparent 80%
     ),
-    radial-gradient(ellipse at center, transparent 55%, rgb(20 12 4 / 0.45));
+    radial-gradient(ellipse at center, transparent 55%, rgb(var(--brown-5f-rgb) / 0.45));
 }
 .layer[data-focus="left"] .shade {
   --menu-x: 64%;

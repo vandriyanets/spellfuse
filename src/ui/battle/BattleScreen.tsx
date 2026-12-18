@@ -1,3 +1,4 @@
+import { boardOf } from '../../content/db';
 import { Toast } from '../kit';
 import { type Battle, db, useStore } from '../store';
 import { AimArrow } from './aim/AimArrow';
@@ -21,8 +22,8 @@ import { useBattleKeys } from './useBattleKeys';
 export function BattleScreen({ battle }: { battle: Battle }) {
   const controller = useBattleController(battle);
   const { draft, selected, myTurn, me, setDragOver, onDrop } = controller;
-  const toast = useStore((s) => s.toast);
-  const board = db.boards.find((b) => b.id === battle.board) ?? db.boards[0]!;
+  const toast = useStore((state) => state.toast);
+  const board = boardOf(db, battle.board);
   useBattleKeys(myTurn, !!draft, me.hand);
   return (
     <BattleProvider value={controller}>
@@ -31,14 +32,14 @@ export function BattleScreen({ battle }: { battle: Battle }) {
           className={styles.table}
           data-board={board.id}
           data-art={board.art ? '' : undefined}
-          onContextMenu={(e) => {
+          onContextMenu={(event) => {
             if (draft || selected) {
-              e.preventDefault();
+              event.preventDefault();
               useStore.getState().cancelDraft();
             }
           }}
-          onDragOver={(e) => {
-            e.preventDefault();
+          onDragOver={(event) => {
+            event.preventDefault();
             setDragOver(true);
           }}
           onDragLeave={() => setDragOver(false)}

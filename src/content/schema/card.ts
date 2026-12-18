@@ -8,14 +8,19 @@ import {
   RARITIES,
   WEAPON_KEYWORDS,
 } from './constants';
-import { EffectSchema } from './effect';
+import { type Effect, EffectSchema } from './effect';
+
+/** A shorter prompt can't describe a card well enough for the image generator. */
+const MIN_PROMPT_LENGTH = 20;
+/** The most mana a mage can have (rules.json `maxMana`; content.test checks they agree). */
+export const MAX_CARD_COST = 10;
 
 export const ArtSchema = z
   .object({
     image: z
       .string()
       .regex(/^art\/(cards|heroes|tokens|powers|boards|menu|seasons)\/[a-z0-9-]+\.(png|webp|jpg|jpeg)$/),
-    prompt: z.string().min(20),
+    prompt: z.string().min(MIN_PROMPT_LENGTH),
   })
   .strict();
 
@@ -26,7 +31,7 @@ export const CardSchema = z
     element: z.enum(ELEMENTS),
     type: z.enum(CARD_TYPES),
     rarity: z.enum(RARITIES),
-    cost: z.number().int().min(0).max(10),
+    cost: z.number().int().min(0).max(MAX_CARD_COST),
     attack: z.number().int().min(0).optional(),
     health: z.number().int().min(1).optional(),
     /** Weapons only: how many attacks the weapon has before it breaks. */
@@ -52,54 +57,87 @@ export const CardSchema = z
     balance: z.object({ note: z.string() }).strict().optional(),
   })
   .strict()
-  .superRefine((c, ctx) => {
-    if (c.type === 'unit' && (c.attack === undefined || c.health === undefined)) {
-      ctx.addIssue({ code: 'custom', message: `${c.id}: units need attack and health` });
-    }
-    if (c.type === 'weapon') {
-      for (const message of weaponIssues(c)) ctx.addIssue({ code: 'custom', message });
-    } else if (
-      c.type !== 'unit' &&
-      (c.attack !== undefined || c.health !== undefined || c.keywords?.length)
-    ) {
-      ctx.addIssue({ code: 'custom', message: `${c.id}: only units and weapons have stats/keywords` });
-    }
-    if (c.type !== 'weapon' && c.durability !== undefined)
-      ctx.addIssue({ code: 'custom', message: `${c.id}: only weapons have durability` });
-    if (c.type === 'glyph' && !c.glyph)
-      ctx.addIssue({ code: 'custom', message: `${c.id}: glyph needs "glyph.when"` });
-    if (c.type !== 'glyph' && c.glyph)
-      ctx.addIssue({ code: 'custom', message: `${c.id}: only glyphs have "glyph"` });
-    if (c.type === 'unit' && c.effects.some((e) => !e.on)) {
-      ctx.addIssue({ code: 'custom', message: `${c.id}: unit effects need a trigger ("on")` });
-    }
-    if (c.type !== 'unit' && c.effects.some((e) => e.on)) {
-      ctx.addIssue({ code: 'custom', message: `${c.id}: only units have triggered effects` });
-    }
-    for (const list of [c.effects, c.overcharge?.effects ?? []]) {
-      const picks = new Set(
-        list.filter((e) => isPickTarget(e.target)).map((e) => `${e.on ?? ''}:${e.target}`),
-      );
-      if (picks.size > 1) {
-        ctx.addIssue({ code: 'custom', message: `${c.id}: effects may share only one picked target` });
-      }
+  .superRefine((card, ctx) => {
+    for (const message of cardIssues(card)) {
+      ctx.addIssue({ code: 'custom', message });
     }
   });
 export type CardDef = z.infer<typeof CardSchema>;
 
-/** A weapon has Attack and Durability, no Health, and only weapon keywords. */
-function weaponIssues(c: {
+interface CardShape {
   id: string;
+  type: (typeof CARD_TYPES)[number];
   attack?: number;
   health?: number;
   durability?: number;
   keywords?: string[];
-}) {
-  const out: string[] = [];
-  if (c.attack === undefined || c.durability === undefined)
-    out.push(`${c.id}: weapons need attack and durability`);
-  if (c.health !== undefined) out.push(`${c.id}: weapons have durability, not health`);
-  const bad = c.keywords?.filter((k) => !(WEAPON_KEYWORDS as readonly string[]).includes(k)) ?? [];
-  if (bad.length) out.push(`${c.id}: weapons can't have ${bad.join(', ')}`);
-  return out;
+  glyph?: object;
+  effects: Effect[];
+  overcharge?: { effects: Effect[] };
 }
+
+/** A weapon has Attack and Durability, no Health, and only weapon keywords. */
+function weaponIssues(card: CardShape): string[] {
+  const issues: string[] = [];
+  if (card.attack === undefined || card.durability === undefined) {
+    issues.push(`${card.id}: weapons need attack and durability`);
+  }
+  if (card.health !== undefined) {
+    issues.push(`${card.id}: weapons have durability, not health`);
+  }
+  const weaponKeywords: readonly string[] = WEAPON_KEYWORDS;
+  const wrong = card.keywords?.filter((keyword) => !weaponKeywords.includes(keyword)) ?? [];
+  if (wrong.length) {
+    issues.push(`${card.id}: weapons can't have ${wrong.join(', ')}`);
+  }
+  return issues;
+}
+
+/** Only units have Attack/Health and keywords (weapons have their own rules), only weapons Durability. */
+function statIssues(card: CardShape): string[] {
+  if (card.type === 'weapon') {
+    return weaponIssues(card);
+  }
+  const issues: string[] = [];
+  if (card.type === 'unit' && (card.attack === undefined || card.health === undefined)) {
+    issues.push(`${card.id}: units need attack and health`);
+  }
+  const hasStats = card.attack !== undefined || card.health !== undefined || !!card.keywords?.length;
+  if (card.type !== 'unit' && hasStats) {
+    issues.push(`${card.id}: only units and weapons have stats/keywords`);
+  }
+  if (card.durability !== undefined) {
+    issues.push(`${card.id}: only weapons have durability`);
+  }
+  return issues;
+}
+
+/** Glyphs need "glyph.when"; only unit effects have triggers ("on"); one picked target per effect list. */
+function effectIssues(card: CardShape): string[] {
+  const issues: string[] = [];
+  if (card.type === 'glyph' && !card.glyph) {
+    issues.push(`${card.id}: glyph needs "glyph.when"`);
+  }
+  if (card.type !== 'glyph' && card.glyph) {
+    issues.push(`${card.id}: only glyphs have "glyph"`);
+  }
+  if (card.type === 'unit' && card.effects.some((effect) => !effect.on)) {
+    issues.push(`${card.id}: unit effects need a trigger ("on")`);
+  }
+  if (card.type !== 'unit' && card.effects.some((effect) => effect.on)) {
+    issues.push(`${card.id}: only units have triggered effects`);
+  }
+  for (const effects of [card.effects, card.overcharge?.effects ?? []]) {
+    const picks = new Set(
+      effects
+        .filter((effect) => isPickTarget(effect.target))
+        .map((effect) => `${effect.on ?? ''}:${effect.target}`),
+    );
+    if (picks.size > 1) {
+      issues.push(`${card.id}: effects may share only one picked target`);
+    }
+  }
+  return issues;
+}
+
+const cardIssues = (card: CardShape): string[] => [...statIssues(card), ...effectIssues(card)];

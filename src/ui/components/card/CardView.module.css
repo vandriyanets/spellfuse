@@ -1,15 +1,15 @@
 .card {
-  --w: 150px;
-  width: var(--w);
+  --face-w: 150px;
+  width: var(--face-w);
   /* Two squares: the art on top, the description below. */
   aspect-ratio: 1 / 2;
-  font-size: calc(var(--w) * 0.075);
+  font-size: calc(var(--face-w) * 0.075);
   font-family: inherit;
   text-align: inherit;
   position: relative;
-  border-radius: calc(var(--w) * 0.07);
+  border-radius: calc(var(--face-w) * 0.07);
   background: var(--card-bg);
-  color: #3a2a1c;
+  color: var(--brown-17);
   border: 0;
   box-shadow: var(--shadow);
   display: flex;
@@ -31,16 +31,16 @@ button.card:hover {
   translate: 0 -4px;
 }
 .card[data-size="sm"] {
-  --w: 118px;
+  --face-w: 118px;
 }
 .card[data-size="md"] {
-  --w: 160px;
+  --face-w: 160px;
 }
 .card[data-size="lg"] {
-  --w: 228px;
+  --face-w: 228px;
 }
 .card[data-size="xl"] {
-  --w: 280px;
+  --face-w: 280px;
 }
 .card[data-playable] {
   box-shadow:
@@ -66,7 +66,7 @@ button.card:hover {
   width: 100%;
   aspect-ratio: 1;
   flex-shrink: 0;
-  border-bottom: calc(var(--w) * 0.02) solid var(--el);
+  border-bottom: calc(var(--face-w) * 0.02) solid var(--el);
   /* Only trims the ragged paint edge; see CardArt.module.css. */
   --art-zoom: 1.05;
 }
@@ -74,7 +74,7 @@ button.card:hover {
   position: absolute;
   top: 3%;
   left: 4%;
-  z-index: 2;
+  z-index: var(--z-lift-2);
   width: 1.9em;
   height: 1.9em;
   border-radius: 50%;
@@ -83,23 +83,23 @@ button.card:hover {
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.25em;
-  color: #fff;
-  background: radial-gradient(circle at 35% 30%, #7fb0e8, var(--mana) 70%);
+  color: var(--white);
+  background: radial-gradient(circle at 35% 30%, var(--sky-70), var(--mana) 70%);
   border: 2px solid var(--cream);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  box-shadow: 0 1px 3px rgb(var(--black-rgb) / 0.4);
 }
 .cost[data-delta="up"] {
-  background: radial-gradient(circle at 35% 30%, #f0a07a, #b2463a 70%);
+  background: radial-gradient(circle at 35% 30%, var(--orange-71-vivid), var(--bad) 70%);
 }
 .cost[data-delta="down"] {
-  background: radial-gradient(circle at 35% 30%, #a9e08f, #4f7f3a 70%);
+  background: radial-gradient(circle at 35% 30%, var(--green-72), var(--good) 70%);
 }
 /* Keyword bubbles down the art's right edge, the same ones the unit wears on the board. */
 .keywords {
   position: absolute;
   top: 3%;
   right: 4%;
-  z-index: 2;
+  z-index: var(--z-lift-2);
   display: flex;
   flex-direction: column;
   gap: 0.25em;
@@ -126,6 +126,6 @@ button.card:hover {
 }
 @media (max-width: 700px) {
   .card[data-size="sm"] {
-    --w: 86px;
+    --face-w: 86px;
   }
 }

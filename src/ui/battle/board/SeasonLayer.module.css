@@ -8,7 +8,7 @@
   pointer-events: none;
 }
 .layer {
-  z-index: -1;
+  z-index: var(--z-under);
   overflow: hidden;
 }
 .weather {
@@ -20,21 +20,21 @@
   background: radial-gradient(ellipse at center, transparent 35%, var(--tint) 100%);
 }
 .season[data-season="spring"] {
-  --tint: rgb(255 170 205 / 0.55);
+  --tint: rgb(var(--rose-83-vivid-rgb) / 0.55);
 }
 .season[data-season="summer"] {
-  --tint: rgb(255 196 70 / 0.6);
+  --tint: rgb(var(--gold-64-rgb) / 0.6);
 }
 .season[data-season="autumn"] {
-  --tint: rgb(214 96 30 / 0.6);
+  --tint: rgb(var(--orange-48-rgb) / 0.6);
 }
 .season[data-season="winter"] {
-  --tint: rgb(150 200 255 / 0.65);
+  --tint: rgb(var(--sky-79c-rgb) / 0.65);
 }
 /* Winter also frosts the corners. */
 .season[data-season="winter"] .tint::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(235 245 255 / 0.22) 100%);
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(var(--sky-96-rgb) / 0.22) 100%);
 }

@@ -1,8 +1,8 @@
 .hero {
   /* Portrait size; the Health, Armor and weapon badges are placed relative to it. */
-  --portrait: calc(124px * var(--hk));
+  --portrait: calc(124px * var(--hero-view-scale));
   /* The row's hero size factor (Rows.module.css); 1 anywhere else. */
-  --hk: var(--hero-k, 1);
+  --hero-view-scale: var(--hero-scale, 1);
   position: relative;
   display: flex;
   align-items: center;
@@ -66,13 +66,13 @@
   scale: 1.06;
 }
 .hero[data-aimed] .portrait {
-  --lock: #ff5a43;
+  --lock: var(--red-63);
   box-shadow:
     0 0 0 5px var(--lock),
     0 0 26px 8px var(--lock);
 }
 .hero[data-aimed="cast"] .portrait {
-  --lock: #5fd0ff;
+  --lock: var(--sky-69-vivid);
 }
 .hero[data-lunge] .frame {
   animation: lunge 0.35s ease;
@@ -94,42 +94,42 @@
   position: absolute;
   bottom: -4px;
   left: calc(var(--portrait) * 0.7);
-  min-width: calc(40px * var(--hk));
-  height: calc(40px * var(--hk));
-  padding: 0 calc(7px * var(--hk));
-  border-radius: calc(20px * var(--hk));
+  min-width: calc(40px * var(--hero-view-scale));
+  height: calc(40px * var(--hero-view-scale));
+  padding: 0 calc(7px * var(--hero-view-scale));
+  border-radius: calc(20px * var(--hero-view-scale));
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 35% 30%, #f08a7c, #b2463a 70%);
-  color: #fff;
+  background: radial-gradient(circle at 35% 30%, var(--red-71-soft), var(--bad) 70%);
+  color: var(--white);
   font-family: var(--serif);
   font-weight: 700;
-  font-size: calc(1.3rem * var(--hk));
+  font-size: calc(1.3rem * var(--hero-view-scale));
   border: 2px solid var(--cream);
-  z-index: 2;
+  z-index: var(--z-lift-2);
 }
 .armor {
   position: absolute;
   top: -4px;
   left: calc(var(--portrait) * 0.7);
-  min-width: calc(32px * var(--hk));
-  height: calc(32px * var(--hk));
-  padding: 0 calc(6px * var(--hk));
-  border-radius: calc(9px * var(--hk));
-  font-size: calc(1rem * var(--hk));
+  min-width: calc(32px * var(--hero-view-scale));
+  height: calc(32px * var(--hero-view-scale));
+  padding: 0 calc(6px * var(--hero-view-scale));
+  border-radius: calc(9px * var(--hero-view-scale));
+  font-size: calc(1rem * var(--hero-view-scale));
   display: grid;
   grid-auto-flow: column;
   place-items: center;
-  background: #8b8f96;
-  color: #fff;
+  background: var(--grey-57);
+  color: var(--white);
   font-weight: 800;
   border: 2px solid var(--cream);
-  z-index: 2;
-  animation: sf-pop 0.35s ease-out;
+  z-index: var(--z-lift-2);
+  animation: var(--anim-pop) 0.35s ease-out;
 }
 .meta {
   color: var(--on-dark);
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+  text-shadow: 0 1px 2px rgb(var(--black-rgb) / 0.6);
   margin-left: 18px;
 }
 .name {
@@ -142,16 +142,16 @@
 }
 @media (max-width: 700px) {
   .hero {
-    --portrait: calc(80px * var(--hk));
+    --portrait: calc(80px * var(--hero-view-scale));
   }
   .hp {
-    min-width: calc(32px * var(--hk));
-    height: calc(32px * var(--hk));
-    font-size: calc(1.05rem * var(--hk));
+    min-width: calc(32px * var(--hero-view-scale));
+    height: calc(32px * var(--hero-view-scale));
+    font-size: calc(1.05rem * var(--hero-view-scale));
   }
   .armor {
-    min-width: calc(26px * var(--hk));
-    height: calc(26px * var(--hk));
+    min-width: calc(26px * var(--hero-view-scale));
+    height: calc(26px * var(--hero-view-scale));
   }
   .meta {
     margin-left: 12px;

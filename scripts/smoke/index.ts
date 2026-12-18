@@ -7,24 +7,23 @@
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
-import { mechanics, playMatch, tour } from './flows';
+import { CHROME_PATH } from '../lib/chrome';
+import { playMatch, tour } from './flows';
+import { mechanics } from './mechanics';
 import { makeSession } from './session';
 
 const out = process.argv[2] ?? 'reports/screens';
 mkdirSync(out, { recursive: true });
-const CHROME =
-  process.env.CHROME_PATH ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
 
 const server = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'silent' });
-const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors: string[] = [];
-page.on('pageerror', (e) => errors.push(String(e)));
-page.on('console', (m) => {
-  if (m.type() === 'error' && !m.text().includes('Failed to load resource')) errors.push(m.text());
+page.on('pageerror', (error) => errors.push(String(error)));
+page.on('console', (message) => {
+  if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
+    errors.push(message.text());
+  }
 });
 
 try {
@@ -34,7 +33,7 @@ try {
   await tour(session);
 } finally {
   await browser.close();
-  await new Promise<void>((r) => server.httpServer.close(() => r()));
+  await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
 }
 if (errors.length) {
   console.error(`Console errors:\n${errors.join('\n')}`);

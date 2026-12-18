@@ -115,7 +115,7 @@ Below 700px the altar collapses to its core orb (no list). Tapping it opens the 
 Where the build differs from the plan above, or adds to it:
 
 - **Altar timing:** the Altar also empties when its owner's turn ends, so it never looks
-  charged during the opponent's turn. During the opponent's turn the orb shows *their* Altar,
+  charged during the opponent's turn. During the opponent's turn the orb shows _their_ Altar,
   because the AI fuses through it too.
 - **Counters:** a countered plain cast doesn't charge the Altar. A countered fused cast still
   uses up the turn's fusion, and its Reaction doesn't fire.

@@ -1,29 +1,37 @@
 import type { ContentDB } from '../content/db';
 import type { DeckDef } from '../content/schema';
 import { hashSeed } from '../engine/rng';
-import type { PlayerId } from '../engine/types';
+import { alternatingPlayer } from '../engine/types';
+import { gameConfig } from './modes';
 import { runGame } from './runGame';
+import type { Entry } from './stats';
+
+const entryOf = (deck: DeckDef): Entry => ({ ...deck, label: deck.name });
+
+export interface WinRateOptions {
+  games: number;
+  /** Seeds a different series of games. */
+  salt: number;
+}
 
 /** Win rate of `deck` (always seat 0, alternating who goes first) against each of `others`. */
-export function winRate(db: ContentDB, deck: DeckDef, others: DeckDef[], games: number, salt: number) {
+export function winRate(
+  db: ContentDB,
+  deck: DeckDef,
+  others: DeckDef[],
+  { games, salt }: WinRateOptions,
+): number {
   let wins = 0;
   let total = 0;
-  others.forEach((o, oi) => {
-    for (let g = 0; g < games; g++) {
-      const r = runGame(
-        db,
-        {
-          seed: hashSeed(salt, oi, g),
-          firstPlayer: (g % 2) as PlayerId,
-          players: [
-            { heroId: deck.hero, secondary: deck.secondary, deck: deck.cards },
-            { heroId: o.hero, secondary: o.secondary, deck: o.cards },
-          ],
-        },
-        [{ difficulty: 'normal' }, { difficulty: 'normal' }],
-      );
+  others.forEach((opponent, opponentIndex) => {
+    for (let game = 0; game < games; game++) {
+      const seating = { seed: hashSeed(salt, opponentIndex, game), firstPlayer: alternatingPlayer(game) };
+      const config = gameConfig(seating, entryOf(deck), entryOf(opponent));
+      const result = runGame(db, config, [{ difficulty: 'normal' }, { difficulty: 'normal' }]);
       total++;
-      if (r.state.winner === 0) wins++;
+      if (result.state.winner === 0) {
+        wins++;
+      }
     }
   });
   return wins / total;

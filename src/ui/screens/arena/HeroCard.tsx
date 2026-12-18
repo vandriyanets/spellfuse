@@ -28,9 +28,14 @@ export function HeroCard({
           size="hero"
         />
         <div className={styles.elements}>
-          {[hero.element, secondary].map((el) => (
-            <span key={el} className={styles.gem} data-el={el} title={t(`rules:element.${el}`)}>
-              <ElementIcon element={el} size="1.1em" />
+          {[hero.element, secondary].map((element) => (
+            <span
+              key={element}
+              className={styles.gem}
+              data-element={element}
+              title={t(`rules:element.${element}`)}
+            >
+              <ElementIcon element={element} size="1.1em" />
             </span>
           ))}
         </div>

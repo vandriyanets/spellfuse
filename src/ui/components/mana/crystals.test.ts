@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { manaCrystals } from './crystals';
 
-const states = (...args: Parameters<typeof manaCrystals>) => manaCrystals(...args).map((c) => c.state);
+const states = (...args: Parameters<typeof manaCrystals>) =>
+  manaCrystals(...args).map((crystal) => crystal.state);
 const base = { mana: 3, maxMana: 5, locked: 0, lockNext: 0 };
 
 describe('manaCrystals', () => {
@@ -29,7 +30,7 @@ describe('manaCrystals', () => {
   });
 
   it('warns about next turn locks on the crystals that will be locked', () => {
-    const warn = manaCrystals({ ...base, lockNext: 2 }, 8).map((c) => c.warn);
+    const warn = manaCrystals({ ...base, lockNext: 2 }, 8).map((crystal) => crystal.warn);
     // Next turn the max is 6, so crystals 5 and 6 (indices 4, 5) get locked.
     expect(warn).toEqual([false, false, false, false, true, true, false, false]);
   });

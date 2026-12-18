@@ -5,7 +5,7 @@ import type { PlayerId, TargetRef, Unit } from './types';
 
 export function makeUnit(ctx: Ctx, def: CardDef, owner: PlayerId): Unit {
   return {
-    uid: ctx.s.nextUid++,
+    uid: ctx.state.nextUid++,
     cardId: def.id,
     owner,
     attack: def.attack ?? 0,
@@ -20,92 +20,120 @@ export function makeUnit(ctx: Ctx, def: CardDef, owner: PlayerId): Unit {
     frozen: false,
     frozenTurn: 0,
     attacksLeft: 1,
-    summonedTurn: ctx.s.turn,
+    summonedTurn: ctx.state.turn,
     mods: [],
   };
 }
 
-export function dealDamage(ctx: Ctx, t: TargetRef, amount: number, sourceUnit?: Unit): number {
-  if (amount <= 0) return 0;
-  if (t.kind === 'hero') {
-    const p = ctx.s.players[t.player];
-    const absorbed = Math.min(p.armor, amount);
-    p.armor -= absorbed;
-    p.health -= amount - absorbed;
-  } else {
-    const f = findUnit(ctx.s, t.uid);
-    if (!f) return 0;
-    if (has(f.unit, 'barrier')) {
-      f.unit.keywords = f.unit.keywords.filter((k) => k !== 'barrier');
-      ctx.ev.push({ t: 'barrier', unit: f.unit.uid });
-      return 0;
-    }
-    f.unit.health -= amount;
+/** Damage a hero (armor absorbs it first) or a unit (a Barrier absorbs one hit). Returns the damage dealt. */
+function applyDamage(ctx: Ctx, target: TargetRef, amount: number): number {
+  if (target.kind === 'hero') {
+    const player = ctx.state.players[target.player];
+    const absorbed = Math.min(player.armor, amount);
+    player.armor -= absorbed;
+    player.health -= amount - absorbed;
+    return amount;
   }
-  ctx.ev.push({ t: 'damage', target: t, amount });
-  if (sourceUnit && has(sourceUnit, 'lifebond')) heal(ctx, heroRef(sourceUnit.owner), amount);
-  if (t.kind === 'unit' && sourceUnit && has(sourceUnit, 'web')) {
-    const hit = findUnit(ctx.s, t.uid)?.unit;
-    if (hit && !hit.frozen) freezeUnit(ctx, hit);
+  const unit = findUnit(ctx.state, target.uid)?.unit;
+  if (!unit) {
+    return 0;
+  }
+  if (has(unit, 'barrier')) {
+    unit.keywords = unit.keywords.filter((keyword) => keyword !== 'barrier');
+    ctx.events.push({ type: 'barrier', unit: unit.uid });
+    return 0;
+  }
+  unit.health -= amount;
+  return amount;
+}
+
+export function dealDamage(ctx: Ctx, target: TargetRef, amount: number, sourceUnit?: Unit): number {
+  if (amount <= 0 || applyDamage(ctx, target, amount) === 0) {
+    return 0;
+  }
+  ctx.events.push({ type: 'damage', target, amount });
+  if (sourceUnit && has(sourceUnit, 'lifebond')) {
+    heal(ctx, heroRef(sourceUnit.owner), amount);
+  }
+  if (target.kind === 'unit' && sourceUnit && has(sourceUnit, 'web')) {
+    const hit = findUnit(ctx.state, target.uid)?.unit;
+    if (hit && !hit.frozen) {
+      freezeUnit(ctx, hit);
+    }
   }
   return amount;
 }
 
-export function freezeUnit(ctx: Ctx, u: Unit) {
-  u.frozen = true;
-  u.frozenTurn = ctx.s.turn;
-  ctx.ev.push({ t: 'freeze', unit: u.uid });
+export function freezeUnit(ctx: Ctx, unit: Unit): void {
+  unit.frozen = true;
+  unit.frozenTurn = ctx.state.turn;
+  ctx.events.push({ type: 'freeze', unit: unit.uid });
 }
 
-export function heal(ctx: Ctx, t: TargetRef, amount: number) {
-  if (amount <= 0) return;
-  const obj = t.kind === 'hero' ? ctx.s.players[t.player] : findUnit(ctx.s, t.uid)?.unit;
-  if (!obj || obj.health <= 0) return;
-  const before = obj.health;
-  obj.health = Math.min(obj.maxHealth, obj.health + amount);
-  if (obj.health > before) ctx.ev.push({ t: 'heal', target: t, amount: obj.health - before });
-}
-
-export function drawCards(ctx: Ctx, pid: PlayerId, n: number) {
-  const p = ctx.s.players[pid];
-  for (let i = 0; i < n; i++) {
-    const c = p.deck.shift();
-    if (!c) {
-      p.fatigue++;
-      ctx.ev.push({ t: 'fatigue', player: pid, amount: p.fatigue });
-      dealDamage(ctx, heroRef(pid), p.fatigue);
-      continue;
-    }
-    if (p.hand.length >= ctx.db.rules.handLimit) {
-      p.graveyard.push(c.cardId);
-      ctx.ev.push({ t: 'burn', player: pid, cardId: c.cardId });
-      continue;
-    }
-    p.hand.push(c);
-    ctx.ev.push({ t: 'draw', player: pid, cardId: c.cardId });
-  }
-}
-
-export function addCardToHand(ctx: Ctx, pid: PlayerId, cardId: string, echo = false) {
-  const p = ctx.s.players[pid];
-  if (p.hand.length >= ctx.db.rules.handLimit) {
-    ctx.ev.push({ t: 'burn', player: pid, cardId });
+export function heal(ctx: Ctx, target: TargetRef, amount: number): void {
+  if (amount <= 0) {
     return;
   }
-  p.hand.push({ uid: ctx.s.nextUid++, cardId, ...(echo ? { echo: true } : {}) });
-  ctx.ev.push(echo ? { t: 'echo', player: pid, cardId } : { t: 'draw', player: pid, cardId });
+  const healed =
+    target.kind === 'hero' ? ctx.state.players[target.player] : findUnit(ctx.state, target.uid)?.unit;
+  if (!healed || healed.health <= 0) {
+    return;
+  }
+  const before = healed.health;
+  healed.health = Math.min(healed.maxHealth, healed.health + amount);
+  if (healed.health > before) {
+    ctx.events.push({ type: 'heal', target, amount: healed.health - before });
+  }
 }
 
-export function summon(ctx: Ctx, pid: PlayerId, tokenId: string, src: Source) {
-  const p = ctx.s.players[pid];
-  if (p.board.length >= ctx.db.rules.boardSize) return;
+export function drawCards(ctx: Ctx, pid: PlayerId, count: number): void {
+  const player = ctx.state.players[pid];
+  for (let drawn = 0; drawn < count; drawn++) {
+    const card = player.deck.shift();
+    if (!card) {
+      player.fatigue++;
+      ctx.events.push({ type: 'fatigue', player: pid, amount: player.fatigue });
+      dealDamage(ctx, heroRef(pid), player.fatigue);
+    } else if (player.hand.length >= ctx.db.rules.handLimit) {
+      player.graveyard.push(card.cardId);
+      ctx.events.push({ type: 'burn', player: pid, cardId: card.cardId });
+    } else {
+      player.hand.push(card);
+      ctx.events.push({ type: 'draw', player: pid, cardId: card.cardId });
+    }
+  }
+}
+
+export interface AddToHandOptions {
+  /** An Echo copy: costs more and vanishes at the end of the turn. */
+  echo?: boolean;
+}
+
+export function addCardToHand(ctx: Ctx, pid: PlayerId, cardId: string, options: AddToHandOptions = {}): void {
+  const player = ctx.state.players[pid];
+  if (player.hand.length >= ctx.db.rules.handLimit) {
+    ctx.events.push({ type: 'burn', player: pid, cardId });
+    return;
+  }
+  const echo = !!options.echo;
+  player.hand.push({ uid: ctx.state.nextUid++, cardId, ...(echo ? { echo: true } : {}) });
+  ctx.events.push(echo ? { type: 'echo', player: pid, cardId } : { type: 'draw', player: pid, cardId });
+}
+
+export function summon(ctx: Ctx, pid: PlayerId, tokenId: string, source: Source): void {
+  const player = ctx.state.players[pid];
   const def = cardDef(ctx, tokenId);
-  if (!def) return;
-  const u = makeUnit(ctx, def, pid);
-  const at = findUnit(ctx.s, src.unitUid);
-  let index = p.board.length;
-  if (at && at.player === pid) index = at.index + 1;
-  else if (src.unitIndex !== undefined) index = Math.min(src.unitIndex, p.board.length);
-  p.board.splice(index, 0, u);
-  ctx.ev.push({ t: 'summon', player: pid, unit: u.uid, cardId: u.cardId });
+  if (player.board.length >= ctx.db.rules.boardSize || !def) {
+    return;
+  }
+  const unit = makeUnit(ctx, def, pid);
+  const beside = findUnit(ctx.state, source.unitUid);
+  let index = player.board.length;
+  if (beside && beside.player === pid) {
+    index = beside.index + 1;
+  } else if (source.unitIndex !== undefined) {
+    index = Math.min(source.unitIndex, player.board.length);
+  }
+  player.board.splice(index, 0, unit);
+  ctx.events.push({ type: 'summon', player: pid, unit: unit.uid, cardId: unit.cardId });
 }

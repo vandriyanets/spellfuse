@@ -1,0 +1,21 @@
+/* The mana gem at the end of an action rune: the action's cost (struck-through base cost when changed). */
+.gem {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 26px;
+  height: 26px;
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 13px;
+  background: radial-gradient(circle at 35% 30%, var(--sky-74-soft), var(--mana) 70%);
+  box-shadow: inset 0 -2px 3px rgb(var(--black-rgb) / 0.3);
+  font-size: 14px;
+  font-weight: 800;
+}
+.gem s {
+  font-size: 11px;
+  opacity: 0.7;
+}

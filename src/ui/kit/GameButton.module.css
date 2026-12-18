@@ -25,7 +25,7 @@
   transform: translateY(1px) scale(0.98);
 }
 .btn:focus-visible {
-  outline: 3px solid #fff1c9;
+  outline: 3px solid var(--cream-89b);
   outline-offset: 3px;
 }
 .btn:disabled {
@@ -38,20 +38,20 @@
 
 /* Polished gold with a light sweeping across it now and then. */
 .btn[data-tone="gold"] {
-  color: #3a2410;
-  background: linear-gradient(#ffe7a8, #e4b24f 48%, #b7802b);
-  border: 2px solid #fff1c9;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.5);
+  color: var(--brown-15-vivid);
+  background: linear-gradient(var(--gold-83), var(--gold-60) 48%, var(--orange-44c));
+  border: 2px solid var(--cream-89b);
+  text-shadow: 0 1px 0 rgb(var(--white-rgb) / 0.5);
   box-shadow:
-    0 0 0 3px rgb(110 64 18 / 0.6),
-    0 10px 26px rgb(0 0 0 / 0.45),
-    0 0 30px rgb(255 200 90 / 0.45);
+    0 0 0 3px rgb(var(--brown-25-vivid-rgb) / 0.6),
+    0 10px 26px rgb(var(--black-rgb) / 0.45),
+    0 0 30px rgb(var(--gold-68b-rgb) / 0.45);
 }
 .btn[data-tone="gold"]::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  background: linear-gradient(105deg, transparent 35%, rgb(var(--white-rgb) / 0.55) 50%, transparent 65%);
   translate: -120% 0;
   animation: sweep 3.6s 1s ease-in-out infinite;
   pointer-events: none;
@@ -70,12 +70,12 @@
   color: var(--on-dark);
   font-size: 1rem;
   padding: 0.55em 1.4em;
-  background: rgb(255 255 255 / 0.08);
-  border: 2px solid rgb(255 255 255 / 0.28);
+  background: rgb(var(--white-rgb) / 0.08);
+  border: 2px solid rgb(var(--white-rgb) / 0.28);
   backdrop-filter: blur(4px);
 }
 .btn[data-tone="glass"]:hover:not(:disabled) {
-  border-color: #f3d58a;
+  border-color: var(--gold-75);
 }
 
 @media (prefers-reduced-motion: reduce) {

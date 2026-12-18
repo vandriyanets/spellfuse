@@ -15,7 +15,9 @@ export function WeaponBadge({
 }) {
   const { t } = useTranslation();
   const def = db.cards.get(weapon.cardId);
-  if (!def) return null;
+  if (!def) {
+    return null;
+  }
   const label = t('battle.weapon', { name: def.name, attack: weapon.attack, durability: weapon.durability });
   return (
     <div

@@ -12,5 +12,5 @@
 }
 .chip[data-tone="bad"] {
   background: var(--bad);
-  color: #fff;
+  color: var(--white);
 }

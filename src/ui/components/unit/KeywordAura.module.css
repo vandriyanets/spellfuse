@@ -5,7 +5,7 @@
 .auras {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--z-under);
   pointer-events: none;
 }
 .auras > * {
@@ -46,7 +46,12 @@
   width: 70%;
   height: 34%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(214 196 255 / 0.95), rgb(150 120 230 / 0.5) 60%, transparent);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--indigo-88-rgb) / 0.95),
+    rgb(var(--indigo-69-rgb) / 0.5) 60%,
+    transparent
+  );
   filter: blur(0.35em);
   animation: mist 6s ease-in-out infinite alternate;
 }
@@ -86,8 +91,8 @@
   width: 180%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: repeating-conic-gradient(rgb(255 214 120 / 0.75) 0deg 7deg, transparent 7deg 20deg);
-  mask: radial-gradient(closest-side, #000 35%, transparent 100%);
+  background: repeating-conic-gradient(rgb(var(--gold-74c-rgb) / 0.75) 0deg 7deg, transparent 7deg 20deg);
+  mask: radial-gradient(closest-side, var(--black) 35%, transparent 100%);
   animation: turn 40s linear infinite;
 }
 /* Attunement: arcane sparks circling the unit. */
@@ -104,8 +109,8 @@
   width: 0.7em;
   height: 0.7em;
   border-radius: 50%;
-  background: #f1dcff;
-  box-shadow: 0 0 0.6em 0.25em #a35ee8;
+  background: var(--violet-93);
+  box-shadow: 0 0 0.6em 0.25em var(--violet-64);
 }
 .orbit span:nth-child(1) {
   left: calc(50% - 0.35em);

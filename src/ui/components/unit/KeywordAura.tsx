@@ -11,7 +11,7 @@ import { CornerWeb, SilkWrap } from './silkShapes';
  * around the edges; see KeywordOverlay for what is drawn over the card.
  */
 export function KeywordAura({ unit, ready, enemy }: { unit: Unit; ready?: boolean; enemy?: boolean }) {
-  const has = (k: Unit['keywords'][number]) => unit.keywords.includes(k);
+  const has = (keyword: Unit['keywords'][number]) => unit.keywords.includes(keyword);
   return (
     <div className={styles.auras} data-enemy={flag(enemy)} aria-hidden>
       {unit.ascended && <div className={styles.rays} />}
@@ -42,7 +42,9 @@ export function KeywordOverlay({ unit, enemy }: { unit: Unit; enemy?: boolean })
   const swift = unit.keywords.includes('swift');
   const ranged = unit.keywords.includes('ranged');
   const web = unit.keywords.includes('web');
-  if (!swift && !ranged && !web) return null;
+  if (!swift && !ranged && !web) {
+    return null;
+  }
   return (
     <div className={styles.front} data-enemy={flag(enemy)} aria-hidden>
       {swift && <WindStreaks />}

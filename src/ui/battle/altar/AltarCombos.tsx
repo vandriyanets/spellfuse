@@ -24,11 +24,12 @@ export function AltarCombos({ charge, onClose }: { charge: Charge; onClose: () =
   // Don't leave hand cards lit when the list closes under the pointer.
   useEffect(() => () => setAltarHover(null), [setAltarHover]);
   const combos = altarCombos(game, charge.element);
-  const ready = combos.filter((c) => c.ready.length);
-  const rest = combos.filter((c) => !c.ready.length);
-  const name = (c: AltarCombo) => c.reaction?.name ?? t('altar.prism');
-  const text = (c: AltarCombo) => (c.reaction ? reactionText(db, c.reaction) : t('altar.prismText'));
-  const point = (c: AltarCombo | null) => setAltarHover(c ? c.key : null);
+  const ready = combos.filter((combo) => combo.ready.length);
+  const rest = combos.filter((combo) => !combo.ready.length);
+  const name = (altarCombo: AltarCombo) => altarCombo.reaction?.name ?? t('altar.prism');
+  const text = (altarCombo: AltarCombo) =>
+    altarCombo.reaction ? reactionText(db, altarCombo.reaction) : t('altar.prismText');
+  const point = (combo: AltarCombo | null) => setAltarHover(combo ? combo.key : null);
   return (
     <motion.section
       className={styles.panel}
@@ -56,17 +57,17 @@ export function AltarCombos({ charge, onClose }: { charge: Charge; onClose: () =
           <X aria-hidden />
         </button>
       </header>
-      <p className={styles.lead}>{t('altar.lead', { n: db.rules.fusionDiscount })}</p>
+      <p className={styles.lead}>{t('altar.lead', { value: db.rules.fusionDiscount })}</p>
       {ready.length ? (
         <ul className={styles.ready} data-stagger>
-          {ready.map((c) => (
+          {ready.map((combo) => (
             <ComboRow
-              key={c.key}
-              combo={c}
+              key={combo.key}
+              combo={combo}
               altar={charge.element}
-              name={name(c)}
-              text={text(c)}
-              onPoint={(on) => point(on ? c : null)}
+              name={name(combo)}
+              text={text(combo)}
+              onPoint={(pointing) => point(pointing ? combo : null)}
             />
           ))}
         </ul>

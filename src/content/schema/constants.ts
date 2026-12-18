@@ -22,6 +22,8 @@ export const KEYWORDS = [
 ] as const;
 /** The unit a Cocoon turns into. */
 export const SPIDERLING = 'token-spiderling';
+/** `addToHand` token meaning "the card that set off this glyph". */
+export const TRIGGER_CARD = 'trigger-card';
 export const RARITIES = ['common', 'rare', 'epic', 'legendary'] as const;
 export const CARD_TYPES = ['unit', 'spell', 'glyph', 'weapon'] as const;
 /** Keywords a weapon may carry. */
@@ -105,5 +107,10 @@ export type AutoTarget = (typeof AUTO_TARGETS)[number];
 export type TargetSpec = PickTarget | AutoTarget;
 export type EffectAction = (typeof ACTIONS)[number];
 
-export const isPickTarget = (t: TargetSpec | undefined): t is PickTarget =>
-  !!t && (PICK_TARGETS as readonly string[]).includes(t);
+const PICK_TARGET_SET: ReadonlySet<string> = new Set(PICK_TARGETS);
+const ELEMENT_SET: ReadonlySet<string> = new Set(ELEMENTS);
+
+export const isPickTarget = (target: TargetSpec | undefined): target is PickTarget =>
+  !!target && PICK_TARGET_SET.has(target);
+
+export const isElement = (value: string): value is Element => ELEMENT_SET.has(value);

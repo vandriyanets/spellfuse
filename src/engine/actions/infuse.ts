@@ -1,52 +1,83 @@
-import type { ReactionDef } from '../../content/schema';
+import type { Element, ReactionDef } from '../../content/schema';
 import { handCard, removeFromHand, validatePick } from '../actions/common';
 import { type Ctx, fail } from '../context';
 import { runEffects } from '../effects';
 import { reactionFor, reactionKeyFor } from '../queries/costs';
 import { alive, findUnit } from '../queries/refs';
 import { cleanup } from '../resolution';
-import type { Action, TargetRef } from '../types';
+import type { Action, PlayerId, TargetRef, Unit } from '../types';
 import { addKeyword } from '../unitOps';
 
-export function doInfuse(ctx: Ctx, act: Extract<Action, { type: 'infuse' }>) {
-  const s = ctx.s;
-  const db = ctx.db;
-  const pid = s.active;
-  const p = s.players[pid];
-  const { inst, def } = handCard(ctx, p, act.uid);
-  if (def.type === 'unit' || def.type === 'weapon') fail('Only spells and glyphs can be infused');
-  if (p.mana < db.rules.infusionCost) fail('Not enough mana');
-  const f = findUnit(s, act.unit);
-  if (!f || f.player !== pid || !alive(f.unit)) fail('Choose one of your units');
-  const u = f!.unit;
-  if (u.infusions.length >= db.rules.maxInfusions) fail('That unit cannot hold more infusions');
-  let reaction: ReactionDef | null = null;
-  let tR: TargetRef | undefined;
-  const ascends = !u.ascended && u.infusions.length === 1;
-  if (ascends) {
-    reaction =
-      reactionFor(db, reactionKeyFor(u.infusions[0]!, def.element), act.prism) ??
-      fail('Choose a Prism reaction');
-    tR = validatePick(ctx, pid, reaction.effects, act.reactionTarget, 'reaction', false);
+type InfuseAction = Extract<Action, { type: 'infuse' }>;
+
+interface Ascension {
+  reaction: ReactionDef;
+  target: TargetRef | undefined;
+}
+
+function ownUnit(ctx: Ctx, pid: PlayerId, uid: number): Unit {
+  const found = findUnit(ctx.state, uid);
+  if (!found || found.player !== pid || !alive(found.unit)) {
+    return fail('chooseOwnUnit');
   }
-  p.mana -= db.rules.infusionCost;
-  removeFromHand(p, inst.uid);
-  p.graveyard.push(def.id);
+  return found.unit;
+}
+
+/** A unit's second, different infusion makes it Ascend: the two elements' Reaction fires. */
+function ascensionFor(ctx: Ctx, unit: Unit, action: InfuseAction, element: Element): Ascension | null {
+  const firstInfusion = unit.infusions[0];
+  if (unit.ascended || unit.infusions.length !== 1 || !firstInfusion) {
+    return null;
+  }
+  const key = reactionKeyFor(firstInfusion, element);
+  const reaction = reactionFor(ctx.db, key, action.prism) ?? fail('choosePrism');
+  const target = validatePick(ctx, {
+    pid: unit.owner,
+    effects: reaction.effects,
+    target: action.reactionTarget,
+    kind: 'reaction',
+    required: false,
+  });
+  return { reaction, target };
+}
+
+export function doInfuse(ctx: Ctx, action: InfuseAction): void {
+  const { state, db } = ctx;
+  const pid = state.active;
+  const player = state.players[pid];
+  const { inst, def } = handCard(ctx, player, action.uid);
+  if (def.type === 'unit' || def.type === 'weapon') {
+    fail('onlySpellsInfuse');
+  }
+  if (player.mana < db.rules.infusionCost) {
+    fail('notEnoughMana');
+  }
+  const unit = ownUnit(ctx, pid, action.unit);
+  if (unit.infusions.length >= db.rules.maxInfusions) {
+    fail('infusionsFull');
+  }
+  const ascension = ascensionFor(ctx, unit, action, def.element);
+  player.mana -= db.rules.infusionCost;
+  removeFromHand(player, inst.uid);
+  player.graveyard.push(def.id);
   const trait = db.elements.elements[def.element].infusion;
-  u.attack += trait.attack;
-  u.maxHealth += trait.health;
-  u.health += trait.health;
-  for (const k of trait.keywords) addKeyword(u, k);
-  u.attunement += trait.attunement;
-  u.infusions.push(def.element);
-  p.stats.infusions++;
-  ctx.ev.push({ t: 'infuse', player: pid, cardId: def.id, unit: u.uid, element: def.element });
-  if (ascends && reaction) {
-    u.ascended = true;
-    p.stats.ascensions++;
-    p.stats.reactions.push(reaction.id);
-    ctx.ev.push({ t: 'ascend', player: pid, unit: u.uid, reaction: reaction.id });
-    runEffects(ctx, reaction.effects, { kind: 'reaction', player: pid, unitUid: u.uid }, tR);
+  unit.attack += trait.attack;
+  unit.maxHealth += trait.health;
+  unit.health += trait.health;
+  for (const keyword of trait.keywords) {
+    addKeyword(unit, keyword);
+  }
+  unit.attunement += trait.attunement;
+  unit.infusions.push(def.element);
+  player.stats.infusions++;
+  ctx.events.push({ type: 'infuse', player: pid, cardId: def.id, unit: unit.uid, element: def.element });
+  if (ascension) {
+    unit.ascended = true;
+    player.stats.ascensions++;
+    player.stats.reactions.push(ascension.reaction.id);
+    ctx.events.push({ type: 'ascend', player: pid, unit: unit.uid, reaction: ascension.reaction.id });
+    const source = { kind: 'reaction', player: pid, unitUid: unit.uid } as const;
+    runEffects(ctx, ascension.reaction.effects, source, ascension.target);
   }
   cleanup(ctx);
 }

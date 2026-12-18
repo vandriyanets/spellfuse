@@ -1,19 +1,19 @@
 /*
- * The hand: full-size card faces (as big as draft cards) drawn at --s scale in a fan,
+ * The hand: full-size card faces (as big as draft cards) drawn at --hand-scale scale in a fan,
  * peeking up from the bottom edge (art and name show). Hovered / focused / selected cards
  * grow to full size, anchored to the bottom edge.
- * Set by Hand.tsx: --n (cards in hand), --k (offset from the center card).
+ * Set by Hand.tsx: --hand-count (cards in hand), --fan-offset (offset from the center card).
  */
 .hand {
   --card-ratio: 2; /* height / width, matches CardView's aspect-ratio */
   --zoom-w: clamp(180px, 30vh, 290px);
-  --s: 0.52;
-  --card-w: calc(var(--zoom-w) * var(--s));
+  --hand-scale: 0.52;
+  --card-w: calc(var(--zoom-w) * var(--hand-scale));
   --card-h: calc(var(--card-w) * var(--card-ratio));
   --peek: calc(var(--card-h) * 0.6);
-  --fan: clamp(0.8deg, calc(10deg / var(--n)), 3deg);
+  --fan: clamp(0.8deg, calc(10deg / var(--hand-count)), 3deg);
   position: relative;
-  z-index: 10;
+  z-index: var(--z-hand);
   container-type: inline-size;
   display: flex;
   justify-content: center;
@@ -24,16 +24,16 @@
 }
 .wrap {
   /* -1..1 from the leftmost to the rightmost card; edge cards grow inward. */
-  --t: calc(var(--k) / max(1, (var(--n) - 1) / 2));
-  --shift: calc(-50% - var(--t) * (var(--zoom-w) - var(--card-w)) / 2);
+  --fan-position: calc(var(--fan-offset) / max(1, (var(--hand-count) - 1) / 2));
+  --shift: calc(-50% - var(--fan-position) * (var(--zoom-w) - var(--card-w)) / 2);
   position: relative;
   flex: none;
   width: var(--card-w);
   height: var(--peek);
   /* Overlap a little (no dead gap between hit areas), more as the hand fills the row. */
-  margin-inline: min(-2px, (100cqw - var(--n) * var(--card-w)) / (2 * var(--n)));
+  margin-inline: min(-2px, (100cqw - var(--hand-count) * var(--card-w)) / (2 * var(--hand-count)));
   /* A drawn card slides in from the right, as if dealt from the deck. */
-  animation: draw 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  animation: draw 0.5s var(--ease-draw) backwards;
 }
 @keyframes draw {
   from {
@@ -61,9 +61,10 @@
   width: var(--zoom-w);
   pointer-events: none;
   transform-origin: 50% 100%;
-  transform: translateX(-50%) translateY(calc(var(--k) * var(--k) * 12px / var(--n)))
-    rotate(calc(var(--k) * var(--fan))) scale(var(--s));
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateX(-50%)
+    translateY(calc(var(--fan-offset) * var(--fan-offset) * 12px / var(--hand-count)))
+    rotate(calc(var(--fan-offset) * var(--fan))) scale(var(--hand-scale));
+  transition: transform 0.22s var(--ease-snap);
 }
 .face[data-season] {
   animation: season-live 2.2s ease-in-out infinite;
@@ -77,7 +78,7 @@
     filter: drop-shadow(0 0 3px var(--season)) drop-shadow(0 0 16px var(--season));
   }
 }
-/* Its season bonus applies now: a season medallion on top of the card (the hand is drawn at --s scale). */
+/* Its season bonus applies now: a season medallion on top of the card (the hand is drawn at --hand-scale scale). */
 .seasonMark {
   position: absolute;
   top: -18px;
@@ -88,24 +89,24 @@
   border-radius: 50%;
   font-size: 26px;
   box-shadow:
-    0 0 0 2px #6b4a2a,
-    0 0 0 4px var(--gold, #e9c46a),
+    0 0 0 2px var(--brown-29b),
+    0 0 0 4px var(--gold, var(--gold-66b)),
     0 0 14px var(--season);
 }
 .face [data-card][data-size] {
-  --w: var(--zoom-w);
+  --face-w: var(--zoom-w);
 }
 /* Raised: full size, upright, bottom edge just above the screen edge. */
 .slot:hover .face,
 .slot:focus-visible .face,
 .wrap[data-selected] .face {
-  z-index: 1;
+  z-index: var(--z-lift-1);
   transform: translateX(var(--shift)) translateY(calc(var(--peek) - var(--card-h) - 8px)) rotate(0deg)
     scale(1);
 }
 .slot:hover .face,
 .slot:focus-visible .face {
-  z-index: 2;
+  z-index: var(--z-lift-2);
 }
 .slot:focus-visible .face [data-card] {
   outline: 3px solid var(--focus);
@@ -117,7 +118,7 @@
   left: 50%;
   bottom: calc(var(--zoom-w) * var(--card-ratio) + 18px);
   transform: translateX(var(--shift));
-  z-index: 3;
+  z-index: var(--z-lift-3);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -126,8 +127,8 @@
   max-width: calc(var(--zoom-w) + 120px);
 }
 .chips > * {
-  animation: sf-rise 0.25s ease-out backwards;
-  animation-delay: calc(var(--i) * 0.04s);
+  animation: var(--anim-rise) 0.25s ease-out backwards;
+  animation-delay: calc(var(--index) * 0.04s);
 }
 :global(:root[data-motion="off"]) .face {
   transition: none;
@@ -135,7 +136,7 @@
 @media (max-width: 700px) {
   .hand {
     --zoom-w: min(56vw, 220px);
-    --s: 0.4;
+    --hand-scale: 0.4;
     padding: 0 12px;
   }
 }

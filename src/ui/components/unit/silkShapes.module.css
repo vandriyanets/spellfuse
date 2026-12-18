@@ -6,11 +6,11 @@
   width: 128%;
   height: 112%;
   overflow: visible;
-  filter: drop-shadow(0 0 0.25em rgb(230 226 255 / 0.55));
+  filter: drop-shadow(0 0 0.25em rgb(var(--indigo-94-rgb) / 0.55));
 }
 .thread {
   fill: none;
-  stroke: rgb(246 243 255 / 0.85);
+  stroke: rgb(var(--indigo-98-rgb) / 0.85);
   stroke-width: 2.2;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -18,7 +18,7 @@
 /* A glint sliding along each thread. */
 .glint {
   fill: none;
-  stroke: #fff;
+  stroke: var(--white);
   stroke-width: 3.2;
   stroke-linecap: round;
   stroke-dasharray: 8 92;
@@ -43,11 +43,11 @@
 }
 .web path {
   fill: none;
-  stroke: rgb(240 244 255 / 0.78);
+  stroke: rgb(var(--blue-97-vivid-rgb) / 0.78);
   stroke-width: 1.1;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 1px rgb(20 24 40 / 0.9));
+  filter: drop-shadow(0 0 1px rgb(var(--blue-12-rgb) / 0.9));
 }
 @media (prefers-reduced-motion: reduce) {
   .glint {

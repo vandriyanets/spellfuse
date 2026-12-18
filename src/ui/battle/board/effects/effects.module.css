@@ -8,7 +8,7 @@
 /* Centers a sprite on its point. */
 .body {
   translate: -50% -50%;
-  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35));
+  filter: drop-shadow(0 3px 3px rgb(var(--black-rgb) / 0.35));
 }
 /* Spider silk: runs from the spider up past the top edge. */
 .thread {
@@ -17,7 +17,7 @@
   bottom: 50%;
   width: 1px;
   height: 120cqh;
-  background: linear-gradient(transparent, rgb(235 235 245 / 0.55));
+  background: linear-gradient(transparent, rgb(var(--blue-94b-rgb) / 0.55));
 }
 .ring {
   position: absolute;
@@ -26,14 +26,14 @@
   width: 80px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid rgb(225 245 255 / 0.75);
-  box-shadow: 0 0 6px rgb(225 245 255 / 0.4);
+  border: 2px solid rgb(var(--sky-94-rgb) / 0.75);
+  box-shadow: 0 0 6px rgb(var(--sky-94-rgb) / 0.4);
 }
 .bead,
 .droplet {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, #a9d8ee 70%);
+  background: radial-gradient(circle at 35% 35%, var(--white), var(--sky-80) 70%);
 }
 .bead {
   left: -4px;
@@ -53,8 +53,8 @@
   translate: -100% 0;
   transform-origin: 100% 50%;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgb(255 250 220 / 0.9));
-  box-shadow: 0 0 8px rgb(255 245 200 / 0.8);
+  background: linear-gradient(90deg, transparent, rgb(var(--cream-93b-rgb) / 0.9));
+  box-shadow: 0 0 8px rgb(var(--cream-89c-rgb) / 0.8);
 }
 .streak::after {
   content: "";
@@ -64,8 +64,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fffbe8;
-  box-shadow: 0 0 10px 3px #fff3c4;
+  background: var(--cream-95c);
+  box-shadow: 0 0 10px 3px var(--cream-88b);
 }
 .lightAt {
   position: absolute;
@@ -75,11 +75,11 @@
 .light,
 .flare {
   position: absolute;
-  --d: calc(min(24cqw, 34cqh) * var(--size, 1));
-  left: calc(var(--d) / -2);
-  top: calc(var(--d) / -2);
-  width: var(--d);
-  height: var(--d);
+  --diameter: calc(min(24cqw, 34cqh) * var(--size, 1));
+  left: calc(var(--diameter) / -2);
+  top: calc(var(--diameter) / -2);
+  width: var(--diameter);
+  height: var(--diameter);
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -105,4 +105,9 @@
     opacity: 0;
     scale: 1.2;
   }
+}
+
+/* Where a leaping fish lands (its left is set inline). */
+.splash {
+  position: absolute;
 }

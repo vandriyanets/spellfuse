@@ -8,31 +8,26 @@
  * The packs: Interface Sounds, Casino Audio, RPG Audio, Short Jingles (opengameart.org, by Kenney).
  * Which file feeds which sound is listed in scripts/sfx-sources.ts.
  */
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
-import { CUE_IDS, type CueId, cueFile } from '../src/audio/cues';
+import { CUE_IDS, cueFile, isCueId } from '../src/audio/cues';
+import { encodeAac } from './lib/aac';
+import { flagList, positional } from './lib/args';
+import { CHROME_PATH } from './lib/chrome';
 import { SFX_SOURCES } from './sfx-sources';
 import { RATE, shape, wav } from './sfx-wav';
 
 const OUT = 'public/sfx';
+const ID_COLUMN = 16;
 
-const packs = process.argv[2];
-if (!packs || packs.startsWith('--'))
+const packs = positional(0);
+if (!packs || packs.startsWith('--')) {
   throw new Error('Usage: pnpm sfx:import <folder with the Kenney packs>');
-const onlyArg = process.argv.indexOf('--only');
-const only =
-  onlyArg > 0
-    ? (process.argv[onlyArg + 1]?.split(',') as CueId[])
-    : CUE_IDS.filter((id) => id in SFX_SOURCES);
-const CHROME =
-  process.env.CHROME_PATH ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+}
+const only = flagList('only')?.filter(isCueId) ?? CUE_IDS.filter((id) => id in SFX_SOURCES);
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+const browser = await chromium.launch({ executablePath: CHROME_PATH, headless: true });
 const page = await browser.newPage();
 // Plain JS, so the bundler's helpers never end up inside the page.
 await page.addScriptTag({
@@ -56,32 +51,37 @@ const tmp = join(OUT, '.tmp.wav');
 let made = 0;
 try {
   for (const id of only) {
-    const src = SFX_SOURCES[id as keyof typeof SFX_SOURCES];
-    if (!src) throw new Error(`Not a sound from the packs: ${id} (synthesized ones: pnpm sfx:synth)`);
-    for (const f of readdirSync(OUT)) if (f.startsWith(`${id}-`)) rmSync(join(OUT, f));
-    for (const [i, file] of src.files.entries()) {
-      const b64 = readFileSync(join(packs, file)).toString('base64');
+    const source = Object.entries(SFX_SOURCES).find(([sourceId]) => sourceId === id)?.[1];
+    if (!source) {
+      throw new Error(`Not a sound from the packs: ${id} (synthesized ones: pnpm sfx:synth)`);
+    }
+    for (const file of readdirSync(OUT)) {
+      if (file.startsWith(`${id}-`)) {
+        rmSync(join(OUT, file));
+      }
+    }
+    for (const [variant, file] of source.files.entries()) {
+      const encoded = readFileSync(join(packs, file)).toString('base64');
+      // The page script added above defines `decodeMono`; TypeScript can't see it on `window`.
       const raw = await page.evaluate(
-        ([b, r]) =>
-          (window as unknown as { decodeMono: (b: string, r: number) => Promise<string> }).decodeMono(b, r),
-        [b64, RATE] as const,
+        ([base64, rate]) =>
+          (window as unknown as { decodeMono: (data: string, rate: number) => Promise<string> }).decodeMono(
+            base64,
+            rate,
+          ),
+        [encoded, RATE] as const,
       );
       const bytes = Buffer.from(raw, 'base64');
-      const mono = new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
-      writeFileSync(tmp, wav(shape(mono, src.maxSec)));
-      execFileSync('afconvert', [
-        '-f',
-        'm4af',
-        '-d',
-        'aac',
-        '-b',
-        '64000',
-        tmp,
-        join('public', cueFile(id, i)),
-      ]);
+      const mono = new Float32Array(
+        bytes.buffer,
+        bytes.byteOffset,
+        bytes.byteLength / Float32Array.BYTES_PER_ELEMENT,
+      );
+      writeFileSync(tmp, wav(shape(mono, source.maxSec)));
+      encodeAac(tmp, join('public', cueFile(id, variant)));
       made++;
     }
-    console.log(`${id.padEnd(16)} ${src.files.length} file(s)`);
+    console.log(`${id.padEnd(ID_COLUMN)} ${source.files.length} file(s)`);
   }
 } finally {
   rmSync(tmp, { force: true });

@@ -1,13 +1,13 @@
-/* Mana crystal sockets; --g (crystal width) and --i (index) come from ManaBar. */
+/* Mana crystal sockets; --crystal-w (crystal width) and --index (index) come from ManaBar. */
 .crystals {
   display: flex;
-  gap: calc(var(--g) * 0.22);
+  gap: calc(var(--crystal-w) * 0.22);
 }
 /* slot: unclipped (glow, burst, warning mark) > shape: crystal outline > gem: the fill. */
 .slot {
   position: relative;
-  width: var(--g);
-  height: calc(var(--g) * 1.4);
+  width: var(--crystal-w);
+  height: calc(var(--crystal-w) * 1.4);
   transition: filter 0.3s;
 }
 .shape,
@@ -18,59 +18,71 @@
 }
 .shape {
   inset: 0;
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(var(--white-rgb) / 0.18);
 }
 .gem {
   inset: 2px;
   overflow: hidden;
-  background: rgb(0 0 0 / 0.28);
+  background: rgb(var(--black-rgb) / 0.28);
 }
 .slot[data-state="full"] {
-  filter: drop-shadow(0 0 4px rgb(90 170 255 / 0.9));
-  transition-delay: calc(var(--i) * 45ms);
+  filter: drop-shadow(0 0 4px rgb(var(--sky-68a-rgb) / 0.9));
+  transition-delay: calc(var(--index) * 45ms);
 }
 .slot[data-state="full"] .shape {
-  background: #d6ebff;
+  background: var(--sky-92b);
 }
 .slot[data-state="full"] .gem {
-  background: linear-gradient(115deg, #eef8ff 0 16%, #8fc6ff 16% 44%, #3f86e0 44% 70%, #2a5fb0 70%);
-  transition-delay: calc(var(--i) * 45ms);
+  background: linear-gradient(
+    115deg,
+    var(--sky-97b) 0 16%,
+    var(--sky-78) 16% 44%,
+    var(--sky-56) 44% 70%,
+    var(--blue-43) 70%
+  );
+  transition-delay: calc(var(--index) * 45ms);
 }
 /* A slow highlight sweeps across the available crystals. */
 .slot[data-state="full"] .gem::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  background: linear-gradient(115deg, transparent 35%, rgb(var(--white-rgb) / 0.75) 50%, transparent 65%);
   transform: translateX(-130%);
   animation: shimmer 5s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.12s);
+  animation-delay: calc(var(--index) * 0.12s);
 }
 .slot[data-state="spend"] {
-  filter: drop-shadow(0 0 6px rgb(255 205 90 / 0.95));
+  filter: drop-shadow(0 0 6px rgb(var(--gold-68c-rgb) / 0.95));
   animation: pulse 0.9s ease-in-out infinite;
 }
 .slot[data-state="spend"] .shape {
-  background: #fff3c4;
+  background: var(--cream-88b);
 }
 .slot[data-state="spend"] .gem {
-  background: linear-gradient(115deg, #fffbe9 0 16%, #ffe08a 16% 44%, #f0b53a 44% 70%, #c98a1c 70%);
+  background: linear-gradient(
+    115deg,
+    var(--cream-96) 0 16%,
+    var(--gold-77b) 16% 44%,
+    var(--gold-58) 44% 70%,
+    var(--gold-45a) 70%
+  );
 }
 .slot[data-state="short"] {
-  filter: drop-shadow(0 0 5px rgb(255 90 70 / 0.9));
+  filter: drop-shadow(0 0 5px rgb(var(--red-64b-rgb) / 0.9));
   animation: pulse 0.9s ease-in-out infinite;
 }
 .slot[data-state="short"] .shape {
-  background: #ff7a6a;
+  background: var(--red-71-vivid);
 }
 .slot[data-state="short"] .gem {
-  background: rgb(120 20 20 / 0.75);
+  background: rgb(var(--red-27-rgb) / 0.75);
 }
 .slot[data-state="spent"] .shape {
-  background: rgb(150 185 230 / 0.5);
+  background: rgb(var(--sky-75-rgb) / 0.5);
 }
 .slot[data-state="spent"] .gem {
-  background: rgb(14 24 44 / 0.88);
+  background: rgb(var(--blue-11-vivid-rgb) / 0.88);
 }
 /* Spending a crystal releases a little burst of light. */
 .slot[data-state="spent"]::after {
@@ -78,16 +90,16 @@
   position: absolute;
   inset: -40%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(150 205 255 / 0.9), transparent 65%);
+  background: radial-gradient(circle, rgb(var(--sky-79b-rgb) / 0.9), transparent 65%);
   opacity: 0;
   animation: burst 0.5s ease-out;
   pointer-events: none;
 }
 .slot[data-state="locked"] .shape {
-  background: #d0645a;
+  background: var(--red-58);
 }
 .slot[data-state="locked"] .gem {
-  background: repeating-linear-gradient(45deg, #8a2c22 0 3px, #4f1610 3px 6px);
+  background: repeating-linear-gradient(45deg, var(--red-34) 0 3px, var(--red-19) 3px 6px);
 }
 .slot[data-state="socket"] {
   opacity: 0.5;
@@ -98,11 +110,11 @@
   position: absolute;
   left: 12%;
   right: 12%;
-  bottom: calc(var(--g) * -0.4);
+  bottom: calc(var(--crystal-w) * -0.4);
   height: 3px;
   border-radius: 2px;
-  background: #ff6a5a;
-  box-shadow: 0 0 6px #ff6a5a;
+  background: var(--red-68);
+  box-shadow: 0 0 6px var(--red-68);
 }
 @keyframes shimmer {
   0%,

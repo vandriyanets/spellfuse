@@ -24,7 +24,7 @@
   justify-items: center;
   gap: 6px;
   color: var(--on-dark);
-  text-shadow: 0 2px 8px rgb(0 0 0 / 0.55);
+  text-shadow: 0 2px 8px rgb(var(--black-rgb) / 0.55);
   text-align: center;
 }
 .emblem {
@@ -35,7 +35,7 @@
   border-radius: 50%;
   font-size: 54px;
   box-shadow:
-    0 0 0 3px #6b4a2a,
+    0 0 0 3px var(--brown-29b),
     0 0 0 6px var(--gold),
     0 0 36px var(--season);
 }

@@ -1,8 +1,8 @@
 /* A keyword badge: a glossy orb in the keyword's own material, with a white icon. */
 .bubble {
-  --top: #f3ecdc;
-  --bottom: #8d8170;
-  --ring: rgb(255 248 236 / 0.9);
+  --top: var(--cream-91);
+  --bottom: var(--common);
+  --ring: rgb(var(--on-dark-rgb) / 0.9);
   position: relative;
   width: 2em;
   height: 2em;
@@ -10,16 +10,16 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--white);
   background: radial-gradient(circle at 35% 28%, var(--top), var(--bottom) 72%);
   border: 0.12em solid var(--ring);
   box-shadow:
-    0 0.1em 0.25em rgb(0 0 0 / 0.4),
-    inset 0 -0.15em 0.3em rgb(0 0 0 / 0.25);
-  animation: sf-pop 0.35s ease-out;
+    0 0.1em 0.25em rgb(var(--black-rgb) / 0.4),
+    inset 0 -0.15em 0.3em rgb(var(--black-rgb) / 0.25);
+  animation: var(--anim-pop) 0.35s ease-out;
 }
 .bubble svg {
-  filter: drop-shadow(0 0.06em 0.08em rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 0.06em 0.08em rgb(var(--black-rgb) / 0.55));
 }
 /* The shine on the glass. */
 .bubble::after {
@@ -30,70 +30,70 @@
   width: 40%;
   height: 26%;
   border-radius: 50%;
-  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0));
+  background: linear-gradient(rgb(var(--white-rgb) / 0.75), rgb(var(--white-rgb) / 0));
   pointer-events: none;
 }
 .bubble[data-kw="guardian"] {
-  --top: #f4f6f9;
-  --bottom: #6c7580;
-  --ring: #c9ced5;
-  color: #2c3138;
+  --top: var(--blue-97-soft);
+  --bottom: var(--grey-46);
+  --ring: var(--slate-81a);
+  color: var(--slate-20);
 }
 .bubble[data-kw="guardian"] svg {
-  filter: drop-shadow(0 0.05em 0 rgb(255 255 255 / 0.6));
+  filter: drop-shadow(0 0.05em 0 rgb(var(--white-rgb) / 0.6));
 }
 .bubble[data-kw="swift"] {
-  --top: #d8f1ff;
-  --bottom: #3d8fc8;
+  --top: var(--sky-92a);
+  --bottom: var(--sky-51);
 }
 .bubble[data-kw="ranged"] {
-  --top: #ffe0a3;
-  --bottom: #c06d16;
+  --top: var(--gold-82);
+  --bottom: var(--orange-42-vivid);
 }
 .bubble[data-kw="barrier"] {
-  --top: #fff6c4;
-  --bottom: #c99a1a;
-  --ring: #fff2b0;
+  --top: var(--cream-88c);
+  --bottom: var(--gold-45b);
+  --ring: var(--gold-85);
 }
 .bubble[data-kw="lifebond"] {
-  --top: #ffc4cf;
-  --bottom: #b8365d;
+  --top: var(--red-88-vivid);
+  --bottom: var(--rose-47);
 }
 .bubble[data-kw="elusive"] {
-  --top: #e6dbff;
-  --bottom: #6c4fae;
+  --top: var(--indigo-93);
+  --bottom: var(--indigo-50);
 }
 /* Silk: a pearly cocoon, and a cobweb in moonlit silver. */
 .bubble[data-kw="cocoon"] {
-  --top: #fbf8ff;
-  --bottom: #8c84a6;
-  --ring: #ece6ff;
-  color: #3d3752;
+  --top: var(--violet-99);
+  --bottom: var(--slate-58);
+  --ring: var(--indigo-95);
+  color: var(--slate-27);
 }
 .bubble[data-kw="web"] {
-  --top: #e9edf7;
-  --bottom: #4f5670;
-  --ring: #d8deec;
+  --top: var(--blue-94a);
+  --bottom: var(--slate-37);
+  --ring: var(--blue-89);
 }
 /* Harvest: a spring flower that comes back every year. */
 .bubble[data-kw="perennial"] {
-  --top: #e4f7c4;
-  --bottom: #5f8f2a;
-  --ring: #f1ffd6;
+  --top: var(--lime-87);
+  --bottom: var(--lime-36);
+  --ring: var(--lime-92);
 }
 .bubble[data-kw="ascended"] {
-  --top: #fff0b8;
-  --bottom: #c98612;
-  --ring: #ffe7a0;
+  --top: var(--cream-86);
+  --bottom: var(--gold-43);
+  --ring: var(--gold-81b);
   box-shadow:
-    0 0 0.6em rgb(255 210 110 / 0.8),
-    inset 0 -0.15em 0.3em rgb(0 0 0 / 0.25);
+    0 0 0.6em rgb(var(--gold-72b-rgb) / 0.8),
+    inset 0 -0.15em 0.3em rgb(var(--black-rgb) / 0.25);
 }
 .bubble[data-kw="attunement"] {
-  --top: #ecd6ff;
-  --bottom: #7d3fb8;
+  --top: var(--violet-92);
+  --bottom: var(--violet-48);
 }
 .bubble[data-kw="hushed"] {
-  --top: #d6d6d6;
-  --bottom: #5f5f5f;
+  --top: var(--grey-84);
+  --bottom: var(--grey-37);
 }

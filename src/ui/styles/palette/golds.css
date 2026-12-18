@@ -1,0 +1,64 @@
+/*
+ * Oranges, golds and yellows (embers, honey, light).
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --orange-86: #e4ddd2;
+  --orange-83: #ffd2a8;
+  --orange-71-vivid: #f0a07a;
+  --orange-71-soft-rgb: 210 185 150;
+  --orange-69: #f3b46c;
+  --orange-67: #ffae55;
+  --orange-65: #ff8a4a;
+  --orange-62: #ff8a3d;
+  --orange-59: #df8a4d;
+  --orange-58-rgb: 255 150 40;
+  --orange-55: #ff6a1a;
+  --orange-55-rgb: 255 106 26;
+  --orange-52: #c9763f;
+  --orange-48-rgb: 214 96 30;
+  --orange-44b: #c06a22;
+  --orange-44c: #b7802b;
+  --orange-44a: #c4471a;
+  --orange-42-soft: #8f6e49;
+  --orange-42-vivid: #c06d16;
+  --gold-85: #fff2b0;
+  --gold-83: #ffe7a8;
+  --gold-82: #ffe0a3;
+  --gold-81b: #ffe7a0;
+  --gold-81a: #f8e3a6;
+  --gold-79-rgb: 255 236 150;
+  --gold-77a-rgb: 255 222 140;
+  --gold-77b: #ffe08a;
+  --gold-75: #f3d58a;
+  --gold-75-rgb: 243 213 138;
+  --gold-74a: #ffd27a;
+  --gold-74b-rgb: 255 210 120;
+  --gold-74c-rgb: 255 214 120;
+  --gold-74d-rgb: 255 226 120;
+  --gold-73: #d8c39a;
+  --gold-72a-rgb: 255 206 110;
+  --gold-72b-rgb: 255 210 110;
+  --gold-71a: #ffcf6b;
+  --gold-71b: #ffd36b;
+  --gold-71c: #ffd56a;
+  --gold-70: #f6cf6e;
+  --gold-68a: #ffc65c;
+  --gold-68b-rgb: 255 200 90;
+  --gold-68c-rgb: 255 205 90;
+  --gold-67-rgb: 240 196 104;
+  --gold-66a: #ecc067;
+  --gold-66b: #e9c46a;
+  --gold-65a: #f2c35b;
+  --gold-65b: #f2c45a;
+  --gold-64-rgb: 255 196 70;
+  --gold-60: #e4b24f;
+  --gold-58: #f0b53a;
+  --gold-55: #d9a441;
+  --gold-51: #d99a2b;
+  --gold-45a: #c98a1c;
+  --gold-45b: #c99a1a;
+  --gold-43: #c98612;
+  --gold-42: #b07e26;
+}

@@ -14,22 +14,24 @@ const SCANNED = ['src', 'scripts'];
 const EXTENSIONS = /\.(ts|tsx|css)$/;
 
 function sourceFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const path = join(dir, e.name);
-    if (e.isDirectory()) return sourceFiles(path);
-    return EXTENSIONS.test(e.name) ? [path] : [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      return sourceFiles(path);
+    }
+    return EXTENSIONS.test(entry.name) ? [path] : [];
   });
 }
 
 describe('file size guard', () => {
   it(`keeps every source file at or under ${MAX_LINES} lines`, () => {
-    const tooBig = SCANNED.flatMap((d) => sourceFiles(join(ROOT, d)))
+    const tooBig = SCANNED.flatMap((folder) => sourceFiles(join(ROOT, folder)))
       .map((path) => ({
         file: relative(ROOT, path),
         lines: readFileSync(path, 'utf8').split('\n').length - 1,
       }))
-      .filter((f) => f.lines > MAX_LINES)
-      .map((f) => `${f.file}: ${f.lines} lines`);
+      .filter((source) => source.lines > MAX_LINES)
+      .map((source) => `${source.file}: ${source.lines} lines`);
     expect(tooBig).toEqual([]);
   });
 });

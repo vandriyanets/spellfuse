@@ -24,9 +24,12 @@ for (const [id, fields] of Object.entries(patch)) {
     continue;
   }
   const card = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
-  for (const [k, v] of Object.entries(fields)) {
-    if (v === null) delete card[k];
-    else card[k] = v;
+  for (const [field, value] of Object.entries(fields)) {
+    if (value === null) {
+      delete card[field];
+    } else {
+      card[field] = value;
+    }
   }
   writeFileSync(path, `${JSON.stringify(card, null, 2)}\n`);
 }

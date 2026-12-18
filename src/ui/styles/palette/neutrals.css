@@ -1,0 +1,49 @@
+/*
+ * White, greys, taupes (warm greys), slates (cool greys) and black.
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --white: #ffffff;
+  --white-rgb: 255 255 255;
+  --grey-87: #dddddd;
+  --grey-84: #d6d6d6;
+  --grey-73: #b3b6c0;
+  --grey-64: #9aa2ab;
+  --grey-60: #8d93a3;
+  --grey-57: #8b8f96;
+  --grey-52: #7d808b;
+  --grey-52-rgb: 125 128 139;
+  --grey-46: #6c7580;
+  --grey-45: #6b727c;
+  --grey-38: #555b6b;
+  --grey-37: #5f5f5f;
+  --taupe-54: #9a8b7a;
+  --taupe-47a: #8c7b66;
+  --taupe-47b: #8a7a66;
+  --taupe-46: #8a7660;
+  --taupe-41: #7d6a52;
+  --taupe-38: #75614b;
+  --taupe-36: #6b5d4c;
+  --taupe-35: #6d5843;
+  --taupe-34: #6b5844;
+  --taupe-25: #4a3e33;
+  --taupe-24: #4a3c2e;
+  --taupe-19b: #3d3126;
+  --taupe-19a: #3a2f25;
+  --slate-95: #f1f2f6;
+  --slate-87: #d9dde3;
+  --slate-85: #d3d8df;
+  --slate-81b: #c9ccd6;
+  --slate-81a: #c9ced5;
+  --slate-66: #9aa2b5;
+  --slate-58: #8c84a6;
+  --slate-42: #5d667a;
+  --slate-37: #4f5670;
+  --slate-28: #3c4354;
+  --slate-27: #3d3752;
+  --slate-21: #2c3140;
+  --slate-20: #2c3138;
+  --black: #000000;
+  --black-rgb: 0 0 0;
+}

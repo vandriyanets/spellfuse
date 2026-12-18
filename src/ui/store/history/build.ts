@@ -1,75 +1,91 @@
 import type { ContentDB } from '../../../content/db';
-import type { GameEvent, GameState, PlayerId, TargetRef } from '../../../engine/types';
+import type { GameEvent, PlayerId, TargetRef } from '../../../engine/types';
 import type { HistoryEntry } from '../types';
-import { cardName, type HistoryCtx, makeCtx, reactionName, refLabel, unitInfo } from './context';
+import {
+  type ActionRecord,
+  cardName,
+  type HistoryCtx,
+  makeCtx,
+  reactionName,
+  refLabel,
+  unitInfo,
+} from './context';
 import { effectFor } from './effects';
 
 type Lead = Omit<HistoryEntry, 'id' | 'turn' | 'effects'>;
 
-/** The glyph a player just set, if it is theirs to see (the opponent's stays face down). */
-function newGlyph(c: HistoryCtx, pid: PlayerId): string[] {
-  if (pid !== c.human) return [];
-  const had = new Set(c.before.players[pid].glyphs.map((g) => g.uid));
-  const g = c.after.players[pid].glyphs.find((x) => !had.has(x.uid));
-  return g ? [g.cardId] : [];
+/** Who reads the history, and how its entries get ids. */
+export interface HistoryViewer {
+  human: PlayerId;
+  nextId: () => number;
 }
 
-function attackTarget(c: HistoryCtx, t: TargetRef) {
-  return t.kind === 'hero'
-    ? { label: refLabel(c, t), heroId: c.before.players[t.player].heroId }
-    : { label: refLabel(c, t), cardId: unitInfo(c, t.uid)?.cardId };
+/** The glyph a player just set, if it is theirs to see (the opponent's stays face down). */
+function newGlyph(ctx: HistoryCtx, pid: PlayerId): string[] {
+  if (pid !== ctx.human) {
+    return [];
+  }
+  const had = new Set(ctx.before.players[pid].glyphs.map((glyph) => glyph.uid));
+  const added = ctx.after.players[pid].glyphs.find((glyph) => !had.has(glyph.uid));
+  return added ? [added.cardId] : [];
+}
+
+function attackTarget(ctx: HistoryCtx, target: TargetRef): HistoryEntry['target'] {
+  return target.kind === 'hero'
+    ? { label: refLabel(ctx, target), heroId: ctx.before.players[target.player].heroId }
+    : { label: refLabel(ctx, target), cardId: unitInfo(ctx, target.uid)?.cardId };
+}
+
+function infuseLead(ctx: HistoryCtx, event: Extract<GameEvent, { type: 'infuse' }>): Lead {
+  const unit = unitInfo(ctx, event.unit);
+  const label = unit ? cardName(ctx, unit.cardId) : refLabel(ctx, { kind: 'unit', uid: event.unit });
+  return {
+    kind: 'infuse',
+    player: event.player,
+    cards: [event.cardId],
+    target: { label, cardId: unit?.cardId },
+  };
+}
+
+function attackLead(ctx: HistoryCtx, event: Extract<GameEvent, { type: 'attack' | 'heroAttack' }>): Lead {
+  const target = attackTarget(ctx, event.target);
+  if (event.type === 'attack') {
+    const attacker = unitInfo(ctx, event.attacker);
+    return { kind: 'attack', player: event.player, cards: attacker ? [attacker.cardId] : [], target };
+  }
+  const { weapon, heroId } = ctx.before.players[event.player];
+  return { kind: 'attack', player: event.player, cards: weapon ? [weapon.cardId] : [], heroId, target };
 }
 
 /** Events that start a new history entry (one player action, or a turn start). */
-function leadFor(c: HistoryCtx, e: GameEvent): Lead | null {
-  switch (e.t) {
+function leadFor(ctx: HistoryCtx, event: GameEvent): Lead | null {
+  switch (event.type) {
     case 'turn':
-      return { kind: 'turn', player: e.player, cards: [], heroId: c.after.players[e.player].heroId };
+      return {
+        kind: 'turn',
+        player: event.player,
+        cards: [],
+        heroId: ctx.after.players[event.player].heroId,
+      };
     case 'play':
-      return { kind: 'play', player: e.player, cards: [e.cardId] };
+      return { kind: 'play', player: event.player, cards: [event.cardId] };
     case 'cast':
-      return { kind: 'cast', player: e.player, cards: [e.cardId], overcharge: e.overcharge };
-    case 'fusion':
-      return {
-        kind: 'fusion',
-        player: e.player,
-        cards: [e.a, e.b],
-        reaction: reactionName(c.db, e.reaction),
-      };
-    case 'infuse': {
-      const u = unitInfo(c, e.unit);
-      const target = {
-        label: u ? cardName(c, u.cardId) : refLabel(c, { kind: 'unit', uid: e.unit }),
-        cardId: u?.cardId,
-      };
-      return { kind: 'infuse', player: e.player, cards: [e.cardId], target };
+      return { kind: 'cast', player: event.player, cards: [event.cardId], overcharge: event.overcharge };
+    case 'fusion': {
+      const reaction = reactionName(ctx.db, event.reaction);
+      return { kind: 'fusion', player: event.player, cards: [event.first, event.second], reaction };
     }
+    case 'infuse':
+      return infuseLead(ctx, event);
     case 'glyphSet':
-      return { kind: 'glyphSet', player: e.player, cards: newGlyph(c, e.player) };
+      return { kind: 'glyphSet', player: event.player, cards: newGlyph(ctx, event.player) };
     case 'power':
-      return { kind: 'power', player: e.player, cards: [], heroId: e.heroId };
-    case 'attack': {
-      const a = unitInfo(c, e.attacker);
-      return {
-        kind: 'attack',
-        player: e.player,
-        cards: a ? [a.cardId] : [],
-        target: attackTarget(c, e.target),
-      };
-    }
-    case 'heroAttack': {
-      const w = c.before.players[e.player].weapon;
-      const heroId = c.before.players[e.player].heroId;
-      return {
-        kind: 'attack',
-        player: e.player,
-        cards: w ? [w.cardId] : [],
-        heroId,
-        target: attackTarget(c, e.target),
-      };
-    }
+      return { kind: 'power', player: event.player, cards: [], heroId: event.heroId };
+    case 'attack':
+    case 'heroAttack':
+      return attackLead(ctx, event);
     case 'equip':
-      return e.fromHand ? { kind: 'equip', player: e.player, cards: [e.cardId] } : null;
+      return event.fromHand ? { kind: 'equip', player: event.player, cards: [event.cardId] } : null;
     default:
       return null;
   }
@@ -82,37 +98,32 @@ function leadFor(c: HistoryCtx, e: GameEvent): Lead | null {
  */
 export function buildHistory(
   db: ContentDB,
-  before: GameState,
-  after: GameState,
-  events: GameEvent[],
-  human: PlayerId,
-  nextId: () => number,
+  record: ActionRecord,
+  { human, nextId }: HistoryViewer,
 ): HistoryEntry[] {
-  const c = makeCtx(db, before, after, events, human);
-  const out: HistoryEntry[] = [];
-  let cur: HistoryEntry | null = null;
-  let turn = before.turn;
+  const ctx = makeCtx(db, record, human);
+  const entries: HistoryEntry[] = [];
+  let current: HistoryEntry | null = null;
+  let turn = record.before.turn;
   // Mulligan redraws happen before the first turn: not part of the story.
-  let settingUp = before.phase === 'mulligan';
-  for (const e of events) {
-    if (e.t === 'turn') {
-      turn = e.turn;
+  let settingUp = record.before.phase === 'mulligan';
+  for (const event of record.events) {
+    if (event.type === 'turn') {
+      turn = event.turn;
       settingUp = false;
     }
-    if (settingUp) continue;
-    const lead = leadFor(c, e);
+    const lead = settingUp ? null : leadFor(ctx, event);
+    const effect = settingUp || lead ? null : effectFor(ctx, event);
     if (lead) {
-      cur = { id: nextId(), turn, effects: [], ...lead };
-      out.push(cur);
-      continue;
+      current = { id: nextId(), turn, effects: [], ...lead };
+      entries.push(current);
+    } else if (effect) {
+      if (!current) {
+        current = { id: nextId(), turn, kind: 'dusk', player: record.before.active, cards: [], effects: [] };
+        entries.push(current);
+      }
+      current.effects.push({ id: nextId(), ...effect });
     }
-    const fx = effectFor(c, e);
-    if (!fx) continue;
-    if (!cur) {
-      cur = { id: nextId(), turn, kind: 'dusk', player: before.active, cards: [], effects: [] };
-      out.push(cur);
-    }
-    cur.effects.push({ id: nextId(), ...fx });
   }
-  return out;
+  return entries;
 }

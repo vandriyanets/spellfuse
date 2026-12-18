@@ -3,8 +3,8 @@
   gap: 14px;
 }
 .panel > * {
-  animation: sf-slide 0.3s ease-out backwards;
-  animation-delay: calc(0.15s + var(--i) * 0.04s);
+  animation: var(--anim-slide) 0.3s ease-out backwards;
+  animation-delay: calc(0.15s + var(--index) * 0.04s);
 }
 .label {
   min-width: 160px;

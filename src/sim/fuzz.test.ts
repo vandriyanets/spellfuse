@@ -1,92 +1,93 @@
 import { describe, expect, it } from 'vitest';
 import type { Difficulty } from '../ai';
 import { draftDeck, draftOffer } from '../ai/draft';
-import { getDB } from '../content/db';
+import { cardOf, getDB } from '../content/db';
+import type { DeckDef } from '../content/schema';
+import { playerConfigOf } from '../engine';
 import { hashSeed } from '../engine/rng';
-import type { PlayerId } from '../engine/types';
+import { alternatingPlayer, type GameConfig } from '../engine/types';
 import { runGame } from './runGame';
 
 const db = getDB();
+const deckAt = (index: number): DeckDef => {
+  const deck = db.decks[index % db.decks.length];
+  if (!deck) {
+    throw new Error('no starter decks');
+  }
+  return deck;
+};
+const versus = (first: DeckDef, second: DeckDef): GameConfig['players'] => [
+  playerConfigOf(first),
+  playerConfigOf(second),
+];
 
 describe('AI fuzz', () => {
   it('plays 300 seeded games to completion without illegal actions', () => {
-    const diffs: Difficulty[] = ['easy', 'normal'];
-    for (let g = 0; g < 300; g++) {
-      const n = db.decks.length;
-      const a = db.decks[g % n]!;
-      const b = db.decks[(g * 5 + 1) % n]!;
-      const r = runGame(
+    const difficulties: Difficulty[] = ['easy', 'normal'];
+    for (let game = 0; game < 300; game++) {
+      const result = runGame(
         db,
         {
-          seed: hashSeed('fuzz', g),
-          firstPlayer: (g % 2) as PlayerId,
-          players: [
-            { heroId: a.hero, secondary: a.secondary, deck: a.cards },
-            { heroId: b.hero, secondary: b.secondary, deck: b.cards },
-          ],
+          seed: hashSeed('fuzz', game),
+          firstPlayer: alternatingPlayer(game),
+          players: versus(deckAt(game), deckAt(game * 5 + 1)),
         },
-        [{ difficulty: diffs[g % 2]! }, { difficulty: diffs[(g >> 1) % 2]! }],
+        [
+          { difficulty: difficulties[game % 2] ?? 'easy' },
+          { difficulty: difficulties[(game >> 1) % 2] ?? 'easy' },
+        ],
       );
-      expect(r.illegal, `game ${g}`).toBe(0);
-      expect(r.state.phase, `game ${g}`).toBe('over');
+      expect(result.illegal, `game ${game}`).toBe(0);
+      expect(result.state.phase, `game ${game}`).toBe('over');
     }
   });
 
   it('Hard AI finishes games too', () => {
-    const n = db.decks.length;
-    for (let g = 0; g < n; g++) {
-      const a = db.decks[g]!;
-      const b = db.decks[n - 1 - g]!;
-      const r = runGame(
+    const deckCount = db.decks.length;
+    for (let game = 0; game < deckCount; game++) {
+      const result = runGame(
         db,
-        {
-          seed: hashSeed('hard', g),
-          players: [
-            { heroId: a.hero, secondary: a.secondary, deck: a.cards },
-            { heroId: b.hero, secondary: b.secondary, deck: b.cards },
-          ],
-        },
+        { seed: hashSeed('hard', game), players: versus(deckAt(game), deckAt(deckCount - 1 - game)) },
         [{ difficulty: 'hard', budgetMs: 40 }, { difficulty: 'normal' }],
       );
-      expect(r.illegal).toBe(0);
-      expect(r.state.phase).toBe('over');
+      expect(result.illegal).toBe(0);
+      expect(result.state.phase).toBe('over');
     }
   });
 
   it('drafts legal 30-card decks with 3 options per pick', () => {
-    for (let g = 0; g < 50; g++) {
-      const rng = { rng: hashSeed('draft', g) };
-      const offer = draftOffer(db, 'fire', 'air', [], rng);
+    for (let draft = 0; draft < 50; draft++) {
+      const rng = { rng: hashSeed('draft', draft) };
+      const offer = draftOffer(db, { main: 'fire', secondary: 'air' }, [], rng);
       expect(new Set(offer).size).toBe(3);
-      const deck = draftDeck(db, 'water', 'earth', rng);
+      const deck = draftDeck(db, { main: 'water', secondary: 'earth' }, rng);
       expect(deck).toHaveLength(30);
-      for (const id of deck) expect(['water', 'earth', 'arcane']).toContain(db.cards.get(id)!.element);
-      expect(deck.filter((id) => db.cards.get(id)!.rarity === 'legendary').length).toBe(
-        new Set(deck.filter((id) => db.cards.get(id)!.rarity === 'legendary')).size,
-      );
-      const nature = draftDeck(db, 'nature', 'fire', rng);
-      for (const id of nature) expect(['nature', 'fire', 'arcane']).toContain(db.cards.get(id)!.element);
+      for (const id of deck) {
+        expect(['water', 'earth', 'arcane']).toContain(cardOf(db, id).element);
+      }
+      const legendaries = deck.filter((id) => cardOf(db, id).rarity === 'legendary');
+      expect(legendaries.length).toBe(new Set(legendaries).size);
+      const nature = draftDeck(db, { main: 'nature', secondary: 'fire' }, rng);
+      for (const id of nature) {
+        expect(['nature', 'fire', 'arcane']).toContain(cardOf(db, id).element);
+      }
     }
   });
 
   it('the Nature mage equips weapons and attacks with them', () => {
-    const deck = db.decks.find((d) => d.hero === 'hero-nature')!;
+    const natureDeck = db.decks.find((deck) => deck.hero === 'hero-nature');
+    if (!natureDeck) {
+      throw new Error('no Nature starter deck');
+    }
     let swings = 0;
-    for (let g = 0; g < 20; g++) {
-      const foe = db.decks[g % (db.decks.length - 1)]!;
-      const r = runGame(
-        db,
-        {
-          seed: hashSeed('weapons', g),
-          players: [
-            { heroId: deck.hero, secondary: deck.secondary, deck: deck.cards },
-            { heroId: foe.hero, secondary: foe.secondary, deck: foe.cards },
-          ],
-        },
-        [{ difficulty: 'normal' }, { difficulty: 'normal' }],
-      );
-      expect(r.illegal).toBe(0);
-      swings += r.state.players[0].stats.heroAttacks;
+    for (let game = 0; game < 20; game++) {
+      const foe = deckAt(game % (db.decks.length - 1));
+      const result = runGame(db, { seed: hashSeed('weapons', game), players: versus(natureDeck, foe) }, [
+        { difficulty: 'normal' },
+        { difficulty: 'normal' },
+      ]);
+      expect(result.illegal).toBe(0);
+      swings += result.state.players[0].stats.heroAttacks;
     }
     expect(swings).toBeGreaterThan(20);
   });

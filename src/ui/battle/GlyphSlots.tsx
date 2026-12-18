@@ -18,29 +18,26 @@ export function GlyphSlots({
 }) {
   const { t } = useTranslation();
   const label = hidden
-    ? t('battle.enemyGlyphs', { n: player.glyphs.length })
-    : t('battle.myGlyphs', { n: player.glyphs.length });
+    ? t('battle.enemyGlyphs', { value: player.glyphs.length })
+    : t('battle.myGlyphs', { value: player.glyphs.length });
   return (
     <div className={styles.glyphs} role="group" aria-label={label}>
-      {Array.from({ length: db.rules.maxGlyphs }, (_, i) => {
-        const g = player.glyphs[i];
-        const def = g && !hidden ? db.cards.get(g.cardId) : null;
-        const title = hidden
-          ? t('battle.hiddenGlyph')
-          : def
-            ? `${def.name}: ${cardRulesText(db, def).join(' ')}`
-            : t('battle.emptyGlyph');
+      {Array.from({ length: db.rules.maxGlyphs }, (_, slot) => {
+        const glyph = player.glyphs[slot];
+        const def = glyph && !hidden ? db.cards.get(glyph.cardId) : null;
+        const shownTitle = def ? `${def.name}: ${cardRulesText(db, def).join(' ')}` : t('battle.emptyGlyph');
+        const title = hidden ? t('battle.hiddenGlyph') : shownTitle;
         return (
           <span
-            key={i}
+            key={slot}
             className={styles.slot}
-            data-on={flag(g)}
+            data-on={flag(glyph)}
             data-el={def?.element}
             title={title}
             onMouseEnter={() => def && onHover?.(def.id)}
             onMouseLeave={() => def && onHover?.(null)}
           >
-            {g && (hidden ? '?' : <Sparkles size={14} />)}
+            {glyph && (hidden ? '?' : <Sparkles size={14} />)}
           </span>
         );
       })}

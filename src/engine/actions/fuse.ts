@@ -1,62 +1,102 @@
-import { afterSpells, handCard, removeFromHand, spellEffects, validatePick } from '../actions/common';
+import type { Effect } from '../../content/schema';
+import {
+  afterSpells,
+  type HandCard,
+  handCard,
+  removeFromHand,
+  spellEffects,
+  validatePick,
+} from '../actions/common';
 import { type Ctx, fail } from '../context';
 import { runEffects } from '../effects';
-import { fusionCost, reactionFor, reactionKeyFor } from '../queries/costs';
-import { cleanup, fireGlyphs } from '../resolution';
-import { type Action, other } from '../types';
+import { canFuse, fusionCost, reactionFor, reactionKeyFor } from '../queries/costs';
+import { cleanup } from '../resolution';
+import type { Action, PlayerId, PlayerState, SpellPlay, TargetRef } from '../types';
 import { resolveReaction } from './reaction';
+import { lockOvercharge, recordFusion, wasCountered } from './spellCommon';
 
-export function doFuse(ctx: Ctx, act: Extract<Action, { type: 'fuse' }>) {
-  const s = ctx.s;
-  const db = ctx.db;
-  const pid = s.active;
-  const p = s.players[pid];
-  if (p.fusionsThisTurn >= db.rules.fusionsPerTurn) fail('You already fused this turn');
-  if (act.a.uid === act.b.uid) fail('Choose two different spells');
-  const A = handCard(ctx, p, act.a.uid);
-  const B = handCard(ctx, p, act.b.uid);
-  for (const { def } of [A, B]) {
-    if (def.type !== 'spell') fail('Only spells can be fused');
-    if (def.noFuse || def.cost === 0) fail(`${def.name} can't be fused`);
+type FuseAction = Extract<Action, { type: 'fuse' }>;
+
+/** One half of a fusion, checked and ready to resolve. */
+interface FusedSpell extends HandCard {
+  play: SpellPlay;
+  effects: Effect[];
+  target: TargetRef | undefined;
+}
+
+function checkedHalf(ctx: Ctx, player: PlayerState, play: SpellPlay): HandCard {
+  const card = handCard(ctx, player, play.uid);
+  if (card.def.type !== 'spell') {
+    fail('onlySpellsFuse');
   }
-  const cost = fusionCost(db, p, A.inst, B.inst);
-  if (p.mana < cost) fail('Not enough mana');
-  const effA = spellEffects(A.def, act.a.overcharge);
-  const effB = spellEffects(B.def, act.b.overcharge);
-  const tA = validatePick(ctx, pid, effA, act.a.target, 'spell', true);
-  const tB = validatePick(ctx, pid, effB, act.b.target, 'spell', true);
-  const key = reactionKeyFor(A.def.element, B.def.element);
-  const reaction = reactionFor(db, key, act.prism) ?? fail('Choose a Prism reaction');
-  const tR = validatePick(ctx, pid, reaction.effects, act.reactionTarget, 'reaction', false);
+  if (!canFuse(card.def)) {
+    fail('cannotFuse', card.def.id);
+  }
+  return card;
+}
 
-  p.mana -= cost;
-  p.spellDiscount = 0;
-  removeFromHand(p, A.inst.uid);
-  removeFromHand(p, B.inst.uid);
-  if (act.a.overcharge) p.lockNext += A.def.overcharge!.lock;
-  if (act.b.overcharge) p.lockNext += B.def.overcharge!.lock;
-  p.fusionsThisTurn++;
-  p.altar = null;
-  p.stats.fusions++;
-  p.stats.played.push(A.def.id, B.def.id);
-  p.graveyard.push(A.def.id, B.def.id);
-  ctx.ev.push({ t: 'fusion', player: pid, a: A.def.id, b: B.def.id, reaction: reaction.id });
+/** Validates a half's target up front, before anything is spent. */
+function targetedHalf(ctx: Ctx, card: HandCard, play: SpellPlay): FusedSpell {
+  const effects = spellEffects(card.def, play.overcharge);
+  const pid = ctx.state.active;
+  const target = validatePick(ctx, { pid, effects, target: play.target, kind: 'spell', required: true });
+  return { ...card, play, effects, target };
+}
 
-  const counter = { countered: false };
-  fireGlyphs(ctx, other(pid), 'enemy-spell', { triggerCard: A.def.id, counter });
-  if (counter.countered) {
-    ctx.ev.push({ t: 'countered', player: pid, cardId: A.def.id });
-    cleanup(ctx);
+function resolveHalf(ctx: Ctx, pid: PlayerId, spell: FusedSpell): void {
+  runEffects(ctx, spell.effects, { kind: 'spell', player: pid, cardId: spell.def.id }, spell.target);
+  ctx.state.players[pid].spellsThisTurn++;
+  cleanup(ctx);
+}
+
+/** Fuses two spells from hand at once: both resolve, then their Reaction fires. */
+export function doFuse(ctx: Ctx, action: FuseAction): void {
+  const { state, db } = ctx;
+  const pid = state.active;
+  const player = state.players[pid];
+  if (player.fusionsThisTurn >= db.rules.fusionsPerTurn) {
+    fail('alreadyFused');
+  }
+  if (action.first.uid === action.second.uid) {
+    fail('differentSpells');
+  }
+  const firstCard = checkedHalf(ctx, player, action.first);
+  const secondCard = checkedHalf(ctx, player, action.second);
+  const cost = fusionCost(db, player, firstCard.inst, secondCard.inst);
+  if (player.mana < cost) {
+    fail('notEnoughMana');
+  }
+  const first = targetedHalf(ctx, firstCard, action.first);
+  const second = targetedHalf(ctx, secondCard, action.second);
+  const key = reactionKeyFor(first.def.element, second.def.element);
+  const reaction = reactionFor(db, key, action.prism) ?? fail('choosePrism');
+  const reactionTarget = validatePick(ctx, {
+    pid,
+    effects: reaction.effects,
+    target: action.reactionTarget,
+    kind: 'reaction',
+    required: false,
+  });
+
+  player.mana -= cost;
+  player.spellDiscount = 0;
+  for (const spell of [first, second]) {
+    removeFromHand(player, spell.inst.uid);
+    lockOvercharge(player, spell.def, spell.play.overcharge);
+    player.stats.played.push(spell.def.id);
+    player.graveyard.push(spell.def.id);
+  }
+  recordFusion(ctx, { pid, firstCardId: first.def.id, secondCardId: second.def.id, reaction });
+
+  if (wasCountered(ctx, pid, first.def.id)) {
     return;
   }
-  runEffects(ctx, effA, { kind: 'spell', player: pid, cardId: A.def.id }, tA);
-  p.spellsThisTurn++;
-  cleanup(ctx);
-  if (s.phase !== 'main') return;
-  runEffects(ctx, effB, { kind: 'spell', player: pid, cardId: B.def.id }, tB);
-  p.spellsThisTurn++;
-  cleanup(ctx);
-  if (s.phase !== 'main') return;
-  resolveReaction(ctx, pid, reaction, tR);
-  afterSpells(ctx, pid, [A, B]);
+  for (const spell of [first, second]) {
+    resolveHalf(ctx, pid, spell);
+    if (state.phase !== 'main') {
+      return;
+    }
+  }
+  resolveReaction(ctx, pid, reaction, reactionTarget);
+  afterSpells(ctx, pid, [first, second]);
 }

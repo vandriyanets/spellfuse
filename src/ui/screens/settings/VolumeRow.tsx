@@ -12,13 +12,15 @@ const SAMPLE: Partial<Record<Field, CueId>> = { volume: 'card.play', sfxVolume: 
 /** A volume slider (0–100) for one sound bus. */
 export function VolumeRow({ field }: { field: Field }) {
   const { t } = useTranslation();
-  const value = useStore((s) => s.settings[field]);
-  const off = useStore((s) => s.settings.sound === 'off');
-  const setSettings = useStore((s) => s.setSettings);
+  const value = useStore((state) => state.settings[field]);
+  const off = useStore((state) => state.settings.sound === 'off');
+  const setSettings = useStore((state) => state.setSettings);
   const label = t(`settings.${field}`);
   const sample = () => {
     const cue = SAMPLE[field];
-    if (cue) playCue(cue);
+    if (cue) {
+      playCue(cue);
+    }
   };
   return (
     <Row>
@@ -32,7 +34,7 @@ export function VolumeRow({ field }: { field: Field }) {
         value={value}
         disabled={off}
         aria-label={label}
-        onChange={(e) => setSettings({ [field]: Number(e.target.value) })}
+        onChange={(event) => setSettings({ [field]: Number(event.target.value) })}
         onPointerUp={sample}
         onKeyUp={sample}
       />

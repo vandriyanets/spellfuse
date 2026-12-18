@@ -11,10 +11,12 @@ import {
 import type { CSSProperties, MouseEvent } from 'react';
 import { ElementIcon } from '../components/card/ElementIcon';
 import { flag } from '../kit';
+import { RUNE_TONE } from '../styles/palette';
 import styles from './ActionRune.module.css';
 import { elementColor } from './altar/altarQueries';
 import type { ChipKind, ChipSpec } from './chips';
 import type { Draft } from './drafts';
+import gem from './RuneGem.module.css';
 
 /** The same icons as the battle history uses for these actions. */
 const ICON: Record<ChipKind, LucideIcon> = {
@@ -28,15 +30,7 @@ const ICON: Record<ChipKind, LucideIcon> = {
 };
 
 /** Each action's sigil color (Fuse takes the colors of its pair instead). */
-const TONE: Record<ChipKind, string> = {
-  play: '#5f9e4a',
-  cast: '#8a67b4',
-  overcharge: '#d99a2b',
-  fuse: '#c99a3d',
-  infuse: '#3489a8',
-  equip: '#8d8f99',
-  glyph: '#6b6f8a',
-};
+const TONE: Record<ChipKind, string> = RUNE_TONE;
 
 interface Props {
   chip: ChipSpec;
@@ -50,13 +44,17 @@ interface Props {
 export function ActionRune({ chip, onRun, onPreview }: Props) {
   const Icon = ICON[chip.kind];
   const sub = chip.disabled ?? chip.note;
-  const [a, b] = chip.pair ?? [];
+  const [altarElement, partnerElement] = chip.pair ?? [];
   const colors: Record<string, string> =
-    a && b
-      ? { '--tone': elementColor(b), '--el-a': elementColor(a), '--el-b': elementColor(b) }
+    altarElement && partnerElement
+      ? {
+          '--tone': elementColor(partnerElement),
+          '--el-a': elementColor(altarElement),
+          '--el-b': elementColor(partnerElement),
+        }
       : { '--tone': TONE[chip.kind] };
-  const run = (draft?: Draft) => (e: MouseEvent) => {
-    e.stopPropagation();
+  const run = (draft?: Draft) => (event: MouseEvent) => {
+    event.stopPropagation();
     onPreview(null);
     onRun(draft);
   };
@@ -92,7 +90,7 @@ export function ActionRune({ chip, onRun, onPreview }: Props) {
           <b>{chip.label}</b>
           {sub && <small>{sub}</small>}
         </span>
-        <span className={styles.gem}>
+        <span className={gem.gem}>
           {chip.was !== undefined && chip.was !== chip.cost && <s>{chip.was}</s>}
           {chip.cost}
         </span>

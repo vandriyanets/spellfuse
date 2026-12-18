@@ -27,6 +27,14 @@ const Portrait = ({ heroId }: { heroId: string }) => {
   ) : null;
 };
 
+/** A stone on the road: already won, the next fight (while the run goes on), or still ahead. */
+function stopState(win: number, wins: number, active: boolean | undefined): 'won' | 'next' | 'ahead' {
+  if (win <= wins) {
+    return 'won';
+  }
+  return win === wins + 1 && active ? 'next' : 'ahead';
+}
+
 /**
  * The run as a path from your mage to the champion's crown: each win lights a stone with
  * the beaten foe's portrait, the next stone glows, the last ones are marked as tougher.
@@ -47,38 +55,39 @@ export function RunTrail({
   size?: 'sm' | 'md';
 }) {
   const { t } = useTranslation();
-  const beaten = run.history.filter((h) => h.won);
+  const beaten = run.history.filter((match) => match.won);
   const champion = run.wins >= ARENA_MAX_WINS;
-  const at = (n: number) => n / (STOPS - 1);
+  const progress = (wins: number) => wins / (STOPS - 1);
   const style = {
-    '--p': at(run.wins),
-    '--p-from': at(fresh ? run.wins - 1 : run.wins),
+    '--progress': progress(run.wins),
+    '--progress-from': progress(fresh ? run.wins - 1 : run.wins),
   } as CSSProperties;
   return (
     <div className={styles.trail} data-size={size} data-fresh={flag(fresh)} style={style}>
       <span className={styles.track} aria-hidden />
       <span className={styles.lit} aria-hidden />
-      <ol className={styles.stops} aria-label={t('arena.record', { w: run.wins, l: run.losses })}>
+      <ol className={styles.stops} aria-label={t('arena.record', { wins: run.wins, losses: run.losses })}>
         <li className={styles.stop} data-state="start" data-el={db.heroes.get(heroId)?.element}>
           <span className={styles.stone}>
             <Portrait heroId={heroId} />
           </span>
         </li>
-        {Array.from({ length: ARENA_MAX_WINS }, (_, i) => {
-          const n = i + 1;
-          const foe = beaten[i];
-          const state = n <= run.wins ? 'won' : n === run.wins + 1 && active ? 'next' : 'ahead';
-          const tough = n >= TOUGH_FROM;
+        {Array.from({ length: ARENA_MAX_WINS }, (_, stop) => {
+          const win = stop + 1;
+          const foe = beaten[stop];
+          const state = stopState(win, run.wins, active);
+          const tough = win >= TOUGH_FROM;
+          const toughTitle = tough ? t('arena.toughFoes') : undefined;
           return (
             <li
-              key={n}
+              key={win}
               className={styles.stop}
               data-state={state}
-              data-fresh={flag(fresh && n === run.wins)}
-              title={foe ? t('arena.beat', { name: foe.opponent }) : tough ? t('arena.toughFoes') : undefined}
+              data-fresh={flag(fresh && win === run.wins)}
+              title={foe ? t('arena.beat', { name: foe.opponent }) : toughTitle}
             >
               <span className={styles.stone}>
-                {foe ? <Portrait heroId={foe.heroId} /> : <span className={styles.num}>{n}</span>}
+                {foe ? <Portrait heroId={foe.heroId} /> : <span className={styles.num}>{win}</span>}
               </span>
               {tough && state !== 'won' && <Flame className={styles.flame} aria-hidden />}
             </li>

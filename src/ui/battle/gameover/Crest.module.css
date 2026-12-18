@@ -1,8 +1,8 @@
 /* Your mage's portrait at the top of the result screen, with sunbeams for a winner. */
 .crest {
-  --cw: clamp(104px, 16vh, 150px);
+  --crest-w: clamp(104px, 16vh, 150px);
   position: relative;
-  width: var(--cw);
+  width: var(--crest-w);
   aspect-ratio: 1;
   margin-bottom: 8px;
 }
@@ -11,16 +11,16 @@
   height: 100%;
   overflow: hidden;
   border-radius: 50%;
-  border: 5px solid #f3d58a;
+  border: 5px solid var(--gold-75);
   box-shadow:
-    0 0 0 4px rgb(110 64 18 / 0.6),
-    0 0 44px rgb(255 200 90 / 0.75);
+    0 0 0 4px rgb(var(--brown-25-vivid-rgb) / 0.6),
+    0 0 44px rgb(var(--gold-68b-rgb) / 0.75);
 }
 .crest[data-result="loss"] .frame {
-  border-color: #8d93a3;
+  border-color: var(--grey-60);
   box-shadow:
-    0 0 0 4px rgb(20 24 36 / 0.7),
-    0 0 30px rgb(120 140 180 / 0.35);
+    0 0 0 4px rgb(var(--blue-11-soft-rgb) / 0.7),
+    0 0 30px rgb(var(--blue-59-rgb) / 0.35);
   filter: grayscale(0.8) brightness(0.85);
 }
 .art {
@@ -32,22 +32,17 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: -1;
-  width: calc(var(--cw) * 6.5);
+  z-index: var(--z-under);
+  width: calc(var(--crest-w) * 6.5);
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: repeating-conic-gradient(rgb(255 222 140 / 0.22) 0deg 7deg, transparent 7deg 20deg);
-  mask: radial-gradient(circle, #000 10%, transparent 62%);
-  animation: spin 50s linear infinite;
+  background: repeating-conic-gradient(rgb(var(--gold-77a-rgb) / 0.22) 0deg 7deg, transparent 7deg 20deg);
+  mask: radial-gradient(circle, var(--black) 10%, transparent 62%);
+  animation: var(--anim-spin) 50s linear infinite;
 }
 .crest:not([data-result="win"]) .rays {
   display: none;
-}
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
 }
 .emblem {
   position: absolute;
@@ -59,19 +54,19 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #3a2410;
-  background: linear-gradient(#ffe7a8, #d9a441);
-  border: 3px solid #fff1c9;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.5);
+  color: var(--brown-15-vivid);
+  background: linear-gradient(var(--gold-83), var(--gold-55));
+  border: 3px solid var(--cream-89b);
+  box-shadow: 0 4px 12px rgb(var(--black-rgb) / 0.5);
 }
 .emblem svg {
   width: 58%;
   height: 58%;
 }
 .crest[data-result="loss"] .emblem {
-  color: #f1f2f6;
-  background: linear-gradient(#8d93a3, #555b6b);
-  border-color: #c9ccd6;
+  color: var(--slate-95);
+  background: linear-gradient(var(--grey-60), var(--grey-38));
+  border-color: var(--slate-81b);
 }
 @media (prefers-reduced-motion: reduce) {
   .rays {

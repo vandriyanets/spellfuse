@@ -8,7 +8,9 @@ export function Thumb({ cardId, heroId, badge }: { cardId?: string; heroId?: str
   const card = cardId ? db.cards.get(cardId) : undefined;
   const hero = heroId ? db.heroes.get(heroId) : undefined;
   const def = card ?? hero;
-  if (!def) return null;
+  if (!def) {
+    return null;
+  }
   return (
     <span
       className={badge ? styles.badge : styles.thumb}
@@ -25,18 +27,21 @@ export function Thumb({ cardId, heroId, badge }: { cardId?: string; heroId?: str
  * and a small badge for what an attack or infusion was aimed at.
  */
 export function EntryThumbs({ entry }: { entry: HistoryEntry }) {
-  if (entry.kind === 'power') return <Thumb heroId={entry.heroId} />;
-  if (!entry.cards.length)
+  if (entry.kind === 'power') {
+    return <Thumb heroId={entry.heroId} />;
+  }
+  if (!entry.cards.length) {
     return (
       <span className={styles.thumb} data-hidden="">
         {entry.kind === 'dusk' ? <Sunset size={18} /> : <Hexagon size={18} />}
       </span>
     );
+  }
   const target = entry.target;
   return (
     <span className={styles.thumbs} data-count={entry.cards.length}>
-      {entry.cards.slice(0, 2).map((id, i) => (
-        <Thumb key={`${id}-${i}`} cardId={id} />
+      {entry.cards.slice(0, 2).map((id, index) => (
+        <Thumb key={`${id}-${index}`} cardId={id} />
       ))}
       {target && (target.cardId || target.heroId) && (
         <Thumb cardId={target.cardId} heroId={target.heroId} badge />

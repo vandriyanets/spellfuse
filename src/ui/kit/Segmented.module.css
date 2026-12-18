@@ -20,11 +20,11 @@
 .pill {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: var(--z-flat);
   background: var(--wood);
 }
 /* Above every pill, even one sliding across from a neighbouring button. */
 .text {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-lift-1);
 }

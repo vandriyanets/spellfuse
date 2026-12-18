@@ -8,13 +8,13 @@
   max-height: min(420px, 60vh);
   overflow-y: auto;
   padding: 9px 10px 10px;
-  border: 1px solid color-mix(in srgb, var(--el) 55%, rgb(255 236 200 / 0.2));
+  border: 1px solid color-mix(in srgb, var(--el) 55%, rgb(var(--cream-89a-rgb) / 0.2));
   border-radius: 14px;
-  background: linear-gradient(rgb(36 26 16 / 0.94), rgb(20 14 9 / 0.94));
+  background: linear-gradient(rgb(var(--brown-10c-rgb) / 0.94), rgb(var(--brown-6a-rgb) / 0.94));
   box-shadow:
-    0 10px 28px rgb(0 0 0 / 0.5),
+    0 10px 28px rgb(var(--black-rgb) / 0.5),
     0 0 26px -8px var(--el);
-  color: rgb(255 248 236 / 0.92);
+  color: rgb(var(--on-dark-rgb) / 0.92);
   font-size: 13px;
   scrollbar-width: thin;
 }
@@ -29,13 +29,13 @@
 }
 .title b {
   display: block;
-  color: #fff;
+  color: var(--white);
   font-family: var(--serif);
   font-size: 15px;
 }
 .title small,
 .lead {
-  color: rgb(255 248 236 / 0.68);
+  color: rgb(var(--on-dark-rgb) / 0.68);
 }
 .sigil {
   flex: none;
@@ -46,7 +46,7 @@
   border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, var(--el-soft), var(--el));
   box-shadow: 0 0 12px var(--el);
-  color: #fff;
+  color: var(--white);
 }
 .sigil svg {
   width: 17px;
@@ -62,13 +62,13 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.06);
-  color: rgb(255 248 236 / 0.7);
+  background: rgb(var(--white-rgb) / 0.06);
+  color: rgb(var(--on-dark-rgb) / 0.7);
   cursor: pointer;
 }
 .close:hover {
-  background: rgb(255 255 255 / 0.14);
-  color: #fff;
+  background: rgb(var(--white-rgb) / 0.14);
+  color: var(--white);
 }
 .close svg {
   width: 14px;
@@ -90,8 +90,8 @@
   margin: 0;
   padding: 7px 8px;
   border-radius: 10px;
-  background: rgb(0 0 0 / 0.25);
-  color: rgb(255 248 236 / 0.65);
+  background: rgb(var(--black-rgb) / 0.25);
+  color: rgb(var(--on-dark-rgb) / 0.65);
   font-size: 12px;
   font-style: italic;
 }

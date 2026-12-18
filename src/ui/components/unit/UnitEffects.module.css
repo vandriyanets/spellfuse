@@ -3,10 +3,10 @@
   position: absolute;
   inset: -0.7em;
   border-radius: 2em;
-  border: 3px solid rgb(255 236 150 / 0.9);
+  border: 3px solid rgb(var(--gold-79-rgb) / 0.9);
   box-shadow:
-    0 0 14px rgb(255 226 120 / 0.9),
-    inset 0 0 12px rgb(255 226 120 / 0.6);
+    0 0 14px rgb(var(--gold-74d-rgb) / 0.9),
+    inset 0 0 12px rgb(var(--gold-74d-rgb) / 0.6);
   pointer-events: none;
   animation:
     barrier-up 0.45s ease-out,
@@ -21,24 +21,24 @@
 @keyframes barrier-glow {
   50% {
     box-shadow:
-      0 0 22px rgb(255 226 120 / 1),
-      inset 0 0 16px rgb(255 226 120 / 0.8);
+      0 0 22px rgb(var(--gold-74d-rgb) / 1),
+      inset 0 0 16px rgb(var(--gold-74d-rgb) / 0.8);
   }
 }
 .frozen {
   position: absolute;
   inset: 0;
   border-radius: 1.1em;
-  background: linear-gradient(135deg, rgb(190 230 255 / 0.65), rgb(120 180 230 / 0.35));
+  background: linear-gradient(135deg, rgb(var(--sky-87-rgb) / 0.65), rgb(var(--sky-69-soft-rgb) / 0.35));
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--white);
   pointer-events: none;
   /* Frost creeps in from the top corner; the snowflake spins into place. */
   animation: frost 0.5s ease-out;
 }
 .frozen > svg {
-  animation: sf-pop 0.5s 0.1s ease-out backwards;
+  animation: var(--anim-pop) 0.5s 0.1s ease-out backwards;
 }
 @keyframes frost {
   from {
@@ -53,9 +53,9 @@
   position: absolute;
   top: 0.4em;
   right: 0.6em;
-  color: #fff;
+  color: var(--white);
   font-weight: 800;
-  text-shadow: 0 1px 2px #000;
+  text-shadow: 0 1px 2px var(--black);
   font-size: 1.2em;
   animation: doze 2.6s ease-in-out infinite;
 }
@@ -78,8 +78,8 @@
   height: 1em;
   border-radius: 50%;
   background: var(--el);
-  border: 1.5px solid #fff;
-  animation: pip-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  border: 1.5px solid var(--white);
+  animation: pip-in 0.5s var(--ease-pop);
 }
 @keyframes pip-in {
   from {

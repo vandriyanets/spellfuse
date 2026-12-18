@@ -29,7 +29,9 @@ void i18n.init({
   returnNull: false,
 });
 
-export const tr = (key: string, opts?: Record<string, unknown>) =>
-  i18n.t(key, { ns: 'rules', ...opts }) as string;
-export const tu = (key: string, opts?: Record<string, unknown>) =>
-  i18n.t(key, { ns: 'ui', ...opts }) as string;
+/** A translate function: react-i18next's `t`, or `tRules` / `tUi` outside React. */
+export type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+// i18next types `t` by its resources; keys here are dynamic, and returnNull is off, so it is a string.
+export const tRules: Translate = (key, opts) => i18n.t(key, { ns: 'rules', ...opts }) as string;
+export const tUi: Translate = (key, opts) => i18n.t(key, { ns: 'ui', ...opts }) as string;

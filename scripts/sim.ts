@@ -13,15 +13,21 @@ import { parseSimArgs } from '../src/sim/args';
 import { runSimulation } from '../src/sim/modes';
 import { renderReport, reportJson } from '../src/sim/report';
 
+const MS_PER_SECOND = 1000;
+/** "2026-12-18T10-30-00": the ISO timestamp up to the seconds. */
+const DATE_TIME_LENGTH = 19;
+/** The report's heading and targets table, printed to the terminal. */
+const SUMMARY_LINES = 18;
+
 const options = parseSimArgs(process.argv.slice(2));
 const db = buildDB(rawContent, options.overrides);
-const t0 = Date.now();
+const startedAt = Date.now();
 const stats = runSimulation(db, options, () => process.stdout.write('.'));
-const lines = renderReport(db, stats, options, (Date.now() - t0) / 1000);
+const lines = renderReport(db, stats, options, (Date.now() - startedAt) / MS_PER_SECOND);
 
 mkdirSync('reports', { recursive: true });
-const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, DATE_TIME_LENGTH);
 const file = `reports/balance-${options.mode}-${stamp}.md`;
 writeFileSync(file, lines.join('\n'));
 writeFileSync(file.replace(/\.md$/, '.json'), JSON.stringify(reportJson(stats, options), null, 2));
-console.log(`\n${lines.slice(0, 18).join('\n')}\n\nFull report: ${file}`);
+console.log(`\n${lines.slice(0, SUMMARY_LINES).join('\n')}\n\nFull report: ${file}`);

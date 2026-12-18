@@ -45,10 +45,14 @@ export type Sprite = (typeof SPRITES)[number];
 export const BOARD_SIGNALS = ['impact', 'turn', 'win'] as const;
 export type BoardSignal = (typeof BOARD_SIGNALS)[number];
 
-const Range = z.tuple([z.number().nonnegative(), z.number().nonnegative()]).refine(([a, b]) => a <= b, {
-  message: 'range must be [min, max]',
-});
+const Range = z
+  .tuple([z.number().nonnegative(), z.number().nonnegative()])
+  .refine(([min, max]) => min <= max, { message: 'range must be [min, max]' });
 const Unit = z.number().min(0).max(1);
+/** More steady particles than this slow the battle screen down. */
+const MAX_PARTICLES = 40;
+/** Sprites drawn bigger than this look blurry. */
+const MAX_SPRITE_SCALE = 4;
 
 export const AmbientSpecSchema = z
   .object({
@@ -59,23 +63,27 @@ export const AmbientSpecSchema = z
     /** Event effects: chance that another one follows right after (a pair of bats). */
     burst: Unit.optional(),
     /** Steady effects: how many particles or lights. */
-    count: z.number().int().min(1).max(40).optional(),
+    count: z.number().int().min(1).max(MAX_PARTICLES).optional(),
     /** Where on the table it happens, as fractions of its width and height. */
     area: z
       .object({ x: z.tuple([Unit, Unit]), y: z.tuple([Unit, Unit]) })
       .strict()
       .optional(),
     /** Size multiplier, 1 = the sprite's natural size. */
-    scale: z.number().positive().max(4).optional(),
+    scale: z.number().positive().max(MAX_SPRITE_SCALE).optional(),
     color: z.string().optional(),
     /** Game moments that set it off at once (bats scatter on a big hit). */
     on: z.array(z.enum(BOARD_SIGNALS)).optional(),
   })
   .strict()
-  .superRefine((s, ctx) => {
-    const steady = s.effect === 'particles' || s.effect === 'glow';
-    if (!steady && !s.every) ctx.addIssue({ code: 'custom', message: `${s.effect} needs "every"` });
-    if (steady && !s.count) ctx.addIssue({ code: 'custom', message: `${s.effect} needs "count"` });
+  .superRefine((spec, ctx) => {
+    const steady = spec.effect === 'particles' || spec.effect === 'glow';
+    if (!steady && !spec.every) {
+      ctx.addIssue({ code: 'custom', message: `${spec.effect} needs "every"` });
+    }
+    if (steady && !spec.count) {
+      ctx.addIssue({ code: 'custom', message: `${spec.effect} needs "count"` });
+    }
   });
 export type AmbientSpec = z.infer<typeof AmbientSpecSchema>;
 

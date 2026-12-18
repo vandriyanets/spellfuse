@@ -7,20 +7,31 @@ import type { Action } from '../types';
 import { canWield, equipWeapon } from '../weapons';
 
 /** Equip a weapon from hand. Its effects resolve as it is equipped. */
-export function doEquip(ctx: Ctx, act: Extract<Action, { type: 'equip' }>) {
-  const s = ctx.s;
-  const pid = s.active;
-  const p = s.players[pid];
-  const { inst, def } = handCard(ctx, p, act.uid);
-  if (def.type !== 'weapon') fail('That is not a weapon');
-  if (!canWield(ctx.db, p)) fail('Your mage cannot wield weapons');
+export function doEquip(ctx: Ctx, action: Extract<Action, { type: 'equip' }>): void {
+  const pid = ctx.state.active;
+  const player = ctx.state.players[pid];
+  const { inst, def } = handCard(ctx, player, action.uid);
+  if (def.type !== 'weapon') {
+    fail('notWeapon');
+  }
+  if (!canWield(ctx.db, player)) {
+    fail('cannotWield');
+  }
   const cost = costOf(ctx.db, inst);
-  if (p.mana < cost) fail('Not enough mana');
-  const target = validatePick(ctx, pid, def.effects, act.target, 'weapon', false);
-  p.mana -= cost;
-  removeFromHand(p, inst.uid);
-  p.stats.played.push(def.id);
-  equipWeapon(ctx, pid, def, true);
+  if (player.mana < cost) {
+    fail('notEnoughMana');
+  }
+  const target = validatePick(ctx, {
+    pid,
+    effects: def.effects,
+    target: action.target,
+    kind: 'weapon',
+    required: false,
+  });
+  player.mana -= cost;
+  removeFromHand(player, inst.uid);
+  player.stats.played.push(def.id);
+  equipWeapon(ctx, pid, def, { fromHand: true });
   runEffects(ctx, def.effects, { kind: 'weapon', player: pid, cardId: def.id }, target);
   cleanup(ctx);
 }

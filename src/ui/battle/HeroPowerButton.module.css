@@ -6,14 +6,14 @@
 }
 .power {
   position: relative;
-  width: calc(80px * var(--hero-k, 1));
-  height: calc(80px * var(--hero-k, 1));
+  width: calc(80px * var(--hero-scale, 1));
+  height: calc(80px * var(--hero-scale, 1));
   padding: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
   border: 3px solid color-mix(in srgb, var(--el) 70%, white);
-  color: #fff;
+  color: var(--white);
   background: radial-gradient(
     circle at 35% 28%,
     color-mix(in srgb, var(--el) 35%, white),
@@ -21,7 +21,7 @@
     color-mix(in srgb, var(--el) 55%, black)
   );
   box-shadow:
-    0 0 0 3px rgb(0 0 0 / 0.3),
+    0 0 0 3px rgb(var(--black-rgb) / 0.3),
     var(--shadow);
   cursor: pointer;
   transition:
@@ -40,11 +40,11 @@
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-lift-1);
   border-radius: 50%;
   box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.25),
-    inset 0 -10px 18px rgb(0 0 0 / 0.35);
+    inset 0 0 0 2px rgb(var(--white-rgb) / 0.25),
+    inset 0 -10px 18px rgb(var(--black-rgb) / 0.35);
   pointer-events: none;
 }
 .power[data-ready]:hover .art {
@@ -74,23 +74,23 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.35);
+  background: rgb(var(--black-rgb) / 0.35);
 }
 .cost {
   position: absolute;
   top: -6px;
   right: -6px;
-  width: calc(30px * var(--hero-k, 1));
-  height: calc(30px * var(--hero-k, 1));
+  width: calc(30px * var(--hero-scale, 1));
+  height: calc(30px * var(--hero-scale, 1));
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: calc(1rem * var(--hero-k, 1));
-  background: radial-gradient(circle at 35% 30%, #8fc6ff, var(--mana) 70%);
+  font-size: calc(1rem * var(--hero-scale, 1));
+  background: radial-gradient(circle at 35% 30%, var(--sky-78), var(--mana) 70%);
   border: 2px solid var(--cream);
-  z-index: 2;
+  z-index: var(--z-lift-2);
 }
 .name {
   max-width: 112px;
@@ -99,7 +99,7 @@
   line-height: 1.1;
   text-align: center;
   color: var(--on-dark);
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+  text-shadow: 0 1px 3px rgb(var(--black-rgb) / 0.8);
 }
 @keyframes ready {
   50% {
@@ -114,8 +114,8 @@
 }
 @media (max-width: 700px) {
   .power {
-    width: calc(58px * var(--hero-k, 1));
-    height: calc(58px * var(--hero-k, 1));
+    width: calc(58px * var(--hero-scale, 1));
+    height: calc(58px * var(--hero-scale, 1));
   }
   .name {
     display: none;

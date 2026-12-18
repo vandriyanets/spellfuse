@@ -1,11 +1,11 @@
 /* The unit's box (sizing, motion); its card is .body, its auras sit behind (KeywordAura). */
 .unit {
-  --w: 96px;
-  width: var(--w);
-  height: calc(var(--w) * 1.22);
+  --face-w: 96px;
+  width: var(--face-w);
+  height: calc(var(--face-w) * 1.22);
   position: relative;
-  /* 10px at the 96px base size; everything inside is in em so it scales with --w. */
-  font-size: calc(var(--w) * 0.104);
+  /* 10px at the 96px base size; everything inside is in em so it scales with --face-w. */
+  font-size: calc(var(--face-w) * 0.104);
   border: 0;
   background: none;
   cursor: default;
@@ -30,7 +30,7 @@
 }
 .unit[data-guardian] .body {
   border-width: max(5px, 0.5em);
-  border-color: #9aa2ab;
+  border-color: var(--grey-64);
   border-radius: 1.4em 1.4em 2.6em 2.6em;
 }
 /* Can still attack: glows (the green aura behind is KeywordAura's), no frame. Drag it to attack. */
@@ -62,11 +62,11 @@
 }
 /* Under the aiming arrow: a lock-on ring (red attack, blue hero power) and a small lift. */
 .unit[data-aimed] {
-  --lock: #ff5a43;
+  --lock: var(--red-63);
   scale: 1.08;
 }
 .unit[data-aimed="cast"] {
-  --lock: #5fd0ff;
+  --lock: var(--sky-69-vivid);
 }
 .unit[data-aimed] .body {
   box-shadow:
@@ -123,7 +123,7 @@
   transform: translateX(-50%);
   display: flex;
   gap: 0.2em;
-  z-index: 3;
+  z-index: var(--z-lift-3);
 }
 @media (prefers-reduced-motion: reduce) {
   .unit[data-lunge] {
@@ -135,6 +135,6 @@
 }
 @media (max-width: 700px) {
   .unit {
-    --w: 66px;
+    --face-w: 66px;
   }
 }

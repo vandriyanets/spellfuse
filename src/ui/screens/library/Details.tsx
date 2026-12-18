@@ -12,14 +12,14 @@ import styles from './Library.module.css';
 /** A large card with its paper balance score. */
 export function CardDetail({ def }: { def: CardDef }) {
   const { t } = useTranslation();
-  const b = def.token ? null : cardBalance(db, def);
+  const balance = def.token ? null : cardBalance(db, def);
   return (
     <>
       <CardView def={def} size="xl" flavor />
-      {b && (
+      {balance && (
         <Muted className={styles.balance}>
-          {t('library.balance', { score: b.score, budget: b.budget })}
-          {b.note && <span style={{ display: 'block' }}>{b.note}</span>}
+          {t('library.balance', { score: balance.score, budget: balance.budget })}
+          {balance.note && <span style={{ display: 'block' }}>{balance.note}</span>}
         </Muted>
       )}
     </>

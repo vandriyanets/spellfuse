@@ -1,28 +1,29 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { between, pointIn } from '../schedule';
+import { percent } from '../../../units';
+import { inRange, pointIn } from '../schedule';
 import { SPRITE } from '../sprites';
 import styles from './effects.module.css';
 import { type InstanceProps, rnd } from './types';
+import { DRIP, LEAPER, RING, RIPPLE } from './waterRecipes';
 
-/** An expanding ring on the water. */
-function Ring({
-  delay = 0,
-  size = 1,
-  slow = false,
-  onDone,
-}: {
+const coinFlip = (): boolean => rnd() < 1 / 2;
+
+interface RingProps {
   delay?: number;
   size?: number;
   slow?: boolean;
   onDone?: () => void;
-}) {
+}
+
+/** An expanding ring on the water. */
+function Ring({ delay = 0, size = 1, slow = false, onDone }: RingProps) {
   return (
     <motion.span
       className={styles.ring}
-      initial={{ scale: 0.1, opacity: 0.9 }}
+      initial={{ scale: RING.startScale, opacity: RING.startOpacity }}
       animate={{ scale: size, opacity: 0 }}
-      transition={{ duration: slow ? 2.6 : 0.9, delay, ease: 'easeOut' }}
+      transition={{ duration: slow ? RING.slowSeconds : RING.quickSeconds, delay, ease: 'easeOut' }}
       onAnimationComplete={onDone}
     />
   );
@@ -30,23 +31,32 @@ function Ring({
 
 /** A drop of water lands: a bead, a quick splash ring and a couple of tiny droplets. */
 export function Drip({ spec, onDone }: InstanceProps) {
-  const [p] = useState(() => pointIn(rnd, spec.area));
+  const [point] = useState(() => pointIn(rnd, spec.area));
+  const { beadScale } = DRIP;
   return (
-    <div className={styles.mover} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
+    <div className={styles.mover} style={{ left: percent(point.x), top: percent(point.y) }}>
       <motion.span
         className={styles.bead}
-        initial={{ scale: 1.6, opacity: 0, y: -18 }}
-        animate={{ scale: [1.6, 1, 0.3], opacity: [0, 1, 0], y: [-18, 0, 0] }}
-        transition={{ duration: 0.45, times: [0, 0.6, 1], ease: 'easeIn' }}
+        initial={{ scale: beadScale.falling, opacity: 0, y: DRIP.fallFromPx }}
+        animate={{
+          scale: [beadScale.falling, beadScale.landed, beadScale.sinking],
+          opacity: [0, 1, 0],
+          y: [DRIP.fallFromPx, 0, 0],
+        }}
+        transition={{ duration: DRIP.beadSeconds, times: [0, DRIP.landsAt, 1], ease: 'easeIn' }}
       />
-      <Ring delay={0.25} size={0.7} onDone={onDone} />
-      {[-1, 1].map((dir) => (
+      <Ring delay={DRIP.ringDelay} size={DRIP.ringSize} onDone={onDone} />
+      {[-1, 1].map((direction) => (
         <motion.span
-          key={dir}
+          key={direction}
           className={styles.droplet}
           initial={{ opacity: 0 }}
-          animate={{ x: [0, dir * 9], y: [0, -8, 2], opacity: [0, 1, 0] }}
-          transition={{ duration: 0.5, delay: 0.27 }}
+          animate={{
+            x: [0, direction * DRIP.dropletReachPx],
+            y: [0, DRIP.dropletRisePx, DRIP.dropletSettlePx],
+            opacity: [0, 1, 0],
+          }}
+          transition={{ duration: DRIP.dropletSeconds, delay: DRIP.dropletDelay }}
         />
       ))}
     </div>
@@ -55,20 +65,20 @@ export function Drip({ spec, onDone }: InstanceProps) {
 
 /** Slow rings spreading on a pond, two or three at a time. */
 export function Ripple({ spec, onDone }: InstanceProps) {
-  const [p] = useState(() => ({
+  const [ripple] = useState(() => ({
     ...pointIn(rnd, spec.area),
-    n: rnd() < 0.5 ? 2 : 3,
-    size: between(rnd, 1.2, 2.2),
+    rings: coinFlip() ? RIPPLE.fewRings : RIPPLE.manyRings,
+    size: inRange(rnd, RIPPLE.size),
   }));
   return (
-    <div className={styles.mover} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
-      {Array.from({ length: p.n }, (_, i) => (
+    <div className={styles.mover} style={{ left: percent(ripple.x), top: percent(ripple.y) }}>
+      {Array.from({ length: ripple.rings }, (_, ring) => (
         <Ring
-          key={i}
+          key={ring}
           slow
-          delay={i * 0.45}
-          size={p.size * (1 - i * 0.2)}
-          onDone={i === p.n - 1 ? onDone : undefined}
+          delay={ring * RIPPLE.ringDelay}
+          size={ripple.size * (1 - ring * RIPPLE.shrinkPerRing)}
+          onDone={ring === ripple.rings - 1 ? onDone : undefined}
         />
       ))}
     </div>
@@ -77,35 +87,36 @@ export function Ripple({ spec, onDone }: InstanceProps) {
 
 /** A fish leaps out of the water in an arc and splashes back in. */
 export function Leaper({ spec, onDone }: InstanceProps) {
-  const [p] = useState(() => ({
+  const [leap] = useState(() => ({
     ...pointIn(rnd, spec.area),
-    dir: rnd() < 0.5 ? 1 : -1,
-    reach: between(rnd, 6, 11),
-    high: between(rnd, 5, 9),
-    d: between(rnd, 0.8, 1.1),
+    direction: coinFlip() ? 1 : -1,
+    reach: inRange(rnd, LEAPER.reachCqw),
+    height: inRange(rnd, LEAPER.heightCqh),
+    duration: inRange(rnd, LEAPER.seconds),
   }));
   const [landed, setLanded] = useState(false);
   const Fish = SPRITE[spec.sprite ?? 'fish'];
+  const { direction, reach } = leap;
   return (
-    <div className={styles.mover} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
-      <Ring size={0.8} />
+    <div className={styles.mover} style={{ left: percent(leap.x), top: percent(leap.y) }}>
+      <Ring size={LEAPER.splashSize} />
       <motion.div
         className={styles.body}
-        style={{ scaleX: p.dir }}
-        initial={{ x: 0, y: 0, rotate: -40 * p.dir, opacity: 0 }}
+        style={{ scaleX: direction }}
+        initial={{ x: 0, y: 0, rotate: LEAPER.leaveTiltDeg * direction, opacity: 0 }}
         animate={{
-          x: ['0cqw', `${(p.reach / 2) * p.dir}cqw`, `${p.reach * p.dir}cqw`],
-          y: ['0cqh', `${-p.high}cqh`, '0cqh'],
-          rotate: [-40 * p.dir, 0, 45 * p.dir],
+          x: ['0cqw', `${(reach / 2) * direction}cqw`, `${reach * direction}cqw`],
+          y: ['0cqh', `${-leap.height}cqh`, '0cqh'],
+          rotate: [LEAPER.leaveTiltDeg * direction, 0, LEAPER.diveTiltDeg * direction],
           opacity: [0, 1, 1, 0],
         }}
-        transition={{ duration: p.d, ease: 'easeInOut' }}
+        transition={{ duration: leap.duration, ease: 'easeInOut' }}
         onAnimationComplete={() => setLanded(true)}
       >
         <Fish color={spec.color} />
       </motion.div>
       {landed && (
-        <div style={{ position: 'absolute', left: `${p.reach * p.dir}cqw` }}>
+        <div className={styles.splash} style={{ left: `${reach * direction}cqw` }}>
           <Ring size={1} onDone={onDone} />
         </div>
       )}

@@ -11,21 +11,21 @@ import type { RunProgress } from './RunTrail';
  */
 export function RunLives({ run, fresh }: { run: RunProgress; fresh?: boolean }) {
   const { t } = useTranslation();
-  const lost = run.history.filter((h) => !h.won);
+  const lost = run.history.filter((match) => !match.won);
   const left = ARENA_MAX_LOSSES - run.losses;
   return (
     <div className={styles.lives} role="img" aria-label={`${t('arena.lives')}: ${left}/${ARENA_MAX_LOSSES}`}>
       <span className={styles.caption} aria-hidden>
         {t('arena.lives')}
       </span>
-      {Array.from({ length: ARENA_MAX_LOSSES }, (_, i) => {
-        // Heart i breaks with loss number ARENA_MAX_LOSSES - i (the rightmost first).
-        const loss = ARENA_MAX_LOSSES - 1 - i;
+      {Array.from({ length: ARENA_MAX_LOSSES }, (_, heart) => {
+        // Heart heart breaks with loss number ARENA_MAX_LOSSES - heart (the rightmost first).
+        const loss = ARENA_MAX_LOSSES - 1 - heart;
         const broken = loss < run.losses;
         const foe = broken ? lost[loss] : undefined;
         return (
           <span
-            key={i}
+            key={heart}
             className={styles.heart}
             data-broken={flag(broken)}
             data-fresh={flag(fresh && loss === run.losses - 1)}

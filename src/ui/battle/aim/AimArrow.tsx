@@ -1,8 +1,18 @@
+import { toDegrees } from '../../units';
 import styles from './AimArrow.module.css';
 import { useAim } from './aimStore';
 
 /** Length of the arrowhead (px); the beaded line stops short of it. */
 const HEAD = 28;
+/** The arrowhead's half-width and notch depth, as shares of its length. */
+const HEAD_HALF_WIDTH = 0.6;
+const HEAD_NOTCH = 0.7;
+/** The line stops this share of the head's length before the tip. */
+const LINE_GAP = 0.6;
+const ORIGIN_RADIUS = 9;
+/** The curve's control point: a little sideways, mostly "upward" from the attacker. */
+const CONTROL_SIDEWAYS = 0.2;
+const CONTROL_UPWARD = 0.8;
 
 /**
  * The aiming arrow of a drag-to-target: a line of glowing beads flowing from the attacker
@@ -11,26 +21,30 @@ const HEAD = 28;
  */
 export function AimArrow() {
   const { from, to, aim, mode } = useAim();
-  if (!from || !to) return null;
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
+  if (!from || !to) {
+    return null;
+  }
+  const deltaX = to.x - from.x;
+  const deltaY = to.y - from.y;
   // Leave the attacker mostly "upward", then sweep sideways: a thrown arc, straight when vertical.
-  const c = { x: from.x + dx * 0.2, y: from.y + dy * 0.8 };
-  const tx = to.x - c.x;
-  const ty = to.y - c.y;
-  const tl = Math.hypot(tx, ty) || 1;
-  const end = { x: to.x - (tx / tl) * HEAD * 0.6, y: to.y - (ty / tl) * HEAD * 0.6 };
-  const d = `M ${from.x} ${from.y} Q ${c.x} ${c.y} ${end.x} ${end.y}`;
-  const angle = (Math.atan2(ty, tx) * 180) / Math.PI;
+  const control = { x: from.x + deltaX * CONTROL_SIDEWAYS, y: from.y + deltaY * CONTROL_UPWARD };
+  const tangentX = to.x - control.x;
+  const tangentY = to.y - control.y;
+  const tangentLength = Math.hypot(tangentX, tangentY) || 1;
+  const gap = HEAD * LINE_GAP;
+  const end = { x: to.x - (tangentX / tangentLength) * gap, y: to.y - (tangentY / tangentLength) * gap };
+  const path = `M ${from.x} ${from.y} Q ${control.x} ${control.y} ${end.x} ${end.y}`;
+  const angle = toDegrees(Math.atan2(tangentY, tangentX));
+  const halfWidth = HEAD * HEAD_HALF_WIDTH;
   return (
     <svg className={styles.arrow} data-aimed={aim ? mode : undefined} aria-hidden data-testid="aim-arrow">
-      <circle className={styles.origin} cx={from.x} cy={from.y} r={9} />
-      <path className={styles.track} d={d} />
-      <path className={styles.beads} d={d} />
+      <circle className={styles.origin} cx={from.x} cy={from.y} r={ORIGIN_RADIUS} />
+      <path className={styles.track} d={path} />
+      <path className={styles.beads} d={path} />
       <g transform={`translate(${to.x} ${to.y}) rotate(${angle})`}>
         <path
           className={styles.head}
-          d={`M 2 0 L ${-HEAD} ${-HEAD * 0.6} L ${-HEAD * 0.7} 0 L ${-HEAD} ${HEAD * 0.6} Z`}
+          d={`M 2 0 L ${-HEAD} ${-halfWidth} L ${-HEAD * HEAD_NOTCH} 0 L ${-HEAD} ${halfWidth} Z`}
         />
       </g>
     </svg>

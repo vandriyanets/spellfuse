@@ -1,90 +1,109 @@
 import { describe, expect, it } from 'vitest';
 import { reactionKeyFor } from './queries/costs';
-import { act, give, H, lastEvents, put, setMana, startGame, tryAct, U } from './test/testkit';
+import {
+  act,
+  emitted,
+  give,
+  heroTarget,
+  lastEvents,
+  put,
+  setMana,
+  startGame,
+  tryAct,
+  unitTarget,
+} from './test/testkit';
 
 describe('Fusion Altar (two-step fusion)', () => {
   it('a cast charges the Altar; the next spell fuses for 1 less and fires the Reaction', () => {
-    let s = startGame();
-    setMana(s, 0, 10);
-    const enemy = put(s, 1, 'test-wall');
-    const a = give(s, 0, 'test-flick'); // fire, 1
-    const b = give(s, 0, 'test-boil'); // fire, 2
-    s = act(s, { type: 'castSpell', uid: a.uid, target: H(1) });
-    expect(s.players[0].altar).toEqual({ cardId: 'test-flick', element: 'fire' });
-    expect(s.players[0].mana).toBe(9);
-    s = act(s, { type: 'castSpell', uid: b.uid, target: U(enemy), fuse: true });
-    expect(s.players[0].mana).toBe(8); // 1 + 2 - 1 in total
-    expect(lastEvents.some((e) => e.t === 'fusion' && e.a === 'test-flick' && e.b === 'test-boil')).toBe(
-      true,
-    );
-    expect(lastEvents.some((e) => e.t === 'reaction' && e.reaction === 'blaze')).toBe(true);
-    expect(s.players[1].health).toBe(30 - 2 - 3); // Flick 2, then Blaze 3
-    expect(s.players[0].fusionsThisTurn).toBe(1);
-    expect(s.players[0].stats.fusions).toBe(1);
-    expect(s.players[0].altar).toBeNull();
+    let state = startGame();
+    setMana(state, 0, 10);
+    const enemy = put(state, 1, 'test-wall');
+    const flick = give(state, 0, 'test-flick'); // fire, 1
+    const boil = give(state, 0, 'test-boil'); // fire, 2
+    state = act(state, { type: 'castSpell', uid: flick.uid, target: heroTarget(1) });
+    expect(state.players[0].altar).toEqual({ cardId: 'test-flick', element: 'fire' });
+    expect(state.players[0].mana).toBe(9);
+    state = act(state, { type: 'castSpell', uid: boil.uid, target: unitTarget(enemy), fuse: true });
+    expect(state.players[0].mana).toBe(8); // 1 + 2 - 1 in total
+    expect(lastEvents).toContainEqual(emitted('fusion', { first: 'test-flick', second: 'test-boil' }));
+    expect(lastEvents).toContainEqual(emitted('reaction', { reaction: 'blaze' }));
+    expect(state.players[1].health).toBe(30 - 2 - 3); // Flick 2, then Blaze 3
+    expect(state.players[0].fusionsThisTurn).toBe(1);
+    expect(state.players[0].stats.fusions).toBe(1);
+    expect(state.players[0].altar).toBeNull();
   });
 
   it('fusing is optional, once per turn, and needs a charged Altar', () => {
-    let s = startGame();
-    setMana(s, 0, 10);
-    const [a, b, c, d] = ['test-glimmer', 'test-glimmer', 'test-glimmer', 'test-flick'].map((id) =>
-      give(s, 0, id),
-    );
-    expect(tryAct(s, { type: 'castSpell', uid: a!.uid, fuse: true }).error).toMatch(/Altar/);
-    s = act(s, { type: 'castSpell', uid: a!.uid });
-    s = act(s, { type: 'castSpell', uid: b!.uid }); // a plain cast: no fusion, it takes the Altar
-    expect(s.players[0].fusionsThisTurn).toBe(0);
-    expect(s.players[0].altar).toEqual({ cardId: 'test-glimmer', element: 'arcane' });
-    expect(tryAct(s, { type: 'castSpell', uid: c!.uid, fuse: true }).error).toMatch(/Prism/);
-    s = act(s, { type: 'castSpell', uid: c!.uid, fuse: true, prism: 'water+water' });
-    expect(lastEvents.some((e) => e.t === 'reaction' && e.reaction === 'tide')).toBe(true);
-    s = act(s, { type: 'castSpell', uid: d!.uid, target: H(1) });
-    expect(s.players[0].altar).toBeNull(); // nothing charges once you've fused this turn
-    expect(tryAct(s, { type: 'castSpell', uid: give(s, 0, 'test-flick').uid, fuse: true }).error).toMatch(
-      /already/,
-    );
+    let state = startGame();
+    setMana(state, 0, 10);
+    const charger = give(state, 0, 'test-glimmer');
+    const plain = give(state, 0, 'test-glimmer');
+    const fuser = give(state, 0, 'test-glimmer');
+    const flick = give(state, 0, 'test-flick');
+    expect(tryAct(state, { type: 'castSpell', uid: charger.uid, fuse: true }).error?.code).toBe('altarEmpty');
+    state = act(state, { type: 'castSpell', uid: charger.uid });
+    state = act(state, { type: 'castSpell', uid: plain.uid }); // a plain cast: no fusion, it takes the Altar
+    expect(state.players[0].fusionsThisTurn).toBe(0);
+    expect(state.players[0].altar).toEqual({ cardId: 'test-glimmer', element: 'arcane' });
+    expect(tryAct(state, { type: 'castSpell', uid: fuser.uid, fuse: true }).error?.code).toBe('choosePrism');
+    state = act(state, { type: 'castSpell', uid: fuser.uid, fuse: true, prism: 'water+water' });
+    expect(lastEvents).toContainEqual(emitted('reaction', { reaction: 'tide' }));
+    state = act(state, { type: 'castSpell', uid: flick.uid, target: heroTarget(1) });
+    expect(state.players[0].altar).toBeNull(); // nothing charges once you've fused this turn
+    const secondFusion = tryAct(state, {
+      type: 'castSpell',
+      uid: give(state, 0, 'test-flick').uid,
+      fuse: true,
+    });
+    expect(secondFusion.error?.code).toBe('alreadyFused');
   });
 
   it('Arcane on the Altar takes the partner element', () => {
-    let s = startGame();
-    setMana(s, 0, 10);
-    const a = give(s, 0, 'test-glimmer');
-    const b = give(s, 0, 'test-study');
-    s = act(s, { type: 'castSpell', uid: a.uid });
-    s = act(s, { type: 'castSpell', uid: b.uid, fuse: true });
-    expect(s.players[0].mana).toBe(10 - 1 - 2);
-    expect(lastEvents.some((e) => e.t === 'reaction' && e.reaction === 'tide')).toBe(true);
+    let state = startGame();
+    setMana(state, 0, 10);
+    const glimmer = give(state, 0, 'test-glimmer');
+    const study = give(state, 0, 'test-study');
+    state = act(state, { type: 'castSpell', uid: glimmer.uid });
+    state = act(state, { type: 'castSpell', uid: study.uid, fuse: true });
+    expect(state.players[0].mana).toBe(10 - 1 - 2);
+    expect(lastEvents).toContainEqual(emitted('reaction', { reaction: 'tide' }));
   });
 
   it('0-cost spells never charge it, and it cools down when the turn ends', () => {
-    let s = startGame();
-    setMana(s, 0, 10);
-    s = act(s, { type: 'castSpell', uid: give(s, 0, 'token-spark').uid });
-    expect(s.players[0].altar).toBeNull();
-    s = act(s, { type: 'castSpell', uid: give(s, 0, 'test-flick').uid, target: H(1) });
-    expect(s.players[0].altar).not.toBeNull();
-    s = act(s, { type: 'endTurn' });
-    expect(s.players[0].altar).toBeNull();
-    s = act(s, { type: 'endTurn' });
-    expect(s.players[0].fusionsThisTurn).toBe(0);
+    let state = startGame();
+    setMana(state, 0, 10);
+    state = act(state, { type: 'castSpell', uid: give(state, 0, 'token-spark').uid });
+    expect(state.players[0].altar).toBeNull();
+    state = act(state, { type: 'castSpell', uid: give(state, 0, 'test-flick').uid, target: heroTarget(1) });
+    expect(state.players[0].altar).not.toBeNull();
+    state = act(state, { type: 'endTurn' });
+    expect(state.players[0].altar).toBeNull();
+    state = act(state, { type: 'endTurn' });
+    expect(state.players[0].fusionsThisTurn).toBe(0);
   });
 
   it('a countered cast does not charge it; a countered fusion is still spent', () => {
-    let s = startGame();
-    setMana(s, 0, 10);
-    const counter = () => s.players[1].glyphs.push({ uid: s.nextUid++, cardId: 'test-counter', setTurn: 0 });
-    counter();
-    s = act(s, { type: 'castSpell', uid: give(s, 0, 'test-flick').uid, target: H(1) });
-    expect(lastEvents.some((e) => e.t === 'countered')).toBe(true);
-    expect(s.players[0].altar).toBeNull();
-    s = act(s, { type: 'castSpell', uid: give(s, 0, 'test-flick').uid, target: H(1) });
-    expect(s.players[0].altar?.element).toBe('fire');
-    counter();
-    s = act(s, { type: 'castSpell', uid: give(s, 0, 'test-flick').uid, target: H(1), fuse: true });
-    expect(lastEvents.some((e) => e.t === 'countered')).toBe(true);
-    expect(lastEvents.some((e) => e.t === 'reaction')).toBe(false);
-    expect(s.players[0].fusionsThisTurn).toBe(1);
-    expect(s.players[0].altar).toBeNull();
+    let state = startGame();
+    setMana(state, 0, 10);
+    const setCounterGlyph = () =>
+      state.players[1].glyphs.push({ uid: state.nextUid++, cardId: 'test-counter', setTurn: 0 });
+    setCounterGlyph();
+    state = act(state, { type: 'castSpell', uid: give(state, 0, 'test-flick').uid, target: heroTarget(1) });
+    expect(lastEvents).toContainEqual(emitted('countered'));
+    expect(state.players[0].altar).toBeNull();
+    state = act(state, { type: 'castSpell', uid: give(state, 0, 'test-flick').uid, target: heroTarget(1) });
+    expect(state.players[0].altar?.element).toBe('fire');
+    setCounterGlyph();
+    state = act(state, {
+      type: 'castSpell',
+      uid: give(state, 0, 'test-flick').uid,
+      target: heroTarget(1),
+      fuse: true,
+    });
+    expect(lastEvents).toContainEqual(emitted('countered'));
+    expect(lastEvents).not.toContainEqual(emitted('reaction'));
+    expect(state.players[0].fusionsThisTurn).toBe(1);
+    expect(state.players[0].altar).toBeNull();
   });
 
   it('orders Harvest pairs like the content keys', () => {

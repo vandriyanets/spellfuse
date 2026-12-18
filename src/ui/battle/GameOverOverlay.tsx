@@ -1,14 +1,21 @@
 import { Combine, FlaskConical, Hourglass, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { heroOf } from '../../content/db';
+import { roundOf } from '../../engine';
 import { ARENA_MAX_WINS } from '../../modes/arena';
 import { RunLives } from '../components/run/RunLives';
 import { RunTrail } from '../components/run/RunTrail';
 import { GameButton } from '../kit';
+import { EASE_BOUNCE } from '../motion';
 import { db, HUMAN, useStore } from '../store';
 import { useBattle } from './BattleContext';
 import styles from './GameOverOverlay.module.css';
 import { Crest, Motes } from './gameover/Crest';
+
+/** When each part appears after the curtain falls (seconds): the title, then the details one by one. */
+const REVEAL_DELAY = { title: 0.7, line: 0.95, stats: 1.05, run: 1.15, actions: 1.3 } as const;
+const TITLE_LAND_SECONDS = 0.45;
 
 /** Entrances after the curtain falls: crest, banner, then the details one by one. */
 const after = (delay: number) => ({
@@ -21,21 +28,23 @@ const after = (delay: number) => ({
 export function GameOverOverlay() {
   const { t } = useTranslation();
   const { battle } = useBattle();
-  const arena = useStore((s) => s.arena);
-  if (!battle.result) return null;
+  const arena = useStore((state) => state.arena);
+  if (!battle.result) {
+    return null;
+  }
   const { leaveBattle, startBattle } = useStore.getState();
   const result = battle.result;
   const player = battle.game.players[HUMAN];
-  const hero = db.heroes.get(player.heroId)!;
+  const hero = heroOf(db, player.heroId);
   const { stats } = player;
-  const turns = Math.ceil(battle.game.turn / 2);
+  const turns = roundOf(battle.game.turn);
   const run = battle.config.mode === 'arena' ? arena : null;
   const runOver = run?.status === 'done';
   const chips = [
-    { Icon: Hourglass, n: turns, label: t('over.turns') },
-    { Icon: Combine, n: stats.fusions, label: t('over.fusions') },
-    { Icon: FlaskConical, n: stats.infusions, label: t('over.infusions') },
-    { Icon: Sparkles, n: stats.glyphsFired, label: t('over.glyphs') },
+    { Icon: Hourglass, value: turns, label: t('over.turns') },
+    { Icon: Combine, value: stats.fusions, label: t('over.fusions') },
+    { Icon: FlaskConical, value: stats.infusions, label: t('over.infusions') },
+    { Icon: Sparkles, value: stats.glyphsFired, label: t('over.glyphs') },
   ];
   return (
     <div className={styles.overlay} data-result={result} data-testid="game-over">
@@ -46,11 +55,11 @@ export function GameOverOverlay() {
           className={styles.title}
           initial={{ scale: 1.7, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.45, ease: [0.2, 1.3, 0.4, 1] }}
+          transition={{ delay: REVEAL_DELAY.title, duration: TITLE_LAND_SECONDS, ease: EASE_BOUNCE }}
         >
           {t(`over.${result}`)}
         </motion.h1>
-        <motion.p className={styles.line} {...after(0.95)}>
+        <motion.p className={styles.line} {...after(REVEAL_DELAY.line)}>
           {t(`over.line_${result}`)}
         </motion.p>
         <motion.ul
@@ -61,18 +70,18 @@ export function GameOverOverlay() {
             infusions: stats.infusions,
             glyphs: stats.glyphsFired,
           })}
-          {...after(1.05)}
+          {...after(REVEAL_DELAY.stats)}
         >
-          {chips.map(({ Icon, n, label }) => (
+          {chips.map(({ Icon, value, label }) => (
             <li key={label}>
               <Icon size="1.05em" aria-hidden />
               <span>{label}</span>
-              <b>{n}</b>
+              <b>{value}</b>
             </li>
           ))}
         </motion.ul>
         {run?.hero && (
-          <motion.div className={styles.run} {...after(1.15)}>
+          <motion.div className={styles.run} {...after(REVEAL_DELAY.run)}>
             {runOver && (
               <div className={styles.runOver}>
                 {run.wins >= ARENA_MAX_WINS ? t('arena.championRun') : t('arena.runOver')}
@@ -88,7 +97,7 @@ export function GameOverOverlay() {
             <RunLives run={run} fresh={result !== 'win'} />
           </motion.div>
         )}
-        <motion.div className={styles.actions} {...after(1.3)}>
+        <motion.div className={styles.actions} {...after(REVEAL_DELAY.actions)}>
           {run ? (
             <GameButton onClick={leaveBattle}>{t('over.backToArena')}</GameButton>
           ) : (

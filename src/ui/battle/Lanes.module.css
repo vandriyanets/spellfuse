@@ -13,20 +13,20 @@
   position: relative;
 }
 /*
- * Board size setting, three steps: a share of the room the lane has (--unit-k) up to a
+ * Board size setting, three steps: a share of the room the lane has (--unit-room-share) up to a
  * fixed width (--unit-w), so the steps stay distinct on short screens too.
  */
 .lane[data-size="sm"] {
   --unit-w: 96px;
-  --unit-k: 0.72;
+  --unit-room-share: 0.72;
 }
 .lane[data-size="md"] {
   --unit-w: 128px;
-  --unit-k: 0.86;
+  --unit-room-share: 0.86;
 }
 .lane[data-size="lg"] {
   --unit-w: 164px;
-  --unit-k: 1;
+  --unit-room-share: 1;
 }
 /*
  * --room: the biggest unit that fits the lane's content box (cq units exclude its padding;
@@ -34,17 +34,17 @@
  */
 .lane [data-unit] {
   --room: min((100cqh - 8px) / 1.3, (100cqw - 60px) / 6);
-  --w: min(var(--unit-w, 128px), var(--room) * var(--unit-k, 0.86));
+  --face-w: min(var(--unit-w, 128px), var(--room) * var(--unit-room-share, 0.86));
 }
 .lane[data-side="mine"] {
-  border-top: 2px dashed var(--board-line, rgb(255 248 236 / 0.35));
+  border-top: 2px dashed var(--board-line, rgb(var(--on-dark-rgb) / 0.35));
 }
 .lane[data-drop] {
-  outline: 3px dashed rgb(255 248 236 / 0.7);
+  outline: 3px dashed rgb(var(--on-dark-rgb) / 0.7);
   outline-offset: -8px;
 }
 .empty {
-  color: rgb(255 248 236 / 0.65);
+  color: rgb(var(--on-dark-rgb) / 0.65);
   font-style: italic;
 }
 @media (max-width: 700px) {

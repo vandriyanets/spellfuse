@@ -1,39 +1,75 @@
 import type { CSSProperties, SyntheticEvent } from 'react';
 import { useState } from 'react';
-import type { Sprite } from '../../../../content/schema';
-import { between, pointIn } from '../schedule';
+import type { Sprite as SpriteName } from '../../../../content/schema';
+import { PHONE_QUERY } from '../../../layout';
+import { percent } from '../../../units';
+import { inRange, pointIn, type Range } from '../schedule';
 import { SPRITE } from '../sprites';
 import styles from './particles.module.css';
 import { rnd, type SteadyProps } from './types';
 
-/** How each kind of particle moves (a keyframes name in particles.module.css) and its pace. */
-const MOTION: Partial<Record<Sprite, { move: string; secs: [number, number] }>> = {
-  ember: { move: 'rise', secs: [4, 9] },
-  smoke: { move: 'billow', secs: [7, 12] },
-  leaf: { move: 'fall', secs: [9, 16] },
-  petal: { move: 'fall', secs: [11, 19] },
-  snow: { move: 'fall', secs: [8, 14] },
-  seed: { move: 'waft', secs: [14, 24] },
-  firefly: { move: 'wander', secs: [7, 14] },
-  mote: { move: 'wander', secs: [12, 22] },
-};
+interface ParticleMotion {
+  /** A keyframes name in particles.module.css. */
+  move: string;
+  /** Seconds per loop. */
+  seconds: Range;
+}
 
-const motionOf = (spec: SteadyProps['spec']) => MOTION[spec.sprite ?? 'mote'] ?? MOTION.mote!;
+/** How each kind of particle moves and its pace. */
+const MOTION: Partial<Record<SpriteName, ParticleMotion>> = {
+  ember: { move: 'rise', seconds: { min: 4, max: 9 } },
+  smoke: { move: 'billow', seconds: { min: 7, max: 12 } },
+  leaf: { move: 'fall', seconds: { min: 9, max: 16 } },
+  petal: { move: 'fall', seconds: { min: 11, max: 19 } },
+  snow: { move: 'fall', seconds: { min: 8, max: 14 } },
+  seed: { move: 'waft', seconds: { min: 14, max: 24 } },
+  firefly: { move: 'wander', seconds: { min: 7, max: 14 } },
+};
+const DEFAULT_MOTION: ParticleMotion = { move: 'wander', seconds: { min: 12, max: 22 } };
+
+/** Random ranges of one particle's path (container-query units: 100 = the table's size). */
+const PATH = {
+  driftCqw: { min: -12, max: 12 },
+  driftCqh: { min: -10, max: 10 },
+  spinDeg: { min: -360, max: 360 },
+  size: { min: 0.6, max: 1.3 },
+  /** Fireflies blink at their own pace. */
+  blinkSeconds: { min: 1.5, max: 4.5 },
+} satisfies Record<string, Range>;
+
+const DEFAULT_COUNT = 8;
+/** Phones get half the particles. */
+const NARROW_SHARE = 0.5;
+/** Particles start at a random point of their loop, up to this many seconds in. */
+const MAX_START_OFFSET_SECONDS = 20;
+
+const motionOf = (spec: SteadyProps['spec']): ParticleMotion =>
+  MOTION[spec.sprite ?? 'mote'] ?? DEFAULT_MOTION;
 
 /** Fresh random place, path and pace for one particle, as inline styles. */
 function randomVars(spec: SteadyProps['spec']): Record<string, string | number> {
-  const m = motionOf(spec);
   const { x, y } = pointIn(rnd, spec.area);
   return {
-    left: `${x * 100}%`,
-    top: `${y * 100}%`,
-    '--dx': `${between(rnd, -12, 12)}cqw`,
-    '--dy': `${between(rnd, -10, 10)}cqh`,
-    '--spin': `${between(rnd, -360, 360)}deg`,
-    '--size': (spec.scale ?? 1) * between(rnd, 0.6, 1.3),
-    '--dur': `${between(rnd, m.secs[0], m.secs[1])}s`,
-    '--blink': `${between(rnd, 1.5, 4.5)}s`,
+    left: percent(x),
+    top: percent(y),
+    '--dx': `${inRange(rnd, PATH.driftCqw)}cqw`,
+    '--dy': `${inRange(rnd, PATH.driftCqh)}cqh`,
+    '--spin': `${inRange(rnd, PATH.spinDeg)}deg`,
+    '--size': (spec.scale ?? 1) * inRange(rnd, PATH.size),
+    '--dur': `${inRange(rnd, motionOf(spec).seconds)}s`,
+    '--blink': `${inRange(rnd, PATH.blinkSeconds)}s`,
   };
+}
+
+/** Gives a particle a new path each time its animation starts over. */
+function repath(spec: SteadyProps['spec'], event: SyntheticEvent<HTMLSpanElement>): void {
+  if (event.target !== event.currentTarget) {
+    return;
+  }
+  const particle = event.currentTarget;
+  for (const [property, value] of Object.entries(randomVars(spec))) {
+    particle.style.setProperty(property, String(value));
+  }
 }
 
 /**
@@ -42,27 +78,26 @@ function randomVars(spec: SteadyProps['spec']): Record<string, string | number> 
  * whole never settles into a visible loop.
  */
 export function Particles({ spec }: SteadyProps) {
-  const narrow = globalThis.matchMedia?.('(max-width: 700px)').matches;
-  const count = Math.max(1, Math.round((spec.count ?? 8) * (narrow ? 0.5 : 1)));
-  const [items] = useState(() =>
-    Array.from({ length: count }, (_, i) => ({ id: i, vars: randomVars(spec), delay: -rnd() * 20 })),
+  const narrow = globalThis.matchMedia?.(PHONE_QUERY).matches;
+  const count = Math.max(1, Math.round((spec.count ?? DEFAULT_COUNT) * (narrow ? NARROW_SHARE : 1)));
+  const [particles] = useState(() =>
+    Array.from({ length: count }, (_, index) => ({
+      id: index,
+      vars: randomVars(spec),
+      delay: -rnd() * MAX_START_OFFSET_SECONDS,
+    })),
   );
   const Sprite = SPRITE[spec.sprite ?? 'mote'];
-  const repath = (e: SyntheticEvent<HTMLSpanElement>) => {
-    if (e.target !== e.currentTarget) return;
-    const el = e.currentTarget;
-    for (const [k, v] of Object.entries(randomVars(spec))) el.style.setProperty(k, String(v));
-  };
   return (
     <>
-      {items.map((it) => (
+      {particles.map((particle) => (
         <span
-          key={it.id}
+          key={particle.id}
           className={styles.particle}
           data-move={motionOf(spec).move}
           data-blink={spec.sprite === 'firefly' ? '' : undefined}
-          style={{ ...it.vars, animationDelay: `${it.delay}s` } as CSSProperties}
-          onAnimationIteration={repath}
+          style={{ ...particle.vars, animationDelay: `${particle.delay}s` } as CSSProperties}
+          onAnimationIteration={(event) => repath(spec, event)}
         >
           <Sprite color={spec.color} />
         </span>

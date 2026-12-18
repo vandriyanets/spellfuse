@@ -9,16 +9,20 @@ export function useArtStatus(entries: ArtEntry[]) {
   const [, force] = useState(0);
   useEffect(() => {
     let alive = true;
-    for (const e of entries) {
-      if (status.has(e.image)) continue;
+    for (const entry of entries) {
+      if (status.has(entry.image)) {
+        continue;
+      }
       const img = new Image();
       const done = (ok: boolean) => {
-        status.set(e.image, ok);
-        if (alive) force((n) => n + 1);
+        status.set(entry.image, ok);
+        if (alive) {
+          force((count) => count + 1);
+        }
       };
       img.onload = () => done(true);
       img.onerror = () => done(false);
-      img.src = artUrl(e.image);
+      img.src = artUrl(entry.image);
     }
     return () => {
       alive = false;

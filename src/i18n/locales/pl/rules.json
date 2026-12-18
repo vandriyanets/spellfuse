@@ -6,9 +6,9 @@
     "barrier": "Bariera",
     "lifebond": "Więź życia",
     "elusive": "Nieuchwytność",
-    "attunement": "Harmonia +{{n}}",
+    "attunement": "Harmonia +{{value}}",
     "echo": "Echo",
-    "overcharge": "Przeciążenie ({{n}})",
+    "overcharge": "Przeciążenie ({{value}})",
     "frozen": "Zamrożona",
     "hushed": "Uciszona",
     "ascended": "Wzniesiona",
@@ -23,9 +23,9 @@
     "barrier": "Zapobiega pierwszym obrażeniom, które otrzymałaby ta jednostka.",
     "lifebond": "Obrażenia zadane przez tę jednostkę (lub broń) leczą też twojego bohatera.",
     "elusive": "Wrogie czary, moce bohaterów i Reakcje nie mogą wybrać tej jednostki na cel.",
-    "attunement": "Dopóki ta jednostka jest na planszy, twoje czary zadają i przywracają o {{n}} więcej.",
-    "echo": "Po rzuceniu do ręki wraca kopia, która kosztuje o {{n}} więcej i znika na koniec tury.",
-    "overcharge": "Możesz rzucić silniejszą wersję; wtedy {{n}} twoich kryształów many zostanie zablokowanych w następnej turze.",
+    "attunement": "Dopóki ta jednostka jest na planszy, twoje czary zadają i przywracają o {{value}} więcej.",
+    "echo": "Po rzuceniu do ręki wraca kopia, która kosztuje o {{value}} więcej i znika na koniec tury.",
+    "overcharge": "Możesz rzucić silniejszą wersję; wtedy {{value}} twoich kryształów many zostanie zablokowanych w następnej turze.",
     "frozen": "Zamrożona jednostka pomija swój następny atak.",
     "hushed": "Uciszona jednostka straciła tekst, cechy, wzmocnienia i nasycenia.",
     "ascended": "Nasycona dwoma żywiołami: uwolniła ich Reakcję.",
@@ -104,8 +104,8 @@
     "neighbours_acc": "jej sąsiadów",
     "trigger-unit": "jej",
     "trigger-unit_acc": "ją",
-    "maxCost": "{{base}} o koszcie {{n}} lub mniejszym",
-    "maxAttack": "{{base}} o ataku {{n}} lub mniejszym",
+    "maxCost": "{{base}} o koszcie {{value}} lub mniejszym",
+    "maxAttack": "{{base}} o ataku {{value}} lub mniejszym",
     "it": "jej",
     "it_acc": "ją",
     "them": "im",
@@ -164,10 +164,10 @@
     "until-your-next-turn": " do twojej następnej tury"
   },
   "stats": {
-    "attack": "{{sign}}{{n}} do ataku",
-    "health": "+{{n}} do zdrowia",
-    "both": "{{a}}/{{h}}",
-    "durability": "+{{n}} do wytrzymałości"
+    "attack": "{{sign}}{{value}} do ataku",
+    "health": "+{{value}} do zdrowia",
+    "both": "{{attack}}/{{health}}",
+    "durability": "+{{value}} do wytrzymałości"
   },
   "cond": {
     "spellsThisTurn": "Jeśli w tej turze rzucono już inny twój czar, {{text}}",
@@ -175,7 +175,7 @@
     "enemyFrozen": "Jeśli wroga jednostka jest zamrożona, {{text}}",
     "season": "{{when}} {{text}}"
   },
-  "overchargeLine": "Przeciążenie ({{n}}): {{text}}",
+  "overchargeLine": "Przeciążenie ({{value}}): {{text}}",
   "type": {
     "unit": "Jednostka",
     "spell": "Czar",
@@ -223,13 +223,13 @@
     "winter": "Nadchodzi zima."
   },
   "seasonBlessing": {
-    "unitHealth": "Jednostki, które zagrywasz, dostają +0/+{{n}}.",
-    "spellDamage": "Twoje czary zadają o {{n}} pkt. obrażeń więcej.",
+    "unitHealth": "Jednostki, które zagrywasz, dostają +0/+{{value}}.",
+    "spellDamage": "Twoje czary zadają o {{value}} pkt. obrażeń więcej.",
     "farewellRepeats_one": "Twoje efekty Pożegnania działają dwa razy.",
     "farewellRepeats_few": "Twoje efekty Pożegnania działają {{times}} razy.",
     "farewellRepeats_many": "Twoje efekty Pożegnania działają {{times}} razy.",
     "farewellRepeats_other": "Twoje efekty Pożegnania działają {{times}} razy.",
-    "duskArmor": "O zmierzchu zyskaj {{n}} pkt. pancerza."
+    "duskArmor": "O zmierzchu zyskaj {{value}} pkt. pancerza."
   },
   "seasonGift": {
     "spring": "Siew",

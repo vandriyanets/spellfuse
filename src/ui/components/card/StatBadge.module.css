@@ -8,12 +8,12 @@
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.15em;
-  color: #fff;
+  color: var(--white);
   border: 2px solid var(--cream);
   box-shadow:
-    0 1px 3px rgb(0 0 0 / 0.4),
-    inset 0 -0.18em 0.3em rgb(0 0 0 / 0.28);
-  text-shadow: 0 0.06em 0.1em rgb(0 0 0 / 0.5);
+    0 1px 3px rgb(var(--black-rgb) / 0.4),
+    inset 0 -0.18em 0.3em rgb(var(--black-rgb) / 0.28);
+  text-shadow: 0 0.06em 0.1em rgb(var(--black-rgb) / 0.5);
 }
 /* The glass shine, like the keyword bubbles. */
 .stat::after {
@@ -24,22 +24,22 @@
   width: 42%;
   height: 26%;
   border-radius: 50%;
-  background: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0));
+  background: linear-gradient(rgb(var(--white-rgb) / 0.7), rgb(var(--white-rgb) / 0));
   pointer-events: none;
 }
 .stat[data-kind="atk"] {
-  background: radial-gradient(circle at 35% 30%, #f3b46c, #c06a22 70%);
+  background: radial-gradient(circle at 35% 30%, var(--orange-69), var(--orange-44b) 70%);
 }
 .stat[data-kind="hp"] {
-  background: radial-gradient(circle at 35% 30%, #f08a7c, #b2463a 70%);
+  background: radial-gradient(circle at 35% 30%, var(--red-71-soft), var(--bad) 70%);
 }
 .stat[data-kind="hp"][data-hurt] {
-  background: radial-gradient(circle at 35% 30%, #ffb3a7, #e0392b 70%);
+  background: radial-gradient(circle at 35% 30%, var(--red-83), var(--red-52a) 70%);
 }
 .stat[data-kind="dur"] {
-  background: radial-gradient(circle at 35% 30%, #d3d8df, #6b727c 70%);
+  background: radial-gradient(circle at 35% 30%, var(--slate-85), var(--grey-45) 70%);
   border-radius: 0.45em 0.45em 1em 1em;
 }
 .stat[data-buffed] {
-  color: #d8ffcf;
+  color: var(--green-91);
 }

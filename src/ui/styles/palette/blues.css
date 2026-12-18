@@ -1,0 +1,55 @@
+/*
+ * Cyans, skies and blues (water, frost, mana).
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --sky-97a-rgb: 240 250 255;
+  --sky-97b: #eef8ff;
+  --sky-96-rgb: 235 245 255;
+  --sky-95: #e4f2ff;
+  --sky-94-rgb: 225 245 255;
+  --sky-92a: #d8f1ff;
+  --sky-92b: #d6ebff;
+  --sky-92c: #d4e8ff;
+  --sky-87-rgb: 190 230 255;
+  --sky-85-rgb: 180 220 255;
+  --sky-80: #a9d8ee;
+  --sky-79b-rgb: 150 205 255;
+  --sky-79c-rgb: 150 200 255;
+  --sky-79a: #a9cde9;
+  --sky-78: #8fc6ff;
+  --sky-75-rgb: 150 185 230;
+  --sky-74-soft: #8fb8e8;
+  --sky-74-vivid-rgb: 120 200 255;
+  --sky-71: #6bd3ff;
+  --sky-70: #7fb0e8;
+  --sky-69-soft-rgb: 120 180 230;
+  --sky-69-vivid: #5fd0ff;
+  --sky-68a-rgb: 90 170 255;
+  --sky-68b-rgb: 90 165 255;
+  --sky-67: #63a8f3;
+  --sky-56: #3f86e0;
+  --sky-51: #3d8fc8;
+  --sky-43: #3489a8;
+  --blue-97-vivid-rgb: 240 244 255;
+  --blue-97-soft: #f4f6f9;
+  --blue-94a: #e9edf7;
+  --blue-94b-rgb: 235 235 245;
+  --blue-93: #e8ebf3;
+  --blue-89: #d8deec;
+  --blue-81-rgb: 190 200 222;
+  --blue-79-rgb: 150 190 255;
+  --blue-62-rgb: 130 150 185;
+  --blue-59-rgb: 120 140 180;
+  --blue-43: #2a5fb0;
+  --blue-40: #2456a6;
+  --blue-27: #173a75;
+  --blue-18-rgb: 10 30 80;
+  --blue-15: #10203a;
+  --blue-12-rgb: 20 24 40;
+  --blue-11-vivid-rgb: 14 24 44;
+  --blue-11-soft-rgb: 20 24 36;
+  --blue-9-rgb: 12 20 36;
+  --blue-6-rgb: 10 12 22;
+}

@@ -10,8 +10,8 @@
   background: linear-gradient(160deg, var(--el-a), var(--el-b));
   /* Only the padding shows: a gradient frame around the card. */
   mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--black) 0 0) content-box exclude,
+    linear-gradient(var(--black) 0 0);
   pointer-events: none;
   animation: pulse 1.6s ease-in-out infinite;
 }
@@ -34,22 +34,22 @@
   position: absolute;
   top: -24px;
   right: -18px;
-  z-index: 2;
+  z-index: var(--z-lift-2);
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 7px 12px;
-  border: 4px solid #fff8ec;
+  border: 4px solid var(--on-dark);
   border-radius: 999px;
   background: linear-gradient(100deg, var(--el-a), var(--el-b));
   box-shadow:
-    0 4px 12px rgb(0 0 0 / 0.45),
+    0 4px 12px rgb(var(--black-rgb) / 0.45),
     0 0 20px var(--el-b);
-  color: #fff;
-  animation: sf-pop 0.4s ease-out backwards;
+  color: var(--white);
+  animation: var(--anim-pop) 0.4s ease-out backwards;
 }
 .badge svg {
   width: 30px;
   height: 30px;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 1px 2px rgb(var(--black-rgb) / 0.5));
 }

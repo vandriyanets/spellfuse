@@ -1,9 +1,17 @@
 import { useAnimate } from 'motion/react';
 import { type CSSProperties, useEffect, useState } from 'react';
-import { between, pointIn } from '../schedule';
+import { percent } from '../../../units';
+import { inRange, pointIn } from '../schedule';
 import { boardBus } from '../signals';
 import styles from './effects.module.css';
 import { rnd, type SteadyProps } from './types';
+
+/** How a light flickers: each beat it moves to a random brightness and size, over a random time. */
+const FLICKER = {
+  opacity: { min: 0.55, max: 1 },
+  scale: { min: 0.9, max: 1.1 },
+  seconds: { min: 0.08, max: 0.6 },
+} as const;
 
 /** One light (torch, candle, kiln). Flickers to a new random level each beat, never repeating. */
 function Light({ spec, light }: SteadyProps) {
@@ -16,8 +24,8 @@ function Light({ spec, light }: SteadyProps) {
       while (alive && scope.current) {
         await animate(
           scope.current,
-          { opacity: between(rnd, 0.55, 1), scale: between(rnd, 0.9, 1.1) },
-          { duration: between(rnd, 0.08, 0.6), ease: 'easeInOut' },
+          { opacity: inRange(rnd, FLICKER.opacity), scale: inRange(rnd, FLICKER.scale) },
+          { duration: inRange(rnd, FLICKER.seconds), ease: 'easeInOut' },
         );
       }
     };
@@ -27,10 +35,13 @@ function Light({ spec, light }: SteadyProps) {
     };
   }, [animate, scope]);
   // Game moments (a new turn, a big hit) make it flare up.
-  useEffect(() => boardBus.listen((s) => spec.on?.includes(s) && setFlare((n) => n + 1)), [spec.on]);
+  useEffect(
+    () => boardBus.listen((signal) => spec.on?.includes(signal) && setFlare((flares) => flares + 1)),
+    [spec.on],
+  );
   const style = {
-    left: `${pos.x * 100}%`,
-    top: `${pos.y * 100}%`,
+    left: percent(pos.x),
+    top: percent(pos.y),
     '--light': spec.color ?? light,
     '--size': spec.scale ?? 1,
   } as CSSProperties;
@@ -46,8 +57,8 @@ function Light({ spec, light }: SteadyProps) {
 export function Glow({ spec, light }: SteadyProps) {
   return (
     <>
-      {Array.from({ length: spec.count ?? 1 }, (_, i) => (
-        <Light key={i} spec={spec} light={light} />
+      {Array.from({ length: spec.count ?? 1 }, (_, index) => (
+        <Light key={index} spec={spec} light={light} />
       ))}
     </>
   );

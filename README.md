@@ -36,7 +36,9 @@ pnpm dev            # → http://localhost:5173
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm dev` / `pnpm build` / `pnpm preview` | Run, build and serve the app                                                                                                           |
 | `pnpm test`                                | Rule tests, content tests, AI fuzz (300+ games)                                                                                        |
+| `pnpm check`                               | Everything to pass before a change is done: Biome lint + format, TypeScript, all tests (incl. guard tests)                             |
 | `pnpm lint` / `pnpm typecheck`             | Biome lint + format check / TypeScript                                                                                                 |
+| `pnpm lint:fix`                            | Apply Biome's safe fixes and formatting                                                                                                |
 | `pnpm cards:check`                         | Validate the card database, point budget, starter decks, image status                                                                  |
 | `pnpm cards:patch patch.json`              | Apply `{ "card-id": { "field": value } }` changes to the card files                                                                    |
 | `pnpm cards:prompts`                       | Write `content/PROMPTS.md` + `prompts.csv` for missing images (`--all` for every image)                                                |
@@ -61,13 +63,16 @@ docs/RULES.md, docs/BALANCE.md      rules, balance method and simulation results
 src/engine/         rules engine (pure TypeScript, deterministic, no DOM)
   index.ts          public API: newGame, applyAction, viewFor, queries
   actions/          one file per player action (playUnit, castSpell, fuse, infuse, attack, …)
-  effects.ts, targeting.ts, primitives.ts, unitOps.ts   effect resolution
+  effects/          effect resolution: one handler per effect `do` (unit and player effects)
+  targeting.ts, primitives.ts, unitOps.ts, weapons.ts   targets, damage/heal/draw, unit moves, weapons
   resolution.ts, turn.ts, setup.ts, view.ts             cleanup + glyphs, turn structure, setup, hidden info
-  queries/          read-only helpers (refs, costs, targets) used by the AI and UI
+  errors.ts         rule-error codes (`fail('notEnoughMana')`); the UI translates them
+  queries/          read-only helpers (refs, costs, targets, rounds) used by the AI and UI
   types/            game state, actions, events
-src/content/        schema/ (zod), raw.ts (loads content/), db.ts, rules-text generator, image prompts
-src/ai/             index (chooseAction), greedy / beam players, evaluate, candidates/, deck builder, draft
-src/balance/        point budget: budget, effectValue, score
+src/content/        schema/ (zod), raw.ts (loads content/), parse.ts + db.ts, rules-text generator, image prompts
+src/ai/             index (chooseAction), greedy / beam players, evaluate + valuation, candidates/, deck builder,
+                    draft; every tuning number in weights.ts
+src/balance/        point budget: budget, effectValue, controlValue, score; every weight in weights.ts
 src/sim/            AI-vs-AI runner, simulator (args, modes, stats, report), matchup win rates
 src/modes/          Arena run logic
 src/ui/
@@ -80,11 +85,23 @@ src/ui/
   screens/          menu, quick, arena, library, settings, howto (one folder each)
   components/       card/, unit/, hero/ and shared game visuals
   kit/              Button, Panel, Chip, Segmented, Page, Overlay, Toast, layout helpers
-  styles/           global design tokens and element colors (component styles are *.module.css)
+  styles/           the only place for raw design values: global.css (theme, z-index scale), elements.css,
+                    motion.css (keyframes, easings), palette/*.css (named colors), palette.ts (colors TS needs)
+  motion.ts, units.ts   named UI timings and easing curves; percent / degree / millisecond helpers
 src/audio/          sound cues, Web Audio playback, event → sound mapping, interface sounds
 src/i18n/           UI + rules text in English, Russian and Polish
-scripts/            cards-check, cards-prompts, patch-cards, sim, build-decks, smoke/ (browser test)
+scripts/            cards-check, cards-prompts, patch-cards, sim, build-decks, smoke/ (browser test), lib/ (CLI helpers)
+src/repo/           guard tests: file size, design tokens, i18n placeholders
 ```
+
+## Code quality
+
+The code rules for people and agents are in [CLAUDE.md](CLAUDE.md): descriptive names (no `a`, `c`, `i`),
+no magic numbers (named constants, `db.rules`, weight tables), design tokens instead of raw colors,
+small functions and files. Biome (`biome.json`), strict TypeScript (`tsconfig.json`) and the guard tests in
+`src/repo/` enforce them; run `pnpm check` before you call a change done. In Claude Code, the project hooks in
+`.claude/settings.json` lint every edited file and run lint + typecheck before Claude finishes. The review
+that introduced these rules, with the bugs it found, is in [docs/CODE_REVIEW.md](docs/CODE_REVIEW.md).
 
 ## Playing
 

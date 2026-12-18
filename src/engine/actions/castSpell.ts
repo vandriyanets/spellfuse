@@ -3,70 +3,106 @@ import { afterSpells, handCard, removeFromHand, spellEffects, validatePick } fro
 import { type Ctx, fail } from '../context';
 import { runEffects } from '../effects';
 import { canFuse, reactionFor, reactionKeyFor, spellCost, spellFusionCost } from '../queries/costs';
-import { cleanup, fireGlyphs } from '../resolution';
-import { type Action, other, type PlayerState, type TargetRef } from '../types';
+import { cleanup } from '../resolution';
+import type { Action, PlayerState, TargetRef } from '../types';
 import { resolveReaction } from './reaction';
+import { lockOvercharge, recordFusion, wasCountered } from './spellCommon';
 
 type CastAction = Omit<Extract<Action, { type: 'castSpell' }>, 'type'>;
 
+interface AltarFusion {
+  altarCardId: string;
+  reaction: ReactionDef;
+}
+
 /** Checks a fused cast against the Fusion Altar and returns the pair's Reaction. */
-function altarReaction(ctx: Ctx, p: PlayerState, def: CardDef, prism?: string): ReactionDef {
-  if (p.fusionsThisTurn >= ctx.db.rules.fusionsPerTurn) fail('You already fused this turn');
-  const altar = p.altar ?? fail('Cast a spell first to charge the Fusion Altar');
-  if (!canFuse(def)) fail(`${def.name} can't be fused`);
+function altarFusion(ctx: Ctx, player: PlayerState, def: CardDef, prism?: string): AltarFusion {
+  if (player.fusionsThisTurn >= ctx.db.rules.fusionsPerTurn) {
+    fail('alreadyFused');
+  }
+  const altar = player.altar ?? fail('altarEmpty');
+  if (!canFuse(def)) {
+    fail('cannotFuse', def.id);
+  }
   const key = reactionKeyFor(altar.element, def.element);
-  return reactionFor(ctx.db, key, prism) ?? fail('Choose a Prism reaction');
+  const reaction = reactionFor(ctx.db, key, prism) ?? fail('choosePrism');
+  return { altarCardId: altar.cardId, reaction };
 }
 
 /**
  * Casts a spell. A plain cast charges the Fusion Altar with it; a cast with `fuse` is the
  * second half of a fusion: it costs `fusionDiscount` less, resolves, then the pair's Reaction fires.
  */
-export function doCastSpell(ctx: Ctx, act: CastAction) {
-  const s = ctx.s;
-  const pid = s.active;
-  const p = s.players[pid];
-  const { inst, def } = handCard(ctx, p, act.uid);
-  if (def.type !== 'spell') fail(def.type === 'glyph' ? 'Glyphs are set, not cast' : 'That is not a spell');
-  const reaction = act.fuse ? altarReaction(ctx, p, def, act.prism) : null;
-  const cost = reaction ? spellFusionCost(ctx.db, p, inst) : spellCost(ctx.db, p, inst);
-  if (p.mana < cost) fail('Not enough mana');
-  const effects = spellEffects(def, act.overcharge);
-  const target = validatePick(ctx, pid, effects, act.target, 'spell', true);
-  let tR: TargetRef | undefined;
-  if (reaction) tR = validatePick(ctx, pid, reaction.effects, act.reactionTarget, 'reaction', false);
-  p.mana -= cost;
-  p.spellDiscount = 0;
-  removeFromHand(p, inst.uid);
-  if (act.overcharge) p.lockNext += def.overcharge!.lock;
-  p.stats.played.push(def.id);
-  if (reaction) {
-    ctx.ev.push({ t: 'fusion', player: pid, a: p.altar!.cardId, b: def.id, reaction: reaction.id });
-    p.fusionsThisTurn++;
-    p.stats.fusions++;
-    p.altar = null;
-  } else {
-    ctx.ev.push({ t: 'cast', player: pid, cardId: def.id, overcharge: !!act.overcharge });
+export function doCastSpell(ctx: Ctx, action: CastAction): void {
+  const { state, db } = ctx;
+  const pid = state.active;
+  const player = state.players[pid];
+  const { inst, def } = handCard(ctx, player, action.uid);
+  if (def.type !== 'spell') {
+    fail(def.type === 'glyph' ? 'glyphsAreSet' : 'notSpell');
   }
-  const counter = { countered: false };
-  fireGlyphs(ctx, other(pid), 'enemy-spell', { triggerCard: def.id, counter });
-  p.graveyard.push(def.id);
-  if (counter.countered) {
-    // A countered fusion is still spent; a countered plain cast doesn't charge the Altar.
-    ctx.ev.push({ t: 'countered', player: pid, cardId: def.id });
-    cleanup(ctx);
+  const fusion = action.fuse ? altarFusion(ctx, player, def, action.prism) : null;
+  const cost = fusion ? spellFusionCost(db, player, inst) : spellCost(db, player, inst);
+  if (player.mana < cost) {
+    fail('notEnoughMana');
+  }
+  const effects = spellEffects(def, action.overcharge);
+  const target = validatePick(ctx, { pid, effects, target: action.target, kind: 'spell', required: true });
+  const reactionTarget = fusion ? reactionTargetOf(ctx, fusion, action) : undefined;
+  player.mana -= cost;
+  player.spellDiscount = 0;
+  removeFromHand(player, inst.uid);
+  lockOvercharge(player, def, action.overcharge);
+  player.stats.played.push(def.id);
+  if (fusion) {
+    recordFusion(ctx, {
+      pid,
+      firstCardId: fusion.altarCardId,
+      secondCardId: def.id,
+      reaction: fusion.reaction,
+    });
+  } else {
+    ctx.events.push({ type: 'cast', player: pid, cardId: def.id, overcharge: !!action.overcharge });
+  }
+  player.graveyard.push(def.id);
+  // A countered fusion is still spent; a countered plain cast doesn't charge the Altar.
+  if (wasCountered(ctx, pid, def.id)) {
     return;
   }
   runEffects(ctx, effects, { kind: 'spell', player: pid, cardId: def.id }, target);
-  p.spellsThisTurn++;
+  player.spellsThisTurn++;
   cleanup(ctx);
-  if (reaction) {
-    if (s.phase !== 'main') return;
-    resolveReaction(ctx, pid, reaction, tR);
-    if (s.phase !== 'main') return;
-  } else if (canFuse(def) && p.fusionsThisTurn < ctx.db.rules.fusionsPerTurn) {
-    // The latest spell takes the Altar, replacing an older one.
-    p.altar = { cardId: def.id, element: def.element };
+  const stillPlaying = fusion
+    ? fireReaction(ctx, fusion.reaction, reactionTarget)
+    : chargeAltar(ctx, player, def);
+  if (stillPlaying) {
+    afterSpells(ctx, pid, [{ inst, def }]);
   }
-  afterSpells(ctx, pid, [{ inst, def }]);
+}
+
+function reactionTargetOf(ctx: Ctx, fusion: AltarFusion, action: CastAction): TargetRef | undefined {
+  return validatePick(ctx, {
+    pid: ctx.state.active,
+    effects: fusion.reaction.effects,
+    target: action.reactionTarget,
+    kind: 'reaction',
+    required: false,
+  });
+}
+
+/** Fires the fused pair's Reaction. Returns false when the game ended on the way. */
+function fireReaction(ctx: Ctx, reaction: ReactionDef, target: TargetRef | undefined): boolean {
+  if (ctx.state.phase !== 'main') {
+    return false;
+  }
+  resolveReaction(ctx, ctx.state.active, reaction, target);
+  return ctx.state.phase === 'main';
+}
+
+/** The latest fusable spell takes the Altar, replacing an older one. */
+function chargeAltar(ctx: Ctx, player: PlayerState, def: CardDef): boolean {
+  if (canFuse(def) && player.fusionsThisTurn < ctx.db.rules.fusionsPerTurn) {
+    player.altar = { cardId: def.id, element: def.element };
+  }
+  return true;
 }

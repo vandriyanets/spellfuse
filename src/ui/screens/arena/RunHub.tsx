@@ -44,6 +44,9 @@ function Retire() {
 }
 
 /** Between matches: you against the next challenger, the road to the crown, and the deck. */
+/** The hub rises in order: the road, then the buttons (seconds). */
+const HUB_DELAY = { road: 0.55, actions: 0.7 } as const;
+
 export function RunHub({ run }: { run: ArenaRun }) {
   const { t } = useTranslation();
   const opponent = useMemo(() => nextOpponent(db, run), [run]);
@@ -51,12 +54,12 @@ export function RunHub({ run }: { run: ArenaRun }) {
     <div className={styles.hub}>
       <div className={hub.main}>
         <Versus run={run} opponent={opponent} />
-        <motion.div className={hub.road} {...RISE(0.55)}>
+        <motion.div className={hub.road} {...RISE(HUB_DELAY.road)}>
           <div className={hub.caption}>{t('arena.road')}</div>
-          <RunTrail run={run} heroId={run.hero!.heroId} />
+          {run.hero && <RunTrail run={run} heroId={run.hero.heroId} />}
           <RunLives run={run} />
         </motion.div>
-        <motion.div className={hub.actions} {...RISE(0.7)}>
+        <motion.div className={hub.actions} {...RISE(HUB_DELAY.actions)}>
           <GameButton className={hub.fight} onClick={() => useStore.getState().arenaPlay()}>
             <Swords size="1.1em" aria-hidden /> {t('arena.fight')}
           </GameButton>

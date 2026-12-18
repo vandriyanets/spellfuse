@@ -1,34 +1,48 @@
 import type { Action, TargetRef } from '../../../engine/types';
-import type { Draft } from './types';
+import type { Draft, DraftField } from './types';
 
-const opt = (r: TargetRef | null | undefined) => r ?? undefined;
+const optional = (ref: TargetRef | null | undefined): TargetRef | undefined => ref ?? undefined;
 
-export function toAction(d: Draft): Action {
-  switch (d.kind) {
+/** The engine action of a finished draft, or null when a required choice is still missing. */
+export function toAction(draft: Draft): Action | null {
+  switch (draft.kind) {
     case 'playUnit':
-      return { type: 'playUnit', uid: d.uid, slot: d.slot, target: opt(d.target) };
-    case 'castSpell':
+      return { type: 'playUnit', uid: draft.uid, slot: draft.slot, target: optional(draft.target) };
+    case 'castSpell': {
+      const fused = draft.fuse
+        ? { fuse: true, prism: draft.prism, reactionTarget: optional(draft.reactionTarget) }
+        : {};
       return {
         type: 'castSpell',
-        uid: d.uid,
-        overcharge: d.overcharge || undefined,
-        target: opt(d.target),
-        ...(d.fuse ? { fuse: true, prism: d.prism, reactionTarget: opt(d.tr) } : {}),
+        uid: draft.uid,
+        overcharge: draft.overcharge || undefined,
+        target: optional(draft.target),
+        ...fused,
       };
+    }
     case 'infuse':
-      return { type: 'infuse', uid: d.uid, unit: d.unit!, reactionTarget: opt(d.tr), prism: d.prism };
+      return draft.unit === undefined
+        ? null
+        : {
+            type: 'infuse',
+            uid: draft.uid,
+            unit: draft.unit,
+            reactionTarget: optional(draft.reactionTarget),
+            prism: draft.prism,
+          };
     case 'heroPower':
-      return { type: 'heroPower', target: opt(d.target) };
+      return { type: 'heroPower', target: optional(draft.target) };
     case 'attack':
-      return { type: 'attack', attacker: d.attacker, target: d.target! };
+      return draft.target ? { type: 'attack', attacker: draft.attacker, target: draft.target } : null;
     case 'equip':
-      return { type: 'equip', uid: d.uid, target: opt(d.target) };
+      return { type: 'equip', uid: draft.uid, target: optional(draft.target) };
     case 'heroAttack':
-      return { type: 'heroAttack', target: d.target! };
+      return draft.target ? { type: 'heroAttack', target: draft.target } : null;
   }
 }
 
 /** Fill a step's field on a draft (immutably). */
-export function assign(d: Draft, field: string, value: unknown): Draft {
-  return { ...d, [field]: value } as Draft;
+export function assign(draft: Draft, field: DraftField, value: TargetRef | number | string | null): Draft {
+  // nextStep only asks for fields the draft's kind has, so the patched object is still that kind of draft.
+  return { ...draft, [field]: value } as Draft;
 }

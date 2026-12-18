@@ -1,5 +1,5 @@
 import type { ContentDB } from './db';
-import { type BoardDef, type CardDef, type HeroDef, SEASONS } from './schema';
+import { type BoardDef, type CardDef, type HeroDef, isElement, SEASONS } from './schema';
 
 export interface ArtEntry {
   id: string;
@@ -14,116 +14,127 @@ export interface ArtEntry {
   aspect?: '4:3' | '16:9';
 }
 
+type Framing = 'hero' | 'power' | 'board' | 'menu';
+
+/** A prompt subject always ends with a full stop. */
+const sentence = (subject: string): string => subject.trim().replace(/\.?$/, '.');
+
 /** Shared style prefix + subject + element accent + the hero / power framing + suffix. */
-export function fullPrompt(
-  db: ContentDB,
-  subject: string,
-  element: string,
-  kind?: 'hero' | 'power' | 'board' | 'menu',
-) {
-  const st = db.artStyle;
-  const accent = st.elementAccents[element as keyof typeof st.elementAccents] ?? '';
-  const mood = st.elementStyles?.[element as keyof typeof st.elementAccents];
-  const subj = subject.trim().replace(/\.?$/, '.');
-  const framing = kind
-    ? { hero: st.heroSuffix, power: st.powerSuffix, board: st.boardSuffix, menu: st.menuSuffix }[kind]
-    : (mood?.cardSuffix ?? '');
-  return [mood?.prefix ?? st.prefix, `Subject: ${subj}`, accent, framing, mood?.suffix ?? st.suffix]
+export function fullPrompt(db: ContentDB, subject: string, element: string, framing?: Framing): string {
+  const style = db.artStyle;
+  const accent = isElement(element) ? style.elementAccents[element] : '';
+  const mood = isElement(element) ? style.elementStyles?.[element] : undefined;
+  const framingSuffixes = {
+    hero: style.heroSuffix,
+    power: style.powerSuffix,
+    board: style.boardSuffix,
+    menu: style.menuSuffix,
+  };
+  const frame = framing ? framingSuffixes[framing] : (mood?.cardSuffix ?? '');
+  return [
+    mood?.prefix ?? style.prefix,
+    `Subject: ${sentence(subject)}`,
+    accent,
+    frame,
+    mood?.suffix ?? style.suffix,
+  ]
     .filter(Boolean)
     .join(' ');
 }
 
-export function cardArtEntry(db: ContentDB, c: CardDef): ArtEntry {
+export function cardArtEntry(db: ContentDB, card: CardDef): ArtEntry {
   return {
-    id: c.id,
-    name: c.name,
-    kind: c.token ? 'token' : 'card',
-    element: c.element,
-    image: c.art.image,
-    prompt: fullPrompt(db, c.art.prompt, c.element),
+    id: card.id,
+    name: card.name,
+    kind: card.token ? 'token' : 'card',
+    element: card.element,
+    image: card.art.image,
+    prompt: fullPrompt(db, card.art.prompt, card.element),
   };
 }
 
-export function heroArtEntry(db: ContentDB, h: HeroDef): ArtEntry {
+export function heroArtEntry(db: ContentDB, hero: HeroDef): ArtEntry {
   return {
-    id: h.id,
-    name: h.name,
+    id: hero.id,
+    name: hero.name,
     kind: 'hero',
-    element: h.element,
-    image: h.art.image,
-    prompt: fullPrompt(db, h.art.prompt, h.element, 'hero'),
+    element: hero.element,
+    image: hero.art.image,
+    prompt: fullPrompt(db, hero.art.prompt, hero.element, 'hero'),
   };
 }
 
 /** The emblem on a hero's power button; its id is the image name, e.g. power-fire. */
-export function powerArtEntry(db: ContentDB, h: HeroDef): ArtEntry {
-  const { art } = h.power;
+export function powerArtEntry(db: ContentDB, hero: HeroDef): ArtEntry {
+  const { art } = hero.power;
   return {
     id: art.image.replace(/^.*\/|\.[a-z]+$/g, ''),
-    name: h.power.name,
+    name: hero.power.name,
     kind: 'power',
-    element: h.element,
+    element: hero.element,
     image: art.image,
-    prompt: fullPrompt(db, art.prompt, h.element, 'power'),
+    prompt: fullPrompt(db, art.prompt, hero.element, 'power'),
   };
 }
 
 /** A battlefield painting (4:3, behind the battle table). */
-export function boardArtEntry(db: ContentDB, b: BoardDef & { art: object }): ArtEntry {
+export function boardArtEntry(db: ContentDB, board: BoardDef & { art: object }): ArtEntry {
   return {
-    id: b.id,
-    name: b.name,
+    id: board.id,
+    name: board.name,
     kind: 'board',
-    element: b.style ?? '',
-    image: b.art.image,
-    prompt: fullPrompt(db, b.art.prompt, b.style ?? '', 'board'),
+    element: board.style ?? '',
+    image: board.art.image,
+    prompt: fullPrompt(db, board.art.prompt, board.style ?? '', 'board'),
     aspect: '4:3',
   };
 }
 
 /** A title-screen painting (16:9) with some of the heroes. */
-export function menuArtEntry(db: ContentDB, m: ContentDB['menu'][number]): ArtEntry {
+export function menuArtEntry(db: ContentDB, scene: ContentDB['menu'][number]): ArtEntry {
   return {
-    id: m.id,
-    name: m.id,
+    id: scene.id,
+    name: scene.id,
     kind: 'menu',
-    element: m.style ?? '',
-    image: m.art.image,
-    prompt: fullPrompt(db, m.art.prompt, m.style ?? '', 'menu'),
+    element: scene.style ?? '',
+    image: scene.art.image,
+    prompt: fullPrompt(db, scene.art.prompt, scene.style ?? '', 'menu'),
     aspect: '16:9',
   };
 }
 
+const seasonEntry = (id: string, image: string, prompt: string): ArtEntry => ({
+  id,
+  name: id,
+  kind: 'season',
+  element: 'harvest',
+  image,
+  prompt,
+});
+
 /** The Wheel of the Year: each season's emblem and the texture of its quarter, in their own style. */
 export function seasonArtEntries(db: ContentDB): ArtEntry[] {
-  const st = db.artStyle.seasonStyle;
+  const style = db.artStyle.seasonStyle;
   const prompt = (subject: string, framing: string) =>
-    [st.prefix, `Subject: ${subject.trim().replace(/\.?$/, '.')}`, framing, st.suffix].join(' ');
-  return SEASONS.flatMap((s) => {
-    const { art, field } = db.seasons.seasons[s];
-    const entry = (id: string, image: string, text: string): ArtEntry => ({
-      id,
-      name: id,
-      kind: 'season',
-      element: 'harvest',
-      image,
-      prompt: text,
-    });
+    [style.prefix, `Subject: ${sentence(subject)}`, framing, style.suffix].join(' ');
+  return SEASONS.flatMap((season) => {
+    const { art, field } = db.seasons.seasons[season];
     return [
-      entry(`season-${s}`, art.image, prompt(art.prompt, st.emblemSuffix)),
-      entry(`season-${s}-field`, field.image, prompt(field.prompt, st.fieldSuffix)),
+      seasonEntry(`season-${season}`, art.image, prompt(art.prompt, style.emblemSuffix)),
+      seasonEntry(`season-${season}-field`, field.image, prompt(field.prompt, style.fieldSuffix)),
     ];
   });
 }
 
 export function allArtEntries(db: ContentDB): ArtEntry[] {
+  const tokens = [...db.cards.values()].filter((card) => card.token);
   return [
-    ...db.menu.map((m) => menuArtEntry(db, m)),
-    ...db.boards.flatMap((b) => (b.art ? [boardArtEntry(db, { ...b, art: b.art })] : [])),
-    ...db.heroList.map((h) => heroArtEntry(db, h)),
-    ...db.heroList.map((h) => powerArtEntry(db, h)),
+    ...db.menu.map((scene) => menuArtEntry(db, scene)),
+    ...db.boards.flatMap((board) => (board.art ? [boardArtEntry(db, { ...board, art: board.art })] : [])),
+    ...db.heroList.map((hero) => heroArtEntry(db, hero)),
+    ...db.heroList.map((hero) => powerArtEntry(db, hero)),
     ...seasonArtEntries(db),
-    ...db.pool.map((c) => cardArtEntry(db, c)),
-    ...[...db.cards.values()].filter((c) => c.token).map((c) => cardArtEntry(db, c)),
+    ...db.pool.map((card) => cardArtEntry(db, card)),
+    ...tokens.map((card) => cardArtEntry(db, card)),
   ];
 }

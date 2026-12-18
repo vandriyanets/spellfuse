@@ -5,14 +5,14 @@ import type { AltarCombo } from './altarQueries';
 import styles from './ComboRow.module.css';
 
 /** Two overlapping element medallions: the Altar's element + the partner's. */
-function Pair({ a, b }: { a: Element; b: Element }) {
+function Pair({ altar, partner }: { altar: Element; partner: Element }) {
   return (
     <span className={styles.pair} aria-hidden>
-      <span data-el={a}>
-        <ElementIcon element={a} />
+      <span data-el={altar}>
+        <ElementIcon element={altar} />
       </span>
-      <span data-el={b}>
-        <ElementIcon element={b} />
+      <span data-el={partner}>
+        <ElementIcon element={partner} />
       </span>
     </span>
   );
@@ -24,7 +24,7 @@ interface Props {
   name: string;
   text: string;
   /** Pointing at the row lights its spells in your hand. */
-  onPoint: (on: boolean) => void;
+  onPoint: (pointing: boolean) => void;
 }
 
 /** A Reaction your hand can make now; click one of its spells to pick it. */
@@ -36,7 +36,7 @@ export function ComboRow({ combo, altar, name, text, onPoint }: Props) {
       onPointerEnter={() => onPoint(true)}
       onPointerLeave={() => onPoint(false)}
     >
-      <Pair a={altar} b={combo.partner} />
+      <Pair altar={altar} partner={combo.partner} />
       <div className={styles.what}>
         <div className={styles.line}>
           <b>{name}</b>

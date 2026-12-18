@@ -11,42 +11,60 @@ const byLang = new Map<string, Overrides>(
 );
 
 /** The English source text, remembered the first time each object is translated. */
-const english = new Map<object, Required<Entry>>();
-function source<T extends object>(obj: T, read: (o: T) => Partial<Entry>) {
-  let en = english.get(obj);
-  if (!en) {
-    en = { name: '', flavor: '', title: '', power: '', description: '', ...read(obj) };
-    english.set(obj, en);
+const englishSources = new Map<object, Required<Entry>>();
+function source<T extends object>(item: T, read: (from: T) => Partial<Entry>): Required<Entry> {
+  let original = englishSources.get(item);
+  if (!original) {
+    original = { name: '', flavor: '', title: '', power: '', description: '', ...read(item) };
+    englishSources.set(item, original);
   }
-  return en;
+  return original;
+}
+
+function localizeCards(db: ContentDB, overrides: Overrides): void {
+  for (const card of db.cards.values()) {
+    const original = source(card, (from) => ({ name: from.name, flavor: from.flavor }));
+    card.name = overrides[card.id]?.name ?? original.name;
+    card.flavor = overrides[card.id]?.flavor ?? original.flavor;
+  }
+}
+
+function localizeHeroes(db: ContentDB, overrides: Overrides): void {
+  for (const hero of db.heroList) {
+    const original = source(hero, (from) => ({
+      name: from.name,
+      flavor: from.flavor,
+      title: from.title,
+      power: from.power.name,
+    }));
+    hero.name = overrides[hero.id]?.name ?? original.name;
+    hero.flavor = overrides[hero.id]?.flavor ?? original.flavor;
+    hero.title = overrides[hero.id]?.title ?? original.title;
+    hero.power.name = overrides[hero.id]?.power ?? original.power;
+  }
+}
+
+/** Reactions, starter decks and battlefields: just their names (and a deck's description). */
+function localizeOthers(db: ContentDB, overrides: Overrides): void {
+  for (const reaction of Object.values(db.elements.reactions)) {
+    const original = source(reaction, (from) => ({ name: from.name }));
+    reaction.name = overrides[reaction.id]?.name ?? original.name;
+  }
+  for (const deck of db.decks) {
+    const original = source(deck, (from) => ({ name: from.name, description: from.description }));
+    deck.name = overrides[deck.id]?.name ?? original.name;
+    deck.description = overrides[deck.id]?.description ?? original.description;
+  }
+  for (const board of db.boards) {
+    const original = source(board, (from) => ({ name: from.name }));
+    board.name = overrides[board.id]?.name ?? original.name;
+  }
 }
 
 /** Swap card, hero, Reaction, deck and battlefield texts to `lang`, falling back to the English source. */
-export function applyCardLocale(db: ContentDB, lang: string) {
-  const o = byLang.get(lang) ?? {};
-  for (const c of db.cards.values()) {
-    const en = source(c, (x) => ({ name: x.name, flavor: x.flavor }));
-    c.name = o[c.id]?.name ?? en.name;
-    c.flavor = o[c.id]?.flavor ?? en.flavor;
-  }
-  for (const h of db.heroList) {
-    const en = source(h, (x) => ({ name: x.name, flavor: x.flavor, title: x.title, power: x.power.name }));
-    h.name = o[h.id]?.name ?? en.name;
-    h.flavor = o[h.id]?.flavor ?? en.flavor;
-    h.title = o[h.id]?.title ?? en.title;
-    h.power.name = o[h.id]?.power ?? en.power;
-  }
-  for (const r of Object.values(db.elements.reactions)) {
-    const en = source(r, (x) => ({ name: x.name }));
-    r.name = o[r.id]?.name ?? en.name;
-  }
-  for (const d of db.decks) {
-    const en = source(d, (x) => ({ name: x.name, description: x.description }));
-    d.name = o[d.id]?.name ?? en.name;
-    d.description = o[d.id]?.description ?? en.description;
-  }
-  for (const b of db.boards) {
-    const en = source(b, (x) => ({ name: x.name }));
-    b.name = o[b.id]?.name ?? en.name;
-  }
+export function applyCardLocale(db: ContentDB, lang: string): void {
+  const overrides = byLang.get(lang) ?? {};
+  localizeCards(db, overrides);
+  localizeHeroes(db, overrides);
+  localizeOthers(db, overrides);
 }

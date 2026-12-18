@@ -14,7 +14,7 @@ const RISE = { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 } };
 /** Start a new run (and show the result of the last one). */
 export function ArenaStart({ finished }: { finished: ArenaRun | null }) {
   const { t } = useTranslation();
-  const best = useStore((s) => s.arenaBest);
+  const best = useStore((state) => state.arenaBest);
   const [difficulty, setDifficulty] = useState<Difficulty>('normal');
   return (
     <div className={styles.center}>
@@ -23,14 +23,17 @@ export function ArenaStart({ finished }: { finished: ArenaRun | null }) {
         <div className={styles.medal} aria-hidden>
           <Trophy size={38} />
         </div>
-        <p>{t('arena.intro', { w: ARENA_MAX_WINS, l: ARENA_MAX_LOSSES })}</p>
-        <p className={styles.best}>{t('arena.best', { n: best })}</p>
+        <p>{t('arena.intro', { wins: ARENA_MAX_WINS, losses: ARENA_MAX_LOSSES })}</p>
+        <p className={styles.best}>{t('arena.best', { value: best })}</p>
         <div className={styles.difficulty}>
           <Segmented
             label={t('quick.difficulty')}
             value={difficulty}
             onChange={setDifficulty}
-            options={DIFFICULTIES.map((d) => ({ value: d, label: t(`difficulty.${d}`) }))}
+            options={DIFFICULTIES.map((option) => ({
+              value: option,
+              label: t(`difficulty.${option}`),
+            }))}
           />
         </div>
         <GameButton onClick={() => useStore.getState().arenaStart(difficulty)}>{t('arena.start')}</GameButton>

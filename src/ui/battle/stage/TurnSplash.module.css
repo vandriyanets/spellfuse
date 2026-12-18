@@ -1,5 +1,5 @@
 .splash {
-  --side: #b84a3c;
+  --side: var(--red-48);
   position: absolute;
   inset: 50% 0 auto;
   height: 118px;
@@ -8,7 +8,7 @@
   place-items: center;
 }
 .splash[data-side="me"] {
-  --side: #3d8f6a;
+  --side: var(--teal-40);
 }
 .band {
   position: absolute;
@@ -16,9 +16,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--side) 88%, #120a04) 18%,
+    color-mix(in srgb, var(--side) 88%, var(--brown-4)) 18%,
     var(--side) 50%,
-    color-mix(in srgb, var(--side) 88%, #120a04) 82%,
+    color-mix(in srgb, var(--side) 88%, var(--brown-4)) 82%,
     transparent
   );
   border-block: 3px solid color-mix(in srgb, var(--gold) 80%, transparent);
@@ -30,7 +30,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  background: linear-gradient(100deg, transparent 35%, rgb(var(--white-rgb) / 0.45) 50%, transparent 65%);
   translate: -100% 0;
   animation: streak 0.9s ease-in-out 0.3s both;
 }
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 16px;
   color: var(--on-dark);
-  text-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+  text-shadow: 0 2px 6px rgb(var(--black-rgb) / 0.45);
 }
 .content > :first-child {
   box-shadow:

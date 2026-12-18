@@ -13,7 +13,7 @@
   border-left: 4px solid var(--el, var(--side));
   border-radius: 10px;
   background: var(--panel-2);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  box-shadow: 0 2px 6px rgb(var(--black-rgb) / 0.25);
   text-align: left;
   overflow: hidden;
   cursor: default;
@@ -22,7 +22,7 @@
     box-shadow 0.15s ease;
 }
 .entry[data-side="me"] {
-  --side: var(--me);
+  --side: var(--my-color);
   align-self: flex-end;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "chips text thumb";
@@ -55,7 +55,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+  background: linear-gradient(105deg, transparent 30%, rgb(var(--white-rgb) / 0.6) 50%, transparent 70%);
   translate: -110% 0;
   animation: shine 1s ease-out 0.2s;
   pointer-events: none;
@@ -122,18 +122,18 @@
   line-height: 1.5;
 }
 .chip[data-kind="dealt"] {
-  background: #f7d2c8;
-  color: #9e2f22;
+  background: var(--red-88-soft);
+  color: var(--red-38b);
 }
 .chip[data-kind="taken"] {
-  background: #e4ddd2;
-  color: #6b5d4c;
+  background: var(--orange-86);
+  color: var(--taupe-36);
 }
 .chip[data-kind="heal"] {
-  background: #d3edcc;
-  color: #2f6b25;
+  background: var(--green-86);
+  color: var(--green-28);
 }
 .chip[data-kind="death"] {
-  background: #3a2a1c;
-  color: #f3e7cf;
+  background: var(--brown-17);
+  color: var(--cream);
 }

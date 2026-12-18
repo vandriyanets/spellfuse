@@ -4,23 +4,25 @@ import type { CardInst, GameState, PlayerState } from '../../engine/types';
 import { db, HUMAN } from '../store';
 import type { Draft } from './drafts';
 
-export type T = (k: string, o?: Record<string, unknown>) => string;
+export type { Translate } from '../../i18n/core';
 
 /** What a hand card costs right now (spells use the spell-cost rules). */
-export const handCost = (s: GameState, inst: CardInst) => {
+export const handCost = (state: GameState, inst: CardInst) => {
   const def = db.cards.get(inst.cardId);
-  return def?.type === 'spell' ? spellCost(db, s.players[HUMAN], inst) : costOf(db, inst);
+  return def?.type === 'spell' ? spellCost(db, state.players[HUMAN], inst) : costOf(db, inst);
 };
 
 /** Whether an effect list with a picked target has at least one valid target. */
-export const hasTargets = (s: GameState, effects: Effect[], kind: SourceKind) => {
+export const hasTargets = (state: GameState, effects: Effect[], kind: SourceKind) => {
   const spec = pickSpecOf(effects);
-  return !spec || pickCandidates(db, s, HUMAN, spec.target, { kind, filter: spec.filter }).length > 0;
+  return (
+    !spec || pickCandidates(db, state, spec.target, { pid: HUMAN, kind, filter: spec.filter }).length > 0
+  );
 };
 
 /** Whether this spell would fuse with the Fusion Altar if cast now. */
-export const fusesWithAltar = (p: PlayerState, def: CardDef) =>
-  !!p.altar && p.fusionsThisTurn < db.rules.fusionsPerTurn && canFuse(def);
+export const fusesWithAltar = (player: PlayerState, def: CardDef): boolean =>
+  !!player.altar && player.fusionsThisTurn < db.rules.fusionsPerTurn && canFuse(def);
 
 export type ChipKind = 'play' | 'cast' | 'overcharge' | 'fuse' | 'infuse' | 'equip' | 'glyph';
 

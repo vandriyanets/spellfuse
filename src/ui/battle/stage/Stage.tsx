@@ -10,7 +10,7 @@ import { TurnSplash } from './TurnSplash';
  * card the opponent plays (plus your own spells), so nothing happens off-screen.
  */
 export function Stage() {
-  const item = useStore((s) => s.stage[0]);
+  const item = useStore((state) => state.stage[0]);
   return (
     <div className={styles.stage} aria-hidden>
       <AnimatePresence>
@@ -25,14 +25,9 @@ export function Stage() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {item &&
-          (item.type === 'turn' ? (
-            <TurnSplash key={item.id} entry={item.entry} />
-          ) : item.type === 'season' ? (
-            <SeasonSplash key={item.id} item={item} />
-          ) : (
-            <CardSpotlight key={item.id} item={item} />
-          ))}
+        {item?.type === 'turn' && <TurnSplash key={item.id} entry={item.entry} />}
+        {item?.type === 'season' && <SeasonSplash key={item.id} item={item} />}
+        {item?.type === 'card' && <CardSpotlight key={item.id} item={item} />}
       </AnimatePresence>
     </div>
   );

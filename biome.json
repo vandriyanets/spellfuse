@@ -19,15 +19,118 @@
     "rules": {
       "preset": "recommended",
       "style": {
-        "noNonNullAssertion": "off"
+        "noMagicNumbers": "error",
+        "noNestedTernary": "error",
+        "noNonNullAssertion": "error",
+        "noParameterAssign": "error",
+        "useBlockStatements": "error",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["camelCase", "PascalCase", "kebab-case"]
+          }
+        },
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false,
+            "conventions": [
+              {
+                "selector": {
+                  "kind": "typeParameter"
+                },
+                "formats": ["PascalCase"]
+              },
+              {
+                "selector": {
+                  "kind": "typeLike"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})|(AI|UI)",
+                "formats": ["PascalCase", "CONSTANT_CASE"]
+              },
+              {
+                "selector": {
+                  "kind": "enumMember"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})",
+                "formats": ["PascalCase", "CONSTANT_CASE"]
+              },
+              {
+                "selector": {
+                  "kind": "function"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})",
+                "formats": ["camelCase", "PascalCase"]
+              },
+              {
+                "selector": {
+                  "kind": "variable"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})|([txy]|id|db|to|at|of|me|ms|ui|ai|AI|ok|fx|px|dx|dy)|_",
+                "formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
+              },
+              {
+                "selector": {
+                  "kind": "functionParameter"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})|([txy]|id|db|to|at|of|me|ms|ui|ai|AI|ok|fx|px|dx|dy)|_",
+                "formats": ["camelCase", "PascalCase"]
+              },
+              {
+                "selector": {
+                  "kind": "catchParameter"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})|_",
+                "formats": ["camelCase"]
+              },
+              {
+                "selector": {
+                  "kind": "any"
+                },
+                "match": "_?([A-Za-z][A-Za-z0-9_]{2,})|([txy]|id|db|do|on|if|to|at|up|of|me|ms|ui|ai|AI|ok|fx|px|en|ru|pl|ns|dx|dy|cx|cy|rx|ry|d)|_",
+                "formats": ["camelCase", "PascalCase", "CONSTANT_CASE"]
+              }
+            ]
+          }
+        }
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        },
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": {
+            "maxLines": 50,
+            "skipBlankLines": true
+          }
+        },
+        "useMaxParams": {
+          "level": "error",
+          "options": {
+            "max": 4
+          }
+        }
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": ["error", "warn"]
+          }
+        },
+        "noEvolvingTypes": "error",
+        "noExplicitAny": "error",
+        "noShadow": "error"
       },
       "a11y": {
         "noStaticElementInteractions": "off",
         "useKeyWithClickEvents": "off",
         "useSemanticElements": "off"
-      },
-      "suspicious": {
-        "noArrayIndexKey": "off"
       }
     }
   },
@@ -46,6 +149,30 @@
         "rules": {
           "style": {
             "noDescendingSpecificity": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.ts", "src/engine/test/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
+          },
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off",
+            "useMaxParams": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
           }
         }
       }

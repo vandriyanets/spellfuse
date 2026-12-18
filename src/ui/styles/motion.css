@@ -3,6 +3,46 @@
  * "reduce motion" switch. Animations use the `translate` / `scale` properties, so they
  * compose with a component's own `transform` instead of replacing it.
  */
+:root {
+  /*
+   * The shared keyframes below, by name. CSS Modules rename bare animation names to local ones, so
+   * component CSS refers to these instead: animation: var(--anim-pop) 0.3s ease-out.
+   */
+  --anim-spin: sf-spin;
+  --anim-rise: sf-rise;
+  --anim-drop: sf-drop;
+  --anim-fade: sf-fade;
+  --anim-pop: sf-pop;
+  --anim-slide: sf-slide;
+
+  /* Easing curves (cubic-bezier control points). TS motion values mirror these in src/ui/motion.ts. */
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1); /* glides in and lands softly */
+  --ease-settle-soft: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1); /* quick start, soft landing (EASE_SNAP) */
+  --ease-draw: cubic-bezier(0.2, 0.9, 0.3, 1); /* a card drawn into the hand */
+  --ease-overshoot: cubic-bezier(0.2, 1.1, 0.4, 1); /* passes its target a little, then settles */
+  --ease-overshoot-more: cubic-bezier(0.2, 1.2, 0.4, 1);
+  --ease-bounce: cubic-bezier(0.2, 1.3, 0.4, 1); /* lands with weight (EASE_BOUNCE) */
+  --ease-pop: cubic-bezier(0.2, 1.4, 0.4, 1); /* badges and pips popping in */
+  --ease-pop-strong: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --ease-swing: cubic-bezier(0.3, 1.4, 0.5, 1); /* the season dial swinging round */
+}
+
+/*
+ * The arena stage's backdrop glow (ArenaStage.module.css), registered so it cross-fades when the
+ * element changes. @property is global, and its initial value can't be a var(): this is --gold.
+ */
+@property --aura {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c99a3d;
+}
+
+@keyframes sf-spin {
+  to {
+    rotate: 360deg;
+  }
+}
 @keyframes sf-rise {
   from {
     opacity: 0;
@@ -36,45 +76,45 @@
   }
 }
 
-/* Children of [data-stagger] get --i = their position (0..11, later ones 12) for delays. */
+/* Children of [data-stagger] get --index = their position (0..11, later ones 12) for delays. */
 [data-stagger] > * {
-  --i: 12;
+  --index: 12;
 }
 [data-stagger] > :nth-child(1) {
-  --i: 0;
+  --index: 0;
 }
 [data-stagger] > :nth-child(2) {
-  --i: 1;
+  --index: 1;
 }
 [data-stagger] > :nth-child(3) {
-  --i: 2;
+  --index: 2;
 }
 [data-stagger] > :nth-child(4) {
-  --i: 3;
+  --index: 3;
 }
 [data-stagger] > :nth-child(5) {
-  --i: 4;
+  --index: 4;
 }
 [data-stagger] > :nth-child(6) {
-  --i: 5;
+  --index: 5;
 }
 [data-stagger] > :nth-child(7) {
-  --i: 6;
+  --index: 6;
 }
 [data-stagger] > :nth-child(8) {
-  --i: 7;
+  --index: 7;
 }
 [data-stagger] > :nth-child(9) {
-  --i: 8;
+  --index: 8;
 }
 [data-stagger] > :nth-child(10) {
-  --i: 9;
+  --index: 9;
 }
 [data-stagger] > :nth-child(11) {
-  --i: 10;
+  --index: 10;
 }
 [data-stagger] > :nth-child(12) {
-  --i: 11;
+  --index: 11;
 }
 
 /* Settings → Reduce motion (or the system setting): everything settles at once.

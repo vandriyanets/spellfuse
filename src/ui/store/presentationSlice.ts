@@ -1,10 +1,12 @@
+import type { StoreApi } from 'zustand';
 import { playCue } from '../../audio/engine';
 import { gameCues } from '../../audio/gameCues';
 import type { GameEvent, GameState, PlayerId } from '../../engine/types';
 import { boardBus, boardSignals } from '../battle/board/signals';
+import { FEEDBACK_MS, MAX_QUEUED_SPOTLIGHTS, STAGE_IDLE_CAP_MS } from '../motion';
 import { db, HUMAN } from './constants';
-import { presentEvents } from './presentEvents';
-import type { Banner, Floater, Slice, StageItem } from './types';
+import { type Presentation, presentEvents } from './presentEvents';
+import type { Banner, Floater, Slice, StageItem, State } from './types';
 
 export interface PresentationSlice {
   floaters: Floater[];
@@ -20,24 +22,94 @@ export interface PresentationSlice {
   clearStage: () => void;
 }
 
+type SetState = StoreApi<State>['setState'];
+
 let lastId = 1;
-const nextId = () => lastId++;
-/** Never let a stuck spotlight hold up the game for long. */
-const IDLE_CAP_MS = 4000;
+const nextId = (): number => lastId++;
+
+/** Clears each piece of transient feedback once its time is up. */
+function scheduleCleanup(set: SetState, shown: Presentation): void {
+  if (shown.floaters.length) {
+    const ids = new Set(shown.floaters.map((floater) => floater.id));
+    setTimeout(
+      () => set((state) => ({ floaters: state.floaters.filter((floater) => !ids.has(floater.id)) })),
+      FEEDBACK_MS.floater,
+    );
+  }
+  const bannerId = shown.banner?.id;
+  if (bannerId !== undefined) {
+    setTimeout(
+      () => set((state) => (state.banner?.id === bannerId ? { banner: null } : {})),
+      FEEDBACK_MS.banner,
+    );
+  }
+  if (shown.lunge !== null) {
+    setTimeout(() => set({ lunge: null }), FEEDBACK_MS.lunge);
+  }
+  if (shown.heroLunge !== null) {
+    setTimeout(() => set({ heroLunge: null }), FEEDBACK_MS.lunge);
+  }
+}
+
+function waitForIdleStage(api: StoreApi<State>): Promise<void> {
+  return new Promise<void>((resolve) => {
+    if (!api.getState().stage.length) {
+      resolve();
+      return;
+    }
+    const done = () => {
+      unsubscribe();
+      clearTimeout(cap);
+      resolve();
+    };
+    const unsubscribe = api.subscribe((state) => {
+      if (!state.stage.length) {
+        done();
+      }
+    });
+    const cap = setTimeout(done, STAGE_IDLE_CAP_MS);
+  });
+}
 
 export const createPresentationSlice: Slice<PresentationSlice> = (set, get, api) => {
   let timer: ReturnType<typeof setTimeout> | null = null;
 
   /** Keep a timer running for the spotlight on screen; drop it when its time is up. */
-  function advance() {
-    if (timer) return;
+  function advance(): void {
     const head = get().stage[0];
-    if (!head) return;
+    if (timer || !head) {
+      return;
+    }
     timer = setTimeout(() => {
       timer = null;
-      set((st) => ({ stage: st.stage[0]?.id === head.id ? st.stage.slice(1) : st.stage }));
+      set((state) => ({ stage: state.stage[0]?.id === head.id ? state.stage.slice(1) : state.stage }));
       advance();
     }, head.ms);
+  }
+
+  function present(events: GameEvent[], before: GameState): void {
+    const battle = get().battle;
+    if (!battle) {
+      return;
+    }
+    const pacing = get().settings.aiSpeed;
+    const shown = presentEvents(db, { before, after: battle.game, events }, { human: HUMAN, nextId, pacing });
+    for (const call of gameCues(db, events, HUMAN)) {
+      playCue(call.cue, { element: call.element, delayMs: call.delayMs });
+    }
+    boardBus.emit(boardSignals(events, HUMAN));
+    set((state) => ({
+      floaters: [...state.floaters, ...shown.floaters],
+      banner: shown.banner ?? state.banner,
+      lunge: shown.lunge ?? state.lunge,
+      heroLunge: shown.heroLunge ?? state.heroLunge,
+      stage: [...state.stage, ...shown.stage].slice(-MAX_QUEUED_SPOTLIGHTS),
+      battle: state.battle
+        ? { ...state.battle, history: [...state.battle.history, ...shown.history] }
+        : state.battle,
+    }));
+    advance();
+    scheduleCleanup(set, shown);
   }
 
   return {
@@ -46,52 +118,12 @@ export const createPresentationSlice: Slice<PresentationSlice> = (set, get, api)
     lunge: null,
     heroLunge: null,
     stage: [],
-
-    present: (events, before) => {
-      const b = get().battle;
-      if (!b) return;
-      const pace = get().settings.aiSpeed;
-      const p = presentEvents(db, before, b.game, events, HUMAN, nextId, pace);
-      for (const c of gameCues(db, events, HUMAN)) playCue(c.cue, { element: c.element, delayMs: c.delayMs });
-      boardBus.emit(boardSignals(events, HUMAN));
-      set((st) => ({
-        floaters: [...st.floaters, ...p.floaters],
-        banner: p.banner ?? st.banner,
-        lunge: p.lunge ?? st.lunge,
-        heroLunge: p.heroLunge ?? st.heroLunge,
-        // Too many queued spotlights (a long AI combo): keep only the latest few.
-        stage: [...st.stage, ...p.stage].slice(-4),
-        battle: st.battle ? { ...st.battle, history: [...st.battle.history, ...p.history] } : st.battle,
-      }));
-      advance();
-      if (p.floaters.length) {
-        const ids = new Set(p.floaters.map((f) => f.id));
-        setTimeout(() => set((st) => ({ floaters: st.floaters.filter((f) => !ids.has(f.id)) })), 1400);
-      }
-      if (p.banner) {
-        const id = p.banner.id;
-        setTimeout(() => set((st) => (st.banner?.id === id ? { banner: null } : {})), 1800);
-      }
-      if (p.lunge !== null) setTimeout(() => set({ lunge: null }), 350);
-      if (p.heroLunge !== null) setTimeout(() => set({ heroLunge: null }), 350);
-    },
-
-    whenStageIdle: () =>
-      new Promise<void>((resolve) => {
-        if (!get().stage.length) return resolve();
-        const done = () => {
-          unsub();
-          clearTimeout(cap);
-          resolve();
-        };
-        const unsub = api.subscribe((s) => {
-          if (!s.stage.length) done();
-        });
-        const cap = setTimeout(done, IDLE_CAP_MS);
-      }),
-
+    present,
+    whenStageIdle: () => waitForIdleStage(api),
     clearStage: () => {
-      if (timer) clearTimeout(timer);
+      if (timer) {
+        clearTimeout(timer);
+      }
       timer = null;
       set({ stage: [] });
     },

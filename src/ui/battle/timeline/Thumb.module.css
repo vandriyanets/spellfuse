@@ -50,8 +50,8 @@
   border-radius: 50%;
 }
 .thumb[data-hidden] {
-  background: linear-gradient(135deg, #4a3566, #23182f);
-  color: #d9c8f2;
+  background: linear-gradient(135deg, var(--violet-30), var(--violet-14));
+  color: var(--indigo-87);
 }
 .thumb[data-hidden] > * {
   width: 18px;

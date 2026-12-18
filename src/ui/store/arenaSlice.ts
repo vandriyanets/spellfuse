@@ -1,7 +1,8 @@
 import type { Difficulty } from '../../ai';
 import { type ArenaRun, chooseHero, newRun, nextOpponent, pickCard, recordResult } from '../../modes/arena';
-import { load, loadRaw, save } from '../storage';
-import { db } from './constants';
+import { loadParsed, save } from '../storage';
+import { db, freshSeed } from './constants';
+import { ArenaBestSchema, ArenaRunSchema } from './savedSchemas';
 import type { DeckChoice, Slice } from './types';
 
 const RUN_KEY = 'spellfuse.arena.v1';
@@ -10,8 +11,8 @@ const BEST_KEY = 'spellfuse.arenaBest.v1';
 export interface ArenaSlice {
   arena: ArenaRun | null;
   arenaBest: number;
-  arenaStart: (d: Difficulty) => void;
-  arenaChooseHero: (i: number) => void;
+  arenaStart: (difficulty: Difficulty) => void;
+  arenaChooseHero: (index: number) => void;
   arenaPick: (cardId: string) => void;
   arenaPlay: () => void;
   arenaAbandon: () => void;
@@ -27,24 +28,30 @@ export const createArenaSlice: Slice<ArenaSlice> = (set, get) => {
     set({ arena: run });
   };
   return {
-    arena: loadRaw<ArenaRun>(RUN_KEY),
-    arenaBest: load(BEST_KEY, { best: 0 }).best,
+    arena: loadParsed(RUN_KEY, ArenaRunSchema),
+    arenaBest: loadParsed(BEST_KEY, ArenaBestSchema)?.best ?? 0,
 
-    arenaStart: (difficulty) => update(newRun(db, difficulty, (Date.now() ^ (Math.random() * 1e9)) >>> 0)),
+    arenaStart: (difficulty) => update(newRun(db, difficulty, freshSeed())),
 
-    arenaChooseHero: (i) => {
+    arenaChooseHero: (index) => {
       const run = get().arena;
-      if (run) update(chooseHero(db, run, i));
+      if (run) {
+        update(chooseHero(db, run, index));
+      }
     },
 
     arenaPick: (cardId) => {
       const run = get().arena;
-      if (run) update(pickCard(db, run, cardId));
+      if (run) {
+        update(pickCard(db, run, cardId));
+      }
     },
 
     arenaPlay: () => {
       const run = get().arena;
-      if (!run?.hero || run.status !== 'ready') return;
+      if (!run?.hero || run.status !== 'ready') {
+        return;
+      }
       const opp = nextOpponent(db, run);
       get().startBattle({
         mode: 'arena',
@@ -63,8 +70,10 @@ export const createArenaSlice: Slice<ArenaSlice> = (set, get) => {
 
     arenaRecordResult: (opponent, won) => {
       const run = get().arena;
-      if (!run) return;
-      const updated = recordResult(run, opponent.heroId, opponent.name, won);
+      if (!run) {
+        return;
+      }
+      const updated = recordResult(run, { opponentHero: opponent.heroId, opponentName: opponent.name, won });
       save(RUN_KEY, updated);
       const best = Math.max(get().arenaBest, updated.wins);
       save(BEST_KEY, { best });

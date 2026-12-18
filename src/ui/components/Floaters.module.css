@@ -4,35 +4,41 @@
   pointer-events: none;
   display: grid;
   place-items: center;
-  z-index: 6;
+  z-index: var(--z-lift-6);
 }
 .floater {
   font-family: var(--serif);
   font-weight: 700;
   font-size: 22px;
   text-shadow:
-    0 0 3px #000,
-    0 2px 4px #000;
+    0 0 3px var(--black),
+    0 2px 4px var(--black);
   white-space: nowrap;
 }
 .floater[data-kind="damage"] {
-  color: #ff6a5a;
+  color: var(--red-68);
 }
 .floater[data-kind="heal"] {
-  color: #8cf08a;
+  color: var(--green-74);
 }
 .floater[data-kind="armor"] {
-  color: #d9dde3;
+  color: var(--slate-87);
 }
 .floater[data-kind="status"] {
-  color: #fff3c4;
+  color: var(--cream-88b);
   font-size: 16px;
 }
 .burst {
   position: absolute;
   inset: -12%;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff6d8 0%, #ff8a4a 30%, rgb(217 69 47 / 0.5) 55%, transparent 72%);
+  background: radial-gradient(
+    circle,
+    var(--cream-92b) 0%,
+    var(--orange-65) 30%,
+    rgb(var(--red-52c-rgb) / 0.5) 55%,
+    transparent 72%
+  );
   mix-blend-mode: screen;
 }
 /* The thing that was hit recoils: its art shakes and flushes red for a moment. */

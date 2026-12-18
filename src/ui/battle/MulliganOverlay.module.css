@@ -7,8 +7,8 @@
 }
 .cardWrap {
   position: relative;
-  animation: deal 0.5s cubic-bezier(0.2, 1.1, 0.4, 1) backwards;
-  animation-delay: calc(0.15s + var(--i) * 0.09s);
+  animation: deal 0.5s var(--ease-overshoot) backwards;
+  animation-delay: calc(0.15s + var(--index) * 0.09s);
 }
 @keyframes deal {
   from {
@@ -21,7 +21,7 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  animation: sf-pop 0.25s ease-out;
+  animation: var(--anim-pop) 0.25s ease-out;
 }
 .title {
   margin-top: 0;

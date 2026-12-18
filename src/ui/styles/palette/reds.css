@@ -1,0 +1,40 @@
+/*
+ * Reds and roses (fire, damage, nature blossoms).
+ * Component colors, named <family>-<lightness %>; "-rgb" variants hold the channels for
+ * translucent use: rgb(var(--gold-80-rgb) / 0.5). Theme-invariant: the same in light and dark mode.
+ */
+:root {
+  --red-92: #ffe1d8;
+  --red-88-vivid: #ffc4cf;
+  --red-88-soft: #f7d2c8;
+  --red-83: #ffb3a7;
+  --red-74: #ff7a7a;
+  --red-71-soft: #f08a7c;
+  --red-71-soft-rgb: 240 138 124;
+  --red-71-vivid: #ff7a6a;
+  --red-70: #ec8a78;
+  --red-68: #ff6a5a;
+  --red-67: #ff5f57;
+  --red-64a-rgb: 255 80 70;
+  --red-64b-rgb: 255 90 70;
+  --red-63: #ff5a43;
+  --red-58: #d0645a;
+  --red-55-rgb: 214 84 66;
+  --red-52a: #e0392b;
+  --red-52b: #cf4b3c;
+  --red-52c: #d9452f;
+  --red-52c-rgb: 217 69 47;
+  --red-49: #c0473a;
+  --red-48: #b84a3c;
+  --red-39-rgb: 160 52 40;
+  --red-38a: #9e2f25;
+  --red-38b: #9e2f22;
+  --red-34: #8a2c22;
+  --red-30: #7d241c;
+  --red-27-rgb: 120 20 20;
+  --red-19: #4f1610;
+  --rose-83-soft: #f3b6cc;
+  --rose-83-vivid-rgb: 255 170 205;
+  --rose-72-rgb: 255 110 150;
+  --rose-47: #b8365d;
+}
